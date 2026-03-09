@@ -9,6 +9,19 @@
 		BookOpenText,
 		FlaskConical
 	} from '@lucide/svelte';
+
+	const techIcons: Record<string, string> = {
+		Python: 'https://cdn.simpleicons.org/python',
+		PyTorch: 'https://cdn.simpleicons.org/pytorch',
+		TensorFlow: 'https://cdn.simpleicons.org/tensorflow',
+		'Scikit-learn': 'https://cdn.simpleicons.org/scikitlearn',
+		SvelteKit: 'https://cdn.simpleicons.org/svelte',
+		TypeScript: 'https://cdn.simpleicons.org/typescript',
+		'Tailwind CSS': 'https://cdn.simpleicons.org/tailwindcss',
+		PostgreSQL: 'https://cdn.simpleicons.org/postgresql',
+		Git: 'https://cdn.simpleicons.org/git',
+		Vercel: 'https://cdn.simpleicons.org/vercel'
+	};
 </script>
 
 <svelte:head>
@@ -35,6 +48,19 @@
 							/>
 
 							<div class="mt-6 space-y-3">
+								<a
+									href={profile.resume}
+									target="_blank"
+									rel="noreferrer"
+									class="nav-font flex items-center justify-between rounded-2xl border border-black/14 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/22 hover:bg-black/[0.025]"
+								>
+									<span class="flex items-center gap-3">
+										<Download size={16} strokeWidth={2} />
+										Download CV
+									</span>
+									<ArrowUpRight size={15} strokeWidth={2} />
+								</a>
+
 								<a
 									href={profile.github}
 									target="_blank"
@@ -71,19 +97,6 @@
 									</span>
 									<ArrowUpRight size={15} strokeWidth={2} />
 								</a>
-
-								<a
-									href={profile.resume}
-									target="_blank"
-									rel="noreferrer"
-									class="nav-font flex items-center justify-between rounded-2xl border border-black/14 bg-black px-4 py-3 text-sm font-semibold text-white transition hover:opacity-92"
-								>
-									<span class="flex items-center gap-3">
-										<Download size={16} strokeWidth={2} />
-										Download Resume
-									</span>
-									<ArrowUpRight size={15} strokeWidth={2} />
-								</a>
 							</div>
 						</div>
 					</div>
@@ -113,21 +126,34 @@
 						</div>
 
 						<div class="mt-10 border-t border-black/10 pt-7">
-							<div class="flex items-center gap-3">
-								<FlaskConical size={18} strokeWidth={2} />
-								<h2 class="nav-font text-[1.5rem] font-extrabold tracking-[-0.03em]">
-									Tech Stack
-								</h2>
-							</div>
+                            <div class="flex items-center gap-3">
+                                <FlaskConical size={18} strokeWidth={2} />
+                                <h2 class="nav-font text-[1.5rem] font-extrabold tracking-[-0.03em]">
+                                    Tech Stack
+                                </h2>
+                            </div>
 
-							<div class="mt-6 flex flex-wrap gap-3">
-								{#each techStack as item}
-									<span class="nav-font rounded-full border border-black/10 px-4 py-2 text-sm font-semibold text-black/78">
-										{item}
-									</span>
-								{/each}
-							</div>
-						</div>
+                            <div class="mt-6 grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                                {#each techStack as item}
+                                    <div class="group flex flex-col items-center text-center">
+                                        <div
+                                            class="flex h-12 w-12 items-center justify-center rounded-[14px] border border-black/12 bg-white transition duration-200 group-hover:border-black/20 group-hover:bg-black/[0.02]"
+                                        >
+                                            <img
+                                                src={techIcons[item]}
+                                                alt={item}
+                                                class="h-5 w-5 object-contain opacity-65 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0"
+                                                loading="lazy"
+                                            />
+                                        </div>
+
+                                        <p class="nav-font mt-2 text-[12px] font-semibold leading-4 text-black/38 transition duration-200 group-hover:text-black/72">
+                                            {item}
+                                        </p>
+                                    </div>
+                                {/each}
+                            </div>
+                        </div>
 					</div>
 				</div>
 
