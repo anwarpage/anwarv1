@@ -14,7 +14,7 @@ export const profile = {
 	intro:
 		'I build thoughtful products across artificial intelligence, software engineering, and technical writing.',
 	description:
-		'This website is a curated home for my selected projects, writing, and publications — shaped with a product mindset, calm visual taste, and practical engineering.',
+		'This website is a curated home for selected projects, writing, and publications — shaped with a product mindset, calm visual taste, and practical engineering.',
 	email: 'your@email.com',
 	github: 'https://github.com/mkaspulanwar',
 	linkedin: 'https://linkedin.com/in/mkaspulanwar',
@@ -23,8 +23,8 @@ export const profile = {
 
 export const techStack = [
 	'Python',
-	'TensorFlow',
 	'PyTorch',
+	'TensorFlow',
 	'Scikit-learn',
 	'SvelteKit',
 	'TypeScript',
@@ -38,13 +38,13 @@ export const featuredProjects = [
 	{
 		title: 'Applied AI Portfolio',
 		description:
-			'A curated body of machine learning, NLP, and intelligent product work with practical implementation.',
+			'A curated body of machine learning, NLP, and intelligent product work with practical implementation and product thinking.',
 		meta: 'AI Engineering'
 	},
 	{
 		title: 'Modern Developer Toolkit',
 		description:
-			'Utilities, experiments, and developer workflows focused on building products that are fast and maintainable.',
+			'Utilities, experiments, and developer workflows focused on products that feel fast, clear, and maintainable.',
 		meta: 'Development'
 	},
 	{
@@ -57,16 +57,16 @@ export const featuredProjects = [
 
 export const writings = [
 	{
-		title: 'Designing AI systems that feel practical, not performative',
-		meta: 'Essay · 6 min read'
+		title: 'Building AI Agent Workflows with Python & TypeScript',
+		meta: 'AI · LLM · Learning'
 	},
 	{
-		title: 'What gives an engineer’s personal website credibility',
-		meta: 'Note · 4 min read'
+		title: 'How to Integrate AI into Your Personal Website',
+		meta: 'AI · Web · Product'
 	},
 	{
-		title: 'From experiments to products: a calmer workflow for AI builders',
-		meta: 'Guide · 8 min read'
+		title: 'How to Think with Data and Get Insight',
+		meta: 'Machine Learning · Data Science'
 	}
 ];
 
