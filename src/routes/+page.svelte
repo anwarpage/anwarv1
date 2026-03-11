@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>Home — anwarz.dev</title>
+	<title>M. Kaspul Anwar</title>
 </svelte:head>
 
 <div class="mx-auto max-w-[1480px] px-5 md:px-8 xl:px-10">

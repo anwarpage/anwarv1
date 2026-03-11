@@ -8,6 +8,7 @@
 </script>
 
 <svelte:head>
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<title>anwarz.dev</title>
 	<meta
 		name="description"
