@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { featuredProjects, profile, publications, techStack, writings } from '$lib/data/site';
 	import {
 		Github,
@@ -28,7 +29,7 @@
 	<title>M. Kaspul Anwar</title>
 </svelte:head>
 
-<div class="mx-auto max-w-[1480px] px-5 md:px-8 xl:px-10">
+<div class="mx-auto max-w-370 px-5 md:px-8 xl:px-10">
 	<div class="grid gap-0 xl:grid-cols-[minmax(0,1fr)_340px]">
 		<section class="min-w-0 xl:border-r xl:border-black/10 xl:pr-12">
 			<div class="py-8 md:py-10">
@@ -40,19 +41,20 @@
 			<div class="pb-12 md:pb-16">
 				<div class="grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
 					<div>
-						<div class="mx-auto w-full max-w-[300px] lg:mx-0">
+						<div class="mx-auto w-full max-w-75 lg:mx-0">
 							<img
 								src="/profile.jpg"
 								alt="Portrait of M. Kaspul Anwar"
-								class="aspect-[4/5] w-full rounded-[28px] border border-black/10 object-cover"
+								class="aspect-4/5 w-full rounded-[28px] border border-black/10 object-cover"
 							/>
 
 							<div class="mt-6 space-y-3">
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 								<a
-									href={profile.resume}
+									href="/resume.pdf"
 									target="_blank"
 									rel="noreferrer"
-									class="nav-font flex items-center justify-between rounded-2xl border border-black/14 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/22 hover:bg-black/[0.025]"
+									class="nav-font flex items-center justify-between rounded-2xl border border-black/14 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/22 hover:bg-black/2.5"
 								>
 									<span class="flex items-center gap-3">
 										<Download size={16} strokeWidth={2} />
@@ -62,10 +64,10 @@
 								</a>
 
 								<a
-									href={profile.github}
+									href="https://github.com/mkaspulanwar"
 									target="_blank"
 									rel="noreferrer"
-									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/[0.02] hover:text-black"
+									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/2 hover:text-black"
 								>
 									<span class="flex items-center gap-3">
 										<Github size={16} strokeWidth={2} />
@@ -75,10 +77,11 @@
 								</a>
 
 								<a
-									href={profile.linkedin}
+									
+									href="https://linkedin.com/in/mkaspulanwar"
 									target="_blank"
 									rel="noreferrer"
-									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/[0.02] hover:text-black"
+									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/2 hover:text-black"
 								>
 									<span class="flex items-center gap-3">
 										<Linkedin size={16} strokeWidth={2} />
@@ -89,7 +92,7 @@
 
 								<a
 									href={`mailto:${profile.email}`}
-									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/[0.02] hover:text-black"
+									class="nav-font flex items-center justify-between rounded-2xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/78 transition hover:border-black/18 hover:bg-black/2 hover:text-black"
 								>
 									<span class="flex items-center gap-3">
 										<Mail size={16} strokeWidth={2} />
@@ -106,7 +109,9 @@
 							Profile
 						</p>
 
-						<h1 class="mt-4 max-w-4xl text-5xl font-extrabold leading-[0.94] tracking-[-0.07em] md:text-7xl xl:text-[5.9rem]">
+						<h1
+							class="mt-4 max-w-4xl text-5xl font-extrabold leading-[0.94] tracking-[-0.07em] md:text-7xl xl:text-[5.9rem]"
+						>
 							M. Kaspul Anwar
 						</h1>
 
@@ -126,34 +131,36 @@
 						</div>
 
 						<div class="mt-10 border-t border-black/10 pt-7">
-                            <div class="flex items-center gap-3">
-                                <FlaskConical size={18} strokeWidth={2} />
-                                <h2 class="nav-font text-[1.5rem] font-extrabold tracking-[-0.03em]">
-                                    Tech Stack
-                                </h2>
-                            </div>
+							<div class="flex items-center gap-3">
+								<FlaskConical size={18} strokeWidth={2} />
+								<h2 class="nav-font text-[1.5rem] font-extrabold tracking-[-0.03em]">
+									Tech Stack
+								</h2>
+							</div>
 
-                            <div class="mt-6 grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                                {#each techStack as item}
-                                    <div class="group flex flex-col items-center text-center">
-                                        <div
-                                            class="flex h-12 w-12 items-center justify-center rounded-[14px] border border-black/12 bg-white transition duration-200 group-hover:border-black/20 group-hover:bg-black/[0.02]"
-                                        >
-                                            <img
-                                                src={techIcons[item]}
-                                                alt={item}
-                                                class="h-5 w-5 object-contain opacity-65 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0"
-                                                loading="lazy"
-                                            />
-                                        </div>
+							<div class="mt-6 grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+								{#each techStack as item (item)}
+									<div class="group flex flex-col items-center text-center">
+										<div
+											class="flex h-12 w-12 items-center justify-center rounded-[14px] border border-black/12 bg-white transition duration-200 group-hover:border-black/20 group-hover:bg-black/2"
+										>
+											<img
+												src={techIcons[item]}
+												alt={item}
+												class="h-5 w-5 object-contain opacity-65 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0"
+												loading="lazy"
+											/>
+										</div>
 
-                                        <p class="nav-font mt-2 text-[12px] font-semibold leading-4 text-black/38 transition duration-200 group-hover:text-black/72">
-                                            {item}
-                                        </p>
-                                    </div>
-                                {/each}
-                            </div>
-                        </div>
+										<p
+											class="nav-font mt-2 text-[12px] font-semibold leading-4 text-black/38 transition duration-200 group-hover:text-black/72"
+										>
+											{item}
+										</p>
+									</div>
+								{/each}
+							</div>
+						</div>
 					</div>
 				</div>
 
@@ -169,13 +176,16 @@
 							</div>
 						</div>
 
-						<a href="/project" class="nav-font text-sm font-semibold text-black/48 hover:text-black">
+						<a
+							href={resolve('/project')}
+							class="nav-font text-sm font-semibold text-black/48 hover:text-black"
+						>
 							See all
 						</a>
 					</div>
 
 					<div class="mt-8 divide-y divide-black/10 border-t border-black/10">
-						{#each featuredProjects as project}
+						{#each featuredProjects as project (project.title)}
 							<article class="grid gap-4 py-7 md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
 								<div class="nav-font text-[11px] font-semibold uppercase tracking-[0.22em] text-black/35">
 									{project.meta}
@@ -189,7 +199,7 @@
 										{project.description}
 									</p>
 									<a
-										href="/project"
+										href={resolve('/project')}
 										class="nav-font mt-5 inline-flex items-center gap-2 text-sm font-semibold text-black/72 hover:text-black"
 									>
 										View details
@@ -208,14 +218,17 @@
 				<section>
 					<div class="flex items-center justify-between">
 						<h3 class="nav-font text-[1.25rem] font-extrabold tracking-[-0.03em]">Writing</h3>
-						<a href="/writing" class="nav-font text-sm font-semibold text-black/48 hover:text-black">
+						<a
+							href={resolve('/writing')}
+							class="nav-font text-sm font-semibold text-black/48 hover:text-black"
+						>
 							See all
 						</a>
 					</div>
 
 					<div class="mt-6 divide-y divide-black/10 border-t border-black/10">
-						{#each writings as item}
-							<a href="/writing" class="block py-5 transition hover:translate-x-[2px]">
+						{#each writings as item (item.title)}
+							<a href={resolve('/writing')} class="block py-5 transition hover:translate-x-0.5">
 								<p class="text-[16px] font-bold leading-7 text-black">
 									{item.title}
 								</p>
@@ -227,15 +240,20 @@
 
 				<section>
 					<div class="flex items-center justify-between">
-						<h3 class="nav-font text-[1.25rem] font-extrabold tracking-[-0.03em]">Publications</h3>
-						<a href="/publish" class="nav-font text-sm font-semibold text-black/48 hover:text-black">
+						<h3 class="nav-font text-[1.25rem] font-extrabold tracking-[-0.03em]">
+							Publications
+						</h3>
+						<a
+							href={resolve('/publish')}
+							class="nav-font text-sm font-semibold text-black/48 hover:text-black"
+						>
 							See all
 						</a>
 					</div>
 
 					<div class="mt-6 divide-y divide-black/10 border-t border-black/10">
-						{#each publications as item}
-							<a href="/publish" class="block py-5 transition hover:translate-x-[2px]">
+						{#each publications as item (item.title)}
+							<a href={resolve('/publish')} class="block py-5 transition hover:translate-x-0.5">
 								<p class="text-[16px] font-bold leading-7 text-black">
 									{item.title}
 								</p>

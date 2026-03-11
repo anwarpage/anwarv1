@@ -5,7 +5,7 @@ export const navItems = [
 	{ label: 'Writing', href: '/writing' },
 	{ label: 'Publish', href: '/publish' },
 	{ label: 'Contact', href: '/contact' }
-];
+] as const ;
 
 export const profile = {
 	name: 'M. Kaspul Anwar',
@@ -16,8 +16,6 @@ export const profile = {
 	description:
 		'This website is a curated home for selected projects, writing, and publications — shaped with a product mindset, calm visual taste, and practical engineering.',
 	email: 'your@email.com',
-	github: 'https://github.com/mkaspulanwar',
-	linkedin: 'https://linkedin.com/in/mkaspulanwar',
 	resume: '/resume.pdf'
 };
 
