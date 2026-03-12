@@ -4,7 +4,18 @@
 	import { navItems, profile } from '$lib/data/site';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { Menu, X, Sparkles, Github, Linkedin, Mail, Search, Moon } from '@lucide/svelte';
+	import {
+		Menu,
+		X,
+		Sparkles,
+		Github,
+		Linkedin,
+		Mail,
+		Search,
+		Moon,
+		MessageCircle,
+		ArrowUpRight
+	} from '@lucide/svelte';
 
 	let mobileOpen = false;
 
@@ -115,10 +126,10 @@
 			></button>
 
 			<aside
-				class="absolute right-3 top-3 bottom-3 w-[72%] max-w-[360px] min-w-[260px] rounded-[2rem] border border-black/8 bg-white px-6 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
+				class="absolute right-3 top-3 bottom-3 flex w-[72%] max-w-[360px] min-w-[260px] flex-col rounded-[2rem] border border-black/8 bg-white px-6 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
 			>
 				<div class="flex items-center justify-between">
-					<h2 class="text-[1.2rem] font-semibold tracking-[-0.03em] text-black/92">Menu</h2>
+					<h2 class="text-[1.38rem] font-semibold tracking-[-0.03em] text-black/92">Menu</h2>
 
 					<button
 						type="button"
@@ -132,10 +143,10 @@
 
 				<div class="mt-5 border-t border-black/8"></div>
 
-				<nav class="mt-5 flex flex-col">
+				<nav class="mt-5 flex flex-col gap-1">
 					<a
 						href={resolve('/')}
-						class={`border-b border-black/8 py-4 text-[1.2rem] font-semibold tracking-[-0.03em] transition ${
+						class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
 							page.url.pathname === '/' ? 'text-black' : 'text-black/78'
 						}`}
 						on:click={() => (mobileOpen = false)}
@@ -146,7 +157,7 @@
 					{#each navItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
-							class={`border-b border-black/8 py-4 text-[1.2rem] font-semibold tracking-[-0.03em] transition ${
+							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
 								isActive(item.href) ? 'text-black' : 'text-black/78'
 							}`}
 							on:click={() => (mobileOpen = false)}
@@ -155,6 +166,20 @@
 						</a>
 					{/each}
 				</nav>
+
+				<div class="mt-auto pt-6">
+					<a
+						href={resolve('/assistant')}
+						class="flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
+						on:click={() => (mobileOpen = false)}
+					>
+						<span class="flex items-center gap-3">
+							<MessageCircle size={18} strokeWidth={2} />
+							Ask My Assistant
+						</span>
+						<ArrowUpRight size={16} strokeWidth={2} />
+					</a>
+				</div>
 			</aside>
 		</div>
 	{/if}
