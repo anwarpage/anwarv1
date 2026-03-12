@@ -118,7 +118,7 @@
 				class="absolute right-3 top-3 bottom-3 w-[72%] max-w-[360px] min-w-[260px] rounded-[2rem] border border-black/8 bg-white px-6 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
 			>
 				<div class="flex items-center justify-between">
-					<h2 class="nav-font text-[1.7rem] font-semibold tracking-[-0.05em]">Menu</h2>
+					<h2 class="text-[1.2rem] font-semibold tracking-[-0.03em] text-black/92">Menu</h2>
 
 					<button
 						type="button"
@@ -135,8 +135,8 @@
 				<nav class="mt-5 flex flex-col">
 					<a
 						href={resolve('/')}
-						class={`nav-font border-b border-black/8 py-5 text-[1.7rem] font-semibold tracking-[-0.05em] transition ${
-							page.url.pathname === '/' ? 'text-black' : 'text-black/82'
+						class={`border-b border-black/8 py-4 text-[1.2rem] font-semibold tracking-[-0.03em] transition ${
+							page.url.pathname === '/' ? 'text-black' : 'text-black/78'
 						}`}
 						on:click={() => (mobileOpen = false)}
 					>
@@ -146,8 +146,8 @@
 					{#each navItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
-							class={`nav-font border-b border-black/8 py-5 text-[1.7rem] font-semibold tracking-[-0.05em] transition ${
-								isActive(item.href) ? 'text-black' : 'text-black/82'
+							class={`border-b border-black/8 py-4 text-[1.2rem] font-semibold tracking-[-0.03em] transition ${
+								isActive(item.href) ? 'text-black' : 'text-black/78'
 							}`}
 							on:click={() => (mobileOpen = false)}
 						>
