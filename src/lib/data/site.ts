@@ -1,11 +1,9 @@
 export const navItems = [
-	{ label: 'Home', href: '/' },
-	{ label: 'Education', href: '/education' },
-	{ label: 'Project', href: '/project' },
-	{ label: 'Writing', href: '/writing' },
-	{ label: 'Publish', href: '/publish' },
-	{ label: 'Contact', href: '/contact' }
-] as const ;
+	{ label: 'Resume', href: '/resume'},
+	{ label: 'Projects', href: '/project' },
+	{ label: 'Blog', href: '/writing' },
+	{ label: 'Publications', href: '/publications' }
+] as const;
 
 export const profile = {
 	name: 'M. Kaspul Anwar',
@@ -16,7 +14,7 @@ export const profile = {
 	description:
 		'This website is a curated home for selected projects, writing, and publications — shaped with a product mindset, calm visual taste, and practical engineering.',
 	email: 'your@email.com',
-	resume: '/resume.pdf'
+	resume: '/resume'
 };
 
 export const techStack = [
