@@ -11,6 +11,7 @@
 		Github,
 		Linkedin,
 		Mail,
+		Instagram,
 		Search,
 		Moon,
 		MessageCircle,
@@ -196,11 +197,10 @@
 						Footer
 					</p>
 					<h2 class="mt-3 text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
-						Let’s build thoughtful things.
+						Build things for mankind
 					</h2>
 					<p class="mt-3 text-[15px] leading-7 text-black/58">
-						Personal website of {profile.name} — selected projects, writing, publications, and
-						practical engineering work.
+						A small corner of the internet to see what I’m building and what I’m working on.
 					</p>
 				</div>
 
@@ -223,6 +223,16 @@
 						aria-label="LinkedIn"
 					>
 						<Linkedin size={18} strokeWidth={2} />
+					</a>
+
+					<a
+						href="https://instagram.com/mkaspulanwar"
+						target="_blank"
+						rel="noreferrer"
+						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
+						aria-label="Instagram"
+					>
+						<Instagram size={18} strokeWidth={2} />
 					</a>
 
 					<a
