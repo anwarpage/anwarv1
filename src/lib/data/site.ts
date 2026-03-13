@@ -3,6 +3,7 @@ export const navItems = [
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'Publications', href: '/publications' }
+	
 ] as const;
 
 export const profile = {
@@ -68,7 +69,8 @@ export const featuredProjects = [
 		date: 'March 2026',
 		tags: ['AI', 'Portfolio', 'Engineering'],
 		href: '/projects',
-		meta: 'AI Engineering'
+		github: 'https://github.com/mkaspulanwar',
+		image: '/projects/applied-ai-portfolio.jpg'
 	},
 	{
 		title: 'Modern Developer Toolkit',
@@ -77,7 +79,8 @@ export const featuredProjects = [
 		date: 'February 2026',
 		tags: ['Developer Tools', 'Workflow', 'Web'],
 		href: '/projects',
-		meta: 'Development'
+		github: 'https://github.com/mkaspulanwar',
+		image: '/projects/modern-developer-toolkit.jpg'
 	},
 	{
 		title: 'Research to Product',
@@ -86,27 +89,10 @@ export const featuredProjects = [
 		date: 'January 2026',
 		tags: ['Research', 'Product', 'Systems'],
 		href: '/projects',
-		meta: 'AI + Product'
-	},
-	{
-		title: 'Intelligent Dashboard Systems',
-		description:
-			'Experiments in building data interfaces that turn complex metrics into faster, more readable decision-making tools.',
-		date: 'December 2025',
-		tags: ['Data', 'Dashboard', 'Experiment'],
-		href: '/projects',
-		meta: 'Data Product'
-	},
-	{
-		title: 'Fullstack AI Interface',
-		description:
-			'A modern interface direction for AI-powered applications, focused on clarity, responsiveness, and practical interaction.',
-		date: 'November 2025',
-		tags: ['Fullstack', 'UI', 'Implementation'],
-		href: '/projects',
-		meta: 'Web Development'
+		github: 'https://github.com/mkaspulanwar',
+		image: '/projects/research-to-product.jpg'
 	}
-] as const;
+];
 
 export const writings = [
 	{
