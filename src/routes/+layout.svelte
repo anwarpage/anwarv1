@@ -46,7 +46,7 @@
 						<div
 							class="nav-font truncate text-[1.55rem] font-extrabold tracking-[-0.06em] sm:text-[1.8rem]"
 						>
-							anwarz.dev
+							Anwar
 						</div>
 					</div>
 				</a>
@@ -237,7 +237,7 @@
 
 			<div class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between">
 				<p>© 2026 {profile.name}. All rights reserved.</p>
-				<p>Built with SvelteKit, TypeScript, and Tailwind CSS.</p>
+				<p>Built with SvelteKit and TypeScript</p>
 			</div>
 		</div>
 	</footer>
