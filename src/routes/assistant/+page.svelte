@@ -44,7 +44,6 @@
 		};
 
 		const nextMessages = [...messages, userMessage];
-
 		messages = nextMessages;
 		message = '';
 		loading = true;
@@ -147,9 +146,7 @@
 									: 'rounded-[1.4rem] rounded-bl-md border border-black/10 bg-white text-black/75'
 							}`}
 						>
-							<p class="text-[15px] leading-7">
-								{item.content}
-							</p>
+							<p class="text-[15px] leading-7">{item.content}</p>
 						</div>
 					</div>
 				{/each}
