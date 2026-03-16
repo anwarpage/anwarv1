@@ -1,7 +1,13 @@
 <script lang="ts">
 	import { Sparkles, SendHorizontal } from '@lucide/svelte';
 
+	type ChatMessage = {
+		role: 'user' | 'assistant';
+		content: string;
+	};
+
 	let message = '';
+	let loading = false;
 
 	const quickPrompts = [
 		'Tell me about Anwar’s latest projects',
@@ -9,16 +15,69 @@
 		'Show me Anwar’s publications'
 	];
 
-	const messages = [
+	let messages: ChatMessage[] = [
 		{
 			role: 'assistant',
 			content:
-				'Hi, I’m Anwar’s assistant. Ask me about my projects, skills, writing, publications, or background.'
+				'Hi, I’m Anwar’s assistant. Ask me about projects, skills, writing, publications, or background.'
 		}
 	];
 
 	function usePrompt(text: string) {
 		message = text;
+	}
+
+	async function sendMessage() {
+		const trimmed = message.trim();
+		if (!trimmed || loading) return;
+
+		const userMessage: ChatMessage = {
+			role: 'user',
+			content: trimmed
+		};
+
+		const nextMessages = [...messages, userMessage];
+
+		messages = nextMessages;
+		message = '';
+		loading = true;
+
+		try {
+			const response = await fetch('/api/assistant', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					messages: nextMessages
+				})
+			});
+
+			const data = await response.json();
+
+			if (!response.ok) {
+				throw new Error(data?.error || 'Failed to get assistant response.');
+			}
+
+			messages = [
+				...nextMessages,
+				{
+					role: 'assistant',
+					content: data.reply
+				}
+			];
+		} catch (error) {
+			messages = [
+				...nextMessages,
+				{
+					role: 'assistant',
+					content:
+						error instanceof Error
+							? `Sorry, something went wrong: ${error.message}`
+							: 'Sorry, something went wrong.'
+				}
+			];
+		} finally {
+			loading = false;
+		}
 	}
 </script>
 
@@ -30,7 +89,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
+<div class="mx-auto max-w-6xl px-7 md:px-9 lg:px-10">
 	<section class="border-b border-black/10 py-10 sm:py-12">
 		<div class="max-w-4xl">
 			<div class="inline-flex items-center gap-2 rounded-full border border-black/10 px-3 py-1.5">
@@ -73,16 +132,30 @@
 
 			<div class="min-h-[360px] space-y-5 bg-black/[0.015] px-4 py-5 sm:min-h-[420px] sm:px-6 sm:py-6">
 				{#each messages as item}
-					<div class="flex">
+					<div class={`flex ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}>
 						<div
-							class="max-w-[88%] rounded-[1.4rem] rounded-bl-md border border-black/10 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
+							class={`max-w-[88%] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5 ${
+								item.role === 'user'
+									? 'rounded-[1.4rem] rounded-br-md bg-black text-white'
+									: 'rounded-[1.4rem] rounded-bl-md border border-black/10 bg-white text-black/75'
+							}`}
 						>
-							<p class="text-[15px] leading-7 text-black/75">
+							<p class="text-[15px] leading-7">
 								{item.content}
 							</p>
 						</div>
 					</div>
 				{/each}
+
+				{#if loading}
+					<div class="flex justify-start">
+						<div
+							class="max-w-[88%] rounded-[1.4rem] rounded-bl-md border border-black/10 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
+						>
+							<p class="text-[15px] leading-7 text-black/50">Thinking…</p>
+						</div>
+					</div>
+				{/if}
 			</div>
 
 			<div class="border-t border-black/10 px-4 py-4 sm:px-6">
@@ -98,7 +171,7 @@
 					{/each}
 				</div>
 
-				<form class="space-y-3" on:submit|preventDefault>
+				<form class="space-y-3" on:submit|preventDefault={sendMessage}>
 					<div class="rounded-[1.45rem] border border-black/10 bg-white px-4 py-3">
 						<textarea
 							bind:value={message}
@@ -110,12 +183,13 @@
 
 					<div class="flex items-center justify-between gap-3">
 						<p class="max-w-xl text-[12px] leading-5 text-black/42">
-							This assistant interface can later be connected to your preferred AI API.
+							This assistant answers based on Anwar’s website context and profile.
 						</p>
 
 						<button
 							type="submit"
-							class="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03]"
+							disabled={loading}
+							class="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50"
 						>
 							Send
 							<SendHorizontal size={15} strokeWidth={2} />
