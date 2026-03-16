@@ -34,7 +34,7 @@
 
 <div class="min-h-screen bg-white text-[#0f1720]">
 	<header class="sticky top-0 z-50 border-b border-black/10 bg-white/88 backdrop-blur-md">
-		<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 xl:px-12">
+		<div class="mx-auto max-w-6xl px-5 sm:px-7 md:px-9 lg:px-10">
 			<div class="flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6">
 				<a href={resolve('/')} class="flex min-w-0 items-center gap-3">
 					<div
@@ -190,65 +190,67 @@
 	</main>
 
 	<footer class="border-t border-black/10">
-		<div class="mx-auto max-w-7xl px-6 py-10 md:px-8 xl:px-12">
-			<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-				<div class="max-w-xl">
-					<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
-						Footer
-					</p>
-					<h2 class="mt-3 text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
-						Build things for mankind
-					</h2>
-					<p class="mt-3 text-[15px] leading-7 text-black/58">
-						A small corner of the internet to see what I’m building and what I’m working on.
-					</p>
-				</div>
-
-				<div class="flex flex-wrap items-center gap-3">
-					<a
-						href="https://github.com/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="GitHub"
-					>
-						<Github size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href="https://linkedin.com/in/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="LinkedIn"
-					>
-						<Linkedin size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href="https://instagram.com/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="Instagram"
-					>
-						<Instagram size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href={`mailto:${profile.email}`}
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="Email"
-					>
-						<Mail size={18} strokeWidth={2} />
-					</a>
-				</div>
+	<div class="mx-auto max-w-6xl px-5 py-10 sm:px-7 md:px-9 lg:px-10">
+		<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+			<div class="max-w-xl">
+				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+					Footer
+				</p>
+				<h2 class="mt-3 text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
+					Build things for mankind
+				</h2>
+				<p class="mt-3 text-[15px] leading-7 text-black/58">
+					A small corner of the internet to see what I’m building and what I’m working on.
+				</p>
 			</div>
 
-			<div class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between">
-				<p>© 2026 {profile.name}. All rights reserved.</p>
-				<p>Built with SvelteKit and TypeScript</p>
+			<div class="flex flex-wrap items-center gap-3">
+				<a
+					href="https://github.com/mkaspulanwar"
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
+					aria-label="GitHub"
+				>
+					<Github size={18} strokeWidth={2} />
+				</a>
+
+				<a
+					href="https://linkedin.com/in/mkaspulanwar"
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
+					aria-label="LinkedIn"
+				>
+					<Linkedin size={18} strokeWidth={2} />
+				</a>
+
+				<a
+					href="https://instagram.com/mkaspulanwar"
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
+					aria-label="Instagram"
+				>
+					<Instagram size={18} strokeWidth={2} />
+				</a>
+
+				<a
+					href={`mailto:${profile.email}`}
+					class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
+					aria-label="Email"
+				>
+					<Mail size={18} strokeWidth={2} />
+				</a>
 			</div>
 		</div>
-	</footer>
+
+		<div
+			class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between"
+		>
+			<p>© 2026 {profile.name}. All rights reserved.</p>
+			<p>Built with SvelteKit and TypeScript</p>
+		</div>
+	</div>
+</footer>
 </div>

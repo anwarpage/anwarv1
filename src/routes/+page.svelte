@@ -16,7 +16,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 xl:px-12">
+<div class="mx-auto max-w-6xl px-5 sm:px-7 md:px-9 lg:px-10">
 	<section
 		class="flex min-h-[calc(100svh-73px)] items-center justify-center border-b border-black/10 py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
 	>
