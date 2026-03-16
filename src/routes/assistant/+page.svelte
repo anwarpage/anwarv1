@@ -27,6 +27,13 @@
 		message = text;
 	}
 
+	function handleKeydown(event: KeyboardEvent) {
+		if (event.key === 'Enter' && !event.shiftKey) {
+			event.preventDefault();
+			void sendMessage();
+		}
+	}
+
 	async function sendMessage() {
 		const trimmed = message.trim();
 		if (!trimmed || loading) return;
@@ -61,7 +68,7 @@
 				...nextMessages,
 				{
 					role: 'assistant',
-					content: data.reply
+					content: data.reply ?? 'Sorry, I could not generate a response.'
 				}
 			];
 		} catch (error) {
@@ -123,7 +130,7 @@
 					</div>
 
 					<div
-						class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10"
+						class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10"
 					>
 						<Sparkles size={16} strokeWidth={2} />
 					</div>
@@ -178,10 +185,11 @@
 							rows="3"
 							placeholder="Ask about projects, skills, writing, or publications..."
 							class="w-full resize-none bg-transparent text-[15px] leading-7 text-black outline-none placeholder:text-black/35"
+							on:keydown={handleKeydown}
 						></textarea>
 					</div>
 
-					<div class="flex items-center justify-between gap-3">
+					<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<p class="max-w-xl text-[12px] leading-5 text-black/42">
 							This assistant answers based on Anwar’s website context and profile.
 						</p>
@@ -189,9 +197,13 @@
 						<button
 							type="submit"
 							disabled={loading}
-							class="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50"
+							class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/10 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:shrink-0 sm:px-4 sm:py-2.5"
 						>
-							Send
+							{#if loading}
+								Sending...
+							{:else}
+								Send
+							{/if}
 							<SendHorizontal size={15} strokeWidth={2} />
 						</button>
 					</div>
