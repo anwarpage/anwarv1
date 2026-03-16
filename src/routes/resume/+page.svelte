@@ -71,7 +71,7 @@
 	<meta name="description" content={`Resume of ${profile.name}.`} />
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 xl:px-12">
+<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="border-b border-black/10 py-10 sm:py-12">
 		<div class="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
 			<div class="mx-auto w-full max-w-[220px] lg:mx-0 lg:max-w-[260px]">

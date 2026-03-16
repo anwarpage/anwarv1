@@ -62,7 +62,7 @@
 	/>
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 xl:px-12">
+<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-10 sm:py-12">
 		<div class="max-w-4xl">
 			<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
