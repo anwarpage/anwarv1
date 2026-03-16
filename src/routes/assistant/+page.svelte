@@ -11,8 +11,7 @@
 
 	const quickPrompts = [
 		'Tell me about Anwar’s latest projects',
-		'What skills does Anwar have?',
-		'Show me Anwar’s publications'
+		'What skills does Anwar have?'
 	];
 
 	let messages: ChatMessage[] = [
