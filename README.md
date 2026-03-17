@@ -24,6 +24,7 @@
 - [Assistant API (Groq)](#assistant-api-groq)
 - [Supabase Backend Notes](#supabase-backend-notes)
 - [Deployment (Vercel)](#deployment-vercel)
+- [Contributing](#contributing)
 - [Content Management](#content-management)
 - [Troubleshooting](#troubleshooting)
 - [Security Notes](#security-notes)
@@ -221,6 +222,10 @@ Langkah deploy:
 2. Import project ke Vercel.
 3. Isi environment variables yang sama seperti `.env`.
 4. Deploy.
+
+## Contributing
+
+Panduan kontribusi tersedia di [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Content Management
 
