@@ -8,10 +8,7 @@
 	const latestWritings = writings.slice(0, 2);
 	const latestPublications = publications.slice(0, 2);
 
-	const assistantPrompts = [
-		'What are my key skills?',
-		'What projects have I built?'
-	];
+	const assistantPrompts = ['What are my key skills?', 'What projects have I built?'];
 
 	let typedPrompt = '';
 	let currentPromptIndex = 0;
@@ -70,10 +67,10 @@
 </script>
 
 <svelte:head>
-	<title>{profile.name} - AI Engineer & Developer</title>
+	<title>{profile.name} - AI Engineer & Data Scientist</title>
 	<meta
 		name="description"
-		content="Projects, writing, publications, and technical work by M. Kaspul Anwar."
+		content="Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation."
 	/>
 </svelte:head>
 
@@ -82,11 +79,9 @@
 		class="flex min-h-[calc(100svh-73px)] items-center justify-center border-b border-black/10 py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
 	>
 		<div class="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-			<div
-				class="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-[11px] font-semibold tracking-[0.24em] text-black/48 uppercase"
-			>
+			<p class="nav-font text-[12px] font-semibold tracking-[0.12em] text-black/46 sm:text-[13px]">
 				{profile.role}
-			</div>
+			</p>
 
 			<h1
 				class="mt-6 max-w-[11ch] text-[3rem] leading-[0.9] font-extrabold tracking-[-0.08em] text-black sm:max-w-none sm:text-[4.3rem] md:text-[5.2rem]"
@@ -98,36 +93,38 @@
 				{profile.homeDescription}
 			</p>
 
-				<div class="mt-9 w-full rounded-[1.3rem] border border-black/10 bg-white p-4 shadow-[0_18px_44px_-34px_rgba(15,23,32,0.36)] sm:p-6">
-					<div
-						class="rounded-[1rem] border border-black/10 bg-black/[0.015] px-4 py-4 text-left sm:px-6 sm:py-5"
-					>
-							<div class="flex items-center gap-3">
-								<span
-									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white text-black"
-								>
-									<Search size={17} strokeWidth={2.2} />
-								</span>
+			<div
+				class="mt-9 w-full rounded-[1.3rem] border border-black/10 bg-white p-4 shadow-[0_18px_44px_-34px_rgba(15,23,32,0.36)] sm:p-6"
+			>
+				<div
+					class="rounded-[1rem] border border-black/10 bg-black/[0.015] px-4 py-4 text-left sm:px-6 sm:py-5"
+				>
+					<div class="flex items-center gap-3">
+						<span
+							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white text-black"
+						>
+							<Search size={17} strokeWidth={2.2} />
+						</span>
 
-							<div class="w-full">
-								<p class="text-[15px] leading-7 font-medium text-black/44">Try asking:</p>
-								<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
-									{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
-								</p>
-							</div>
+						<div class="w-full">
+							<p class="text-[15px] leading-7 font-medium text-black/44">Try asking:</p>
+							<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
+								{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
+							</p>
 						</div>
 					</div>
-
-						<div class="mt-4 flex justify-end">
-							<a
-								href={resolve(profile.assistant)}
-								class="inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/15"
-							>
-								<MessageCircle size={16} strokeWidth={2.1} color="black" />
-								Ask My Assistant
-							</a>
-						</div>
 				</div>
+
+				<div class="mt-4 flex justify-end">
+					<a
+						href={resolve(profile.assistant)}
+						class="inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+					>
+						<MessageCircle size={16} strokeWidth={2.1} color="black" />
+						Ask My Assistant
+					</a>
+				</div>
+			</div>
 		</div>
 	</section>
 

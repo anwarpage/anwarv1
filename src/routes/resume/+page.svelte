@@ -80,11 +80,15 @@
 	<section class="border-b border-black/10 py-8 sm:py-10">
 		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
 			<div class="mx-auto w-full max-w-[clamp(240px,78vw,290px)] sm:max-w-[260px] lg:mx-0">
-				<img
-					src="/profile.jpg"
-					alt={`Portrait of ${profile.name}`}
-					class="aspect-[4/5] w-full rounded-[2rem] border border-black/10 object-cover"
-				/>
+				<div
+					class="rounded-[1rem] border border-black/12 bg-white p-2 shadow-[0_16px_34px_-28px_rgba(15,23,32,0.55)] sm:rounded-[1.2rem] sm:p-2.5"
+				>
+					<img
+						src="/profile.jpg"
+						alt={`Portrait of ${profile.name}`}
+						class="aspect-[4/5] w-full rounded-[0.9rem] border border-black/8 object-cover sm:rounded-[1rem]"
+					/>
+				</div>
 			</div>
 
 			<div class="min-w-0">

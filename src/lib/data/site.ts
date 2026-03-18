@@ -7,14 +7,14 @@
 
 export const profile = {
 	name: 'M. Kaspul Anwar',
-	role: 'AI Engineer & Developer',
+	role: 'AI Engineer & Data Scientist',
 	location: 'Indonesia',
 	email: 'mkaspulanwar2002@gmail.com',
 	resume: '/resume',
 	assistant: '/assistant',
 	homeHeadline: 'M. Kaspul Anwar',
 	homeDescription:
-		'I build projects across AI, data, and modern web development - then document them through writing and publications.'
+		'I build applied AI and data science solutions, from experimentation and model development to deployment-ready systems with measurable impact.'
 } as const;
 
 export const techStack = [
@@ -68,7 +68,7 @@ export const featuredProjects = [
 		date: 'March 2026',
 		tags: ['AI', 'Portfolio', 'Engineering'],
 		href: '/projects',
-		github: 'https://github.com/mkaspulanwar',
+		github: 'https://github.com/mkaspulanwar'
 	},
 	{
 		title: 'Modern Developer Toolkit',
@@ -77,7 +77,7 @@ export const featuredProjects = [
 		date: 'February 2026',
 		tags: ['Developer Tools', 'Workflow', 'Web'],
 		href: '/projects',
-		github: 'https://github.com/mkaspulanwar',
+		github: 'https://github.com/mkaspulanwar'
 	},
 	{
 		title: 'Research to Product',
@@ -86,7 +86,7 @@ export const featuredProjects = [
 		date: 'January 2026',
 		tags: ['Research', 'Product', 'Systems'],
 		href: '/projects',
-		github: 'https://github.com/mkaspulanwar',
+		github: 'https://github.com/mkaspulanwar'
 	}
 ] as const;
 

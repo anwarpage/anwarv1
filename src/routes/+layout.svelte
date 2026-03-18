@@ -1,4 +1,4 @@
-﻿<!-- eslint-disable svelte/no-navigation-without-resolve -->
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <script lang="ts">
 	import '../app.css';
 	import { navItems, profile } from '$lib/data/site';
@@ -30,7 +30,7 @@
 	<title>anwar.dev</title>
 	<meta
 		name="description"
-		content="Personal website of M. Kaspul Anwar - AI Engineer & Developer."
+		content="Personal website of M. Kaspul Anwar, focused on AI engineering and data science."
 	/>
 </svelte:head>
 
