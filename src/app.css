@@ -10,10 +10,10 @@
 
 :root {
 	color-scheme: light;
-	--bg-rgb: 255 255 255;
-	--surface-rgb: 255 255 255;
-	--text-rgb: 15 23 32;
-	--accent-rgb: 14 165 233;
+	--bg-rgb: 250 249 246;
+	--surface-rgb: 255 252 247;
+	--text-rgb: 19 23 30;
+	--accent-rgb: 176 88 30;
 	--bg: rgb(var(--bg-rgb));
 	--surface: rgb(var(--surface-rgb));
 	--text: rgb(var(--text-rgb));
@@ -22,10 +22,10 @@
 
 :root.dark {
 	color-scheme: dark;
-	--bg-rgb: 8 13 20;
-	--surface-rgb: 13 22 34;
-	--text-rgb: 226 232 240;
-	--accent-rgb: 56 189 248;
+	--bg-rgb: 15 14 13;
+	--surface-rgb: 24 21 18;
+	--text-rgb: 234 228 221;
+	--accent-rgb: 224 149 88;
 }
 
 html {

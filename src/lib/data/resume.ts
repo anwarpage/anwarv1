@@ -36,7 +36,7 @@ export const education: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Universitas Islam Negeri Antasari Banjarmasin',
 		title: 'Bachelor of Information Technology - S. kom',
-		period: 'Sep 2023 - Sekarang',
+		period: 'Sep 2023 - Now',
 		description:
 			'Focused on artificial intelligence, software development, and data-related work through coursework, academic projects, and independent exploration.'
 	},
@@ -53,7 +53,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'DBS Coding Camp 2026',
 		title: 'AI Engineer Cohort (Progressif)',
-		period: 'Feb 2026 - Sekarang',
+		period: 'Feb 2026 - Now',
 		description:
 			'Selected for the prestigious AI Engineer Cohort in the DBS Coding Camp 2026, where I am currently undergoing intensive training and hands-on projects to develop advanced AI solutions and applications.'
 	},
@@ -68,21 +68,38 @@ export const experiences: readonly ResumeTimelineItem[] = [
 
 export const organizations: readonly ResumeTimelineItem[] = [
 	{
+		organization: 'Antasari Programming Team',
+		title: 'Active Member',
+		period: 'Jan 2024 - Now',
+		description:
+			'Contributed to various programming projects, participated in coding competitions, and collaborated with fellow members to enhance our collective coding skills and knowledge.'
+	},
+
+	{
 		organization: 'Himpunan Mahasiswa Teknologi Informasi',
 		title: 'Vice President',
 		period: 'Jan 2025 - Des 2026',
 		description:
 			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
 	}
+
 ];
 
 export const awards: readonly ResumeAwardItem[] = [
 	{
-		title: '1st Place - National Data Science Competition',
-		issuer: 'Indonesian Data Science Community',
-		period: 'Nov 2025',
+		title: 'The 1st Best Novelty in Science and Technology',
+		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
+		period: 'Sept 2024',
 		description:
-			'Won first place for developing an end-to-end machine learning solution and presenting the business impact with clear, data-driven recommendations.'
+			'Awarded for the most innovative and original research project in the field of science and technology, demonstrating creativity and significant contribution to the academic community.'
+	},
+
+	{
+		title: 'The 3rd Best Presentation in Science and Technology',
+		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
+		period: 'Sept 2024',
+		description:
+			'Recognized for delivering an outstanding presentation that effectively communicated complex scientific concepts and research findings, engaging the audience and showcasing strong communication skills.'
 	}
 ];
 
