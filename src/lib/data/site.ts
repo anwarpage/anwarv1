@@ -1,9 +1,8 @@
-export const navItems = [
+﻿export const navItems = [
 	{ label: 'Resume', href: '/resume' },
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'Publications', href: '/publications' }
-	
 ] as const;
 
 export const profile = {
@@ -15,8 +14,8 @@ export const profile = {
 	assistant: '/assistant',
 	homeHeadline: 'M. Kaspul Anwar',
 	homeDescription:
-		'I build projects across AI, data, and modern web development — then document them through writing and publications.'
-};
+		'I build projects across AI, data, and modern web development - then document them through writing and publications.'
+} as const;
 
 export const techStack = [
 	{
@@ -70,7 +69,6 @@ export const featuredProjects = [
 		tags: ['AI', 'Portfolio', 'Engineering'],
 		href: '/projects',
 		github: 'https://github.com/mkaspulanwar',
-		image: '/projects/applied-ai-portfolio.jpg'
 	},
 	{
 		title: 'Modern Developer Toolkit',
@@ -80,7 +78,6 @@ export const featuredProjects = [
 		tags: ['Developer Tools', 'Workflow', 'Web'],
 		href: '/projects',
 		github: 'https://github.com/mkaspulanwar',
-		image: '/projects/modern-developer-toolkit.jpg'
 	},
 	{
 		title: 'Research to Product',
@@ -90,9 +87,8 @@ export const featuredProjects = [
 		tags: ['Research', 'Product', 'Systems'],
 		href: '/projects',
 		github: 'https://github.com/mkaspulanwar',
-		image: '/projects/research-to-product.jpg'
 	}
-];
+] as const;
 
 export const writings = [
 	{
@@ -102,7 +98,7 @@ export const writings = [
 		description:
 			'Exploring how AI agent workflows work in practice with Python and TypeScript, from orchestration patterns to real implementation.',
 		href: '/blog',
-		meta: 'AI · LLM · Learning'
+		meta: 'AI | LLM | Learning'
 	},
 	{
 		title: 'How to Integrate AI into Your Personal Website',
@@ -111,7 +107,7 @@ export const writings = [
 		description:
 			'A practical look at integrating AI into a personal website in a way that feels useful, intentional, and relevant.',
 		href: '/blog',
-		meta: 'AI · Web · Product'
+		meta: 'AI | Web | Product'
 	},
 	{
 		title: 'How to Think with Data and Get Insight',
@@ -120,7 +116,7 @@ export const writings = [
 		description:
 			'Thinking with data is less about charts first, and more about understanding the problem clearly before analysis begins.',
 		href: '/blog',
-		meta: 'Machine Learning · Data Science'
+		meta: 'Machine Learning | Data Science'
 	}
 ] as const;
 
@@ -132,7 +128,7 @@ export const publications = [
 		description:
 			'A literature-based research work focused on AI and intelligent systems, mapping themes, methods, and recent directions.',
 		href: '/publications',
-		meta: 'Publication · 2025'
+		meta: 'Publication | 2025'
 	},
 	{
 		title: 'Selected Journal and Research Works',
@@ -141,6 +137,6 @@ export const publications = [
 		description:
 			'A growing collection of academic and technical writing covering research, implementation, and applied engineering.',
 		href: '/publications',
-		meta: 'Publication · Ongoing'
+		meta: 'Publication | Ongoing'
 	}
 ] as const;

@@ -1,4 +1,4 @@
-import { json } from '@sveltejs/kit';
+﻿import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { assistantContext } from '$lib/server/assistant-context';
 import type { RequestHandler } from './$types';
@@ -8,16 +8,38 @@ type ChatMessage = {
 	content: string;
 };
 
+function parseChatMessages(input: unknown) {
+	if (!Array.isArray(input)) return [] as ChatMessage[];
+
+	return input
+		.filter((item): item is ChatMessage => {
+			if (!item || typeof item !== 'object') return false;
+
+			const role = (item as { role?: unknown }).role;
+			const content = (item as { content?: unknown }).content;
+
+			return (role === 'user' || role === 'assistant') && typeof content === 'string';
+		})
+		.map((message) => ({
+			role: message.role,
+			content: message.content.trim()
+		}))
+		.filter((message) => message.content.length > 0);
+}
+
 export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
-		const messages: ChatMessage[] = body.messages ?? [];
+		const messages = parseChatMessages((body as { messages?: unknown }).messages);
 
 		const apiKey = env.GROQ_API_KEY;
 
 		if (!apiKey) {
 			return json(
-				{ error: 'Missing GROQ_API_KEY. Add it in your local .env and in Vercel environment variables.' },
+				{
+					error:
+						'Missing GROQ_API_KEY. Add it in your local .env and in Vercel environment variables.'
+				},
 				{ status: 500 }
 			);
 		}
@@ -46,17 +68,13 @@ export const POST: RequestHandler = async ({ request }) => {
 		if (!response.ok) {
 			return json(
 				{
-					error:
-						data?.error?.message ||
-						`Groq API request failed with status ${response.status}`
+					error: data?.error?.message || `Groq API request failed with status ${response.status}`
 				},
 				{ status: response.status }
 			);
 		}
 
-		const reply =
-			data?.choices?.[0]?.message?.content ??
-			'Sorry, I could not generate a response.';
+		const reply = data?.choices?.[0]?.message?.content ?? 'Sorry, I could not generate a response.';
 
 		return json({ reply });
 	} catch (error) {
@@ -64,8 +82,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		return json(
 			{
-				error:
-					error instanceof Error ? error.message : 'Internal server error.'
+				error: error instanceof Error ? error.message : 'Internal server error.'
 			},
 			{ status: 500 }
 		);

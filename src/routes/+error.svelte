@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { ArrowLeft, ArrowUpRight } from '@lucide/svelte';
@@ -8,22 +8,21 @@
 </script>
 
 <svelte:head>
-	<title>404 — Page Not Found</title>
-	<meta
-		name="description"
-		content="The page you are trying to access could not be found."
-	/>
+	<title>404 - Page Not Found</title>
+	<meta name="description" content="The page you are trying to access could not be found." />
 </svelte:head>
 
-<div class="mx-auto flex min-h-[calc(100svh-73px)] max-w-7xl items-center px-4 sm:min-h-[calc(100svh-81px)] sm:px-6 md:px-8 xl:px-12">
+<div
+	class="mx-auto flex min-h-[calc(100svh-73px)] max-w-7xl items-center px-4 sm:min-h-[calc(100svh-81px)] sm:px-6 md:px-8 xl:px-12"
+>
 	<section class="w-full py-12 sm:py-16">
 		<div class="mx-auto max-w-3xl text-center">
-			<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 				Error {status}
 			</p>
 
 			<h1
-				class="mt-4 text-[3rem] font-extrabold leading-[0.9] tracking-[-0.08em] text-black sm:text-[4.3rem] md:text-[5.2rem]"
+				class="mt-4 text-[3rem] leading-[0.9] font-extrabold tracking-[-0.08em] text-black sm:text-[4.3rem] md:text-[5.2rem]"
 			>
 				Page not found
 			</h1>

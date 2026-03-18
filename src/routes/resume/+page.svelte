@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { profile } from '$lib/data/site';
 	import {
 		Download,
@@ -11,8 +11,7 @@
 		Award
 	} from '@lucide/svelte';
 
-	const shortDescription =
-		'AI Engineer and Developer with strong interests in artificial intelligence, data, and modern web development. I enjoy building practical digital products, exploring new technologies, and documenting ideas through writing and research.';
+	const shortDescription = `I'm M. Kaspul Anwar, an undergraduate student majoring in Information Technology at Universitas Islam Negeri Antasari. I'm passionate about data science and machine learning, with a solid foundation in Python, machine learning algorithms, TensorFlow, and database systems. I thrive on turning complex data into actionable insights and building intelligent solutions that solve real-world problems. I'm driven by curiosity, and committed to contributing to impactful, data-driven projects that make a difference.`;
 
 	const mySkills = [
 		'Artificial Intelligence',
@@ -33,14 +32,14 @@
 		{
 			institution: 'Universitas Islam Negeri Antasari',
 			major: 'S1 Teknologi Informasi',
-			period: '2022 — Sekarang',
+			period: '2022 - Sekarang',
 			description:
 				'Focused on artificial intelligence, software development, and data-related work through coursework, academic projects, and independent exploration.'
 		},
 		{
 			institution: 'SMA / MA / SMK Anda',
 			major: 'Tambahkan jurusan atau peminatan',
-			period: '2019 — 2022',
+			period: '2019 - 2022',
 			description:
 				'Add a short description of your school background, interests, or activities that helped shape your academic direction.'
 		}
@@ -66,8 +65,10 @@
 	];
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -->`n
+
 <svelte:head>
-	<title>Resume — {profile.name}</title>
+	<title>Resume - {profile.name}</title>
 	<meta name="description" content={`Resume of ${profile.name}.`} />
 </svelte:head>
 
@@ -83,12 +84,12 @@
 			</div>
 
 			<div class="min-w-0">
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Resume
 				</p>
 
 				<h1
-					class="mt-3 text-[2.6rem] font-extrabold leading-[0.94] tracking-[-0.07em] text-black sm:text-[3.6rem] md:text-[4.4rem]"
+					class="mt-3 text-[2.6rem] leading-[0.94] font-extrabold tracking-[-0.07em] text-black sm:text-[3.6rem] md:text-[4.4rem]"
 				>
 					{profile.name}
 				</h1>
@@ -109,11 +110,7 @@
 						class="group inline-flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-5 py-3.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.04]"
 					>
 						<span>Download CV</span>
-						<Download
-							size={16}
-							strokeWidth={2}
-							class="transition group-hover:translate-y-[-1px]"
-						/>
+						<Download size={16} strokeWidth={2} class="transition group-hover:translate-y-[-1px]" />
 					</a>
 
 					<a
@@ -131,11 +128,7 @@
 						class="group inline-flex items-center justify-between rounded-2xl border border-black/10 px-5 py-3.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03]"
 					>
 						<span>LinkedIn</span>
-						<Linkedin
-							size={16}
-							strokeWidth={2}
-							class="transition group-hover:translate-x-[1px]"
-						/>
+						<Linkedin size={16} strokeWidth={2} class="transition group-hover:translate-x-[1px]" />
 					</a>
 
 					<a
@@ -155,11 +148,7 @@
 						class="group inline-flex items-center justify-between rounded-2xl border border-black/10 px-5 py-3.5 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03]"
 					>
 						<span>Instagram</span>
-						<Instagram
-							size={16}
-							strokeWidth={2}
-							class="transition group-hover:translate-x-[1px]"
-						/>
+						<Instagram size={16} strokeWidth={2} class="transition group-hover:translate-x-[1px]" />
 					</a>
 				</div>
 			</div>
@@ -168,14 +157,14 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 				Expertise
 			</p>
 			<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">My Skills</h2>
 		</div>
 
 		<div class="mt-6 flex flex-wrap gap-2.5">
-			{#each mySkills as skill}
+			{#each mySkills as skill (skill)}
 				<span
 					class="inline-flex rounded-full border border-black/10 px-3.5 py-2 text-[12px] font-semibold text-black/72 transition hover:border-black/20 hover:bg-black/[0.03]"
 				>
@@ -189,7 +178,7 @@
 		<div class="flex items-center gap-3">
 			<GraduationCap size={18} strokeWidth={2} />
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Education
 				</p>
 				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Education</h2>
@@ -197,7 +186,7 @@
 		</div>
 
 		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each education as item}
+			{#each education as item (`${item.institution}-${item.period}`)}
 				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
 					<div class="text-[12px] font-medium text-black/42">
 						{item.period}
@@ -205,12 +194,12 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.35rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.8rem]"
+							class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
 						>
 							{item.major}
 						</h3>
 
-						<p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-black/38">
+						<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
 							{item.institution}
 						</p>
 
@@ -227,15 +216,17 @@
 		<div class="flex items-center gap-3">
 			<Users size={18} strokeWidth={2} />
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Organization
 				</p>
-				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Organization</h2>
+				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
+					Organization
+				</h2>
 			</div>
 		</div>
 
 		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each organizations as item}
+			{#each organizations as item (`${item.name}-${item.period}`)}
 				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
 					<div class="text-[12px] font-medium text-black/42">
 						{item.period}
@@ -243,12 +234,12 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.35rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.8rem]"
+							class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
 						>
 							{item.role}
 						</h3>
 
-						<p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-black/38">
+						<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
 							{item.name}
 						</p>
 
@@ -265,7 +256,7 @@
 		<div class="flex items-center gap-3">
 			<Award size={18} strokeWidth={2} />
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Awards
 				</p>
 				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Awards</h2>
@@ -273,7 +264,7 @@
 		</div>
 
 		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each awards as item}
+			{#each awards as item (`${item.title}-${item.period}`)}
 				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
 					<div class="text-[12px] font-medium text-black/42">
 						{item.period}
@@ -281,12 +272,12 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.35rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.8rem]"
+							class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
 						>
 							{item.title}
 						</h3>
 
-						<p class="mt-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-black/38">
+						<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
 							{item.issuer}
 						</p>
 

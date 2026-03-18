@@ -1,46 +1,28 @@
-<script lang="ts">
+﻿<script lang="ts">
+	import { resolve } from '$app/paths';
 	import { publications } from '$lib/data/site';
+	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ArrowUpRight } from '@lucide/svelte';
 
 	type PublicationItem = {
 		title: string;
 		date?: string;
-		tags?: string[];
+		tags?: readonly string[];
 		description?: string;
-		href?: string;
+		href?: '/publications';
 		meta?: string;
 	};
 
 	let query = '';
-	let sortBy: 'newest' | 'oldest' | 'title' = 'newest';
+	let sortBy: SortBy = 'newest';
 
-	const items = publications as PublicationItem[];
-
-	function getTags(item: PublicationItem) {
-		if (item.tags?.length) return item.tags;
-		if (item.meta) return item.meta.split('·').map((tag) => tag.trim());
-		return [];
-	}
-
-	function getDateValue(date?: string) {
-		if (!date) return 0;
-
-		const parsed = Date.parse(date);
-		if (!Number.isNaN(parsed)) return parsed;
-
-		const yearOnly = Number(date);
-		if (!Number.isNaN(yearOnly) && yearOnly > 0) {
-			return new Date(yearOnly, 0, 1).getTime();
-		}
-
-		return 0;
-	}
+	const items: readonly PublicationItem[] = publications;
 
 	$: filteredItems = items.filter((item) => {
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
 
-		const tags = getTags(item).join(' ').toLowerCase();
+		const tags = getItemTags(item).join(' ').toLowerCase();
 
 		return (
 			item.title.toLowerCase().includes(q) ||
@@ -50,36 +32,25 @@
 		);
 	});
 
-	$: sortedItems = [...filteredItems].sort((a, b) => {
-		if (sortBy === 'title') {
-			return a.title.localeCompare(b.title);
-		}
-
-		const aDate = getDateValue(a.date);
-		const bDate = getDateValue(b.date);
-
-		if (sortBy === 'oldest') return aDate - bDate;
-		return bDate - aDate;
-	});
+	$: sortedItems = sortContentItems(filteredItems, sortBy);
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -->`n
+
 <svelte:head>
-	<title>Publications — M. Kaspul Anwar</title>
-	<meta
-		name="description"
-		content="Publications and research writing by M. Kaspul Anwar."
-	/>
+	<title>Publications - M. Kaspul Anwar</title>
+	<meta name="description" content="Publications and research writing by M. Kaspul Anwar." />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-10 sm:py-12">
 		<div class="max-w-4xl">
-			<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 				Research & Writing
 			</p>
 
 			<h1
-				class="mt-3 text-[2.8rem] font-extrabold leading-[0.94] tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
+				class="mt-3 text-[2.8rem] leading-[0.94] font-extrabold tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
 			>
 				Publications
 			</h1>
@@ -95,18 +66,18 @@
 					bind:value={query}
 					type="text"
 					placeholder="Search publications, tags, or dates"
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white pl-11 pr-4 text-[15px] text-black outline-none transition placeholder:text-black/35 focus:border-black/20"
+					class="h-12 w-full rounded-2xl border border-black/10 bg-white pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
 				/>
 			</div>
 
 			<div>
 				<select
 					bind:value={sortBy}
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-[15px] font-medium text-black outline-none transition focus:border-black/20"
+					class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-[15px] font-medium text-black transition outline-none focus:border-black/20"
 				>
 					<option value="newest">Newest first</option>
 					<option value="oldest">Oldest first</option>
-					<option value="title">Title A–Z</option>
+					<option value="title">Title A-Z</option>
 				</select>
 			</div>
 		</div>
@@ -127,15 +98,15 @@
 
 						<div class="mt-3 md:mt-0">
 							<h2
-								class="text-[1.45rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[2rem]"
+								class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[2rem]"
 							>
 								{item.title}
 							</h2>
 
 							<div class="mt-3 flex flex-wrap gap-2">
-								{#each getTags(item) as tag}
+								{#each getItemTags(item) as tag (`${item.title}-${tag}`)}
 									<span
-										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/55"
+										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 									>
 										{tag}
 									</span>
@@ -149,7 +120,7 @@
 							{/if}
 
 							<a
-								href={item.href ?? '/publications'}
+								href={resolve(item.href ?? '/publications')}
 								class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
 							>
 								View publication

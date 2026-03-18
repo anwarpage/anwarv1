@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { resolve } from '$app/paths';
 	import { featuredProjects, profile, publications, techStack, writings } from '$lib/data/site';
 	import { ArrowUpRight, FileText, MessageCircle } from '@lucide/svelte';
@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>{profile.name} — AI Engineer & Developer</title>
+	<title>{profile.name} - AI Engineer & Developer</title>
 	<meta
 		name="description"
 		content="Projects, writing, publications, and technical work by M. Kaspul Anwar."
@@ -22,13 +22,13 @@
 	>
 		<div class="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
 			<div
-				class="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-black/48"
+				class="inline-flex items-center rounded-full border border-black/10 px-3 py-1.5 text-[11px] font-semibold tracking-[0.24em] text-black/48 uppercase"
 			>
 				{profile.role}
 			</div>
 
 			<h1
-				class="mt-6 max-w-[11ch] text-[3rem] font-extrabold leading-[0.9] tracking-[-0.08em] text-black sm:max-w-none sm:text-[4.3rem] md:text-[5.2rem]"
+				class="mt-6 max-w-[11ch] text-[3rem] leading-[0.9] font-extrabold tracking-[-0.08em] text-black sm:max-w-none sm:text-[4.3rem] md:text-[5.2rem]"
 			>
 				{profile.homeHeadline}
 			</h1>
@@ -59,7 +59,7 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 				Tools I Use
 			</p>
 			<h2 class="mt-2 text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Tech Stack</h2>
@@ -79,7 +79,7 @@
 						/>
 					</div>
 
-					<p class="mt-2 text-[11px] font-medium leading-4 text-black/44">
+					<p class="mt-2 text-[11px] leading-4 font-medium text-black/44">
 						{item.name}
 					</p>
 				</div>
@@ -90,7 +90,7 @@
 	<section class="border-t border-black/10 py-10 sm:py-12">
 		<div class="flex items-end justify-between gap-4">
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Selected Work
 				</p>
 				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Projects</h2>
@@ -113,15 +113,15 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.45rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.9rem]"
+							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
 						>
 							{project.title}
 						</h3>
 
 						<div class="mt-3 flex flex-wrap gap-2">
-							{#each project.tags as tag}
+							{#each project.tags as tag (`${project.title}-${tag}`)}
 								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/55"
+									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 								>
 									{tag}
 								</span>
@@ -148,7 +148,7 @@
 	<section class="border-t border-black/10 py-10 sm:py-12">
 		<div class="flex items-end justify-between gap-4">
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Recent Writing
 				</p>
 				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Blog</h2>
@@ -171,15 +171,15 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.45rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.9rem]"
+							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
 						>
 							{item.title}
 						</h3>
 
 						<div class="mt-3 flex flex-wrap gap-2">
-							{#each item.tags as tag}
+							{#each item.tags as tag (`${item.title}-${tag}`)}
 								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/55"
+									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 								>
 									{tag}
 								</span>
@@ -206,10 +206,12 @@
 	<section class="border-t border-black/10 py-10 sm:py-12">
 		<div class="flex items-end justify-between gap-4">
 			<div>
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Research & Writing
 				</p>
-				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Publications</h2>
+				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
+					Publications
+				</h2>
 			</div>
 
 			<a
@@ -229,15 +231,15 @@
 
 					<div class="mt-3 md:mt-0">
 						<h3
-							class="text-[1.45rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[1.9rem]"
+							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
 						>
 							{item.title}
 						</h3>
 
 						<div class="mt-3 flex flex-wrap gap-2">
-							{#each item.tags as tag}
+							{#each item.tags as tag (`${item.title}-${tag}`)}
 								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/55"
+									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 								>
 									{tag}
 								</span>

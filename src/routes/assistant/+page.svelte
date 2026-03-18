@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { Sparkles, SendHorizontal } from '@lucide/svelte';
 
 	type ChatMessage = {
@@ -9,16 +9,13 @@
 	let message = '';
 	let loading = false;
 
-	const quickPrompts = [
-		'Tell me about Anwar’s latest projects',
-		'What skills does Anwar have?'
-	];
+	const quickPrompts = ["Tell me about Anwar's latest projects", 'What skills does Anwar have?'];
 
 	let messages: ChatMessage[] = [
 		{
 			role: 'assistant',
 			content:
-				'Hi, I’m Anwar’s assistant. Ask me about projects, skills, writing, publications, or background.'
+				"Hi, I'm Anwar's assistant. Ask me about projects, skills, writing, publications, or background."
 		}
 	];
 
@@ -87,10 +84,10 @@
 </script>
 
 <svelte:head>
-	<title>Ask My Assistant — M. Kaspul Anwar</title>
+	<title>Ask My Assistant - M. Kaspul Anwar</title>
 	<meta
 		name="description"
-		content="Ask Anwar’s assistant about projects, writing, publications, and technical background."
+		content="Ask Anwar's assistant about projects, writing, publications, and technical background."
 	/>
 </svelte:head>
 
@@ -99,13 +96,13 @@
 		<div class="max-w-4xl">
 			<div class="inline-flex items-center gap-2 rounded-full border border-black/10 px-3 py-1.5">
 				<Sparkles size={14} strokeWidth={2} />
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.22em] text-black/45">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.22em] text-black/45 uppercase">
 					Interactive Assistant
 				</p>
 			</div>
 
 			<h1
-				class="mt-4 text-[2.8rem] font-extrabold leading-[0.94] tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
+				class="mt-4 text-[2.8rem] leading-[0.94] font-extrabold tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
 			>
 				Ask My Assistant
 			</h1>
@@ -135,8 +132,10 @@
 				</div>
 			</div>
 
-			<div class="min-h-[360px] space-y-5 bg-black/[0.015] px-4 py-5 sm:min-h-[420px] sm:px-6 sm:py-6">
-				{#each messages as item}
+			<div
+				class="min-h-[360px] space-y-5 bg-black/[0.015] px-4 py-5 sm:min-h-[420px] sm:px-6 sm:py-6"
+			>
+				{#each messages as item, index (index)}
 					<div class={`flex ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}>
 						<div
 							class={`max-w-[88%] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5 ${
@@ -155,7 +154,7 @@
 						<div
 							class="max-w-[88%] rounded-[1.4rem] rounded-bl-md border border-black/10 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
 						>
-							<p class="text-[15px] leading-7 text-black/50">Thinking…</p>
+							<p class="text-[15px] leading-7 text-black/50">Thinking...</p>
 						</div>
 					</div>
 				{/if}
@@ -163,7 +162,7 @@
 
 			<div class="border-t border-black/10 px-4 py-4 sm:px-6">
 				<div class="mb-4 flex flex-wrap gap-2">
-					{#each quickPrompts as prompt}
+					{#each quickPrompts as prompt (prompt)}
 						<button
 							type="button"
 							on:click={() => usePrompt(prompt)}
@@ -187,7 +186,7 @@
 
 					<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<p class="max-w-xl text-[12px] leading-5 text-black/42">
-							This assistant answers based on Anwar’s website context and profile.
+							This assistant answers based on Anwar's website context and profile.
 						</p>
 
 						<button

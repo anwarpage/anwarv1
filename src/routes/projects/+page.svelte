@@ -1,40 +1,30 @@
-<script lang="ts">
+﻿<script lang="ts">
+	import { resolve } from '$app/paths';
 	import { featuredProjects } from '$lib/data/site';
+	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ArrowUpRight, Github } from '@lucide/svelte';
 
 	type ProjectItem = {
 		title: string;
 		description: string;
 		date?: string;
-		tags?: string[];
-		href?: string;
+		tags?: readonly string[];
+		href?: '/projects';
 		meta?: string;
 		image?: string;
 		github?: string;
 	};
 
 	let query = '';
-	let sortBy: 'newest' | 'oldest' | 'title' = 'newest';
+	let sortBy: SortBy = 'newest';
 
-	const items = featuredProjects as ProjectItem[];
-
-	function getTags(item: ProjectItem) {
-		if (item.tags?.length) return item.tags;
-		if (item.meta) return item.meta.split(/·|\+|,/).map((tag) => tag.trim()).filter(Boolean);
-		return [];
-	}
-
-	function getDateValue(date?: string) {
-		if (!date) return 0;
-		const parsed = Date.parse(date);
-		return Number.isNaN(parsed) ? 0 : parsed;
-	}
+	const items: readonly ProjectItem[] = featuredProjects;
 
 	$: filteredItems = items.filter((item) => {
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
 
-		const tags = getTags(item).join(' ').toLowerCase();
+		const tags = getItemTags(item).join(' ').toLowerCase();
 		return (
 			item.title.toLowerCase().includes(q) ||
 			item.description.toLowerCase().includes(q) ||
@@ -43,21 +33,13 @@
 		);
 	});
 
-	$: sortedItems = [...filteredItems].sort((a, b) => {
-		if (sortBy === 'title') {
-			return a.title.localeCompare(b.title);
-		}
-
-		const aDate = getDateValue(a.date);
-		const bDate = getDateValue(b.date);
-
-		if (sortBy === 'oldest') return aDate - bDate;
-		return bDate - aDate;
-	});
+	$: sortedItems = sortContentItems(filteredItems, sortBy);
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -->`n
+
 <svelte:head>
-	<title>Projects — M. Kaspul Anwar</title>
+	<title>Projects - M. Kaspul Anwar</title>
 	<meta
 		name="description"
 		content="Selected projects by M. Kaspul Anwar across AI, data, and modern web development."
@@ -68,12 +50,12 @@
 	<section class="py-10 sm:py-12">
 		<div class="flex items-end justify-between gap-4">
 			<div class="max-w-4xl">
-				<p class="nav-font text-[11px] font-semibold uppercase tracking-[0.24em] text-black/35">
+				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 					Selected Work
 				</p>
 
 				<h1
-					class="mt-3 text-[2.8rem] font-extrabold leading-[0.94] tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
+					class="mt-3 text-[2.8rem] leading-[0.94] font-extrabold tracking-[-0.07em] text-black sm:text-[4rem] md:text-[5rem]"
 				>
 					All Projects
 				</h1>
@@ -112,18 +94,18 @@
 					bind:value={query}
 					type="text"
 					placeholder="Search projects, tags, or dates"
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white pl-11 pr-4 text-[15px] text-black outline-none transition placeholder:text-black/35 focus:border-black/20"
+					class="h-12 w-full rounded-2xl border border-black/10 bg-white pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
 				/>
 			</div>
 
 			<div>
 				<select
 					bind:value={sortBy}
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-[15px] font-medium text-black outline-none transition focus:border-black/20"
+					class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-[15px] font-medium text-black transition outline-none focus:border-black/20"
 				>
 					<option value="newest">Newest first</option>
 					<option value="oldest">Oldest first</option>
-					<option value="title">Title A–Z</option>
+					<option value="title">Title A-Z</option>
 				</select>
 			</div>
 		</div>
@@ -137,9 +119,11 @@
 		{:else}
 			<div class="space-y-8 border-t border-black/10 pt-8 sm:space-y-10">
 				{#each sortedItems as item (item.title)}
-					<article class="grid gap-5 border-b border-black/10 pb-8 sm:pb-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
+					<article
+						class="grid gap-5 border-b border-black/10 pb-8 sm:pb-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8"
+					>
 						<a
-							href={item.href ?? '/projects'}
+							href={resolve(item.href ?? '/projects')}
 							class="block overflow-hidden rounded-[1.6rem] border border-black/10 bg-black/[0.02]"
 						>
 							{#if item.image}
@@ -150,7 +134,9 @@
 									loading="lazy"
 								/>
 							{:else}
-								<div class="flex aspect-[4/3] items-center justify-center text-sm font-medium text-black/35">
+								<div
+									class="flex aspect-[4/3] items-center justify-center text-sm font-medium text-black/35"
+								>
 									No preview
 								</div>
 							{/if}
@@ -162,15 +148,15 @@
 							</p>
 
 							<h2
-								class="mt-3 text-[1.45rem] font-extrabold leading-tight tracking-[-0.05em] text-black sm:text-[2rem]"
+								class="mt-3 text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[2rem]"
 							>
 								{item.title}
 							</h2>
 
 							<div class="mt-3 flex flex-wrap gap-2">
-								{#each getTags(item) as tag}
+								{#each getItemTags(item) as tag (`${item.title}-${tag}`)}
 									<span
-										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/55"
+										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 									>
 										{tag}
 									</span>
@@ -183,7 +169,7 @@
 
 							<div class="mt-5 flex flex-wrap items-center gap-4">
 								<a
-									href={item.href ?? '/projects'}
+									href={resolve(item.href ?? '/projects')}
 									class="inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
 								>
 									View project
