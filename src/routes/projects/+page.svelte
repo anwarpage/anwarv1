@@ -36,7 +36,7 @@
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -->`n
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
 	<title>Projects - M. Kaspul Anwar</title>

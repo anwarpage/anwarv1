@@ -79,7 +79,7 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="border-b border-black/10 py-8 sm:py-10">
 		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
-			<div class="mx-auto w-full max-w-[220px] lg:mx-0 lg:max-w-[260px]">
+			<div class="mx-auto w-full max-w-[clamp(240px,78vw,290px)] sm:max-w-[260px] lg:mx-0">
 				<img
 					src="/profile.jpg"
 					alt={`Portrait of ${profile.name}`}
@@ -98,11 +98,11 @@
 					{profile.name}
 				</h1>
 
-				<p class="mt-2.5 text-[14px] font-medium text-black/52 sm:text-[15px]">
+				<p class="mt-2.5 text-[15px] font-medium text-black/52 sm:text-[15px]">
 					{profile.role}
 				</p>
 
-				<p class="mt-4 max-w-3xl text-[14px] leading-7 text-black/60 sm:text-[15px]">
+				<p class="mt-4 max-w-3xl text-[15px] leading-[1.9] text-black/60 sm:text-[15px]">
 					{shortDescription}
 				</p>
 			</div>
@@ -203,7 +203,7 @@
 								</p>
 							</div>
 
-							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
+							<p class="mt-2.5 max-w-3xl text-[15px] leading-[1.9] text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -261,7 +261,7 @@
 								</p>
 							</div>
 
-							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
+							<p class="mt-2.5 max-w-3xl text-[15px] leading-[1.9] text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -319,7 +319,7 @@
 								</p>
 							</div>
 
-							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
+							<p class="mt-2.5 max-w-3xl text-[15px] leading-[1.9] text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -377,7 +377,7 @@
 								</p>
 							</div>
 
-							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
+							<p class="mt-2.5 max-w-3xl text-[15px] leading-[1.9] text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -435,7 +435,7 @@
 								</p>
 							</div>
 
-							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
+							<p class="mt-2.5 max-w-3xl text-[15px] leading-[1.9] text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
