@@ -3,6 +3,7 @@ export type ResumeTimelineItem = {
 	title: string;
 	organization: string;
 	description: string;
+	logo?: string;
 };
 
 export type ResumeAwardItem = {
@@ -10,6 +11,7 @@ export type ResumeAwardItem = {
 	title: string;
 	issuer: string;
 	description: string;
+	logo?: string;
 };
 
 export const shortDescription =
@@ -34,21 +36,20 @@ export const education: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Universitas Islam Negeri Antasari Banjarmasin',
 		title: 'Bachelor of Information Technology - S. kom',
-		period: '2023 - Sekarang',
+		period: 'Sep 2023 - Sekarang',
 		description:
 			'Focused on artificial intelligence, software development, and data-related work through coursework, academic projects, and independent exploration.'
 	},
 	{
 		organization: 'SMA AL Mazaya Islamic High School',
 		title: 'Science & Mathematics Major',
-		period: '2018 - 2021',
+		period: 'Jul 2018 - Mei 2021',
 		description:
 			'Excelled in science and mathematics subjects, participated in various science competitions, and developed a strong foundation for pursuing a career in technology and data science.'
 	}
 ];
 
 export const experiences: readonly ResumeTimelineItem[] = [
-	
 	{
 		organization: 'DBS Coding Camp 2026',
 		title: 'AI Engineer Cohort (Progressif)',
@@ -56,7 +57,6 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		description:
 			'Selected for the prestigious AI Engineer Cohort in the DBS Coding Camp 2026, where I am currently undergoing intensive training and hands-on projects to develop advanced AI solutions and applications.'
 	},
-	
 	{
 		organization: 'Google Cloud Skills Boost',
 		title: 'Google Cloud Arcade Facilitator 2025',
@@ -70,7 +70,7 @@ export const organizations: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Himpunan Mahasiswa Teknologi Informasi',
 		title: 'Vice President',
-		period: '2025 - 2026',
+		period: 'Jan 2025 - Des 2026',
 		description:
 			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
 	}
@@ -80,7 +80,7 @@ export const awards: readonly ResumeAwardItem[] = [
 	{
 		title: '1st Place - National Data Science Competition',
 		issuer: 'Indonesian Data Science Community',
-		period: '2025',
+		period: 'Nov 2025',
 		description:
 			'Won first place for developing an end-to-end machine learning solution and presenting the business impact with clear, data-driven recommendations.'
 	}
@@ -90,7 +90,7 @@ export const certifications: readonly ResumeAwardItem[] = [
 	{
 		title: 'TensorFlow Developer Certificate',
 		issuer: 'TensorFlow',
-		period: '2025',
+		period: 'Apr 2025',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
 	}

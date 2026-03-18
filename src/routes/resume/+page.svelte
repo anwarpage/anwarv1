@@ -77,8 +77,8 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="border-b border-black/10 py-10 sm:py-12">
-		<div class="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-8">
+	<section class="border-b border-black/10 py-8 sm:py-10">
+		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
 			<div class="mx-auto w-full max-w-[220px] lg:mx-0 lg:max-w-[260px]">
 				<img
 					src="/profile.jpg"
@@ -93,16 +93,16 @@
 				</p>
 
 				<h1
-					class="mt-3 text-[2.6rem] leading-[0.94] font-extrabold tracking-[-0.07em] text-black sm:text-[3.6rem] md:text-[4.4rem]"
+					class="mt-2 text-[2.2rem] leading-[0.95] font-extrabold tracking-[-0.06em] text-black sm:text-[3.1rem] md:text-[3.9rem]"
 				>
 					{profile.name}
 				</h1>
 
-				<p class="mt-4 text-[15px] font-medium text-black/52 sm:text-[16px]">
+				<p class="mt-2.5 text-[14px] font-medium text-black/52 sm:text-[15px]">
 					{profile.role}
 				</p>
 
-				<p class="mt-6 max-w-3xl text-[15px] leading-8 text-black/62 sm:text-[16px]">
+				<p class="mt-4 max-w-3xl text-[14px] leading-7 text-black/60 sm:text-[15px]">
 					{shortDescription}
 				</p>
 			</div>
@@ -110,13 +110,13 @@
 			<div class="h-px bg-black/10 lg:col-span-2"></div>
 
 			<div class="lg:col-start-1">
-				<div class="flex flex-col gap-3">
+				<div class="mx-auto flex w-full max-w-[340px] flex-col gap-2.5 lg:mx-0">
 					{#each contactLinks as link (link.label)}
 						<a
 							href={link.href}
 							target={link.target}
 							rel={link.rel}
-							class={`group inline-flex items-center justify-between rounded-2xl border px-5 py-3.5 text-sm font-semibold text-black transition hover:border-black/20 ${link.isPrimary ? 'border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
+							class={`group inline-flex items-center justify-between rounded-xl border px-4 py-3 text-[13px] font-semibold text-black transition hover:border-black/20 sm:text-sm ${link.isPrimary ? 'border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
 						>
 							<span>{link.label}</span>
 							<svelte:component
@@ -135,13 +135,17 @@
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Expertise
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">My Skills</h2>
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.75rem]"
+					>
+						My Skills
+					</h2>
 				</div>
 
-				<div class="mt-6 flex flex-wrap gap-2.5">
+				<div class="mt-4 flex flex-wrap gap-2">
 					{#each mySkills as skill (skill)}
 						<span
-							class="inline-flex rounded-full border border-black/10 px-3.5 py-2 text-[12px] font-semibold text-black/72 transition hover:border-black/20 hover:bg-black/[0.03]"
+							class="inline-flex rounded-full border border-black/10 px-3 py-1.5 text-[11px] font-semibold text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] sm:text-[12px]"
 						>
 							{skill}
 						</span>
@@ -152,36 +156,54 @@
 	</section>
 
 	{#if education.length > 0}
-		<section class="border-t border-black/10 py-10 sm:py-12">
+		<section class="border-t border-black/10 py-7 sm:py-8">
 			<div class="flex items-center gap-3">
-				<GraduationCap size={18} strokeWidth={2} />
+				<GraduationCap size={16} strokeWidth={2} />
 				<div>
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Education
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Education</h2>
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.7rem]"
+					>
+						Education
+					</h2>
 				</div>
 			</div>
 
-			<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
 				{#each education as item (`${item.organization}-${item.period}`)}
-					<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-						<div class="text-[12px] font-medium text-black/42">
+					<article
+						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
+					>
+						<div class="text-[12px] font-semibold text-black/44">
 							{item.period}
 						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2 md:mt-0">
 							<h3
-								class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
+								class="text-[1.08rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.3rem]"
 							>
 								{item.title}
 							</h3>
 
-							<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
-								{item.organization}
-							</p>
+							<div class="mt-1.5 flex items-center gap-2.5">
+								{#if item.logo}
+									<img
+										src={item.logo}
+										alt={`Logo ${item.organization}`}
+										class="h-6 w-6 rounded-md border border-black/10 object-contain p-0.5"
+										loading="lazy"
+									/>
+								{/if}
+								<p
+									class="text-[11px] font-semibold tracking-[0.14em] text-black/40 uppercase sm:text-[12px]"
+								>
+									{item.organization}
+								</p>
+							</div>
 
-							<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
+							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -192,38 +214,54 @@
 	{/if}
 
 	{#if experiences.length > 0}
-		<section class="border-t border-black/10 py-10 sm:py-12">
+		<section class="border-t border-black/10 py-7 sm:py-8">
 			<div class="flex items-center gap-3">
-				<Briefcase size={18} strokeWidth={2} />
+				<Briefcase size={16} strokeWidth={2} />
 				<div>
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Experience
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.7rem]"
+					>
 						Experience
 					</h2>
 				</div>
 			</div>
 
-			<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
 				{#each experiences as item (`${item.organization}-${item.period}`)}
-					<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-						<div class="text-[12px] font-medium text-black/42">
+					<article
+						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
+					>
+						<div class="text-[12px] font-semibold text-black/44">
 							{item.period}
 						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2 md:mt-0">
 							<h3
-								class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
+								class="text-[1.08rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.3rem]"
 							>
 								{item.title}
 							</h3>
 
-							<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
-								{item.organization}
-							</p>
+							<div class="mt-1.5 flex items-center gap-2.5">
+								{#if item.logo}
+									<img
+										src={item.logo}
+										alt={`Logo ${item.organization}`}
+										class="h-6 w-6 rounded-md border border-black/10 object-contain p-0.5"
+										loading="lazy"
+									/>
+								{/if}
+								<p
+									class="text-[11px] font-semibold tracking-[0.14em] text-black/40 uppercase sm:text-[12px]"
+								>
+									{item.organization}
+								</p>
+							</div>
 
-							<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
+							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -234,38 +272,54 @@
 	{/if}
 
 	{#if organizations.length > 0}
-		<section class="border-t border-black/10 py-10 sm:py-12">
+		<section class="border-t border-black/10 py-7 sm:py-8">
 			<div class="flex items-center gap-3">
-				<Users size={18} strokeWidth={2} />
+				<Users size={16} strokeWidth={2} />
 				<div>
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Organization
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.7rem]"
+					>
 						Organization
 					</h2>
 				</div>
 			</div>
 
-			<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
 				{#each organizations as item (`${item.organization}-${item.period}`)}
-					<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-						<div class="text-[12px] font-medium text-black/42">
+					<article
+						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
+					>
+						<div class="text-[12px] font-semibold text-black/44">
 							{item.period}
 						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2 md:mt-0">
 							<h3
-								class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
+								class="text-[1.08rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.3rem]"
 							>
 								{item.title}
 							</h3>
 
-							<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
-								{item.organization}
-							</p>
+							<div class="mt-1.5 flex items-center gap-2.5">
+								{#if item.logo}
+									<img
+										src={item.logo}
+										alt={`Logo ${item.organization}`}
+										class="h-6 w-6 rounded-md border border-black/10 object-contain p-0.5"
+										loading="lazy"
+									/>
+								{/if}
+								<p
+									class="text-[11px] font-semibold tracking-[0.14em] text-black/40 uppercase sm:text-[12px]"
+								>
+									{item.organization}
+								</p>
+							</div>
 
-							<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
+							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -276,36 +330,54 @@
 	{/if}
 
 	{#if awards.length > 0}
-		<section class="border-t border-black/10 py-10 sm:py-12">
+		<section class="border-t border-black/10 py-7 sm:py-8">
 			<div class="flex items-center gap-3">
-				<Award size={18} strokeWidth={2} />
+				<Award size={16} strokeWidth={2} />
 				<div>
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Awards
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Awards</h2>
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.7rem]"
+					>
+						Awards
+					</h2>
 				</div>
 			</div>
 
-			<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
 				{#each awards as item (`${item.title}-${item.period}`)}
-					<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-						<div class="text-[12px] font-medium text-black/42">
+					<article
+						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
+					>
+						<div class="text-[12px] font-semibold text-black/44">
 							{item.period}
 						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2 md:mt-0">
 							<h3
-								class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
+								class="text-[1.08rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.3rem]"
 							>
 								{item.title}
 							</h3>
 
-							<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
-								{item.issuer}
-							</p>
+							<div class="mt-1.5 flex items-center gap-2.5">
+								{#if item.logo}
+									<img
+										src={item.logo}
+										alt={`Logo ${item.issuer}`}
+										class="h-6 w-6 rounded-md border border-black/10 object-contain p-0.5"
+										loading="lazy"
+									/>
+								{/if}
+								<p
+									class="text-[11px] font-semibold tracking-[0.14em] text-black/40 uppercase sm:text-[12px]"
+								>
+									{item.issuer}
+								</p>
+							</div>
 
-							<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
+							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
@@ -316,38 +388,54 @@
 	{/if}
 
 	{#if certifications.length > 0}
-		<section class="border-t border-black/10 py-10 sm:py-12">
+		<section class="border-t border-black/10 py-7 sm:py-8">
 			<div class="flex items-center gap-3">
-				<BadgeCheck size={18} strokeWidth={2} />
+				<BadgeCheck size={16} strokeWidth={2} />
 				<div>
 					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
 						Certification
 					</p>
-					<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
+					<h2
+						class="mt-1.5 text-[1.55rem] font-extrabold tracking-[-0.04em] text-black sm:text-[1.7rem]"
+					>
 						Certification
 					</h2>
 				</div>
 			</div>
 
-			<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
 				{#each certifications as item (`${item.title}-${item.period}`)}
-					<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-						<div class="text-[12px] font-medium text-black/42">
+					<article
+						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
+					>
+						<div class="text-[12px] font-semibold text-black/44">
 							{item.period}
 						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2 md:mt-0">
 							<h3
-								class="text-[1.35rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.8rem]"
+								class="text-[1.08rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.3rem]"
 							>
 								{item.title}
 							</h3>
 
-							<p class="mt-2 text-[12px] font-semibold tracking-[0.16em] text-black/38 uppercase">
-								{item.issuer}
-							</p>
+							<div class="mt-1.5 flex items-center gap-2.5">
+								{#if item.logo}
+									<img
+										src={item.logo}
+										alt={`Logo ${item.issuer}`}
+										class="h-6 w-6 rounded-md border border-black/10 object-contain p-0.5"
+										loading="lazy"
+									/>
+								{/if}
+								<p
+									class="text-[11px] font-semibold tracking-[0.14em] text-black/40 uppercase sm:text-[12px]"
+								>
+									{item.issuer}
+								</p>
+							</div>
 
-							<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
+							<p class="mt-2.5 max-w-3xl text-[14px] leading-7 text-black/58 sm:text-[15px]">
 								{item.description}
 							</p>
 						</div>
