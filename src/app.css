@@ -10,13 +10,22 @@
 
 :root {
 	color-scheme: light;
-	--bg: #ffffff;
-	--text: #0f1720;
-	--muted: rgba(15, 23, 32, 0.62);
-	--soft: rgba(15, 23, 32, 0.42);
-	--line: rgba(15, 23, 32, 0.1);
-	--line-strong: rgba(15, 23, 32, 0.18);
-	--accent: #0ea5e9;
+	--bg-rgb: 255 255 255;
+	--surface-rgb: 255 255 255;
+	--text-rgb: 15 23 32;
+	--accent-rgb: 14 165 233;
+	--bg: rgb(var(--bg-rgb));
+	--surface: rgb(var(--surface-rgb));
+	--text: rgb(var(--text-rgb));
+	--accent: rgb(var(--accent-rgb));
+}
+
+:root.dark {
+	color-scheme: dark;
+	--bg-rgb: 8 13 20;
+	--surface-rgb: 13 22 34;
+	--text-rgb: 226 232 240;
+	--accent-rgb: 56 189 248;
 }
 
 html {
@@ -38,6 +47,9 @@ body {
 		sans-serif;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	transition:
+		background-color 180ms ease,
+		color 180ms ease;
 }
 
 h1,
@@ -60,6 +72,7 @@ h6,
 a {
 	color: inherit;
 	text-decoration: none;
+	transition: color 160ms ease;
 }
 
 * {
@@ -78,6 +91,216 @@ select {
 	font: inherit;
 }
 
+/* Theme-aware overrides for existing utility classes */
+.bg-white {
+	background-color: var(--surface) !important;
+}
+
+[class~='bg-white/88'] {
+	background-color: rgb(var(--surface-rgb) / 0.88) !important;
+}
+
+[class~='bg-black/[0.015]'] {
+	background-color: rgb(var(--text-rgb) / 0.015) !important;
+}
+
+[class~='bg-black/[0.02]'] {
+	background-color: rgb(var(--text-rgb) / 0.02) !important;
+}
+
+[class~='bg-black/[0.04]'] {
+	background-color: rgb(var(--text-rgb) / 0.04) !important;
+}
+
+[class~='bg-black/10'] {
+	background-color: rgb(var(--text-rgb) / 0.1) !important;
+}
+
+.text-black {
+	color: rgb(var(--text-rgb)) !important;
+}
+
+[class~='text-black/35'] {
+	color: rgb(var(--text-rgb) / 0.35) !important;
+}
+
+[class~='text-black/40'] {
+	color: rgb(var(--text-rgb) / 0.4) !important;
+}
+
+[class~='text-black/42'] {
+	color: rgb(var(--text-rgb) / 0.42) !important;
+}
+
+[class~='text-black/44'] {
+	color: rgb(var(--text-rgb) / 0.44) !important;
+}
+
+[class~='text-black/45'] {
+	color: rgb(var(--text-rgb) / 0.45) !important;
+}
+
+[class~='text-black/46'] {
+	color: rgb(var(--text-rgb) / 0.46) !important;
+}
+
+[class~='text-black/48'] {
+	color: rgb(var(--text-rgb) / 0.48) !important;
+}
+
+[class~='text-black/50'] {
+	color: rgb(var(--text-rgb) / 0.5) !important;
+}
+
+[class~='text-black/52'] {
+	color: rgb(var(--text-rgb) / 0.52) !important;
+}
+
+[class~='text-black/55'] {
+	color: rgb(var(--text-rgb) / 0.55) !important;
+}
+
+[class~='text-black/56'] {
+	color: rgb(var(--text-rgb) / 0.56) !important;
+}
+
+[class~='text-black/58'] {
+	color: rgb(var(--text-rgb) / 0.58) !important;
+}
+
+[class~='text-black/60'] {
+	color: rgb(var(--text-rgb) / 0.6) !important;
+}
+
+[class~='text-black/68'] {
+	color: rgb(var(--text-rgb) / 0.68) !important;
+}
+
+[class~='text-black/70'] {
+	color: rgb(var(--text-rgb) / 0.7) !important;
+}
+
+[class~='text-black/72'] {
+	color: rgb(var(--text-rgb) / 0.72) !important;
+}
+
+[class~='text-black/75'] {
+	color: rgb(var(--text-rgb) / 0.75) !important;
+}
+
+[class~='text-black/78'] {
+	color: rgb(var(--text-rgb) / 0.78) !important;
+}
+
+[class~='text-black/88'] {
+	color: rgb(var(--text-rgb) / 0.88) !important;
+}
+
+[class~='text-black/92'] {
+	color: rgb(var(--text-rgb) / 0.92) !important;
+}
+
+.border-black {
+	border-color: rgb(var(--text-rgb)) !important;
+}
+
+[class~='border-black/8'] {
+	border-color: rgb(var(--text-rgb) / 0.08) !important;
+}
+
+[class~='border-black/10'] {
+	border-color: rgb(var(--text-rgb) / 0.1) !important;
+}
+
+[class~='border-black/12'] {
+	border-color: rgb(var(--text-rgb) / 0.12) !important;
+}
+
+[class~='hover:border-black/20']:hover {
+	border-color: rgb(var(--text-rgb) / 0.2) !important;
+}
+
+[class~='hover:border-black/25']:hover {
+	border-color: rgb(var(--text-rgb) / 0.25) !important;
+}
+
+[class~='hover:text-black']:hover {
+	color: rgb(var(--text-rgb)) !important;
+}
+
+[class~='hover:bg-black/[0.03]']:hover {
+	background-color: rgb(var(--text-rgb) / 0.03) !important;
+}
+
+[class~='hover:bg-black/[0.035]']:hover {
+	background-color: rgb(var(--text-rgb) / 0.035) !important;
+}
+
+[class~='hover:bg-black/[0.04]']:hover {
+	background-color: rgb(var(--text-rgb) / 0.04) !important;
+}
+
+[class~='placeholder:text-black/35']::placeholder {
+	color: rgb(var(--text-rgb) / 0.35) !important;
+}
+
+[class~='focus:border-black/20']:focus {
+	border-color: rgb(var(--accent-rgb) / 0.65) !important;
+}
+
+[class~='focus-visible:ring-black/15']:focus-visible {
+	--tw-ring-color: rgb(var(--accent-rgb) / 0.28) !important;
+}
+
+[class~='divide-black/10'] > :not([hidden]) ~ :not([hidden]) {
+	border-color: rgb(var(--text-rgb) / 0.1) !important;
+}
+
+.brand-mark {
+	border-color: rgb(var(--accent-rgb) / 0.35) !important;
+	background-color: rgb(var(--accent-rgb) / 0.12);
+	color: rgb(var(--accent-rgb));
+}
+
+.nav-link-active {
+	border-color: rgb(var(--accent-rgb) / 0.7) !important;
+	color: rgb(var(--accent-rgb)) !important;
+}
+
+p[class*='tracking-[0.24em]'][class*='uppercase'][class*='text-black/35'] {
+	color: rgb(var(--accent-rgb) / 0.62) !important;
+}
+
+[class~='bg-black/[0.04]'][class~='uppercase'] {
+	background-color: rgb(var(--accent-rgb) / 0.1) !important;
+	color: rgb(var(--accent-rgb) / 0.82) !important;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+
+[class~='bg-black/[0.04]'][class~='uppercase']:hover {
+	background-color: rgb(var(--accent-rgb) / 0.14) !important;
+	color: rgb(var(--accent-rgb) / 0.9) !important;
+}
+
+a[class*='text-black/45'][class*='hover:text-black']:hover,
+a[class*='text-black/72'][class*='hover:text-black']:hover {
+	color: rgb(var(--accent-rgb)) !important;
+}
+
+.primary-cta {
+	border-color: rgb(var(--accent-rgb) / 0.42) !important;
+	background-color: rgb(var(--accent-rgb) / 0.12) !important;
+	color: rgb(var(--accent-rgb)) !important;
+}
+
+.primary-cta:hover {
+	border-color: rgb(var(--accent-rgb) / 0.62) !important;
+	background-color: rgb(var(--accent-rgb) / 0.2) !important;
+	color: rgb(var(--accent-rgb)) !important;
+}
+
 ::selection {
-	background: rgba(14, 165, 233, 0.16);
+	background: rgb(var(--accent-rgb) / 0.24);
 }

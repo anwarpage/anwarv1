@@ -118,9 +118,9 @@
 				<div class="mt-4 flex justify-end">
 					<a
 						href={resolve(profile.assistant)}
-						class="inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+						class="primary-cta inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 					>
-						<MessageCircle size={16} strokeWidth={2.1} color="black" />
+						<MessageCircle size={16} strokeWidth={2.1} />
 						Ask My Assistant
 					</a>
 				</div>
@@ -360,7 +360,7 @@
 		height: 1em;
 		width: 2px;
 		transform: translateY(2px);
-		background-color: rgba(15, 23, 32, 0.72);
+		background-color: rgb(var(--text-rgb) / 0.72);
 		animation: blink-caret 0.95s steps(1, end) infinite;
 	}
 

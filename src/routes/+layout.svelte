@@ -1,6 +1,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <script lang="ts">
 	import '../app.css';
+	import { onMount } from 'svelte';
 	import { navItems, profile } from '$lib/data/site';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -14,15 +15,70 @@
 		Instagram,
 		Search,
 		Moon,
+		Sun,
 		MessageCircle,
 		ArrowUpRight
 	} from '@lucide/svelte';
 
+	type ThemeMode = 'light' | 'dark';
+
+	const themeStorageKey = 'anwar.dev-theme';
+
 	let mobileOpen = false;
+	let theme: ThemeMode = 'light';
 
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black';
 	const isActive = (href: string) => page.url.pathname === href;
+
+	const applyTheme = (nextTheme: ThemeMode) => {
+		theme = nextTheme;
+		const root = document.documentElement;
+		const isDark = nextTheme === 'dark';
+		root.classList.toggle('dark', isDark);
+		root.dataset.theme = nextTheme;
+		root.style.colorScheme = nextTheme;
+	};
+
+	const readStoredTheme = (): ThemeMode | null => {
+		try {
+			const storedTheme = localStorage.getItem(themeStorageKey);
+			if (storedTheme === 'dark' || storedTheme === 'light') {
+				return storedTheme;
+			}
+		} catch {
+			// Ignore storage access errors and use fallback theme.
+		}
+		return null;
+	};
+
+	const toggleTheme = () => {
+		const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+		try {
+			localStorage.setItem(themeStorageKey, nextTheme);
+		} catch {
+			// Ignore storage write errors to keep toggle functional.
+		}
+		applyTheme(nextTheme);
+	};
+
+	onMount(() => {
+		const initialTheme = readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+		applyTheme(initialTheme);
+
+		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+		const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+			if (readStoredTheme()) {
+				return;
+			}
+			applyTheme(event.matches ? 'dark' : 'light');
+		};
+
+		mediaQuery.addEventListener('change', handleSystemThemeChange);
+		return () => {
+			mediaQuery.removeEventListener('change', handleSystemThemeChange);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -34,13 +90,13 @@
 	/>
 </svelte:head>
 
-<div class="min-h-screen bg-white text-[#0f1720]">
+<div class="min-h-screen bg-white text-black">
 	<header class="sticky top-0 z-50 border-b border-black/10 bg-white/88 backdrop-blur-md">
 		<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 			<div class="flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6">
 				<a href={resolve('/')} class="flex min-w-0 items-center gap-3">
 					<div
-						class="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 sm:h-11 sm:w-11"
+						class="brand-mark flex h-10 w-10 items-center justify-center rounded-full border border-black/10 sm:h-11 sm:w-11"
 					>
 						<Sparkles size={18} strokeWidth={2} />
 					</div>
@@ -61,7 +117,7 @@
 								href={resolve(item.href)}
 								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
 									isActive(item.href)
-										? 'border-black text-black'
+										? 'border-black text-black nav-link-active'
 										: 'border-transparent text-black/55 hover:border-black/20 hover:text-black'
 								}`}
 							>
@@ -75,8 +131,19 @@
 							<Search size={17} strokeWidth={2} />
 						</button>
 
-						<button type="button" aria-label="Toggle dark mode" class={iconActionButtonClass}>
-							<Moon size={17} strokeWidth={2} />
+						<button
+							type="button"
+							aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+							aria-pressed={theme === 'dark'}
+							title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+							class={iconActionButtonClass}
+							on:click={toggleTheme}
+						>
+							{#if theme === 'dark'}
+								<Sun size={17} strokeWidth={2} />
+							{:else}
+								<Moon size={17} strokeWidth={2} />
+							{/if}
 						</button>
 					</div>
 				</div>
@@ -86,8 +153,19 @@
 						<Search size={17} strokeWidth={2} />
 					</button>
 
-					<button type="button" aria-label="Toggle dark mode" class={iconActionButtonClass}>
-						<Moon size={17} strokeWidth={2} />
+					<button
+						type="button"
+						aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+						aria-pressed={theme === 'dark'}
+						title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+						class={iconActionButtonClass}
+						on:click={toggleTheme}
+					>
+						{#if theme === 'dark'}
+							<Sun size={17} strokeWidth={2} />
+						{:else}
+							<Moon size={17} strokeWidth={2} />
+						{/if}
 					</button>
 
 					<button
@@ -157,7 +235,7 @@
 				<div class="mt-auto pt-6">
 					<a
 						href={resolve('/assistant')}
-						class="flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
+						class="primary-cta flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
 						on:click={() => (mobileOpen = false)}
 					>
 						<span class="flex items-center gap-3">

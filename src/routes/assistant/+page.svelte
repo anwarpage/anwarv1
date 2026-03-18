@@ -192,7 +192,7 @@
 						<button
 							type="submit"
 							disabled={loading}
-							class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/10 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:shrink-0 sm:px-4 sm:py-2.5"
+							class="primary-cta inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/10 px-4 py-3 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:shrink-0 sm:px-4 sm:py-2.5"
 						>
 							{#if loading}
 								Sending...
