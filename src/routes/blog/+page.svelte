@@ -1,22 +1,17 @@
 ﻿<script lang="ts">
 	import { resolve } from '$app/paths';
-	import { writings } from '$lib/data/site';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ArrowUpRight } from '@lucide/svelte';
+	import type { PageData } from './$types';
 
-	type WritingItem = {
-		title: string;
-		date?: string;
-		tags?: readonly string[];
-		description?: string;
-		href?: '/blog';
-		meta?: string;
-	};
+	export let data: PageData;
+
+	type WritingItem = PageData['posts'][number];
 
 	let query = '';
 	let sortBy: SortBy = 'newest';
 
-	const items: readonly WritingItem[] = writings;
+	const items: readonly WritingItem[] = data.posts;
 
 	$: filteredItems = items.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -27,7 +22,7 @@
 			item.title.toLowerCase().includes(q) ||
 			(item.description ?? '').toLowerCase().includes(q) ||
 			tags.includes(q) ||
-			(item.date ?? '').toLowerCase().includes(q)
+			(item.dateLabel ?? '').toLowerCase().includes(q)
 		);
 	});
 
@@ -92,10 +87,10 @@
 			</div>
 		{:else}
 			<div class="divide-y divide-black/10 border-t border-black/10">
-				{#each sortedItems as item (item.title)}
-					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+				{#each sortedItems as item (item.slug)}
+					<article class="py-6 sm:py-8 md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
 						<div class="text-[12px] font-medium text-black/42">
-							{item.date ?? 'Recent'}
+							{item.dateLabel}
 						</div>
 
 						<div class="mt-3 md:mt-0">
@@ -106,7 +101,7 @@
 							</h2>
 
 							<div class="mt-3 flex flex-wrap gap-2">
-								{#each getItemTags(item) as tag (`${item.title}-${tag}`)}
+								{#each getItemTags(item) as tag (`${item.slug}-${tag}`)}
 									<span
 										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
 									>
@@ -122,7 +117,7 @@
 							{/if}
 
 							<a
-								href={resolve(item.href ?? '/blog')}
+								href={resolve(`/blog/${item.slug}`)}
 								class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
 							>
 								Read article
@@ -135,3 +130,4 @@
 		{/if}
 	</section>
 </div>
+

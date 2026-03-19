@@ -10,10 +10,11 @@
 
 :root {
 	color-scheme: light;
-	--bg-rgb: 250 249 246;
-	--surface-rgb: 255 252 247;
-	--text-rgb: 19 23 30;
-	--accent-rgb: 176 88 30;
+	--bg-rgb: 254 254 255;
+	--surface-rgb: 255 255 255;
+	--text-rgb: 18 24 35;
+	--accent-rgb: 72 128 235;
+	--ambient-accent-rgb: 72 128 235;
 	--bg: rgb(var(--bg-rgb));
 	--surface: rgb(var(--surface-rgb));
 	--text: rgb(var(--text-rgb));
@@ -22,10 +23,11 @@
 
 :root.dark {
 	color-scheme: dark;
-	--bg-rgb: 15 14 13;
-	--surface-rgb: 24 21 18;
-	--text-rgb: 234 228 221;
-	--accent-rgb: 224 149 88;
+	--bg-rgb: 7 9 13;
+	--surface-rgb: 14 18 27;
+	--text-rgb: 229 236 247;
+	--accent-rgb: 128 172 255;
+	--ambient-accent-rgb: 128 172 255;
 }
 
 html {
@@ -35,7 +37,10 @@ html {
 body {
 	margin: 0;
 	min-width: 320px;
-	background: var(--bg);
+	background-color: var(--bg);
+	background-image:
+		linear-gradient(180deg, rgb(var(--ambient-accent-rgb) / 0.05), transparent 24%);
+	background-repeat: no-repeat;
 	color: var(--text);
 	font-family:
 		'Inter',
@@ -50,6 +55,11 @@ body {
 	transition:
 		background-color 180ms ease,
 		color 180ms ease;
+}
+
+:root.dark body {
+	background-image:
+		linear-gradient(180deg, rgb(var(--ambient-accent-rgb) / 0.11), transparent 32%);
 }
 
 h1,
@@ -245,11 +255,11 @@ select {
 }
 
 [class~='focus:border-black/20']:focus {
-	border-color: rgb(var(--accent-rgb) / 0.65) !important;
+	border-color: rgb(var(--accent-rgb) / 0.68) !important;
 }
 
 [class~='focus-visible:ring-black/15']:focus-visible {
-	--tw-ring-color: rgb(var(--accent-rgb) / 0.28) !important;
+	--tw-ring-color: rgb(var(--accent-rgb) / 0.3) !important;
 }
 
 [class~='divide-black/10'] > :not([hidden]) ~ :not([hidden]) {
@@ -257,8 +267,8 @@ select {
 }
 
 .brand-mark {
-	border-color: rgb(var(--accent-rgb) / 0.35) !important;
-	background-color: rgb(var(--accent-rgb) / 0.12);
+	border-color: rgb(var(--accent-rgb) / 0.42) !important;
+	background-color: rgb(var(--accent-rgb) / 0.13);
 	color: rgb(var(--accent-rgb));
 }
 
@@ -268,39 +278,44 @@ select {
 }
 
 p[class*='tracking-[0.24em]'][class*='uppercase'][class*='text-black/35'] {
-	color: rgb(var(--accent-rgb) / 0.62) !important;
+	color: rgb(var(--accent-rgb) / 0.7) !important;
 }
 
 [class~='bg-black/[0.04]'][class~='uppercase'] {
-	background-color: rgb(var(--accent-rgb) / 0.1) !important;
-	color: rgb(var(--accent-rgb) / 0.82) !important;
+	background-color: rgb(var(--accent-rgb) / 0.12) !important;
+	color: rgb(var(--accent-rgb) / 0.85) !important;
 	transition:
 		background-color 160ms ease,
 		color 160ms ease;
 }
 
 [class~='bg-black/[0.04]'][class~='uppercase']:hover {
-	background-color: rgb(var(--accent-rgb) / 0.14) !important;
-	color: rgb(var(--accent-rgb) / 0.9) !important;
+	background-color: rgb(var(--accent-rgb) / 0.2) !important;
+	color: rgb(var(--accent-rgb) / 0.96) !important;
 }
 
-a[class*='text-black/45'][class*='hover:text-black']:hover,
+a[class*='text-black/45'][class*='hover:text-black']:hover {
+	color: rgb(var(--accent-rgb)) !important;
+}
+
 a[class*='text-black/72'][class*='hover:text-black']:hover {
 	color: rgb(var(--accent-rgb)) !important;
 }
 
 .primary-cta {
 	border-color: rgb(var(--accent-rgb) / 0.42) !important;
-	background-color: rgb(var(--accent-rgb) / 0.12) !important;
+	background-color: rgb(var(--accent-rgb) / 0.14) !important;
 	color: rgb(var(--accent-rgb)) !important;
+	box-shadow: 0 10px 28px -24px rgb(var(--accent-rgb) / 0.95);
 }
 
 .primary-cta:hover {
 	border-color: rgb(var(--accent-rgb) / 0.62) !important;
-	background-color: rgb(var(--accent-rgb) / 0.2) !important;
+	background-color: rgb(var(--accent-rgb) / 0.23) !important;
 	color: rgb(var(--accent-rgb)) !important;
+	box-shadow: 0 18px 36px -24px rgb(var(--accent-rgb) / 0.56);
 }
 
 ::selection {
-	background: rgb(var(--accent-rgb) / 0.24);
+	background: rgb(var(--accent-rgb) / 0.28);
 }
