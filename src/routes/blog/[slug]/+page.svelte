@@ -1,9 +1,63 @@
 ﻿<script lang="ts">
-	import { ArrowLeft } from '@lucide/svelte';
+	import { onMount } from 'svelte';
+	import { ArrowLeft, ArrowUp, Clock3 } from '@lucide/svelte';
 	import 'highlight.js/styles/github-dark.css';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
+
+	let scrollProgress = 0;
+
+	const updateReadingProgress = () => {
+		const doc = document.documentElement;
+		const scrollTop = doc.scrollTop || document.body.scrollTop;
+		const scrollHeight = doc.scrollHeight - doc.clientHeight;
+
+		if (scrollHeight <= 0) {
+			scrollProgress = 0;
+			return;
+		}
+
+		scrollProgress = Math.max(0, Math.min(100, (scrollTop / scrollHeight) * 100));
+	};
+
+	const backToTop = () => {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	};
+
+	const tuneArticleTables = () => {
+		const root = document.querySelector('.article-body');
+		if (!root) {
+			return;
+		}
+
+		const tables = Array.from(root.querySelectorAll('table'));
+		for (const table of tables) {
+			const rows = Array.from(table.querySelectorAll('tr'));
+			const rowCells = rows.map((row) =>
+				Array.from(row.children).filter(
+					(cell): cell is HTMLTableCellElement =>
+						cell instanceof HTMLTableCellElement
+				)
+			);
+			const firstCellText = rowCells[0]?.[0]?.textContent?.trim().toLowerCase() ?? '';
+			if (['no', 'nomor', 'num', '#'].includes(firstCellText)) {
+				table.classList.add('article-table-has-index');
+			}
+		}
+	};
+
+	onMount(() => {
+		updateReadingProgress();
+		tuneArticleTables();
+		window.addEventListener('scroll', updateReadingProgress, { passive: true });
+		window.addEventListener('resize', updateReadingProgress);
+
+		return () => {
+			window.removeEventListener('scroll', updateReadingProgress);
+			window.removeEventListener('resize', updateReadingProgress);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -11,38 +65,57 @@
 	<meta name="description" content={data.post.description || data.post.title} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
-	<header class="mx-auto max-w-4xl py-10 text-center sm:py-12">
+<div class="mx-auto max-w-6xl overflow-x-clip px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
+	<header class="mx-auto max-w-5xl border-b border-black/10 py-10 text-left sm:py-11 sm:text-center">
 		<h1
-			class="text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.045em] text-black sm:text-[2.2rem] md:text-[2.6rem]"
+			class="mr-auto max-w-[22ch] text-[1.82rem] leading-[1.14] font-extrabold tracking-[-0.028em] text-black sm:mx-auto sm:max-w-none sm:text-[2.08rem] md:text-[2.52rem]"
 		>
 			{data.post.title}
 		</h1>
+
+		<div
+			class="mt-5 inline-flex flex-wrap items-center justify-start gap-2.5 rounded-full border border-black/10 px-4 py-2 text-[13px] font-medium text-black/68 sm:mt-6 sm:justify-center sm:gap-3 sm:text-[13.5px]"
+		>
+			<span>{data.post.dateLabel}</span>
+			<span class="text-black/35">•</span>
+			<span class="inline-flex items-center gap-1.5">
+				<Clock3 size={14} strokeWidth={2} />
+				{data.post.readTimeMinutes} min read
+			</span>
+		</div>
+
+		<div class="mt-3.5 inline-flex items-center gap-2 sm:hidden">
+			<img
+				src="/profile.jpg"
+				alt={data.post.author.name}
+				class="h-7 w-7 rounded-full object-cover object-[50%_18%]"
+			/>
+			<span class="text-[13px] font-semibold text-black/68">By {data.post.author.name}</span>
+		</div>
 	</header>
 
-	<div class="border-t border-black/10 pt-8 sm:pt-10">
-		<div class="grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
-			<aside>
+	<div class="pt-8 sm:pt-10">
+		<div class="grid items-start gap-8 sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
+			<aside class="order-2 lg:order-1">
 				<div class="space-y-6 lg:sticky lg:top-24">
-					<section class="border-b border-black/10 pb-5">
+					<section class="hidden border-b border-black/10 pb-5 sm:block">
 						<div class="flex items-center gap-3">
-							<div class="h-11 w-11 overflow-hidden rounded-full border border-black/10">
-								<img
-									src="/profile.jpg"
-									alt={data.post.author.name}
-									class="h-full w-full scale-[1.22] object-cover object-[50%_22%]"
-								/>
+							<div
+								class="flex h-14 w-14 items-center justify-center rounded-full border border-black/15 bg-gradient-to-br from-black/[0.055] to-black/[0.02] p-[2px]"
+							>
+								<div class="h-full w-full overflow-hidden rounded-full">
+									<img
+										src="/profile.jpg"
+										alt={data.post.author.name}
+										class="h-full w-full scale-[1.35] object-cover object-[50%_18%]"
+									/>
+								</div>
 							</div>
 							<div>
-								<p class="text-[14px] font-bold text-black/88">{data.post.author.name}</p>
+								<p class="text-[15px] font-bold text-black/88">{data.post.author.name}</p>
 								<p class="text-[12px] font-semibold text-black/56">{data.post.author.role}</p>
 							</div>
 						</div>
-					</section>
-
-					<section class="border-b border-black/10 pb-5">
-						<p class="text-[11px] font-semibold tracking-[0.16em] text-black/45 uppercase">Published</p>
-						<p class="mt-2 text-[14px] font-semibold text-black/72">{data.post.dateLabel}</p>
 					</section>
 
 					{#if data.post.tags.length > 0}
@@ -60,6 +133,18 @@
 						</section>
 					{/if}
 
+					{#if data.post.previousArticle}
+						<section class="border-b border-black/10 pb-5">
+							<p class="text-[11px] font-semibold tracking-[0.16em] text-black/45 uppercase">Previous Article</p>
+							<a
+								href={`/blog/${data.post.previousArticle.slug}`}
+								class="mt-2 inline-block text-[14px] leading-6 font-semibold tracking-[-0.005em] text-black/72 transition hover:text-black"
+							>
+								{data.post.previousArticle.title}
+							</a>
+						</section>
+					{/if}
+
 					<a
 						href="/blog"
 						class="inline-flex items-center gap-2 text-[15px] font-semibold text-black/70 transition hover:text-black"
@@ -70,7 +155,7 @@
 				</div>
 			</aside>
 
-			<article>
+			<article class="order-1 min-w-0 lg:order-2">
 				{#if data.post.coverImageUrl}
 					<img
 						src={data.post.coverImageUrl}
@@ -87,9 +172,34 @@
 	</div>
 </div>
 
+<div class="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-2 sm:right-7 sm:bottom-7">
+	<div
+		class="reading-progress-ring"
+		style={`--progress:${scrollProgress};`}
+	>
+		<div class="reading-progress-ring-inner">
+			{Math.round(scrollProgress)}%
+		</div>
+	</div>
+	<button
+		type="button"
+		on:click={backToTop}
+		aria-label="Back to top"
+		class="reading-progress-button"
+	>
+		<ArrowUp size={18} strokeWidth={2.2} />
+	</button>
+</div>
+
 <style>
 	:global(.article-body) {
 		color: rgb(var(--text-rgb) / 0.84);
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	:global(.article-body > *) {
+		max-width: 100%;
 	}
 
 	:global(.article-body h1),
@@ -107,6 +217,7 @@
 	:global(.article-body p) {
 		line-height: 1.95;
 		margin-bottom: 1.2rem;
+		overflow-wrap: anywhere;
 	}
 
 	:global(.article-body > :first-child) {
@@ -129,6 +240,7 @@
 
 	:global(.article-body li) {
 		margin-bottom: 0.45rem;
+		overflow-wrap: anywhere;
 	}
 
 	:global(.article-body blockquote) {
@@ -151,6 +263,7 @@
 	:global(.article-body pre) {
 		background: #0d1117;
 		border-radius: 0.85rem;
+		max-width: 100%;
 		overflow-x: auto;
 		padding: 1rem;
 		margin: 1.2rem 0 1.6rem;
@@ -176,15 +289,109 @@
 
 	:global(.article-body table) {
 		border-collapse: collapse;
+		display: block;
 		font-size: 0.95rem;
 		margin: 1rem 0 1.5rem;
-		overflow: hidden;
-		width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		width: max-content;
+		min-width: 100%;
 	}
 
 	:global(.article-body table th),
 	:global(.article-body table td) {
 		border: 1px solid rgb(var(--text-rgb) / 0.18);
 		padding: 0.5rem 0.6rem;
+		vertical-align: top;
+		white-space: nowrap;
+		overflow-wrap: normal;
+		min-width: 5.4rem;
+	}
+
+	:global(.article-body table.article-table-has-index th:first-child),
+	:global(.article-body table.article-table-has-index td:first-child) {
+		width: 3.4rem;
+		min-width: 3.4rem;
+		max-width: 3.8rem;
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.reading-progress-ring {
+		align-items: center;
+		background: conic-gradient(
+			rgb(var(--accent-rgb)) calc(var(--progress, 0) * 1%),
+			rgb(var(--text-rgb) / 0.12) 0
+		);
+		border-radius: 9999px;
+		display: flex;
+		height: 2.6rem;
+		justify-content: center;
+		padding: 2px;
+		transition: background 180ms linear;
+		width: 2.6rem;
+	}
+
+	.reading-progress-ring-inner {
+		align-items: center;
+		backdrop-filter: blur(6px);
+		background: rgb(var(--surface-rgb) / 0.95);
+		border-radius: 9999px;
+		color: rgb(var(--text-rgb) / 0.64);
+		display: flex;
+		font-size: 11px;
+		font-weight: 700;
+		height: 100%;
+		justify-content: center;
+		width: 100%;
+	}
+
+	.reading-progress-button {
+		align-items: center;
+		backdrop-filter: blur(6px);
+		background: rgb(var(--surface-rgb) / 0.92);
+		border: 1px solid rgb(var(--text-rgb) / 0.15);
+		border-radius: 9999px;
+		color: rgb(var(--text-rgb) / 0.68);
+		display: inline-flex;
+		height: 2.75rem;
+		justify-content: center;
+		transition:
+			border-color 160ms ease,
+			color 160ms ease,
+			transform 160ms ease;
+		width: 2.75rem;
+	}
+
+	.reading-progress-button:hover {
+		border-color: rgb(var(--text-rgb) / 0.25);
+		color: rgb(var(--text-rgb));
+		transform: translateY(-1px);
+	}
+
+	@media (max-width: 640px) {
+		:global(.article-body) {
+			font-size: 0.98rem;
+			line-height: 1.82;
+		}
+
+		:global(.article-body p) {
+			line-height: 1.84;
+		}
+
+		:global(.article-body ul),
+		:global(.article-body ol) {
+			padding-left: 1.2rem;
+		}
+
+		.reading-progress-ring {
+			height: 2.35rem;
+			width: 2.35rem;
+		}
+
+		.reading-progress-button {
+			height: 2.45rem;
+			width: 2.45rem;
+		}
 	}
 </style>

@@ -40,7 +40,6 @@
 		"@fontsource/inter": "^5.2.8",
 		"@fontsource/manrope": "^5.2.8",
 		"@lucide/svelte": "^0.577.0",
-		"@supabase/supabase-js": "^2.99.2",
 		"@vercel/analytics": "^2.0.1",
 		"highlight.js": "^11.11.1",
 		"marked": "^17.0.4",
