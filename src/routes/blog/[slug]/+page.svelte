@@ -73,7 +73,7 @@
 			{data.post.title}
 		</h1>
 
-		<div class="mt-5 flex items-center gap-2 text-[14px] font-medium text-black/58 sm:hidden">
+		<div class="mt-5 flex items-center gap-2 text-[14px] font-medium text-[rgb(var(--text-rgb)/0.58)] sm:hidden">
 			<span>{data.post.readTimeMinutes} min read</span>
 			<span aria-hidden="true" class="text-black/35">·</span>
 			<span>{data.post.dateLabel}</span>
@@ -85,7 +85,7 @@
 				alt={data.post.author.name}
 				class="h-8 w-8 rounded-full object-cover object-[50%_18%]"
 			/>
-			<span class="text-[14px] font-medium text-black/74">{data.post.author.name}</span>
+			<span class="text-[14px] font-medium text-[rgb(var(--text-rgb)/0.74)]">{data.post.author.name}</span>
 		</div>
 
 		<div
