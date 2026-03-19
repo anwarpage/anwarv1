@@ -2,7 +2,7 @@
 title: Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin
 slug: premises-cloud-costscape-efisiensi-infrastruktur-it-banjarmasin
 excerpt: Adaptasi populer dari paper proceeding BUAF 2024 tentang perbandingan efisiensi biaya infrastruktur on-premises, hybrid cloud, dan public cloud pada perguruan tinggi di Banjarmasin.
-tags: Cloud Computing
+tags: Cloud Computing, Data Center, Cost Optimazation
 published: true
 ---
 
@@ -120,12 +120,13 @@ Setelah data terkumpul, saya menggunakan dua pendekatan analisis:
 1. **statistik deskriptif** untuk merangkum pola biaya dan pengguna,
 2. **Data Envelopment Analysis (DEA)** untuk membaca efisiensi relatif berdasarkan hubungan antara input dan output.
 
-```text
-[PLACEHOLDER GAMBAR 3]
-Judul saran: Alur prosedur penelitian
-Sumber di paper: Gambar 3 — Alur Prosedur Metode Penelitian
-Catatan: letakkan diagram metode dari paper di sini.
-```
+<p align="center">
+  <img
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Alur-Prosedur-Metode-Penelitian.jpg"
+    alt="Alur prosedur penelitian"
+  />
+</p>
+<p align="center"><em>Gambar 3. Alur Prosedur Metode Penelitian</em></p>
 
 ---
 
@@ -495,12 +496,13 @@ Karena UIN Antasari saya jadikan titik acuan, saya juga menghitung efisiensi rel
   </tbody>
 </table>
 
-```text
-[PLACEHOLDER GAMBAR 4]
-Judul saran: Grafik efisiensi relatif 2019–2023
-Sumber di paper: Gambar 4 — Grafik Efisiensi Relatif
-Catatan: letakkan grafik asli dari paper di sini.
-```
+<p align="center">
+  <img
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Grafik-Efisiensi-Relatif.jpg"
+    alt="Grafik efisiensi relatif 2019–2023"
+  />
+</p>
+<p align="center"><em>Gambar 4. Grafik Efisiensi Relatif</em></p>
 
 Pada titik ini, arah temuan penelitian saya menjadi cukup tegas.
 

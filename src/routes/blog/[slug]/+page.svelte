@@ -73,8 +73,23 @@
 			{data.post.title}
 		</h1>
 
+		<div class="mt-5 flex items-center gap-2 text-[14px] font-medium text-black/58 sm:hidden">
+			<span>{data.post.readTimeMinutes} min read</span>
+			<span aria-hidden="true" class="text-black/35">·</span>
+			<span>{data.post.dateLabel}</span>
+		</div>
+
+		<div class="mt-4 inline-flex items-center gap-2.5 sm:hidden">
+			<img
+				src="/profile.jpg"
+				alt={data.post.author.name}
+				class="h-8 w-8 rounded-full object-cover object-[50%_18%]"
+			/>
+			<span class="text-[14px] font-medium text-black/74">{data.post.author.name}</span>
+		</div>
+
 		<div
-			class="mt-5 inline-flex flex-wrap items-center justify-start gap-2.5 rounded-full border border-black/10 px-4 py-2 text-[13px] font-medium text-black/68 sm:mt-6 sm:justify-center sm:gap-3 sm:text-[13.5px]"
+			class="mt-6 hidden flex-wrap items-center justify-center gap-3 rounded-full border border-black/10 px-4 py-2 text-[13.5px] font-medium text-black/68 sm:inline-flex"
 		>
 			<span>{data.post.dateLabel}</span>
 			<span class="text-black/35">•</span>
@@ -84,14 +99,6 @@
 			</span>
 		</div>
 
-		<div class="mt-3.5 inline-flex items-center gap-2 sm:hidden">
-			<img
-				src="/profile.jpg"
-				alt={data.post.author.name}
-				class="h-7 w-7 rounded-full object-cover object-[50%_18%]"
-			/>
-			<span class="text-[13px] font-semibold text-black/68">By {data.post.author.name}</span>
-		</div>
 	</header>
 
 	<div class="pt-8 sm:pt-10">
