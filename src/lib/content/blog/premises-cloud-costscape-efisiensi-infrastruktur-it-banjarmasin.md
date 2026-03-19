@@ -83,16 +83,8 @@ Hybrid cloud berada di tengah. Sebagian beban kerja tetap dijalankan secara inte
 
 Agar pembaca mendapat konteks yang utuh, berikut beberapa visual dari paper yang dapat diletakkan di artikel ini.
 
-<figure style="text-align:center;">
-  <img
-    src="https://github.com/user-attachments/assets/f8134d0a-c431-463b-96f3-12f5dbb4921e"
-    alt="Arsitektur Cloud Computing"
-    style="max-width:100%; height:auto;"
-  />
-  <figcaption style="text-align:center;">
-    <strong>Gambar 1.</strong> Arsitektur Cloud Computing
-  </figcaption>
-</figure>
+![Arsitektur-Cloud-Computing](https://github.com/user-attachments/assets/e7b53c6a-05c6-4f5f-af48-f60e5860611b)
+
 
 Diagram pertama membantu menjelaskan bahwa cloud bukan sekadar “server di internet”, melainkan arsitektur berlapis yang menghubungkan perangkat pengguna, internet, keamanan, storage, aplikasi, layanan, operasi cloud, dan infrastruktur.
 
