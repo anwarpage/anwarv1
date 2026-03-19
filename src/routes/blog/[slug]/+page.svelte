@@ -65,7 +65,7 @@
 	<meta name="description" content={data.post.description || data.post.title} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl overflow-x-clip px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
+<div class="mx-auto max-w-6xl px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
 	<header class="mx-auto max-w-5xl border-b border-black/10 py-10 text-left sm:py-11 sm:text-center">
 		<h1
 			class="mr-auto max-w-[22ch] text-[1.82rem] leading-[1.14] font-extrabold tracking-[-0.028em] text-black sm:mx-auto sm:max-w-none sm:text-[2.08rem] md:text-[2.52rem]"
@@ -96,8 +96,8 @@
 
 	<div class="pt-8 sm:pt-10">
 		<div class="grid items-start gap-8 sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
-			<aside class="order-2 lg:order-1">
-				<div class="space-y-6 lg:sticky lg:top-24">
+			<aside class="order-2 lg:order-1 lg:sticky lg:top-24 lg:self-start">
+				<div class="space-y-6 lg:pr-2">
 					<section class="hidden border-b border-black/10 pb-5 sm:block">
 						<div class="flex items-center gap-3">
 							<div
@@ -155,7 +155,7 @@
 				</div>
 			</aside>
 
-			<article class="order-1 min-w-0 lg:order-2">
+			<article class="order-1 min-w-0 lg:order-2 lg:pr-3">
 				{#if data.post.coverImageUrl}
 					<img
 						src={data.post.coverImageUrl}
@@ -234,13 +234,65 @@
 
 	:global(.article-body ul),
 	:global(.article-body ol) {
-		padding-left: 1.4rem;
 		margin: 1rem 0 1.2rem;
+		padding-left: 1.45rem;
+	}
+
+	:global(.article-body ul) {
+		list-style-type: disc;
+	}
+
+	:global(.article-body ul ul) {
+		list-style-type: circle;
+		margin-bottom: 0.55rem;
+		margin-top: 0.45rem;
+	}
+
+	:global(.article-body ul ul ul) {
+		list-style-type: square;
+	}
+
+	:global(.article-body ol) {
+		list-style-type: decimal;
+	}
+
+	:global(.article-body ol ol) {
+		list-style-type: lower-alpha;
+		margin-bottom: 0.55rem;
+		margin-top: 0.45rem;
+	}
+
+	:global(.article-body ol ol ol) {
+		list-style-type: lower-roman;
 	}
 
 	:global(.article-body li) {
 		margin-bottom: 0.45rem;
 		overflow-wrap: anywhere;
+		padding-left: 0.15rem;
+	}
+
+	:global(.article-body li > ul),
+	:global(.article-body li > ol) {
+		margin-bottom: 0.55rem;
+		margin-top: 0.45rem;
+	}
+
+	:global(.article-body ul.contains-task-list),
+	:global(.article-body li.task-list-item) {
+		list-style: none;
+		padding-left: 0;
+	}
+
+	:global(.article-body li.task-list-item) {
+		display: flex;
+		gap: 0.55rem;
+	}
+
+	:global(.article-body li.task-list-item > input[type='checkbox']) {
+		accent-color: rgb(var(--accent-rgb));
+		flex: 0 0 auto;
+		margin-top: 0.45rem;
 	}
 
 	:global(.article-body blockquote) {
@@ -381,7 +433,7 @@
 
 		:global(.article-body ul),
 		:global(.article-body ol) {
-			padding-left: 1.2rem;
+			padding-left: 1.3rem;
 		}
 
 		.reading-progress-ring {

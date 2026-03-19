@@ -6,6 +6,7 @@ import sanitizeHtml from 'sanitize-html';
 const markdown = new Marked(
 	{
 		gfm: true,
+		breaks: false,
 		async: false
 	},
 	markedHighlight({
@@ -17,19 +18,41 @@ const markdown = new Marked(
 	})
 );
 
-const allowedTags = [...sanitizeHtml.defaults.allowedTags, 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td'];
+const allowedTags = Array.from(
+	new Set([
+		...sanitizeHtml.defaults.allowedTags,
+		'img',
+		'table',
+		'thead',
+		'tbody',
+		'tr',
+		'th',
+		'td',
+		'input',
+		'details',
+		'summary'
+	])
+);
 
 const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 	...sanitizeHtml.defaults.allowedAttributes,
 	a: ['href', 'name', 'target', 'rel'],
 	img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+	input: ['type', 'checked', 'disabled'],
+	ol: ['start'],
+	ul: ['class'],
+	li: ['class'],
+	th: ['align'],
+	td: ['align'],
 	code: ['class'],
 	span: ['class']
 };
 
 const allowedClasses: sanitizeHtml.IOptions['allowedClasses'] = {
 	code: [/^language-/, 'hljs'],
-	span: [/^hljs-/]
+	span: [/^hljs-/],
+	ul: ['contains-task-list'],
+	li: ['task-list-item']
 };
 
 export function renderMarkdownToHtml(content: string) {
@@ -47,6 +70,16 @@ export function renderMarkdownToHtml(content: string) {
 			}),
 			img: sanitizeHtml.simpleTransform('img', {
 				loading: 'lazy'
+			}),
+			input: (_tagName, attribs) => ({
+				tagName: 'input',
+				attribs: {
+					type: 'checkbox',
+					disabled: 'disabled',
+					...(Object.prototype.hasOwnProperty.call(attribs, 'checked')
+						? { checked: 'checked' }
+						: {})
+				}
 			})
 		}
 	});

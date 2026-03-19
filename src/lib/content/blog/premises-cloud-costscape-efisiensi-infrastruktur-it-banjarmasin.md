@@ -1,130 +1,139 @@
 ---
 title: Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin
 slug: premises-cloud-costscape-efisiensi-infrastruktur-it-banjarmasin
-excerpt: Analisis efisiensi biaya operasional infrastruktur on-premises, hybrid cloud, dan public cloud di perguruan tinggi Banjarmasin.
-date: 2026-03-19
-tags: Cloud, Data-Center, Cost-Optimization
+excerpt: Adaptasi populer dari paper proceeding BUAF 2024 tentang perbandingan efisiensi biaya infrastruktur on-premises, hybrid cloud, dan public cloud pada perguruan tinggi di Banjarmasin.
+tags: Cloud Computing
 published: true
 ---
 
-## Abstrak
+> **Catatan penulis**  
+> Artikel ini saya tulis sebagai versi yang lebih cair dan reflektif dari paper proceeding saya yang dipresentasikan pada **Borneo Undergraduate Academic Forum (BUAF) 2024)** di **UINSI Samarinda**. Substansinya tetap merujuk pada penelitian asli saya, tetapi cara penyampaiannya saya ubah agar lebih nyaman dibaca sebagai artikel.
 
-Perguruan tinggi semakin dihadapkan pada kebutuhan untuk memperluas kapasitas penyimpanan server guna memenuhi permintaan data yang terus meningkat. Dalam mengelola infrastruktur server fisik, perguruan tinggi harus mempertimbangkan biaya operasional secara cermat dan berupaya meningkatkan efisiensi biaya. Penelitian ini bertujuan untuk menganalisis dan membandingkan biaya operasional infrastruktur **on-premises**, **hybrid cloud**, dan **cloud** untuk menentukan persentase efisiensi biaya operasional pada pangkalan data perguruan tinggi, khususnya di Banjarmasin.
+> **Catatan data**  
+> Penelitian ini dilakukan dengan data dan kondisi lapangan pada **tahun 2024**. Karena itu, angka, konteks institusi, dan kondisi infrastruktur yang dibahas di sini sangat mungkin telah berubah. Artikel ini paling tepat dibaca sebagai potret analitis pada saat penelitian dilakukan.
 
-Analisis kuantitatif dilakukan melalui wawancara terstruktur bersama staf IT dari tiga perguruan tinggi di Banjarmasin. Pengumpulan data difokuskan pada biaya operasional yang terkait dengan masing-masing jenis infrastruktur. Temuan penelitian mengungkapkan adanya korelasi positif antara peningkatan efisiensi biaya operasional dan peningkatan output, seperti jumlah mahasiswa dan dosen, meskipun biaya operasional tahunan tetap konstan. Selain itu, penggunaan infrastruktur **hybrid cloud** menunjukkan peningkatan signifikan dalam efisiensi biaya, dengan kenaikan tahunan lebih dari **10%** dibandingkan sistem **on-premises** dan **public cloud**.
+# Menghitung Ulang Biaya Infrastruktur Kampus
 
-**Kata kunci:** Cloud, biaya, server, perguruan tinggi, pangkalan data
+Selama ini, diskusi tentang infrastruktur IT kampus sering berhenti pada dua pertanyaan yang terlalu sederhana: **pakai server sendiri atau pindah ke cloud?** Lalu setelah itu, pembicaraan biasanya langsung bergerak ke isu teknis atau ke harga yang tampak di permukaan.
 
----
+Padahal, bagi perguruan tinggi, persoalannya jauh lebih dalam. Infrastruktur IT bukan hanya soal tempat menaruh aplikasi dan basis data. Ia terkait langsung dengan beban operasional tahunan, beban tenaga kerja, siklus pemeliharaan, konsumsi listrik, kebutuhan skalabilitas, dan pada akhirnya kualitas layanan akademik dan administratif.
 
-## Pendahuluan
+Dalam penelitian ini, saya mencoba melihat pertanyaan itu secara lebih disiplin: **model infrastruktur mana yang lebih efisien secara biaya operasional ketika diukur terhadap jumlah pengguna yang benar-benar dilayani?**
 
-Saat ini, perguruan tinggi menghadapi peningkatan kebutuhan akan penyimpanan server untuk mengakomodasi permintaan data yang terus meningkat. Server tidak hanya berfungsi sebagai media penyimpanan, tetapi juga sebagai pusat operasional yang memungkinkan akses cepat dan aman terhadap informasi akademik dan administratif.
+Untuk menjawabnya, saya membandingkan tiga pendekatan yang digunakan oleh tiga perguruan tinggi di Banjarmasin:
 
-Dalam lingkungan pendidikan, data sensitif seperti data mahasiswa dan administrasi harus dijaga dengan ketat. Risiko kebocoran data atau akses yang tidak sah dapat berdampak serius pada integritas institusi.
+- **on-premises** di Universitas Islam Negeri Antasari,
+- **hybrid cloud** di Politeknik Negeri Banjarmasin,
+- **public cloud** di STIMIK Indonesia Banjarmasin.
 
-Sebagian besar perguruan tinggi di Banjarmasin saat ini menggunakan server fisik, yang memungkinkan institusi memiliki kendali penuh terhadap lingkungan penyimpanan dan dapat mengelola data sesuai kebijakan internal. Penggunaan infrastruktur server fisik memang memberikan keuntungan berupa kontrol penuh dan keamanan data yang lebih terjamin, tetapi juga menimbulkan sejumlah tantangan.
-
-Salah satu masalah utama adalah tingginya biaya perawatan dan operasional. Server fisik memerlukan perawatan rutin, pembaruan perangkat keras, tenaga kerja khusus, serta konsumsi listrik yang besar. Semua komponen ini menjadi beban finansial yang cukup berat bagi perguruan tinggi, terutama ketika institusi juga dituntut untuk menghemat anggaran dan memaksimalkan efisiensi.
-
-Di sisi lain, teknologi **cloud computing** menawarkan solusi yang lebih efisien. Dengan adopsi cloud, perguruan tinggi dapat mengurangi kebutuhan investasi besar untuk pembelian, pemeliharaan, dan pembaruan perangkat keras. Layanan cloud juga menyediakan model pembayaran berbasis penggunaan (*pay as you go*), sehingga institusi hanya membayar sumber daya yang benar-benar digunakan.
-
-Pengelolaan infrastruktur yang rumit pun dapat dialihkan kepada penyedia layanan cloud yang umumnya memiliki tim ahli yang lebih berpengalaman. Hal ini berpotensi mengurangi kebutuhan staf internal untuk fokus pada pemeliharaan server, sekaligus menekan biaya operasional jangka panjang.
-
-Berdasarkan latar belakang tersebut, penelitian ini mengembangkan dua hipotesis utama:
-
-1. Persentase efisiensi biaya operasional akan meningkat apabila output — yaitu jumlah mahasiswa dan dosen — meningkat, sementara input berupa total biaya operasional tetap sama setiap tahunnya.
-2. Penggunaan **hybrid cloud** di perguruan tinggi Banjarmasin lebih efisien dalam biaya operasional, yaitu lebih dari **10% per tahun** dibandingkan **on-premises** dan **public cloud**.
-
-Penelitian ini bertujuan untuk:
-
-- menganalisis biaya operasional infrastruktur **on-premises**,
-- menganalisis biaya operasional infrastruktur **hybrid cloud**,
-- menganalisis biaya operasional pada infrastruktur **cloud**,
-- serta menghitung persentase efisiensi biaya operasional pangkalan data di masing-masing perguruan tinggi.
-
-Penelitian serupa telah banyak dilakukan di Eropa, India, dan China. Namun, kajian yang berfokus pada efisiensi biaya operasional pangkalan data di perguruan tinggi, khususnya di Kota Banjarmasin, masih sangat terbatas. Karena itu, penelitian ini diharapkan dapat memberikan kontribusi ilmiah yang relevan terkait potensi penghematan biaya melalui penerapan teknologi cloud dalam pengelolaan infrastruktur IT perguruan tinggi.
+Dari luar, pembahasan ini mungkin terdengar seperti studi biaya biasa. Tetapi semakin lama saya mengerjakannya, semakin jelas bahwa efisiensi tidak pernah sesederhana “cloud lebih murah” atau “server sendiri lebih aman”. Yang menentukan justru adalah **struktur biaya, skala pengguna, dan cara institusi bertumbuh**.
 
 ---
 
-## Tinjauan Pustaka
+## Kenapa saya merasa topik ini penting?
 
-### Infrastruktur *On-Premises*
+Perguruan tinggi hari ini bergantung pada data dalam hampir semua lini kerja: sistem akademik, administrasi, layanan dosen, pelaporan, integrasi aplikasi, sampai pengelolaan pangkalan data institusi. Ketika kebutuhan penyimpanan dan pemrosesan meningkat, infrastruktur ikut membesar, dan biaya ikut menebal.
 
-Infrastruktur **on-premises** adalah model komputasi di mana perangkat keras, perangkat lunak, dan data dioperasikan serta dikelola langsung di lokasi fisik institusi. Semua sumber daya ditempatkan dan dikendalikan di dalam infrastruktur internal instansi, bukan pada layanan cloud eksternal.
+Pada model **on-premises**, institusi memang punya kontrol penuh atas perangkat, jaringan, dan lingkungan sistem. Tetapi kontrol itu dibayar dengan harga yang nyata: investasi perangkat keras, biaya listrik, suku cadang, pemeliharaan, serta kebutuhan tenaga teknis internal.
 
-Secara umum, infrastruktur on-premises memiliki dua model utama:
+Di sisi lain, **cloud computing** menawarkan logika yang berbeda. Biaya modal bisa ditekan, layanan lebih elastis, dan sebagian kompleksitas operasional dipindahkan ke penyedia layanan. Namun, model ini bukan tanpa konsekuensi. Ketika pola penggunaan tidak efisien atau jumlah pengguna tidak bertumbuh, cloud juga bisa terasa mahal.
 
-1. **Server fisik tradisional**, yang memberikan kontrol penuh tetapi membutuhkan investasi dan biaya operasional tinggi.
-2. **Virtualisasi**, yang memungkinkan beberapa *virtual machine* berjalan pada satu perangkat keras fisik, sehingga meningkatkan efisiensi dan fleksibilitas.
+Karena itu, saya tidak ingin berhenti pada pertanyaan “mana yang lebih modern”, tetapi pada pertanyaan yang menurut saya lebih jujur secara institusional:
 
-### Cloud Computing
-
-**Cloud computing** adalah model komputasi yang memungkinkan akses, penyimpanan, dan pengelolaan data serta aplikasi melalui internet tanpa memerlukan kepemilikan fisik atas infrastruktur. Layanan ini mencakup penyimpanan data, server, basis data, hingga perangkat lunak yang dapat diakses sesuai kebutuhan.
-
-Bagi institusi pendidikan, cloud menawarkan beberapa keunggulan penting:
-
-- lebih **scalable**,
-- lebih **efisien secara biaya**,
-- lebih fleksibel,
-- dan mendorong inovasi dalam operasi digital.
-
-### Model *Deployment* Cloud
-
-Model *deployment* dalam cloud computing terdiri dari empat kategori utama:
-
-- **Public cloud**
-- **Private cloud**
-- **Hybrid cloud**
-- **Community cloud**
-
-### Total Cost of Ownership (TCO)
-
-**Total Cost of Ownership (TCO)** adalah metode evaluasi finansial untuk membandingkan biaya infrastruktur **on-premises** dengan **cloud computing** dalam rangka menilai potensi efisiensi. Dalam pendekatan ini, dua komponen utama yang dianalisis adalah:
-
-- **CapEx (Capital Expenditure)**: biaya investasi awal untuk aset fisik seperti server dan pangkalan data.
-- **OpEx (Operational Expenditure)**: biaya operasional seperti listrik, pemeliharaan, internet, dan layanan pendukung lainnya.
-
-Pada model on-premises, beban biaya lebih banyak berada pada **CapEx**. Sementara itu, model cloud lebih menekankan **OpEx** melalui skema pembayaran berbasis penggunaan.
-
-### Ringkasan Penelitian Terdahulu
-
-| No | Penulis | Tahun | Kelebihan | Kekurangan |
-|---|---|---:|---|---|
-| 1 | Yuanfang Chi et al. | 2021 | Mempertimbangkan berbagai faktor biaya seperti server, jaringan, fasilitas, dan pendinginan. | Tidak mempertimbangkan biaya upgrade atau penggantian perangkat usang serta tidak membandingkan langsung dengan model TCO lain. |
-| 2 | Kent Ramchand et al. | 2021 | Memberikan estimasi kasar biaya operasional cloud dan biaya migrasi untuk membantu pengambilan keputusan TI. | Tidak semua perusahaan melakukan analisis biaya menyeluruh sebelum adopsi, sehingga estimasi bisa kurang akurat. |
-| 3 | Yanan Liu et al. | 2020 | Meliputi konsumsi energi server, penyimpanan, jaringan, dan infrastruktur pendukung. | Tidak ada data yang memadai untuk wilayah dengan infrastruktur TI yang kurang berkembang. |
-| 4 | Rasha Makhlouf | 2020 | Dapat mengurangi risiko investasi awal yang besar dalam infrastruktur TI. | Kurangnya studi komprehensif tentang TCO di sektor perguruan tinggi. |
-| 5 | Sururah A. Bello et al. | 2021 | Cloud computing memungkinkan efisiensi biaya dan menghindari investasi awal yang besar. | Tidak ada analisis biaya jangka panjang yang rinci untuk berbagai model penerapan cloud. |
-| 6 | Zoltan Juhasz | 2021 | Menggunakan model biaya komprehensif untuk membandingkan infrastruktur on-premises dan cloud. | Biaya jangka panjang dapat lebih tinggi jika penggunaan sangat intensif dan bergantung pada asumsi tertentu. |
-| 7 | Abdulhussein Abdulmohson et al. | 2022 | Menawarkan skala biaya yang fleksibel sesuai penggunaan dan berpotensi lebih murah dari sisi TCO. | Hanya fokus pada TCO tanpa mempertimbangkan biaya tersembunyi jangka panjang. |
-| 8 | Farah Hussein Mohammed Jawad & Huda Husein M. Jawad | 2021 | Menyoroti pentingnya pengurangan biaya operasional melalui cloud computing pada institusi pendidikan. | Kurangnya analisis kuantitatif yang komprehensif dan data empiris yang kuat. |
-| 9 | Amro Al-Said Ahmad & Peter Andras | 2019 | Menggunakan skenario dunia nyata dan integrasi yang baik dengan literatur. | Analisis biaya kurang mendetail dan beberapa referensi sudah cukup lama. |
-| 10 | Hakan Aydin | 2021 | Menunjukkan pengurangan biaya perangkat keras, perangkat lunak, serta kebutuhan pemeliharaan. | Masih memerlukan studi lanjutan tentang TCO jangka panjang. |
+> **infrastruktur seperti apa yang benar-benar paling masuk akal jika biaya dibaca bersama dengan jumlah pengguna yang dilayani?**
 
 ---
 
-## Metodologi
+## Ruang lingkup penelitian
 
-Penelitian ini mengeksplorasi tingkat efisiensi biaya operasional antara pangkalan data **on-premises** dan layanan **cloud** di tiga perguruan tinggi di Banjarmasin, yaitu:
+Penelitian ini berfokus pada tiga perguruan tinggi di Banjarmasin yang mewakili tiga model deployment yang berbeda:
 
-- Universitas Islam Negeri Antasari
-- Politeknik Negeri Banjarmasin
-- STIMIK Indonesia Banjarmasin
+- **Universitas Islam Negeri Antasari** dengan pendekatan **on-premises**
+- **Politeknik Negeri Banjarmasin** dengan pendekatan **hybrid cloud**
+- **STIMIK Indonesia Banjarmasin** dengan pendekatan **public cloud**
 
-Metode penelitian yang digunakan adalah **analisis kuantitatif** dengan teknik pengumpulan data berupa **wawancara terstruktur** yang melibatkan staf IT dari ketiga perguruan tinggi tersebut.
+Tujuan penelitian saya bukan hanya memotret total biaya, tetapi menganalisis **biaya operasional pangkalan data** dalam hubungannya dengan **jumlah mahasiswa dan dosen aktif**. Dengan kata lain, saya mencoba melihat biaya bukan sebagai angka absolut, melainkan sebagai biaya yang tersebar ke populasi pengguna nyata.
 
-### Langkah Analisis
+Dua hipotesis yang saya gunakan adalah sebagai berikut:
 
-1. Mengumpulkan data rinci mengenai biaya operasional pangkalan data on-premises maupun layanan cloud.
-2. Mengolah data menggunakan **statistik deskriptif** untuk memperoleh rata-rata biaya operasional.
-3. Menggunakan **Data Envelopment Analysis (DEA)** untuk mengevaluasi efisiensi relatif dengan mempertimbangkan:
-   - **Input**: biaya operasional
-   - **Output**: jumlah mahasiswa dan dosen
+1. **Persentase efisiensi biaya operasional akan meningkat** ketika output meningkat, yaitu jumlah mahasiswa dan dosen bertambah, dengan input biaya operasional yang tetap.
+2. **Hybrid cloud akan menunjukkan efisiensi biaya operasional yang lebih baik** dibandingkan on-premises dan public cloud, bahkan ditargetkan meningkat lebih dari 10% per tahun.
 
-### Rumus Penelitian
+---
 
-#### 1. BOPPD per Mahasiswa dan Dosen
+## Sebelum masuk ke hasil: apa yang sebenarnya sedang dibandingkan?
+
+Agar pembacaan hasilnya tidak terjebak pada label teknologi, saya ingin menegaskan dulu bahwa penelitian ini pada dasarnya membandingkan **tiga logika pembiayaan infrastruktur**.
+
+### 1. On-premises
+
+Pada model ini, perangkat keras, perangkat lunak inti, dan pengelolaan operasional berada di lingkungan fisik kampus. Model ini memberikan kontrol paling tinggi, tetapi juga menempatkan banyak beban biaya di internal institusi.
+
+### 2. Public cloud
+
+Pada model ini, institusi menggunakan layanan dari penyedia cloud eksternal. Investasi awal pada perangkat keras bisa jauh lebih kecil, tetapi biaya akan sangat bergantung pada pola konsumsi layanan, konfigurasi, dan stabilitas beban kerja.
+
+### 3. Hybrid cloud
+
+Hybrid cloud berada di tengah. Sebagian beban kerja tetap dijalankan secara internal, sementara sebagian lain dipindahkan ke cloud. Dalam banyak kasus, model ini bukan sekadar kompromi teknis, tetapi kompromi ekonomis yang cukup rasional.
+
+---
+
+## Kerangka berpikir penelitian
+
+Agar pembaca mendapat konteks yang utuh, berikut beberapa visual dari paper yang dapat diletakkan di artikel ini.
+
+```text
+[PLACEHOLDER GAMBAR 1]
+Judul saran: Bagaimana cloud computing bekerja sebagai ekosistem layanan
+Sumber di paper: Gambar 1 — Arsitektur Cloud Computing
+Catatan: letakkan diagram asli dari paper di sini.
+```
+
+Diagram pertama membantu menjelaskan bahwa cloud bukan sekadar “server di internet”, melainkan arsitektur berlapis yang menghubungkan perangkat pengguna, internet, keamanan, storage, aplikasi, layanan, operasi cloud, dan infrastruktur.
+
+```text
+[PLACEHOLDER GAMBAR 2]
+Judul saran: Empat model deployment cloud dalam satu kerangka
+Sumber di paper: Gambar 2 — Cloud Deployment Model
+Catatan: letakkan diagram asli dari paper di sini.
+```
+
+Diagram kedua penting karena menjelaskan posisi **public cloud**, **private cloud**, **hybrid cloud**, dan **community cloud**. Dalam penelitian saya, pembedaan ini penting karena setiap model membawa karakter biaya yang berbeda.
+
+---
+
+## Metode yang saya gunakan
+
+Penelitian ini menggunakan pendekatan **kuantitatif** dengan **wawancara terstruktur** kepada staf IT dari tiga perguruan tinggi yang menjadi objek penelitian.
+
+Data yang saya kumpulkan difokuskan pada tiga komponen utama:
+
+- **CapEx (Capital Expenditure)**: biaya investasi seperti server, UPS, dan perangkat fisik lainnya
+- **OpEx (Operational Expenditure)**: biaya operasional seperti listrik, internet, pemeliharaan, layanan cloud, dan migrasi data
+- **Biaya SDM**: total gaji staf yang terlibat dalam pengelolaan pangkalan data
+
+Setelah data terkumpul, saya menggunakan dua pendekatan analisis:
+
+1. **statistik deskriptif** untuk merangkum pola biaya dan pengguna,
+2. **Data Envelopment Analysis (DEA)** untuk membaca efisiensi relatif berdasarkan hubungan antara input dan output.
+
+```text
+[PLACEHOLDER GAMBAR 3]
+Judul saran: Alur prosedur penelitian
+Sumber di paper: Gambar 3 — Alur Prosedur Metode Penelitian
+Catatan: letakkan diagram metode dari paper di sini.
+```
+
+---
+
+## Rumus yang digunakan dalam analisis
+
+Bagian ini saya sengaja tulis agak jelas, karena justru di sinilah inti logika penelitian berada.
+
+### Rumus 1 — BOPPD per mahasiswa dan dosen
+
+Biaya Operasional Pangkalan Data per Mahasiswa dan Dosen saya hitung dengan rumus berikut:
 
 ```text
 BOPPD per Mahasiswa dan Dosen =
@@ -132,112 +141,448 @@ BOPPD per Mahasiswa dan Dosen =
 Jumlah Mahasiswa dan Dosen
 ```
 
-#### 2. Persentase Efisiensi terhadap Rata-Rata
+Rumus ini penting karena mengubah total biaya institusi menjadi ukuran yang lebih adil: **berapa besar biaya operasional pangkalan data jika dibagi ke jumlah pengguna yang benar-benar dilayani**.
+
+### Rumus 2 — Persentase efisiensi terhadap rata-rata
+
+Untuk melihat posisi masing-masing institusi terhadap rerata tahunan, saya menggunakan rumus:
 
 ```text
-% Efisiensi terhadap rata-rata =
-1 - (BOPPD α / Rata-rata per tahun) × 100%
+%Efisiensi terhadap rata-rata =
+1 - (BOPPD α / Rata-rata BOPPD per tahun) × 100%
 ```
 
-#### 3. Persentase Efisiensi Relatif
+Dengan rumus ini, saya bisa melihat apakah suatu institusi berada di atas atau di bawah rerata biaya operasional per pengguna pada tahun tertentu.
+
+### Rumus 3 — Persentase efisiensi relatif
+
+Untuk membandingkan antarperguruan tinggi secara langsung, saya juga menggunakan rumus berikut:
 
 ```text
-% Efisiensi Relatif =
+%Efisiensi Relatif =
 (Standar BOPPD / BOPPD α) × 100%
 ```
 
----
-
-## Hasil dan Pembahasan
-
-Penelitian ini membandingkan tiga pendekatan infrastruktur yang digunakan oleh tiga perguruan tinggi di Banjarmasin:
-
-- **UIN Antasari** menggunakan **on-premises**
-- **Politeknik Negeri Banjarmasin** menggunakan **hybrid cloud**
-- **STIMIK Indonesia Banjarmasin** menggunakan **public cloud**
-
-Untuk menghitung efisiensi biaya operasional, penelitian mempertimbangkan beberapa faktor utama, yaitu:
-
-- jumlah staf pengelola infrastruktur,
-- komponen **CapEx** dan **OpEx**,
-- serta jumlah mahasiswa dan dosen.
-
-### 1. Staf Pangkalan Data
-
-| Perguruan Tinggi | Jumlah Staf | Gaji per Bulan | Gaji per Tahun |
-|---|---:|---:|---:|
-| Universitas Islam Negeri Antasari | 5 | Rp. 19.454.000,- | Rp. 233.448.000,- |
-| Politeknik Negeri Banjarmasin | 8 | Rp. 30.134.000,- | Rp. 361.608.000,- |
-| STIMIK Indonesia Banjarmasin | 3 | Rp. 9.560.000,- | Rp. 114.720.000,- |
-
-### 2. CapEx dan OpEx
-
-| Perguruan Tinggi | Komponen CapEx dan OpEx | Total Biaya per Tahun |
-|---|---|---:|
-| Universitas Islam Negeri Antasari | Server (8 unit), UPS (6 unit), biaya listrik dan internet, suku cadang, pemeliharaan | Rp. 2.058.531.770,- |
-| Politeknik Negeri Banjarmasin | Server (3 unit), UPS (5 unit), biaya listrik dan internet, layanan cloud dan migrasi data, suku cadang, pemeliharaan | Rp. 639.310.598,- |
-| STIMIK Indonesia Banjarmasin | Layanan cloud dan migrasi data, biaya internet | Rp. 94.480.000,- |
-
-### 3. Total Cost of Ownership (TCO)
-
-| Perguruan Tinggi | Total Cost of Ownership |
-|---|---:|
-| Universitas Islam Negeri Antasari | Rp. 2.291.979.770,- |
-| Politeknik Negeri Banjarmasin | Rp. 1.000.918.600,- |
-| STIMIK Indonesia Banjarmasin | Rp. 209.200.000,- |
-
-### 4. Jumlah Mahasiswa dan Dosen Aktif
-
-| Perguruan Tinggi | 2019 | 2020 | 2021 | 2022 | 2023 |
-|---|---:|---:|---:|---:|---:|
-| Universitas Islam Negeri Antasari | 13.974 | 13.394 | 13.118 | 12.883 | 12.533 |
-| Politeknik Negeri Banjarmasin | 3.110 | 3.602 | 3.730 | 3.908 | 4.115 |
-| STIMIK Indonesia Banjarmasin | 1.801 | 1.382 | 1.294 | 1.012 | 810 |
-
-### 5. Biaya Operasional Pangkalan Data per Mahasiswa
-
-| Perguruan Tinggi | 2019 | 2020 | 2021 | 2022 | 2023 |
-|---|---:|---:|---:|---:|---:|
-| Universitas Islam Negeri Antasari | Rp. 164.017,- | Rp. 171.120,- | Rp. 174.720,- | Rp. 177.907,- | Rp. 182.876,- |
-| Politeknik Negeri Banjarmasin | Rp. 321.839,- | Rp. 277.878,- | Rp. 268.343,- | Rp. 256.120,- | Rp. 243.236,- |
-| STIMIK Indonesia Banjarmasin | Rp. 116.157,- | Rp. 151.374,- | Rp. 161.669,- | Rp. 206.719,- | Rp. 258.272,- |
-| **Rata-rata BOPPD per Mahasiswa** | **Rp. 200.671,-** | **Rp. 200.124,-** | **Rp. 201.640,-** | **Rp. 213.582,-** | **Rp. 228.128,-** |
-
-### 6. Persentase Efisiensi terhadap Rata-Rata BOPPD
-
-| Perguruan Tinggi | 2019 | 2020 | 2021 | 2022 | 2023 | Perubahan |
-|---|---:|---:|---:|---:|---:|---:|
-| Universitas Islam Negeri Antasari | 18,26% | 14,49% | 13,35% | 16,70% | 19,84% | 7,96% |
-| Politeknik Negeri Banjarmasin | (60,38%) | (38,85%) | (33,08%) | (23,89%) | (6,62%) | 89,04% |
-| STIMIK Indonesia Banjarmasin | 57,88% | 24,36% | 19,82% | 3,2% | (13,21%) | (122,74%) |
-
-### 7. Efisiensi Relatif terhadap UIN Antasari
-
-| Perguruan Tinggi | 2019 | 2020 | 2021 | 2022 | 2023 | Perubahan |
-|---|---:|---:|---:|---:|---:|---:|
-| Politeknik Negeri Banjarmasin | 50,96% | 61,51% | 65,11% | 69,46% | 75,18% | 47,48% |
-| STIMIK Indonesia Banjarmasin | 141,20% | 113,04% | 108,07% | 86,06% | 70,80% | (49,93%) |
-
-### Interpretasi Hasil
-
-Berdasarkan data di atas, terdapat beberapa temuan utama:
-
-- **UIN Antasari** menunjukkan efisiensi biaya operasional yang relatif stabil dari 2019 hingga 2023, meskipun masih menggunakan pendekatan **on-premises**.
-- **Politeknik Negeri Banjarmasin** memperlihatkan peningkatan efisiensi relatif sebesar **47,48%** terhadap UIN Antasari. Peningkatan ini didorong oleh peralihan bertahap dari **on-premises** ke **hybrid cloud**, disertai peningkatan jumlah mahasiswa dan dosen aktif setiap tahun.
-- **STIMIK Indonesia Banjarmasin**, yang menggunakan **public cloud**, justru mengalami penurunan efisiensi relatif sebesar **49,93%**. Hal ini dipengaruhi oleh penurunan jumlah mahasiswa setiap tahun, sementara biaya operasional tetap relatif sama, sehingga biaya per mahasiswa menjadi lebih tinggi.
-
-Temuan ini mendukung hipotesis bahwa efisiensi biaya operasional meningkat ketika output bertambah dengan input yang tetap. Selain itu, hasil penelitian juga menunjukkan bahwa pendekatan **hybrid cloud** lebih unggul dibandingkan **on-premises** dan **public cloud** dalam konteks perguruan tinggi yang menjadi objek studi.
+Dalam analisis ini, **UIN Antasari** saya gunakan sebagai titik acuan atau standar pembanding.
 
 ---
 
-## Kesimpulan
+## Faktor-faktor yang benar-benar menentukan efisiensi
 
-Berdasarkan penelitian pada tiga perguruan tinggi di Banjarmasin, penerapan teknologi cloud — khususnya **hybrid cloud** — terbukti efektif dalam meningkatkan efisiensi biaya operasional infrastruktur IT.
+Salah satu hal yang saya anggap penting untuk ditekankan adalah bahwa efisiensi biaya operasional tidak lahir dari satu faktor tunggal. Ia terbentuk dari beberapa lapisan yang saling berkaitan.
 
-Peningkatan efisiensi tersebut sejalan dengan peningkatan output, yaitu jumlah mahasiswa dan dosen, ketika biaya operasional tetap konstan setiap tahunnya. Selain itu, penggunaan **hybrid cloud** menunjukkan efisiensi biaya operasional yang lebih tinggi, yaitu lebih dari **10% per tahun**, dibandingkan sistem **on-premises** maupun **public cloud**.
+### 1. Jumlah dan biaya staf pengelola
 
-Dengan mempertimbangkan hasil tersebut, perguruan tinggi disarankan untuk:
+Infrastruktur tidak berjalan sendiri. Selalu ada biaya SDM di belakangnya.
 
-- mempertimbangkan adopsi **hybrid cloud** sebagai strategi efisiensi biaya,
-- melakukan evaluasi tahunan terhadap infrastruktur IT,
-- dan mendorong penelitian lanjutan untuk mengidentifikasi faktor tambahan yang memengaruhi efisiensi biaya operasional.
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="center">Jumlah Staf</th>
+      <th align="right">Gaji per Bulan</th>
+      <th align="right">Gaji per Tahun</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td align="center">5</td>
+      <td align="right">Rp 19.454.000</td>
+      <td align="right">Rp 233.448.000</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="center">8</td>
+      <td align="right">Rp 30.134.000</td>
+      <td align="right">Rp 361.608.000</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="center">3</td>
+      <td align="right">Rp 9.560.000</td>
+      <td align="right">Rp 114.720.000</td>
+    </tr>
+  </tbody>
+</table>
+
+Dari sini terlihat bahwa biaya SDM sendiri sudah membentuk struktur beban yang berbeda sejak awal. Artinya, sebelum berbicara tentang cloud atau server fisik, institusi sebenarnya sudah berada pada basis biaya yang tidak sama.
+
+### 2. Komponen CapEx dan OpEx
+
+Selain SDM, saya juga memetakan komponen biaya yang secara langsung menopang operasional pangkalan data.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="left">Komponen CapEx dan OpEx</th>
+      <th align="right">Total Biaya per Tahun</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td>
+        <div>Server (8 unit) dan UPS (6 unit)</div>
+        <div>Biaya listrik dan internet</div>
+        <div>Suku cadang dan pemeliharaan</div>
+      </td>
+      <td align="right">Rp 2.058.531.770</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td>
+        <div>Server (3 unit) dan UPS (5 unit)</div>
+        <div>Biaya listrik dan internet</div>
+        <div>Layanan cloud dan migrasi data</div>
+        <div>Suku cadang dan pemeliharaan</div>
+      </td>
+      <td align="right">Rp 639.310.598</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td>
+        <div>Layanan cloud dan migrasi data</div>
+        <div>Biaya internet</div>
+      </td>
+      <td align="right">Rp 94.480.000</td>
+    </tr>
+  </tbody>
+</table>
+
+Tabel ini memperlihatkan sesuatu yang cukup jelas: model infrastruktur yang berbeda bukan hanya menghasilkan angka biaya yang berbeda, tetapi juga **membentuk anatomi biaya yang berbeda**.
+
+### 3. Total Cost of Ownership
+
+Setelah biaya operasional dan biaya SDM dijumlahkan, saya memperoleh **Total Cost of Ownership (TCO)** berikut.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="right">Total Cost of Ownership</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td align="right">Rp 2.291.979.770</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="right">Rp 1.000.918.600</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="right">Rp 209.200.000</td>
+    </tr>
+  </tbody>
+</table>
+
+Kalau berhenti di sini, public cloud terlihat paling murah. Tetapi justru di sinilah jebakannya. **Biaya total yang rendah tidak otomatis berarti paling efisien**, karena efisiensi baru bermakna ketika biaya itu dibandingkan dengan jumlah pengguna yang dilayani.
+
+### 4. Skala pengguna aktif
+
+Faktor berikutnya adalah jumlah mahasiswa dan dosen aktif. Tanpa variabel ini, pembacaan biaya akan cenderung menipu.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="center">2019</th>
+      <th align="center">2020</th>
+      <th align="center">2021</th>
+      <th align="center">2022</th>
+      <th align="center">2023</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td align="center">13.974</td>
+      <td align="center">13.394</td>
+      <td align="center">13.118</td>
+      <td align="center">12.883</td>
+      <td align="center">12.533</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="center">3.110</td>
+      <td align="center">3.602</td>
+      <td align="center">3.730</td>
+      <td align="center">3.908</td>
+      <td align="center">4.115</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="center">1.801</td>
+      <td align="center">1.382</td>
+      <td align="center">1.294</td>
+      <td align="center">1.012</td>
+      <td align="center">810</td>
+    </tr>
+  </tbody>
+</table>
+
+Di titik ini, arah analisis mulai terlihat lebih jelas:
+
+- UIN Antasari memiliki basis pengguna terbesar, tetapi cenderung menurun.
+- Politeknik Negeri Banjarmasin justru menunjukkan pertumbuhan pengguna dari tahun ke tahun.
+- STIMIK Indonesia Banjarmasin mengalami penurunan pengguna yang cukup tajam.
+
+Perubahan ini sangat menentukan karena biaya tetap yang dibagi ke pengguna yang lebih sedikit akan membuat **biaya per pengguna** naik.
+
+---
+
+## Hasil utama: biaya operasional pangkalan data per pengguna
+
+Setelah TCO dibaca bersama jumlah mahasiswa dan dosen aktif, saya memperoleh BOPPD per tahun sebagai berikut.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="right">2019</th>
+      <th align="right">2020</th>
+      <th align="right">2021</th>
+      <th align="right">2022</th>
+      <th align="right">2023</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td align="right">Rp 164.017</td>
+      <td align="right">Rp 171.120</td>
+      <td align="right">Rp 174.720</td>
+      <td align="right">Rp 177.907</td>
+      <td align="right">Rp 182.876</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="right">Rp 321.839</td>
+      <td align="right">Rp 277.878</td>
+      <td align="right">Rp 268.343</td>
+      <td align="right">Rp 256.120</td>
+      <td align="right">Rp 243.236</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="right">Rp 116.157</td>
+      <td align="right">Rp 151.374</td>
+      <td align="right">Rp 161.669</td>
+      <td align="right">Rp 206.719</td>
+      <td align="right">Rp 258.272</td>
+    </tr>
+    <tr>
+      <td><strong>Rata-rata BOPPD per Tahun</strong></td>
+      <td align="right"><strong>Rp 200.671</strong></td>
+      <td align="right"><strong>Rp 200.124</strong></td>
+      <td align="right"><strong>Rp 201.640</strong></td>
+      <td align="right"><strong>Rp 213.582</strong></td>
+      <td align="right"><strong>Rp 228.128</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+Dari tabel ini, saya melihat tiga pola yang sangat kontras.
+
+### UIN Antasari: stabil, tetapi tidak melonjak efisien
+
+Biaya per pengguna di UIN Antasari relatif stabil dengan kenaikan yang bertahap. Ini menunjukkan bahwa model **on-premises** masih bisa dijaga dalam kondisi yang cukup terkendali, terutama jika institusi memiliki basis pengguna yang besar. Namun, model ini juga tidak menunjukkan lonjakan efisiensi yang signifikan.
+
+### Politeknik Negeri Banjarmasin: hybrid cloud bekerja paling baik dalam konteks ini
+
+Yang paling menarik justru Poliban. Pada 2019, BOPPD-nya masih cukup tinggi, tetapi terus menurun hingga 2023. Ini penting, karena penurunan biaya per pengguna terjadi **bersamaan dengan kenaikan jumlah pengguna aktif**. Dalam pembacaan saya, ini merupakan tanda paling jelas bahwa hybrid cloud bekerja bukan hanya sebagai solusi teknis, tetapi juga sebagai mekanisme distribusi biaya yang lebih sehat.
+
+### STIMIK Indonesia Banjarmasin: public cloud tidak otomatis unggul
+
+STIMIK menunjukkan pola sebaliknya. Pada awal periode, BOPPD terlihat rendah, tetapi kemudian naik cukup tajam. Ini bukan berarti public cloud gagal secara mutlak. Masalah utamanya justru ada pada **basis pengguna yang menurun**, sementara biaya layanan tetap harus dibayar. Akibatnya, beban biaya per pengguna membesar dari tahun ke tahun.
+
+Bagi saya, temuan ini penting karena membantah pandangan yang terlalu simplistis bahwa **public cloud selalu paling efisien**.
+
+---
+
+## Efisiensi terhadap rata-rata tahunan
+
+Untuk melihat posisi masing-masing institusi terhadap rerata tahunan, saya menghitung persentase efisiensi terhadap rata-rata BOPPD.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="center">2019</th>
+      <th align="center">2020</th>
+      <th align="center">2021</th>
+      <th align="center">2022</th>
+      <th align="center">2023</th>
+      <th align="center">Perubahan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Universitas Islam Negeri Antasari</td>
+      <td align="center">18,26%</td>
+      <td align="center">14,49%</td>
+      <td align="center">13,35%</td>
+      <td align="center">16,70%</td>
+      <td align="center">19,84%</td>
+      <td align="center">7,96%</td>
+    </tr>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="center">(60,38%)</td>
+      <td align="center">(38,85%)</td>
+      <td align="center">(33,08%)</td>
+      <td align="center">(23,89%)</td>
+      <td align="center">(6,62%)</td>
+      <td align="center">89,04%</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="center">57,88%</td>
+      <td align="center">24,36%</td>
+      <td align="center">19,82%</td>
+      <td align="center">3,20%</td>
+      <td align="center">(13,21%)</td>
+      <td align="center">(122,74%)</td>
+    </tr>
+  </tbody>
+</table>
+
+Tabel ini memperlihatkan dinamika yang lebih tajam daripada sekadar melihat angka BOPPD mentah. Poliban menunjukkan perbaikan terbesar terhadap rata-rata, sedangkan STIMIK mengalami pelemahan paling drastis.
+
+---
+
+## Efisiensi relatif terhadap UIN Antasari
+
+Karena UIN Antasari saya jadikan titik acuan, saya juga menghitung efisiensi relatif kedua institusi lainnya terhadap UIN.
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Perguruan Tinggi</th>
+      <th align="center">2019</th>
+      <th align="center">2020</th>
+      <th align="center">2021</th>
+      <th align="center">2022</th>
+      <th align="center">2023</th>
+      <th align="center">Perubahan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Politeknik Negeri Banjarmasin</td>
+      <td align="center">50,96%</td>
+      <td align="center">61,51%</td>
+      <td align="center">65,11%</td>
+      <td align="center">69,46%</td>
+      <td align="center">75,18%</td>
+      <td align="center">47,48%</td>
+    </tr>
+    <tr>
+      <td>STIMIK Indonesia Banjarmasin</td>
+      <td align="center">141,20%</td>
+      <td align="center">113,04%</td>
+      <td align="center">108,07%</td>
+      <td align="center">86,06%</td>
+      <td align="center">70,80%</td>
+      <td align="center">(49,93%)</td>
+    </tr>
+  </tbody>
+</table>
+
+```text
+[PLACEHOLDER GAMBAR 4]
+Judul saran: Grafik efisiensi relatif 2019–2023
+Sumber di paper: Gambar 4 — Grafik Efisiensi Relatif
+Catatan: letakkan grafik asli dari paper di sini.
+```
+
+Pada titik ini, arah temuan penelitian saya menjadi cukup tegas.
+
+- **UIN Antasari** cenderung stabil, meskipun tidak menunjukkan lompatan efisiensi yang tajam.
+- **Politeknik Negeri Banjarmasin** memperlihatkan kenaikan efisiensi relatif sebesar **47,48%** terhadap UIN Antasari dari 2019 sampai 2023.
+- **STIMIK Indonesia Banjarmasin** justru mengalami penurunan efisiensi relatif sebesar **49,93%**.
+
+Menurut pembacaan saya, hasil ini memperlihatkan bahwa **hybrid cloud** adalah model yang paling masuk akal dalam konteks penelitian ini. Bukan karena ia otomatis paling murah, tetapi karena ia mampu menjaga keseimbangan antara struktur biaya dan pertumbuhan pengguna.
+
+Sebaliknya, **public cloud** dalam studi ini tidak unggul secara otomatis. Ketika jumlah pengguna turun dan biaya layanan tetap, model yang semula terlihat ringan justru bisa menghasilkan biaya per pengguna yang makin berat.
+
+---
+
+## Jadi, faktor apa yang paling menentukan efisiensi?
+
+Jika diringkas, penelitian ini menunjukkan bahwa efisiensi biaya operasional pangkalan data sangat dipengaruhi oleh kombinasi faktor berikut:
+
+1. **Struktur CapEx dan OpEx**  
+   Setiap model infrastruktur memiliki komposisi biaya yang berbeda. On-premises cenderung berat di investasi dan pemeliharaan, sementara cloud lebih dominan pada biaya layanan.
+
+2. **Biaya SDM pengelola**  
+   Jumlah staf dan total gaji ikut membentuk total beban operasional institusi.
+
+3. **Jumlah pengguna aktif**  
+   Ini adalah variabel yang sangat menentukan. Ketika biaya relatif tetap tetapi pengguna bertambah, biaya per pengguna turun. Sebaliknya, ketika pengguna menurun, efisiensi mudah melemah.
+
+4. **Model pertumbuhan institusi**  
+   Infrastruktur yang sama bisa tampak efisien di institusi yang tumbuh, tetapi tampak mahal di institusi yang basis penggunanya menyusut.
+
+5. **Strategi migrasi atau pembagian beban kerja**  
+   Hybrid cloud tampak efektif karena institusi tidak harus memindahkan seluruh beban secara penuh sekaligus. Ada ruang untuk memilih apa yang tetap di internal dan apa yang lebih efisien jika dipindah ke cloud.
+
+Dengan kata lain, efisiensi tidak pernah ditentukan oleh teknologi saja. Ia ditentukan oleh **teknologi yang dibaca bersama konteks organisasi**.
+
+---
+
+## Apa arti temuan ini bagi kampus?
+
+Bagi saya, implikasi paling penting dari penelitian ini adalah bahwa kampus seharusnya tidak mengambil keputusan infrastruktur hanya berdasarkan dua hal: tren teknologi dan harga total yang tampak murah.
+
+Yang lebih penting justru adalah:
+
+- bagaimana struktur biaya itu tersusun,
+- seberapa besar populasi pengguna yang dilayani,
+- apakah jumlah pengguna bertumbuh atau menurun,
+- dan apakah institusi punya kapasitas mengelola beban teknisnya sendiri.
+
+Dalam konteks yang saya teliti, **hybrid cloud** muncul sebagai model yang paling seimbang. Ia tidak memaksa migrasi total, tetap memberi ruang kontrol internal, tetapi sekaligus membuka peluang efisiensi yang lebih baik.
+
+Bagi perguruan tinggi yang masih sangat bergantung pada on-premises, temuan ini menurut saya cukup jelas: **transisi tidak harus langsung penuh ke public cloud**. Justru model transisi bertahap melalui hybrid cloud tampak lebih rasional, baik secara operasional maupun secara ekonomi.
+
+---
+
+## Keterbatasan yang perlu saya akui
+
+Agar artikel ini tetap fair secara akademik, ada beberapa keterbatasan yang perlu saya nyatakan secara terbuka.
+
+- Penelitian ini hanya mencakup **tiga perguruan tinggi** di Banjarmasin.
+- Data yang digunakan merepresentasikan kondisi pada periode penelitian, sehingga tidak otomatis merefleksikan kondisi terbaru.
+- Efisiensi biaya sangat mungkin dipengaruhi oleh kebijakan internal, model penganggaran, dan keputusan teknis masing-masing institusi.
+- Angka biaya cloud juga bersifat dinamis dan bisa berubah seiring perubahan harga layanan, konfigurasi, atau kebutuhan komputasi.
+
+Jadi, hasil penelitian ini tidak saya maksudkan sebagai rumus universal untuk semua kampus. Yang lebih tepat, ia adalah **temuan empiris yang kuat dalam konteks tertentu**, dan justru di situlah nilai analitisnya.
+
+---
+
+## Refleksi penulis
+
+Saat menulis paper ini, saya awalnya mengira hasil akhirnya akan sangat mudah ditebak: public cloud kemungkinan besar akan terlihat paling efisien. Tetapi setelah data saya susun dan saya baca berulang-ulang, kesimpulannya ternyata tidak sesederhana itu.
+
+Yang saya pelajari justru begini: dalam infrastruktur IT, biaya tidak pernah berdiri sendiri. Ia selalu bergerak bersama skala layanan, pertumbuhan pengguna, dan keputusan institusi tentang apa yang dipertahankan serta apa yang dialihkan.
+
+Di situlah saya merasa penelitian ini menarik. Ia tidak hanya berbicara tentang server dan cloud, tetapi juga tentang cara kampus membaca masa depannya sendiri. Kadang-kadang, pilihan yang paling efisien bukan pilihan yang paling ekstrem, melainkan pilihan yang paling proporsional.
+
+Kalau saya boleh merumuskan satu kalimat penutup yang paling jujur dari penelitian ini, mungkin bunyinya seperti ini:
+
+> **bagi perguruan tinggi, pertanyaan yang tepat bukan lagi “harus on-premises atau cloud?”, melainkan “kombinasi infrastruktur seperti apa yang paling sesuai dengan struktur biaya dan pertumbuhan institusi kita?”**
+
+---
+
+## Referensi penelitian
+
+Artikel ini merupakan adaptasi dari paper proceeding saya:
+
+**Muhammad Kaspul Anwar & Muhammad Lutfan**  
+*Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin*  
+**The Proceedings of the 8th Borneo Undergraduate Academic Forum, 2024**
