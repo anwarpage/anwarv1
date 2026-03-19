@@ -1,17 +1,31 @@
 ﻿<script lang="ts">
 	import { resolve } from '$app/paths';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
-	import { Search } from '@lucide/svelte';
+	import { Search, ChevronDown } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	type WritingItem = PageData['posts'][number];
+	type SortOption = { value: SortBy; label: string };
 
 	let query = '';
 	let sortBy: SortBy = 'newest';
+	let sortDetailsEl: HTMLDetailsElement | null = null;
 
 	const items: readonly WritingItem[] = data.posts;
+	const sortOptions: SortOption[] = [
+		{ value: 'newest', label: 'Newest first' },
+		{ value: 'oldest', label: 'Oldest first' },
+		{ value: 'title', label: 'Title A-Z' }
+	];
+
+	function selectSort(nextSort: SortBy) {
+		sortBy = nextSort;
+		if (sortDetailsEl) {
+			sortDetailsEl.open = false;
+		}
+	}
 
 	$: filteredItems = items.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -27,6 +41,8 @@
 	});
 
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
+	$: selectedSortLabel =
+		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
 	$: normalizedQuery = query.trim();
 	$: resultCountLabel = `${sortedItems.length} article${sortedItems.length === 1 ? '' : 's'}`;
 </script>
@@ -43,7 +59,7 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
-		<div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_190px]">
+		<div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_210px]">
 			<div class="relative">
 				<div class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-black/35">
 					<Search size={16} strokeWidth={2} />
@@ -57,16 +73,24 @@
 				/>
 			</div>
 
-			<div>
-				<select
-					bind:value={sortBy}
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-[15px] font-medium text-black transition outline-none focus:border-black/20"
-				>
-					<option value="newest">Newest first</option>
-					<option value="oldest">Oldest first</option>
-					<option value="title">Title A-Z</option>
-				</select>
-			</div>
+			<details bind:this={sortDetailsEl} class="blog-sort-details">
+				<summary class="blog-sort-summary">
+					<span>{selectedSortLabel}</span>
+					<ChevronDown size={16} strokeWidth={2.2} class="blog-sort-icon" />
+				</summary>
+
+				<div class="blog-sort-panel" role="listbox" aria-label="Sort articles">
+					{#each sortOptions as option}
+						<button
+							type="button"
+							class={`blog-sort-item ${sortBy === option.value ? 'blog-sort-item-active' : ''}`}
+							on:click={() => selectSort(option.value)}
+						>
+							{option.label}
+						</button>
+					{/each}
+				</div>
+			</details>
 		</div>
 
 		<p class="mt-3 text-[13px] font-medium text-black/45">
@@ -122,3 +146,94 @@
 		{/if}
 	</section>
 </div>
+
+<style>
+	.blog-sort-details {
+		position: relative;
+	}
+
+	.blog-sort-summary {
+		display: flex;
+		height: 3rem;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 1rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 1rem;
+		background-color: var(--surface);
+		color: rgb(var(--text-rgb));
+		font-size: 0.95rem;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+		transition:
+			border-color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.blog-sort-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.blog-sort-summary:hover {
+		border-color: rgb(var(--text-rgb) / 0.22);
+		background-color: rgb(var(--text-rgb) / 0.015);
+	}
+
+	.blog-sort-details[open] .blog-sort-summary {
+		border-color: rgb(var(--accent-rgb) / 0.55);
+	}
+
+	.blog-sort-icon {
+		color: rgb(var(--text-rgb) / 0.62);
+		transition:
+			color 150ms ease,
+			transform 150ms ease;
+	}
+
+	.blog-sort-details[open] .blog-sort-icon {
+		color: rgb(var(--accent-rgb) / 0.9);
+		transform: rotate(180deg);
+	}
+
+	.blog-sort-panel {
+		position: absolute;
+		top: calc(100% + 0.45rem);
+		right: 0;
+		left: 0;
+		z-index: 20;
+		padding: 0.35rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 0.9rem;
+		background-color: var(--surface);
+	}
+
+	.blog-sort-item {
+		display: block;
+		width: 100%;
+		padding: 0.55rem 0.65rem;
+		border: 0;
+		border-radius: 0.6rem;
+		background: transparent;
+		color: rgb(var(--text-rgb) / 0.82);
+		font-size: 0.92rem;
+		font-weight: 500;
+		text-align: left;
+		cursor: pointer;
+		transition:
+			background-color 140ms ease,
+			color 140ms ease;
+	}
+
+	.blog-sort-item:hover {
+		background-color: rgb(var(--text-rgb) / 0.04);
+		color: rgb(var(--text-rgb));
+	}
+
+	.blog-sort-item-active {
+		background-color: rgb(var(--accent-rgb) / 0.14);
+		color: rgb(var(--accent-rgb) / 0.95);
+		font-weight: 600;
+	}
+</style>
