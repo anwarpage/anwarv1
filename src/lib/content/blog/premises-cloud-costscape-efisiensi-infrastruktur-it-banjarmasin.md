@@ -93,12 +93,13 @@ Agar pembaca mendapat konteks yang utuh, berikut beberapa visual dari paper yang
 
 Diagram pertama membantu menjelaskan bahwa cloud bukan sekadar “server di internet”, melainkan arsitektur berlapis yang menghubungkan perangkat pengguna, internet, keamanan, storage, aplikasi, layanan, operasi cloud, dan infrastruktur.
 
-```text
-[PLACEHOLDER GAMBAR 2]
-Judul saran: Empat model deployment cloud dalam satu kerangka
-Sumber di paper: Gambar 2 — Cloud Deployment Model
-Catatan: letakkan diagram asli dari paper di sini.
-```
+<p align="center">
+  <img
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Cloud-Deployment-Model.jpg"
+    alt="Empat model deployment cloud dalam satu kerangka"
+  />
+</p>
+<p align="center"><em>Gambar 2. Cloud Deployment Model</em></p>
 
 Diagram kedua penting karena menjelaskan posisi **public cloud**, **private cloud**, **hybrid cloud**, dan **community cloud**. Dalam penelitian saya, pembedaan ini penting karena setiap model membawa karakter biaya yang berbeda.
 
