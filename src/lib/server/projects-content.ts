@@ -8,6 +8,7 @@ type ProjectFrontmatter = {
 	title?: string;
 	date?: string;
 	tags?: string[];
+	team?: string[];
 	image?: string;
 	projectUrl?: string;
 	githubUrl?: string;
@@ -24,6 +25,7 @@ export type ProjectListItem = {
 	date: string;
 	dateLabel: string;
 	tags: string[];
+	team: string[];
 	imageUrl: string | null;
 	projectUrl: string | null;
 	githubUrl: string | null;
@@ -121,6 +123,11 @@ function parseFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
+		if (key === 'team' || key === 'team_members' || key === 'teamMembers') {
+			frontmatter.team = parseList(value);
+			continue;
+		}
+
 		if (key === 'published') {
 			frontmatter.published = !['false', '0', 'no'].includes(value.toLowerCase());
 			continue;
@@ -193,6 +200,7 @@ const allPublishedProjects: ProjectListItem[] = Object.entries(projectModules)
 				date,
 				dateLabel: formatDateLabel(date),
 				tags: frontmatter.tags ?? [],
+				team: frontmatter.team ?? [],
 				imageUrl: frontmatter.image?.trim() || null,
 				projectUrl: frontmatter.projectUrl?.trim() || null,
 				githubUrl: frontmatter.githubUrl?.trim() || null,

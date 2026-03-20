@@ -74,6 +74,7 @@
 
 		const tags = getItemTags(item).join(' ').toLowerCase();
 		const techStack = item.techStack.join(' ').toLowerCase();
+		const team = item.team.join(' ').toLowerCase();
 
 		return (
 			item.title.toLowerCase().includes(q) ||
@@ -82,6 +83,7 @@
 			item.goal.toLowerCase().includes(q) ||
 			item.solution.toLowerCase().includes(q) ||
 			tags.includes(q) ||
+			team.includes(q) ||
 			techStack.includes(q)
 		);
 	});
@@ -306,6 +308,17 @@
 					<p class="project-modal-copy mt-2">{activeProject.overview}</p>
 				</section>
 
+				{#if activeProject.team.length > 0}
+					<section>
+						<h3 class="project-modal-section-title">Team</h3>
+						<div class="mt-2 flex flex-wrap gap-2">
+							{#each activeProject.team as member}
+								<span class="project-modal-team-chip">{member}</span>
+							{/each}
+						</div>
+					</section>
+				{/if}
+
 				<section>
 					<h3 class="project-modal-section-title">Problem to Solve</h3>
 					<p class="project-modal-copy mt-2">{activeProject.goal}</p>
@@ -523,17 +536,35 @@
 	}
 
 	.project-modal-section-title {
-		font-size: 0.76rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.24rem 0.56rem;
+		border: 1px solid rgb(var(--accent-rgb) / 0.34);
+		border-radius: 999px;
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.09em;
 		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.48);
+		color: rgb(var(--accent-rgb) / 0.95);
 	}
 
 	.project-modal-copy {
-		font-size: 0.95rem;
-		line-height: 1.75;
-		color: rgb(var(--text-rgb) / 0.62);
+		font-size: 0.94rem;
+		line-height: 1.72;
+		color: rgb(var(--text-rgb) / 0.68);
+	}
+
+	.project-modal-team-chip {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.33rem 0.62rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 999px;
+		background-color: rgb(var(--text-rgb) / 0.02);
+		font-size: 0.76rem;
+		font-weight: 600;
+		color: rgb(var(--text-rgb) / 0.74);
 	}
 
 	@media (min-width: 640px) {
