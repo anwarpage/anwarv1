@@ -68,7 +68,7 @@
 <div class="mx-auto max-w-6xl px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
 	<header class="mx-auto max-w-5xl border-b border-black/10 py-10 text-left sm:py-11 sm:text-center">
 		<h1
-			class="mr-auto max-w-[22ch] text-[1.82rem] leading-[1.14] font-extrabold tracking-[-0.028em] text-black sm:mx-auto sm:max-w-none sm:text-[2.08rem] md:text-[2.52rem]"
+			class="mr-auto max-w-[22ch] text-[1.58rem] leading-[1.17] font-extrabold tracking-[-0.028em] text-black sm:mx-auto sm:max-w-none sm:text-[1.86rem] md:text-[2.12rem] lg:text-[2.2rem]"
 		>
 			{data.post.title}
 		</h1>
@@ -216,13 +216,41 @@
 		color: rgb(var(--text-rgb) / 0.95);
 		font-weight: 800;
 		letter-spacing: -0.02em;
-		line-height: 1.2;
-		margin-bottom: 0.8rem;
-		margin-top: 2rem;
+		line-height: 1.24;
+	}
+
+	:global(.article-body h1) {
+		font-size: clamp(1.28rem, 1.9vw, 1.66rem);
+		margin-bottom: 0.9rem;
+		margin-top: 2.35rem;
+	}
+
+	:global(.article-body h2) {
+		color: rgb(var(--text-rgb) / 0.96);
+		font-size: clamp(1.18rem, 1.55vw, 1.48rem);
+		margin-bottom: 0.82rem;
+		margin-top: 2.2rem;
+	}
+
+	:global(.article-body h3) {
+		color: rgb(var(--text-rgb) / 0.9);
+		font-size: clamp(1.08rem, 1.2vw, 1.28rem);
+		margin-bottom: 0.68rem;
+		margin-top: 1.85rem;
+	}
+
+	:global(.article-body h4) {
+		color: rgb(var(--text-rgb) / 0.84);
+		font-size: clamp(1.06rem, 1.25vw, 1.18rem);
+		font-weight: 700;
+		margin-bottom: 0.65rem;
+		margin-top: 1.8rem;
 	}
 
 	:global(.article-body p) {
-		line-height: 1.95;
+		color: rgb(var(--text-rgb) / 0.86);
+		font-size: 1.045rem;
+		line-height: 1.9;
 		margin-bottom: 1.2rem;
 		overflow-wrap: anywhere;
 	}
@@ -315,8 +343,27 @@
 		border-radius: 1rem;
 		display: block;
 		height: auto;
-		margin: 1.6rem 0;
-		width: 100%;
+		margin: 1.75rem auto 0.7rem;
+		width: min(100%, 43rem);
+	}
+
+	:global(.article-body p[align='center']) {
+		margin: 0.35rem auto 1.7rem;
+		max-width: min(100%, 43rem);
+		text-align: center;
+	}
+
+	:global(.article-body p[align='center'] img) {
+		margin: 1.35rem auto 0.7rem;
+	}
+
+	:global(.article-body p[align='center'] em) {
+		color: rgb(var(--text-rgb) / 0.66);
+		display: inline-block;
+		font-size: 0.9rem;
+		font-style: italic;
+		line-height: 1.55;
+		text-align: center;
 	}
 
 	:global(.article-body pre) {
@@ -434,8 +481,26 @@
 			line-height: 1.82;
 		}
 
+		:global(.article-body h2) {
+			font-size: 1.24rem;
+			margin-top: 2.05rem;
+		}
+
+		:global(.article-body h3) {
+			font-size: 1.12rem;
+		}
+
+		:global(.article-body h4) {
+			font-size: 1.04rem;
+		}
+
 		:global(.article-body p) {
+			font-size: 1rem;
 			line-height: 1.84;
+		}
+
+		:global(.article-body p[align='center'] em) {
+			font-size: 0.86rem;
 		}
 
 		:global(.article-body ul),

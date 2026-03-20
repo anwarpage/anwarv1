@@ -39,6 +39,7 @@ const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 	a: ['href', 'name', 'target', 'rel'],
 	img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
 	input: ['type', 'checked', 'disabled'],
+	p: ['align'],
 	ol: ['start'],
 	ul: ['class'],
 	li: ['class'],
