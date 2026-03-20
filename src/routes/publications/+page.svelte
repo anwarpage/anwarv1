@@ -77,7 +77,7 @@
 			<h1
 				class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]"
 			>
-				Research Publications
+				All Publications
 			</h1>
 		</div>
 
@@ -137,9 +137,9 @@
 						</div>
 
 						<div class="mt-3 md:mt-0">
-							<h2
-								class="text-[1.12rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.34rem]"
-							>
+								<h2
+									class="text-[1.24rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.5rem]"
+								>
 								{#if item.journalUrl}
 									<a
 										href={item.journalUrl}
