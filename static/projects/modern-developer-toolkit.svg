@@ -1,0 +1,33 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151A1F"/>
+      <stop offset="1" stop-color="#243444"/>
+    </linearGradient>
+    <linearGradient id="grid" x1="0" y1="0" x2="1200" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#76E3C5" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#8FB9FF" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" rx="36" fill="url(#bg)"/>
+  <g opacity="0.35" stroke="url(#grid)" stroke-width="2">
+    <path d="M110 120H1090"/>
+    <path d="M110 220H1090"/>
+    <path d="M110 320H1090"/>
+    <path d="M110 420H1090"/>
+    <path d="M110 520H1090"/>
+    <path d="M110 620H1090"/>
+    <path d="M220 100V660"/>
+    <path d="M390 100V660"/>
+    <path d="M560 100V660"/>
+    <path d="M730 100V660"/>
+    <path d="M900 100V660"/>
+  </g>
+  <rect x="120" y="120" width="420" height="96" rx="18" fill="#F1FFF9" fill-opacity="0.08" stroke="#B8FFE8" stroke-opacity="0.28"/>
+  <text x="148" y="180" fill="#E8FFF8" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">Modern Developer Toolkit</text>
+  <rect x="730" y="420" width="280" height="140" rx="20" fill="#7BE9C9" fill-opacity="0.15" stroke="#A5FFE8" stroke-opacity="0.3"/>
+  <circle cx="790" cy="490" r="18" fill="#B7FFE8" fill-opacity="0.8"/>
+  <rect x="828" y="476" width="152" height="12" rx="6" fill="#D3FFF1" fill-opacity="0.7"/>
+  <rect x="828" y="502" width="124" height="12" rx="6" fill="#D3FFF1" fill-opacity="0.45"/>
+  <text x="120" y="660" fill="#D7E9F5" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500">Workflow • Developer Experience • Web Utilities</text>
+</svg>
