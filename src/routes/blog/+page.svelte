@@ -43,8 +43,6 @@
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
 	$: selectedSortLabel =
 		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
-	$: normalizedQuery = query.trim();
-	$: resultCountLabel = `${sortedItems.length} article${sortedItems.length === 1 ? '' : 's'}`;
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -59,7 +57,13 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
-		<div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_210px]">
+		<div>
+			<h1 class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]">
+				All Posts
+			</h1>
+		</div>
+
+		<div class="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_210px]">
 			<div class="relative">
 				<div class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-black/35">
 					<Search size={16} strokeWidth={2} />
@@ -92,33 +96,24 @@
 				</div>
 			</details>
 		</div>
-
-		<p class="mt-3 text-[13px] font-medium text-black/45">
-			{resultCountLabel}
-			{#if normalizedQuery}
-				for "{normalizedQuery}"
-			{/if}
-		</p>
 	</section>
 
 	<section class="pb-10 sm:pb-12">
 		{#if sortedItems.length === 0}
-			<div class="border-y border-black/10 py-10">
+			<div class="border-y border-black/10 py-10 text-center">
 				<p class="text-[15px] text-black/55">No articles found.</p>
 			</div>
 		{:else}
 			<div class="divide-y divide-black/10 border-y border-black/10">
 				{#each sortedItems as item (item.slug)}
-					<article class="py-6 sm:py-8 md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
-						<div class="text-[15px] leading-7 text-black/58 sm:text-[16px]">{item.dateLabel}</div>
+					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+						<div class="text-[14px] leading-6 text-black/55 sm:text-[15px]">{item.dateLabel}</div>
 
 						<div class="mt-3 md:mt-0">
-							<h2
-								class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[2rem]"
-							>
+							<h2 class="text-[1.24rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.5rem]">
 								<a
 									href={resolve(`/blog/${item.slug}`)}
-									class="transition-colors hover:text-[rgb(var(--accent-rgb))]"
+									class="blog-title-link"
 								>
 									{item.title}
 								</a>
@@ -127,7 +122,7 @@
 							<div class="mt-3 flex flex-wrap gap-2">
 								{#each getItemTags(item) as tag (`${item.slug}-${tag}`)}
 									<span
-										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
+										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/55 uppercase"
 									>
 										{tag}
 									</span>
@@ -135,7 +130,7 @@
 							</div>
 
 							{#if item.description}
-								<p class="mt-4 text-[15px] leading-7 text-black/58 sm:text-[16px]">
+								<p class="mt-4 text-[14px] leading-7 text-black/56 sm:text-[15px]">
 									{item.description}
 								</p>
 							{/if}
@@ -148,6 +143,21 @@
 </div>
 
 <style>
+	.blog-title-link {
+		transition: color 160ms ease;
+	}
+
+	.blog-title-link:hover {
+		color: rgb(var(--accent-rgb) / 0.95);
+	}
+
+	.blog-title-link:focus-visible {
+		color: rgb(var(--accent-rgb) / 0.95);
+		outline: 2px solid rgb(var(--accent-rgb) / 0.38);
+		outline-offset: 0.14em;
+		border-radius: 0.22rem;
+	}
+
 	.blog-sort-details {
 		position: relative;
 	}

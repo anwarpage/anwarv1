@@ -43,7 +43,6 @@ const markdownModules = import.meta.glob('/src/lib/content/blog/*.md', {
 }) as RawMarkdownModuleMap;
 
 const BLOG_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
-	weekday: 'long',
 	month: 'long',
 	day: 'numeric',
 	year: 'numeric'
