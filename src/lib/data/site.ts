@@ -119,24 +119,3 @@ export const writings = [
 		meta: 'Machine Learning | Data Science'
 	}
 ] as const;
-
-export const publications = [
-	{
-		title: 'Literature Review on AI and Intelligent Systems',
-		date: '2025',
-		tags: ['Publication', 'AI', 'Review'],
-		description:
-			'A literature-based research work focused on AI and intelligent systems, mapping themes, methods, and recent directions.',
-		href: '/publications',
-		meta: 'Publication | 2025'
-	},
-	{
-		title: 'Selected Journal and Research Works',
-		date: 'Ongoing',
-		tags: ['Research', 'Journal', 'Academic'],
-		description:
-			'A growing collection of academic and technical writing covering research, implementation, and applied engineering.',
-		href: '/publications',
-		meta: 'Publication | Ongoing'
-	}
-] as const;

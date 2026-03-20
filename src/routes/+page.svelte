@@ -1,12 +1,15 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { featuredProjects, profile, publications, techStack, writings } from '$lib/data/site';
+	import { featuredProjects, profile, techStack, writings } from '$lib/data/site';
 	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
+	import type { PageData } from './$types';
+
+	export let data: PageData;
 
 	const latestProjects = featuredProjects.slice(0, 5);
 	const latestWritings = writings.slice(0, 2);
-	const latestPublications = publications.slice(0, 2);
+	const latestPublications = data.latestPublications;
 
 	const assistantPrompts = ['What are my key skills?', 'What projects have I built?'];
 
@@ -297,7 +300,7 @@
 			{#each latestPublications as item (item.title)}
 				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
 					<div class="text-[12px] font-medium text-black/42">
-						{item.date}
+						{item.dateLabel}
 					</div>
 
 					<div class="mt-3 md:mt-0">
@@ -322,7 +325,7 @@
 						</p>
 
 						<a
-							href={resolve(item.href)}
+							href={resolve('/publications')}
 							class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
 						>
 							View publication
@@ -375,3 +378,4 @@
 		}
 	}
 </style>
+
