@@ -81,7 +81,7 @@
 
 		<div class="mt-4 inline-flex items-center gap-2.5 sm:hidden">
 			<img
-				src="/profile.jpg"
+				src="/profile-closeup.jpg"
 				alt={data.post.author.name}
 				class="h-8 w-8 rounded-full object-cover object-[50%_18%]"
 			/>
@@ -112,7 +112,7 @@
 							>
 								<div class="h-full w-full overflow-hidden rounded-full">
 									<img
-										src="/profile.jpg"
+										src="/profile-closeup.jpg"
 										alt={data.post.author.name}
 										class="h-full w-full scale-[1.35] object-cover object-[50%_18%]"
 									/>

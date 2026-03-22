@@ -1,28 +1,257 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { featuredProjects, profile, techStack, writings } from '$lib/data/site';
+	import { profile } from '$lib/data/site';
 	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
-	const latestProjects = featuredProjects.slice(0, 5);
-	const latestWritings = writings.slice(0, 2);
-	const latestPublications = data.latestPublications;
+	type StatKey = 'projects' | 'certificates' | 'blogAndPublications' | 'experience';
+	type StatCard = {
+		key: StatKey;
+		label: string;
+		target: number;
+	};
+
+	type TechItem = {
+		name: string;
+		icon: string;
+		fallback: string;
+		scale?: number;
+		grayLight?: number;
+		grayDark?: number;
+		contrastLight?: number;
+		contrastDark?: number;
+		darkInvert?: boolean;
+	};
+
+	const techStackItems: TechItem[] = [
+		{
+			name: 'Python',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+			fallback: 'Py',
+			scale: 1.18,
+			grayLight: 0.8,
+			grayDark: 1.22
+		},
+		{
+			name: 'JupyterLab',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
+			fallback: 'JL',
+			grayLight: 0.95,
+			grayDark: 1.2
+		},
+		{
+			name: 'C++',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
+			fallback: 'C++',
+			scale: 1.2,
+			grayLight: 0.9,
+			grayDark: 1.16
+		},
+		{
+			name: 'Svelte',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg',
+			fallback: 'Sv',
+			grayLight: 0.94,
+			grayDark: 1.16
+		},
+		{
+			name: 'Next.js',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+			fallback: 'Nx',
+			grayLight: 0.9,
+			grayDark: 1.05,
+			darkInvert: true
+		},
+		{
+			name: 'FastAPI',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
+			fallback: 'Fa',
+			grayLight: 0.96,
+			grayDark: 1.12
+		},
+		{
+			name: 'Git',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+			fallback: 'Git',
+			grayLight: 0.94,
+			grayDark: 1.12
+		},
+		{
+			name: 'TypeScript',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+			fallback: 'TS',
+			grayLight: 0.94,
+			grayDark: 1.14
+		},
+		{
+			name: 'Vite',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
+			fallback: 'Vi',
+			grayLight: 0.95,
+			grayDark: 1.14
+		},
+		{
+			name: 'Tailwind',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+			fallback: 'Tw',
+			grayLight: 0.95,
+			grayDark: 1.14
+		},
+		{
+			name: 'TensorFlow',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
+			fallback: 'Tf',
+			grayLight: 0.94,
+			grayDark: 1.12
+		},
+		{
+			name: 'PyTorch',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
+			fallback: 'Pt',
+			grayLight: 0.93,
+			grayDark: 1.12
+		},
+		{
+			name: 'Power BI',
+			icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23F2C811',
+			fallback: 'BI',
+			grayLight: 0.94,
+			grayDark: 1.14
+		},
+		{
+			name: 'Tableau',
+			icon: 'https://api.iconify.design/simple-icons:tableau.svg?color=%23E97627',
+			fallback: 'Tb',
+			grayLight: 0.94,
+			grayDark: 1.14
+		},
+		{
+			name: 'Anaconda',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg',
+			fallback: 'An',
+			grayLight: 0.95,
+			grayDark: 1.12
+		},
+		{
+			name: 'Google Colab',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
+			fallback: 'GC',
+			grayLight: 0.95,
+			grayDark: 1.14
+		},
+		{
+			name: 'Appwrite',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/appwrite/appwrite-original.svg',
+			fallback: 'Aw',
+			grayLight: 0.95,
+			grayDark: 1.14
+		},
+		{
+			name: 'Supabase',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
+			fallback: 'Sb',
+			grayLight: 0.94,
+			grayDark: 1.13
+		},
+		{
+			name: 'Vercel',
+			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
+			fallback: 'Vc',
+			grayLight: 0.86,
+			grayDark: 1.04,
+			darkInvert: true
+		}
+	];
 
 	const assistantPrompts = ['What are my key skills?', 'What projects have I built?'];
 
+	let statsCards: StatCard[] = [];
+	let animatedStats: Record<StatKey, number> = {
+		projects: 0,
+		certificates: 0,
+		blogAndPublications: 0,
+		experience: 0
+	};
 	let typedPrompt = '';
 	let currentPromptIndex = 0;
 	let currentCharIndex = 0;
 	let isDeleting = false;
+	let failedIcons: Record<string, boolean> = {};
 	let typingTimer: ReturnType<typeof setTimeout> | undefined;
+	let statsAnimationFrame: number | undefined;
 
 	const typingSpeed = 56;
 	const deletingSpeed = 32;
 	const pauseAtEnd = 1400;
 	const pauseBetweenPrompts = 480;
+
+	$: statsCards = [
+		{
+			key: 'projects',
+			label: 'Projects',
+			target: data.stats.projectsCount
+		},
+		{
+			key: 'certificates',
+			label: 'Certificates',
+			target: data.stats.certificatesCount
+		},
+		{
+			key: 'blogAndPublications',
+			label: 'Writing',
+			target: data.stats.blogPublicationsCount
+		},
+		{
+			key: 'experience',
+			label: 'Experience',
+			target: data.stats.experienceCount
+		}
+	];
+
+	const formatStatValue = (value: number) => new Intl.NumberFormat('en-US').format(value);
+
+	const setIconFailed = (name: string) => {
+		failedIcons = {
+			...failedIcons,
+			[name]: true
+		};
+	};
+
+	const animateStats = () => {
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (prefersReducedMotion || statsCards.length === 0) {
+			const finalState = { ...animatedStats };
+			for (const stat of statsCards) {
+				finalState[stat.key] = stat.target;
+			}
+			animatedStats = finalState;
+			return;
+		}
+
+		const durationMs = 1100;
+		const startTime = performance.now();
+
+		const tick = (currentTime: number) => {
+			const progress = Math.min(1, (currentTime - startTime) / durationMs);
+			const eased = 1 - Math.pow(1 - progress, 3);
+			const nextState = { ...animatedStats };
+
+			for (const stat of statsCards) {
+				nextState[stat.key] = Math.round(stat.target * eased);
+			}
+
+			animatedStats = nextState;
+
+			if (progress < 1) {
+				statsAnimationFrame = requestAnimationFrame(tick);
+			}
+		};
+
+		statsAnimationFrame = requestAnimationFrame(tick);
+	};
 
 	const scheduleTyping = (delay: number) => {
 		typingTimer = setTimeout(typePrompt, delay);
@@ -61,9 +290,13 @@
 
 	onMount(() => {
 		scheduleTyping(420);
+		animateStats();
 		return () => {
 			if (typingTimer) {
 				clearTimeout(typingTimer);
+			}
+			if (statsAnimationFrame) {
+				cancelAnimationFrame(statsAnimationFrame);
 			}
 		};
 	});
@@ -79,7 +312,7 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section
-		class="flex min-h-[calc(100svh-73px)] items-center justify-center border-b border-black/10 py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
+		class="flex min-h-[calc(100svh-73px)] items-center justify-center py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
 	>
 		<div class="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
 			<p class="nav-font text-[12px] font-semibold tracking-[0.12em] text-black/46 sm:text-[13px]">
@@ -133,27 +366,49 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
-				Tools I Use
-			</p>
-			<h2 class="mt-2 text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Tech Stack</h2>
+			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Statistics</h2>
 		</div>
 
-		<div class="mt-6 grid grid-cols-4 gap-x-3 gap-y-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8">
-			{#each techStack as item (item.name)}
-				<div class="flex flex-col items-center text-center">
-					<div
-						class="flex h-11 w-11 items-center justify-center rounded-[0.95rem] border border-black/12 bg-white"
-					>
-						<img
-							src={item.icon}
-							alt={item.name}
-							class="h-5 w-5 object-contain opacity-60 grayscale"
-							loading="lazy"
-						/>
+		<div class="stats-rail mt-7">
+			{#each statsCards as stat (stat.key)}
+				<article class="stat-slot px-4 py-5 sm:px-6 sm:py-6">
+					<p class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]">
+						{formatStatValue(animatedStats[stat.key])}+
+					</p>
+					<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
+						{stat.label}
+					</p>
+				</article>
+			{/each}
+		</div>
+	</section>
+
+	<section class="py-10 sm:py-12">
+		<div>
+			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Tech Stack</h2>
+		</div>
+
+		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
+			{#each techStackItems as item (item.name)}
+				<div class="group flex flex-col items-center text-center">
+					<div class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]">
+						{#if failedIcons[item.name]}
+							<span class="tech-fallback">{item.fallback}</span>
+						{:else}
+							<img
+								src={item.icon}
+								alt={item.name}
+								class="tech-icon-image h-[1.58rem] w-[1.58rem] object-contain sm:h-[1.62rem] sm:w-[1.62rem]"
+								style={`--tech-icon-scale:${item.scale ?? 1};--tech-gray-light:${item.grayLight ?? 0.95};--tech-gray-dark:${item.grayDark ?? 1.14};--tech-contrast-light:${item.contrastLight ?? 1.03};--tech-contrast-dark:${item.contrastDark ?? 1.07};--tech-dark-invert:${item.darkInvert ? 1 : 0};`}
+								loading="lazy"
+								on:error={() => setIconFailed(item.name)}
+							/>
+						{/if}
 					</div>
 
-					<p class="mt-2 text-[11px] leading-4 font-medium text-black/44">
+					<p
+						class="mt-2 text-[11px] leading-[1.25] font-semibold tracking-[0.03em] text-black/50 sm:text-[12px]"
+					>
 						{item.name}
 					</p>
 				</div>
@@ -161,179 +416,40 @@
 		</div>
 	</section>
 
-	<section class="border-t border-black/10 py-10 sm:py-12">
-		<div class="flex items-end justify-between gap-4">
-			<div>
-				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
-					Selected Work
-				</p>
-				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Projects</h2>
+	<section class="py-10 sm:py-12">
+		<div class="hire-panel mx-auto max-w-3xl rounded-[1rem] px-6 py-7 text-center sm:px-8 sm:py-9">
+			<div class="mx-auto w-fit rounded-full p-1.5">
+				<img
+					src="/profile-closeup.jpg"
+					alt={`Portrait of ${profile.name}`}
+					class="hire-avatar h-[4.5rem] w-[4.5rem] rounded-full object-cover sm:h-[5rem] sm:w-[5rem]"
+				/>
 			</div>
 
-			<a
-				href={resolve('/projects')}
-				class="text-sm font-semibold text-black/45 transition hover:text-black"
-			>
-				See all
-			</a>
-		</div>
+			<h2 class="mt-4 text-[1.65rem] leading-[1] font-extrabold tracking-[-0.05em] text-black sm:text-[1.85rem]">
+				Open to New Opportunities
+			</h2>
+			<p class="mx-auto mt-4 max-w-2xl text-[15px] leading-[1.9] text-black/58 sm:text-[16px]">
+				Available for full-time roles and selected collaborations in machine learning and
+				data-driven product development.
+			</p>
 
-		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each latestProjects as project (project.title)}
-				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-					<div class="text-[12px] font-medium text-black/42">
-						{project.date}
-					</div>
+			<div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+				<a
+					href={`mailto:${profile.email}`}
+					class="hire-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+				>
+					Contact Me
+					<ArrowUpRight size={15} strokeWidth={2.1} />
+				</a>
 
-					<div class="mt-3 md:mt-0">
-						<h3
-							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
-						>
-							{project.title}
-						</h3>
-
-						<div class="mt-3 flex flex-wrap gap-2">
-							{#each project.tags as tag (`${project.title}-${tag}`)}
-								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
-								>
-									{tag}
-								</span>
-							{/each}
-						</div>
-
-						<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
-							{project.description}
-						</p>
-
-						<a
-							href={resolve(project.href)}
-							class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
-						>
-							View details
-							<ArrowUpRight size={15} strokeWidth={2} />
-						</a>
-					</div>
-				</article>
-			{/each}
-		</div>
-	</section>
-
-	<section class="border-t border-black/10 py-10 sm:py-12">
-		<div class="flex items-end justify-between gap-4">
-			<div>
-				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
-					Recent Writing
-				</p>
-				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">Blog</h2>
+				<a
+					href={resolve(profile.resume)}
+					class="hire-btn-secondary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+				>
+					View Resume
+				</a>
 			</div>
-
-			<a
-				href={resolve('/blog')}
-				class="text-sm font-semibold text-black/45 transition hover:text-black"
-			>
-				See all
-			</a>
-		</div>
-
-		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each latestWritings as item (item.title)}
-				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-					<div class="text-[12px] font-medium text-black/42">
-						{item.date}
-					</div>
-
-					<div class="mt-3 md:mt-0">
-						<h3
-							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
-						>
-							{item.title}
-						</h3>
-
-						<div class="mt-3 flex flex-wrap gap-2">
-							{#each item.tags as tag (`${item.title}-${tag}`)}
-								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
-								>
-									{tag}
-								</span>
-							{/each}
-						</div>
-
-						<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
-							{item.description}
-						</p>
-
-						<a
-							href={resolve(item.href)}
-							class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
-						>
-							Read article
-							<ArrowUpRight size={15} strokeWidth={2} />
-						</a>
-					</div>
-				</article>
-			{/each}
-		</div>
-	</section>
-
-	<section class="border-t border-black/10 py-10 sm:py-12">
-		<div class="flex items-end justify-between gap-4">
-			<div>
-				<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
-					Research & Writing
-				</p>
-				<h2 class="mt-2 text-[1.9rem] font-extrabold tracking-[-0.05em] text-black">
-					Publications
-				</h2>
-			</div>
-
-			<a
-				href={resolve('/publications')}
-				class="text-sm font-semibold text-black/45 transition hover:text-black"
-			>
-				See all
-			</a>
-		</div>
-
-		<div class="mt-7 divide-y divide-black/10 border-t border-black/10">
-			{#each latestPublications as item (item.title)}
-				<article class="py-6 sm:py-7 md:grid md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
-					<div class="text-[12px] font-medium text-black/42">
-						{item.dateLabel}
-					</div>
-
-					<div class="mt-3 md:mt-0">
-						<h3
-							class="text-[1.45rem] leading-tight font-extrabold tracking-[-0.05em] text-black sm:text-[1.9rem]"
-						>
-							{item.title}
-						</h3>
-
-						<div class="mt-3 flex flex-wrap gap-2">
-							{#each item.tags as tag (`${item.title}-${tag}`)}
-								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
-								>
-									{tag}
-								</span>
-							{/each}
-						</div>
-
-						<p class="mt-4 max-w-3xl text-[15px] leading-7 text-black/58 sm:text-[16px]">
-							{item.description}
-						</p>
-
-						<a
-							href={resolve('/publications')}
-							class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-black/72 transition hover:text-black"
-						>
-							View publication
-							<ArrowUpRight size={15} strokeWidth={2} />
-						</a>
-					</div>
-				</article>
-			{/each}
 		</div>
 	</section>
 </div>
@@ -367,6 +483,123 @@
 		animation: blink-caret 0.95s steps(1, end) infinite;
 	}
 
+	.stats-rail {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
+	}
+
+	.stat-slot:nth-child(odd) {
+		border-right: 1px solid rgb(var(--text-rgb) / 0.1);
+	}
+
+	.stat-slot:nth-child(n + 3) {
+		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+	}
+
+	@media (min-width: 1024px) {
+		.stats-rail {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.stat-slot {
+			border-top: 0;
+			border-right: 1px solid rgb(var(--text-rgb) / 0.1);
+		}
+
+		.stat-slot:last-child {
+			border-right: 0;
+		}
+	}
+
+	.hire-panel {
+		border: 1px solid rgb(var(--accent-rgb) / 0.52);
+		background-color: rgb(var(--accent-rgb) / 0.09);
+	}
+
+	:root.dark .hire-panel {
+		background-color: rgb(var(--accent-rgb) / 0.14);
+	}
+
+	.hire-avatar {
+		border: 1px solid rgb(var(--accent-rgb) / 0.35);
+	}
+
+	.hire-btn-primary {
+		border-color: rgb(var(--accent-rgb) / 0.55);
+		background-color: rgb(var(--accent-rgb) / 0.15);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.hire-btn-primary:hover {
+		border-color: rgb(var(--accent-rgb) / 0.72);
+		background-color: rgb(var(--accent-rgb) / 0.24);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.hire-btn-secondary {
+		border-color: rgb(var(--text-rgb) / 0.16);
+		background-color: rgb(var(--surface-rgb) / 0.88);
+		color: rgb(var(--text-rgb) / 0.74);
+	}
+
+	.hire-btn-secondary:hover {
+		border-color: rgb(var(--accent-rgb) / 0.5);
+		color: rgb(var(--accent-rgb));
+		background-color: rgb(var(--accent-rgb) / 0.08);
+	}
+
+	.tech-icon-shell {
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		background-color: rgb(var(--surface-rgb) / 0.9);
+		transition:
+			border-color 180ms ease,
+			transform 180ms ease;
+	}
+
+	.group:hover .tech-icon-shell {
+		border-color: rgb(var(--accent-rgb) / 0.68);
+		background-color: rgb(var(--accent-rgb) / 0.07);
+		transform: translateY(-1px);
+	}
+
+	.tech-icon-image {
+		opacity: 0.84;
+		filter:
+			grayscale(1) saturate(0) contrast(var(--tech-contrast-light, 1.03))
+			brightness(var(--tech-gray-light, 0.95));
+		transform: scale(var(--tech-icon-scale, 1));
+		transition:
+			filter 180ms ease,
+			opacity 180ms ease,
+			transform 180ms ease;
+	}
+
+	:root.dark .tech-icon-image {
+		opacity: 0.9;
+		filter:
+			grayscale(1) saturate(0) contrast(var(--tech-contrast-dark, 1.07))
+			brightness(var(--tech-gray-dark, 1.14)) invert(var(--tech-dark-invert, 0));
+	}
+
+	.group:hover .tech-icon-image {
+		opacity: 1;
+		filter: none;
+	}
+
+	.group:hover .tech-fallback {
+		color: rgb(var(--text-rgb) / 0.82);
+	}
+
+	.tech-fallback {
+		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		color: rgb(var(--text-rgb) / 0.62);
+	}
+
 	@keyframes blink-caret {
 		0%,
 		48% {
@@ -378,4 +611,3 @@
 		}
 	}
 </style>
-
