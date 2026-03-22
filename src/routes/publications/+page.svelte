@@ -61,6 +61,8 @@
 	});
 
 	$: sortedItems = sortContentItems(filteredItems, 'newest');
+	$: hasPublications = items.length > 0;
+	$: hasNoResults = hasPublications && sortedItems.length === 0;
 </script>
 
 <svelte:head>
@@ -124,9 +126,26 @@
 	</section>
 
 	<section class="pb-10 sm:pb-12">
-		{#if sortedItems.length === 0}
+		{#if !hasPublications}
+			<div class="publication-empty-state">
+				<h2 class="publication-empty-title">Publications are coming soon.</h2>
+				<p class="publication-empty-copy">
+					I am currently turning ongoing work into publish-ready manuscripts.
+				</p>
+				<p class="publication-empty-copy publication-empty-copy-muted">
+					Translation: too many edits, too many references, and one classic
+					"final-final-v3.docx".
+				</p>
+				<div class="publication-empty-links">
+					<a href="/projects" class="publication-empty-link">View Projects</a>
+					<a href="/blog" class="publication-empty-link">Read Blog</a>
+				</div>
+			</div>
+		{:else if hasNoResults}
 			<div class="border-y border-black/10 py-10 text-center">
-				<p class="text-[15px] text-black/55">Tidak ada publikasi yang cocok.</p>
+				<p class="text-[15px] text-black/55">
+					No publications match your search. Try a different keyword or reset the year filter.
+				</p>
 			</div>
 		{:else}
 			<div class="divide-y divide-black/10 border-y border-black/10">
@@ -309,5 +328,68 @@
 		background-color: rgb(var(--accent-rgb) / 0.14);
 		color: rgb(var(--accent-rgb) / 0.95);
 		font-weight: 600;
+	}
+
+	.publication-empty-state {
+		padding: 2.25rem 1.25rem;
+		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
+		background-color: rgb(var(--text-rgb) / 0.012);
+		text-align: center;
+	}
+
+	.publication-empty-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: rgb(var(--text-rgb));
+	}
+
+	.publication-empty-copy {
+		margin: 0.65rem auto 0;
+		max-width: 37rem;
+		font-size: 0.96rem;
+		line-height: 1.64;
+		color: rgb(var(--text-rgb) / 0.7);
+	}
+
+	.publication-empty-copy-muted {
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.publication-empty-links {
+		margin-top: 1rem;
+		display: inline-flex;
+		gap: 0.55rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.publication-empty-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.42rem 0.78rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 999px;
+		background-color: var(--surface);
+		font-size: 0.79rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.72);
+		transition:
+			border-color 150ms ease,
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.publication-empty-link:hover {
+		border-color: rgb(var(--accent-rgb) / 0.44);
+		color: rgb(var(--accent-rgb) / 0.96);
+		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 </style>
