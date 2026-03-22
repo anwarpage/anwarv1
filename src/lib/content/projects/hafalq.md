@@ -11,5 +11,5 @@ goal: Build an accessible and engaging mobile learning companion that supports Q
 solution: Developed a mobile application with Flutter that provides complete surah listing, search functionality, detailed surah pages with Arabic text, transliteration, translation, and murottal audio, while also supporting bookmarks and customizable user preferences such as dark mode, font size, and audio settings. The system was designed around the Tasmi’ approach, emphasizing listen-and-repeat learning to make memorization more practical, focused, and user-friendly for daily use.
 tech_stack: Flutter, Dart, eQuran API, Aladhan API
 impact: Delivered a modern Qur’an learning application prototype that translates the Tasmi’ memorization method into a practical digital experience, making daily recitation, repetition, and memorization support more accessible through mobile technology.
-published: true
+published: false
 ---

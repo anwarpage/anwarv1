@@ -11,5 +11,5 @@ goal: Build a low-latency and reliable child safety monitoring system that can a
 solution: Developed an AI-based fall detection pipeline using MediaPipe pose estimation to identify body movement patterns associated with child falls, then integrated the vision system with ESP32-CAM for real-time image capture and MQTT for lightweight message transmission between devices and backend services. Designed and implemented an instant alert mechanism using the Telegram Bot API so caregivers receive immediate notifications when a fall event is detected, while applying edge computing principles to improve responsiveness, reduce latency, and support efficient system operation in resource-constrained environments.
 tech_stack: Python, MediaPipe, ESP32-CAM, MQTT, Telegram Bot API, OpenCV, Edge Computing
 impact: Delivered a functional real-time monitoring prototype that combines AI, IoT, and instant messaging for practical child safety surveillance, demonstrating a cost-efficient and scalable approach suitable for early-warning systems in households and daycare settings.
-published: true
+published: false
 ---

@@ -43,6 +43,8 @@
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
 	$: selectedSortLabel =
 		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
+	$: hasPosts = items.length > 0;
+	$: hasNoResults = hasPosts && sortedItems.length === 0;
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -99,9 +101,25 @@
 	</section>
 
 	<section class="pb-10 sm:pb-12">
-		{#if sortedItems.length === 0}
+		{#if !hasPosts}
+			<div class="blog-empty-state">
+				<h2 class="blog-empty-title">No posts yet.</h2>
+				<p class="blog-empty-copy">
+					I have not published any blog entries yet, but drafts are already in progress.
+				</p>
+				<p class="blog-empty-copy blog-empty-copy-muted">
+					Still brewing ideas, editing headlines, and pretending each draft is the final one.
+				</p>
+				<div class="blog-empty-links">
+					<a href="/projects" class="blog-empty-link">View Projects</a>
+					<a href="/resume" class="blog-empty-link">Open Resume</a>
+				</div>
+			</div>
+		{:else if hasNoResults}
 			<div class="border-y border-black/10 py-10 text-center">
-				<p class="text-[15px] text-black/55">No articles found.</p>
+				<p class="text-[15px] text-black/55">
+					No posts match your search. Try another keyword or clear the sorting and search query.
+				</p>
 			</div>
 		{:else}
 			<div class="divide-y divide-black/10 border-y border-black/10">
@@ -245,5 +263,68 @@
 		background-color: rgb(var(--accent-rgb) / 0.14);
 		color: rgb(var(--accent-rgb) / 0.95);
 		font-weight: 600;
+	}
+
+	.blog-empty-state {
+		padding: 2.25rem 1.25rem;
+		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
+		background-color: rgb(var(--text-rgb) / 0.012);
+		text-align: center;
+	}
+
+	.blog-empty-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: rgb(var(--text-rgb));
+	}
+
+	.blog-empty-copy {
+		margin: 0.65rem auto 0;
+		max-width: 37rem;
+		font-size: 0.96rem;
+		line-height: 1.64;
+		color: rgb(var(--text-rgb) / 0.7);
+	}
+
+	.blog-empty-copy-muted {
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.blog-empty-links {
+		margin-top: 1rem;
+		display: inline-flex;
+		gap: 0.55rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.blog-empty-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.42rem 0.78rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 999px;
+		background-color: var(--surface);
+		font-size: 0.79rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.72);
+		transition:
+			border-color 150ms ease,
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.blog-empty-link:hover {
+		border-color: rgb(var(--accent-rgb) / 0.44);
+		color: rgb(var(--accent-rgb) / 0.96);
+		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 </style>

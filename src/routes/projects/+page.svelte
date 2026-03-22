@@ -94,6 +94,8 @@
 	});
 
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
+	$: hasProjects = items.length > 0;
+	$: hasNoResults = hasProjects && sortedItems.length === 0;
 </script>
 
 <svelte:window on:keydown={handleWindowKeydown} />
@@ -186,9 +188,25 @@
 	</section>
 
 	<section class="pb-10 sm:pb-12">
-		{#if sortedItems.length === 0}
+		{#if !hasProjects}
+			<div class="project-empty-state">
+				<h2 class="project-empty-title">No projects published yet.</h2>
+				<p class="project-empty-copy">
+					This section is still empty while I prepare selected projects for public release.
+				</p>
+				<p class="project-empty-copy project-empty-copy-muted">
+					Shipping soon, after the "just one more polish" phase is finally over.
+				</p>
+				<div class="project-empty-links">
+					<a href="/blog" class="project-empty-link">Read Blog</a>
+					<a href="/resume" class="project-empty-link">Open Resume</a>
+				</div>
+			</div>
+		{:else if hasNoResults}
 			<div class="border-y border-black/10 py-10 text-center">
-				<p class="text-[15px] text-black/55">No projects found.</p>
+				<p class="text-[15px] text-black/55">
+					No projects match your search. Try another keyword or reset the tag filter.
+				</p>
 			</div>
 		{:else}
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -491,6 +509,69 @@
 		background-color: rgb(var(--accent-rgb) / 0.14);
 		color: rgb(var(--accent-rgb) / 0.95);
 		font-weight: 600;
+	}
+
+	.project-empty-state {
+		padding: 2.25rem 1.25rem;
+		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
+		background-color: rgb(var(--text-rgb) / 0.012);
+		text-align: center;
+	}
+
+	.project-empty-title {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: rgb(var(--text-rgb));
+	}
+
+	.project-empty-copy {
+		margin: 0.65rem auto 0;
+		max-width: 37rem;
+		font-size: 0.96rem;
+		line-height: 1.64;
+		color: rgb(var(--text-rgb) / 0.7);
+	}
+
+	.project-empty-copy-muted {
+		margin-top: 0.35rem;
+		font-size: 0.9rem;
+		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.project-empty-links {
+		margin-top: 1rem;
+		display: inline-flex;
+		gap: 0.55rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.project-empty-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.42rem 0.78rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 999px;
+		background-color: var(--surface);
+		font-size: 0.79rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.72);
+		transition:
+			border-color 150ms ease,
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+
+	.project-empty-link:hover {
+		border-color: rgb(var(--accent-rgb) / 0.44);
+		color: rgb(var(--accent-rgb) / 0.96);
+		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 
 	.project-modal-overlay {

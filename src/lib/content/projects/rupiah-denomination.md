@@ -11,5 +11,5 @@ goal: Build an accessible and reliable smart currency detection system that enab
 solution: Led the project development and contributed to the AI pipeline by preparing and managing a dataset of 2,877 Indonesian Rupiah images captured across varied lighting conditions, camera angles, and real-world scenarios, then training and optimizing a YOLOv8 model for denomination detection. The system was designed to process camera input in real time, detect multiple bills in a scene, classify each denomination accurately, and estimate the total amount for practical assistive use.
 tech_stack: Python, YOLOv8, OpenCV, Ultralytics, Jupyter Notebook, Computer Vision
 impact: Produced a functional assistive technology prototype with over 90% precision and recall in most testing conditions, including low light and moderate distortion, demonstrating strong potential for improving independence and daily financial accessibility for visually impaired users.
-published: true
+published: false
 ---

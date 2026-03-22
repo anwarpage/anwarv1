@@ -3,7 +3,7 @@ title: Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi
 slug: premises-cloud-costscape-efisiensi-infrastruktur-it-banjarmasin
 excerpt: Adaptasi populer dari paper proceeding BUAF 2024 tentang perbandingan efisiensi biaya infrastruktur on-premises, hybrid cloud, dan public cloud pada perguruan tinggi di Banjarmasin.
 tags: Cloud Computing, Data Center, Cost Optimazation
-published: true
+published: false
 ---
 
 > **Catatan penulis**  
