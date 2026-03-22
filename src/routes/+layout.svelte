@@ -41,6 +41,7 @@
 	let searchInputEl: HTMLInputElement | null = null;
 	let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 	let searchAbortController: AbortController | null = null;
+	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
@@ -65,16 +66,32 @@
 		searchAbortController = null;
 	};
 
-	const fetchUniversalSearch = async (query: string) => {
+	const fetchUniversalSearch = async (
+		query: string,
+		options: { showLoading?: boolean } = {}
+	) => {
+		const { showLoading = true } = options;
+		const normalizedQuery = query.trim();
+
 		abortSearchRequest();
+
+		const cachedResults = searchResultCache.get(normalizedQuery);
+		if (cachedResults) {
+			searchError = '';
+			searchLoading = false;
+			searchResults = cachedResults;
+			return;
+		}
 
 		const controller = new AbortController();
 		searchAbortController = controller;
-		searchLoading = true;
+		if (showLoading) {
+			searchLoading = true;
+		}
 		searchError = '';
 
 		try {
-			const response = await fetch(`/api/search?limit=12&q=${encodeURIComponent(query.trim())}`, {
+			const response = await fetch(`/api/search?limit=12&q=${encodeURIComponent(normalizedQuery)}`, {
 				signal: controller.signal
 			});
 			if (!response.ok) {
@@ -87,6 +104,7 @@
 			}
 
 			searchResults = Array.isArray(payload.results) ? payload.results : [];
+			searchResultCache.set(normalizedQuery, searchResults);
 		} catch (error) {
 			if (controller.signal.aborted) {
 				return;
@@ -95,7 +113,7 @@
 			searchError = 'Unable to load search results.';
 			searchResults = [];
 		} finally {
-			if (!controller.signal.aborted) {
+			if (!controller.signal.aborted && showLoading) {
 				searchLoading = false;
 			}
 		}
@@ -113,7 +131,15 @@
 		searchQuery = page.url.searchParams.get('q') ?? '';
 		searchOpen = true;
 		searchError = '';
-		void fetchUniversalSearch(searchQuery);
+
+		const cachedResults = searchResultCache.get(searchQuery.trim());
+		if (cachedResults) {
+			searchLoading = false;
+			searchResults = cachedResults;
+		} else {
+			void fetchUniversalSearch(searchQuery);
+		}
+
 		focusSearchInput();
 	};
 
@@ -196,6 +222,15 @@
 	onMount(() => {
 		const initialTheme = readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 		applyTheme(initialTheme);
+		const prefetchDefaultSearch = () => {
+			void fetchUniversalSearch('', { showLoading: false });
+		};
+
+		if ('requestIdleCallback' in window) {
+			window.requestIdleCallback(prefetchDefaultSearch, { timeout: 1200 });
+		} else {
+			setTimeout(prefetchDefaultSearch, 250);
+		}
 
 		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 		const handleSystemThemeChange = (event: MediaQueryListEvent) => {
