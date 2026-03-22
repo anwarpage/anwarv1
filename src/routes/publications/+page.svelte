@@ -334,7 +334,7 @@
 		padding: 2.25rem 1.25rem;
 		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
 		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
-		background-color: rgb(var(--text-rgb) / 0.012);
+		background-color: transparent;
 		text-align: center;
 	}
 
