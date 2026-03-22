@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
@@ -29,7 +30,7 @@
 		}
 	}
 
-	$: routeQuery = page.url.searchParams.get('q')?.trim() ?? '';
+	$: routeQuery = browser ? (page.url.searchParams.get('q')?.trim() ?? '') : '';
 	$: if (routeQuery !== syncedRouteQuery) {
 		query = routeQuery;
 		syncedRouteQuery = routeQuery;

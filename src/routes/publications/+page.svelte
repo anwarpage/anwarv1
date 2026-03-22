@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { getItemTags, sortContentItems } from '$lib/utils/content-list';
 	import { Search, ChevronDown } from '@lucide/svelte';
@@ -35,7 +36,7 @@
 		}
 	}
 
-	$: routeQuery = page.url.searchParams.get('q')?.trim() ?? '';
+	$: routeQuery = browser ? (page.url.searchParams.get('q')?.trim() ?? '') : '';
 	$: if (routeQuery !== syncedRouteQuery) {
 		query = routeQuery;
 		syncedRouteQuery = routeQuery;
