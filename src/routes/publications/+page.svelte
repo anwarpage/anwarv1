@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+	import { page } from '$app/state';
 	import { getItemTags, sortContentItems } from '$lib/utils/content-list';
 	import { Search, ChevronDown } from '@lucide/svelte';
 	import type { PageData } from './$types';
@@ -11,6 +12,7 @@
 	const items: readonly PublicationItem[] = data.publications;
 
 	let query = '';
+	let syncedRouteQuery = '';
 	let yearFilter: YearFilter = 'all';
 	let yearDetailsEl: HTMLDetailsElement | null = null;
 
@@ -31,6 +33,12 @@
 		if (yearDetailsEl) {
 			yearDetailsEl.open = false;
 		}
+	}
+
+	$: routeQuery = page.url.searchParams.get('q')?.trim() ?? '';
+	$: if (routeQuery !== syncedRouteQuery) {
+		query = routeQuery;
+		syncedRouteQuery = routeQuery;
 	}
 
 	$: yearOptions = buildYearOptions(items);

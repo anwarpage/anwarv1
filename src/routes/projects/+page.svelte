@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ChevronDown, ArrowUpRight, Github, X } from '@lucide/svelte';
 	import type { PageData } from './$types';
@@ -12,6 +13,7 @@
 	const githubProfileUrl = 'https://github.com/mkaspulanwar';
 
 	let query = '';
+	let syncedRouteQuery = '';
 	let sortBy: SortBy = 'newest';
 	let tagFilter: TagFilter = 'all';
 	let sortDetailsEl: HTMLDetailsElement | null = null;
@@ -61,6 +63,12 @@
 		if (event.key === 'Escape' && activeProject) {
 			closeDetails();
 		}
+	}
+
+	$: routeQuery = page.url.searchParams.get('q')?.trim() ?? '';
+	$: if (routeQuery !== syncedRouteQuery) {
+		query = routeQuery;
+		syncedRouteQuery = routeQuery;
 	}
 
 	$: tagOptions = buildTagOptions(items);

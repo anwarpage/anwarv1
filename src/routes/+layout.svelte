@@ -2,6 +2,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { navItems, profile } from '$lib/data/site';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -21,15 +22,145 @@
 	} from '@lucide/svelte';
 
 	type ThemeMode = 'light' | 'dark';
+	type UniversalSearchResult = {
+		title: string;
+		href: string;
+		type: string;
+		snippet: string;
+	};
 
 	const themeStorageKey = 'anwar.dev-theme';
 
 	let mobileOpen = false;
 	let theme: ThemeMode = 'light';
+	let searchOpen = false;
+	let searchQuery = '';
+	let searchResults: UniversalSearchResult[] = [];
+	let searchLoading = false;
+	let searchError = '';
+	let searchInputEl: HTMLInputElement | null = null;
+	let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+	let searchAbortController: AbortController | null = null;
 
 	const iconActionButtonClass =
-		'inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black';
+		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
 	const isActive = (href: string) => page.url.pathname === href;
+	const mobileNavItems = navItems.filter((item) => item.href !== profile.assistant);
+
+	const focusSearchInput = () => {
+		requestAnimationFrame(() => {
+			searchInputEl?.focus();
+		});
+	};
+
+	const clearSearchDebounce = () => {
+		if (searchDebounceTimer) {
+			clearTimeout(searchDebounceTimer);
+			searchDebounceTimer = null;
+		}
+	};
+
+	const abortSearchRequest = () => {
+		searchAbortController?.abort();
+		searchAbortController = null;
+	};
+
+	const fetchUniversalSearch = async (query: string) => {
+		abortSearchRequest();
+
+		const controller = new AbortController();
+		searchAbortController = controller;
+		searchLoading = true;
+		searchError = '';
+
+		try {
+			const response = await fetch(`/api/search?limit=12&q=${encodeURIComponent(query.trim())}`, {
+				signal: controller.signal
+			});
+			if (!response.ok) {
+				throw new Error('Search request failed');
+			}
+
+			const payload = (await response.json()) as { results?: UniversalSearchResult[] };
+			if (controller.signal.aborted) {
+				return;
+			}
+
+			searchResults = Array.isArray(payload.results) ? payload.results : [];
+		} catch (error) {
+			if (controller.signal.aborted) {
+				return;
+			}
+			console.error('Universal search error:', error);
+			searchError = 'Unable to load search results.';
+			searchResults = [];
+		} finally {
+			if (!controller.signal.aborted) {
+				searchLoading = false;
+			}
+		}
+	};
+
+	const scheduleSearch = () => {
+		clearSearchDebounce();
+		searchDebounceTimer = setTimeout(() => {
+			void fetchUniversalSearch(searchQuery);
+		}, 160);
+	};
+
+	const openSearchPanel = () => {
+		mobileOpen = false;
+		searchQuery = page.url.searchParams.get('q') ?? '';
+		searchOpen = true;
+		searchError = '';
+		void fetchUniversalSearch(searchQuery);
+		focusSearchInput();
+	};
+
+	const closeSearchPanel = () => {
+		searchOpen = false;
+		clearSearchDebounce();
+		abortSearchRequest();
+	};
+
+	const handleResultClick = async (href: string) => {
+		closeSearchPanel();
+		await goto(href);
+	};
+
+	const handleSearchInput = () => {
+		scheduleSearch();
+	};
+
+	const handleSearchSubmit = async (event: SubmitEvent) => {
+		event.preventDefault();
+		const firstResult = searchResults[0];
+		if (firstResult) {
+			await handleResultClick(firstResult.href);
+		}
+	};
+
+	const handleWindowKeydown = (event: KeyboardEvent) => {
+		if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+			event.preventDefault();
+			if (searchOpen) {
+				closeSearchPanel();
+			} else {
+				openSearchPanel();
+			}
+			return;
+		}
+
+		if (event.key === 'Escape') {
+			if (searchOpen) {
+				closeSearchPanel();
+				return;
+			}
+			if (mobileOpen) {
+				mobileOpen = false;
+			}
+		}
+	};
 
 	const applyTheme = (nextTheme: ThemeMode) => {
 		theme = nextTheme;
@@ -76,6 +207,8 @@
 
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		return () => {
+			clearSearchDebounce();
+			abortSearchRequest();
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
 		};
 	});
@@ -89,6 +222,8 @@
 		content="Personal website of M. Kaspul Anwar, focused on AI engineering and data science."
 	/>
 </svelte:head>
+
+<svelte:window on:keydown={handleWindowKeydown} />
 
 <div class="min-h-screen bg-white text-black">
 	<header class="sticky top-0 z-50 border-b border-black/10 bg-white/88 backdrop-blur-md">
@@ -126,8 +261,14 @@
 						{/each}
 					</nav>
 
-					<div class="ml-2 flex items-center gap-2 border-l border-black/10 pl-4">
-						<button type="button" aria-label="Search" class={iconActionButtonClass}>
+					<div class="flex items-center gap-2">
+						<button
+							type="button"
+							aria-label="Search"
+							title="Search (Ctrl/Cmd+K)"
+							class={iconActionButtonClass}
+							on:click={openSearchPanel}
+						>
 							<Search size={17} strokeWidth={2} />
 						</button>
 
@@ -149,7 +290,7 @@
 				</div>
 
 				<div class="flex items-center gap-2 lg:hidden">
-					<button type="button" aria-label="Search" class={iconActionButtonClass}>
+					<button type="button" aria-label="Search" class={iconActionButtonClass} on:click={openSearchPanel}>
 						<Search size={17} strokeWidth={2} />
 					</button>
 
@@ -170,7 +311,7 @@
 
 					<button
 						type="button"
-						class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 transition hover:border-black/20 hover:bg-black/[0.03]"
+						class={iconActionButtonClass}
 						aria-label="Open menu"
 						on:click={() => (mobileOpen = true)}
 					>
@@ -219,7 +360,7 @@
 						Home
 					</a>
 
-					{#each navItems as item (item.href)}
+					{#each mobileNavItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
 							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
@@ -234,7 +375,7 @@
 
 				<div class="mt-auto pt-6">
 					<a
-						href={resolve('/assistant')}
+						href={resolve(profile.assistant)}
 						class="primary-cta flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
 						on:click={() => (mobileOpen = false)}
 					>
@@ -246,6 +387,79 @@
 					</a>
 				</div>
 			</aside>
+		</div>
+	{/if}
+
+	{#if searchOpen}
+		<div class="fixed inset-0 z-[70] px-4 pt-16 sm:px-6 sm:pt-24" role="dialog" aria-modal="true">
+			<button
+				type="button"
+				class="absolute inset-0 bg-black/22 backdrop-blur-[3px]"
+				aria-label="Close search"
+				on:click={closeSearchPanel}
+			></button>
+
+			<div
+				class="relative mx-auto flex h-[68vh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
+			>
+				<form on:submit={handleSearchSubmit}>
+					<div class="flex h-12 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5">
+						<Search size={16} strokeWidth={2} class="text-black/50" />
+						<input
+							bind:this={searchInputEl}
+							bind:value={searchQuery}
+							type="text"
+							placeholder="Search resume, projects, blog, publications"
+							class="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-black outline-none placeholder:text-black/38"
+							on:input={handleSearchInput}
+						/>
+						<kbd
+							class="hidden rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase sm:inline-flex"
+						>
+							Enter
+						</kbd>
+					</div>
+				</form>
+
+				<div class="mt-3 flex items-center justify-between border-t border-black/10 pt-3">
+					<p class="text-[12px] text-black/50">Universal search</p>
+					<kbd
+						class="inline-flex rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase"
+					>
+						Esc
+					</kbd>
+				</div>
+
+				<div class="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[0.95rem] border border-black/10">
+					{#if searchLoading}
+						<p class="px-4 py-3 text-[13px] text-black/55">Searching...</p>
+					{:else if searchError}
+						<p class="px-4 py-3 text-[13px] text-black/55">{searchError}</p>
+					{:else if searchResults.length === 0}
+						<p class="px-4 py-3 text-[13px] text-black/55">No matches found.</p>
+					{:else}
+						{#each searchResults as result}
+							<a
+								href={result.href}
+								class="group block border-b border-black/8 px-4 py-3 last:border-b-0 transition hover:bg-black/[0.02]"
+								on:click|preventDefault={() => handleResultClick(result.href)}
+							>
+								<div class="flex items-start justify-between gap-3">
+									<div class="min-w-0">
+										<p class="truncate text-[14px] font-semibold text-black/88">{result.title}</p>
+										<p class="mt-1 text-[12px] leading-5 text-black/56">{result.snippet}</p>
+									</div>
+									<span
+										class="shrink-0 rounded-md border border-black/12 px-2 py-1 text-[10px] font-semibold tracking-[0.08em] text-black/48 uppercase"
+									>
+										{result.type}
+									</span>
+								</div>
+							</a>
+						{/each}
+					{/if}
+				</div>
+			</div>
 		</div>
 	{/if}
 

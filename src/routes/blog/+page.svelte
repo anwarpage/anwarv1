@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ChevronDown } from '@lucide/svelte';
@@ -10,6 +11,7 @@
 	type SortOption = { value: SortBy; label: string };
 
 	let query = '';
+	let syncedRouteQuery = '';
 	let sortBy: SortBy = 'newest';
 	let sortDetailsEl: HTMLDetailsElement | null = null;
 
@@ -25,6 +27,12 @@
 		if (sortDetailsEl) {
 			sortDetailsEl.open = false;
 		}
+	}
+
+	$: routeQuery = page.url.searchParams.get('q')?.trim() ?? '';
+	$: if (routeQuery !== syncedRouteQuery) {
+		query = routeQuery;
+		syncedRouteQuery = routeQuery;
 	}
 
 	$: filteredItems = items.filter((item) => {
@@ -328,3 +336,4 @@
 		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 </style>
+
