@@ -254,6 +254,10 @@ select {
 	color: rgb(var(--text-rgb) / 0.35) !important;
 }
 
+[class~='placeholder:text-black/38']::placeholder {
+	color: rgb(var(--text-rgb) / 0.38) !important;
+}
+
 [class~='focus:border-black/20']:focus {
 	border-color: rgb(var(--accent-rgb) / 0.68) !important;
 }

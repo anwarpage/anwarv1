@@ -400,7 +400,7 @@
 			></button>
 
 			<div
-				class="relative mx-auto flex h-[68vh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
+				class="relative mx-auto flex h-[58dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
 			>
 				<form on:submit={handleSearchSubmit}>
 					<div class="flex h-12 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5">
