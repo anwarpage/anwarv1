@@ -295,7 +295,7 @@
 				<button
 					type="button"
 					on:click={closeDetails}
-					class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-black/60 transition hover:border-black/20 hover:text-black"
+					class="project-modal-close"
 					aria-label="Close project detail"
 				>
 					<X size={16} strokeWidth={2} />
@@ -526,6 +526,32 @@
 
 	.project-modal-header {
 		flex: 0 0 auto;
+	}
+
+	.project-modal-close {
+		flex: 0 0 auto;
+		width: 2.25rem;
+		height: 2.25rem;
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+		aspect-ratio: 1 / 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 999px;
+		background-color: transparent;
+		color: rgb(var(--text-rgb) / 0.6);
+		line-height: 1;
+		transition:
+			border-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.project-modal-close:hover {
+		border-color: rgb(var(--text-rgb) / 0.2);
+		color: rgb(var(--text-rgb));
 	}
 
 	.project-modal-content {
