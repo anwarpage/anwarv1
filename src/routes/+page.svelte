@@ -427,11 +427,10 @@
 			</div>
 
 			<h2 class="mt-4 text-[1.65rem] leading-[1] font-extrabold tracking-[-0.05em] text-black sm:text-[1.85rem]">
-				Open to New Opportunities
+				Available for AI Engineer Roles
 			</h2>
 			<p class="mx-auto mt-4 max-w-2xl text-[15px] leading-[1.9] text-black/58 sm:text-[16px]">
-				Available for full-time roles and selected collaborations in machine learning and
-				data-driven product development.
+				Open to full-time opportunities and selected collaborations in machine learning, AI systems, and data-driven product development.
 			</p>
 
 			<div class="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -439,7 +438,7 @@
 					href={`mailto:${profile.email}`}
 					class="hire-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
-					Contact Me
+					Get in Touch
 					<ArrowUpRight size={15} strokeWidth={2.1} />
 				</a>
 
