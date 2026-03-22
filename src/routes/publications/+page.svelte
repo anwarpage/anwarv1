@@ -151,13 +151,13 @@
 				</div>
 			</div>
 		{:else if hasNoResults}
-			<div class="border-y border-black/10 py-10 text-center">
+			<div class="py-10 text-center">
 				<p class="text-[15px] text-black/55">
 					No publications match your search. Try a different keyword or reset the year filter.
 				</p>
 			</div>
 		{:else}
-			<div class="divide-y divide-black/10 border-y border-black/10">
+			<div>
 				{#each sortedItems as item (item.slug)}
 					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="text-[14px] leading-6 text-black/55 sm:text-[15px]">
@@ -341,8 +341,6 @@
 
 	.publication-empty-state {
 		padding: 2.25rem 1.25rem;
-		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
 		background-color: transparent;
 		text-align: center;
 	}

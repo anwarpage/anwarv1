@@ -77,7 +77,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="border-b border-black/10 py-8 sm:py-10">
+	<section class="py-8 sm:py-10">
 		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
 			<div class="mx-auto w-full max-w-[clamp(240px,78vw,290px)] sm:max-w-[260px] lg:mx-0">
 				<div
@@ -111,7 +111,7 @@
 				</p>
 			</div>
 
-			<div class="h-px bg-black/10 lg:col-span-2"></div>
+			<div class="lg:col-span-2"></div>
 
 			<div class="lg:col-start-1">
 				<div class="mx-auto flex w-full max-w-[340px] flex-col gap-2.5 lg:mx-0">
@@ -160,7 +160,7 @@
 	</section>
 
 	{#if education.length > 0}
-		<section class="border-t border-black/10 py-7 sm:py-8">
+		<section class="py-7 sm:py-8">
 			<div class="flex items-center gap-3">
 				<GraduationCap size={16} strokeWidth={2} />
 				<div>
@@ -175,7 +175,7 @@
 				</div>
 			</div>
 
-			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4">
 				{#each education as item (`${item.organization}-${item.period}`)}
 					<article
 						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
@@ -218,7 +218,7 @@
 	{/if}
 
 	{#if experiences.length > 0}
-		<section class="border-t border-black/10 py-7 sm:py-8">
+		<section class="py-7 sm:py-8">
 			<div class="flex items-center gap-3">
 				<Briefcase size={16} strokeWidth={2} />
 				<div>
@@ -233,7 +233,7 @@
 				</div>
 			</div>
 
-			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4">
 				{#each experiences as item (`${item.organization}-${item.period}`)}
 					<article
 						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
@@ -276,7 +276,7 @@
 	{/if}
 
 	{#if organizations.length > 0}
-		<section class="border-t border-black/10 py-7 sm:py-8">
+		<section class="py-7 sm:py-8">
 			<div class="flex items-center gap-3">
 				<Users size={16} strokeWidth={2} />
 				<div>
@@ -291,7 +291,7 @@
 				</div>
 			</div>
 
-			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4">
 				{#each organizations as item (`${item.organization}-${item.period}`)}
 					<article
 						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
@@ -334,7 +334,7 @@
 	{/if}
 
 	{#if awards.length > 0}
-		<section class="border-t border-black/10 py-7 sm:py-8">
+		<section class="py-7 sm:py-8">
 			<div class="flex items-center gap-3">
 				<Award size={16} strokeWidth={2} />
 				<div>
@@ -349,7 +349,7 @@
 				</div>
 			</div>
 
-			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4">
 				{#each awards as item (`${item.title}-${item.period}`)}
 					<article
 						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"
@@ -392,7 +392,7 @@
 	{/if}
 
 	{#if certifications.length > 0}
-		<section class="border-t border-black/10 py-7 sm:py-8">
+		<section class="py-7 sm:py-8">
 			<div class="flex items-center gap-3">
 				<BadgeCheck size={16} strokeWidth={2} />
 				<div>
@@ -407,7 +407,7 @@
 				</div>
 			</div>
 
-			<div class="mt-4 divide-y divide-black/10 border-t border-black/10">
+			<div class="mt-4">
 				{#each certifications as item (`${item.title}-${item.period}`)}
 					<article
 						class="py-4 sm:py-5 md:grid md:grid-cols-[130px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[150px_minmax(0,1fr)]"

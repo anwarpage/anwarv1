@@ -212,7 +212,7 @@
 				</div>
 			</div>
 		{:else if hasNoResults}
-			<div class="border-y border-black/10 py-10 text-center">
+			<div class="py-10 text-center">
 				<p class="text-[15px] text-black/55">
 					No projects match your search. Try another keyword or reset the tag filter.
 				</p>
@@ -522,8 +522,6 @@
 
 	.project-empty-state {
 		padding: 2.25rem 1.25rem;
-		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
 		background-color: transparent;
 		text-align: center;
 	}
