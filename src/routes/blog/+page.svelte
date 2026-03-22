@@ -131,7 +131,7 @@
 				</p>
 			</div>
 		{:else}
-			<div class="divide-y divide-black/10 border-y border-black/10">
+			<div>
 				{#each sortedItems as item (item.slug)}
 					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="text-[14px] leading-6 text-black/55 sm:text-[15px]">{item.dateLabel}</div>
