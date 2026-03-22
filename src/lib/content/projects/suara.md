@@ -11,5 +11,5 @@ goal: Build a minimum viable product that enables citizens to participate in pub
 solution: Developed a native Android MVP focused on civic participation using Kotlin and Jetpack Compose for the mobile interface, while planning a full-stack ecosystem with Ktor for backend services and Exposed with PostgreSQL or MySQL for data management. The system was designed around core participation flows including user registration and login with JWT-based authentication, policy listing and detail pages, single-vote approval or rejection mechanisms, and text-based aspiration submission to support direct and accountable citizen engagement with policy discussions.
 tech_stack: Kotlin, Jetpack Compose, AppWrite, Ktor, Exposed, PostgreSQL, MySQL, JWT
 impact: Produced a practical civic-tech prototype that translates e-government ideas into a usable mobile application, demonstrating how digital platforms can improve accessibility, transparency, and structured public participation in policy-related processes.
-published: false
+published: true
 ---

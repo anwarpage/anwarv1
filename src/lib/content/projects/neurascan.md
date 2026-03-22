@@ -12,5 +12,5 @@ goal: Build an end-to-end clinical support tool that improves early diagnosis ac
 solution: Contributed across the full pipeline by annotating and segmenting MRI images for high-quality instance segmentation training data, integrating the trained Mask R-CNN model into a production-ready FastAPI backend for real-time inference, and designing the UI plus system integration between model, backend services, and frontend experience.
 tech_stack: Python, PyTorch, Mask R-CNN, FastAPI, SvelteKit, TypeScript, PostgreSQL, Docker
 impact: Delivered an end-to-end system from data preparation to deployment with accurate and responsive segmentation output, reducing the gap between deep learning research and clinically usable tooling.
-published: false
+published: true
 ---
