@@ -506,10 +506,7 @@
 		<div class="mx-auto max-w-6xl px-7 py-10 sm:px-7 md:px-9 lg:px-10">
 			<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
 				<div class="max-w-xl">
-					<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
-						Footer
-					</p>
-					<h2 class="mt-3 text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
+					<h2 class="text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
 						Build things for mankind
 					</h2>
 					<p class="mt-3 text-[15px] leading-7 text-black/58">
@@ -562,7 +559,7 @@
 				class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between"
 			>
 				<p>(c) 2026 {profile.name}. All rights reserved.</p>
-				<p>Built with SvelteKit and TypeScript</p>
+				<p>Built, designed, and refined over a cup of coffee.</p>
 			</div>
 		</div>
 	</footer>
