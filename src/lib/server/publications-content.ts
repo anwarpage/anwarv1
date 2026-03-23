@@ -228,7 +228,3 @@ const allPublishedPublications: PublicationListItem[] = Object.entries(publicati
 export function getPublishedPublications() {
 	return allPublishedPublications;
 }
-
-export function getRecentPublishedPublications(limit = 2) {
-	return allPublishedPublications.slice(0, limit);
-}
