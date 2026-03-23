@@ -8,7 +8,7 @@ import {
 	organizations,
 	shortDescription
 } from '$lib/content/resume';
-import { navItems } from '$lib/content/site';
+import { navItems } from '$lib/config/site';
 import { getPublishedBlogPosts } from '$lib/server/blog-content';
 import { getPublishedProjects } from '$lib/server/projects-content';
 import { getPublishedPublications } from '$lib/server/publications-content';

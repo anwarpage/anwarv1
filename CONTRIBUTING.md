@@ -22,7 +22,7 @@ Kontribusi yang diterima:
 - Perbaikan bug UI/UX.
 - Perbaikan aksesibilitas dan responsivitas.
 - Peningkatan performa frontend.
-- Peningkatan struktur data konten (`src/lib/content/site.ts`).
+- Peningkatan struktur data konten (`src/lib/content/home.ts`, `src/lib/content/resume.ts`, dll).
 - Peningkatan endpoint assistant (`src/routes/api/assistant/+server.ts`).
 - Integrasi backend Supabase (server/client) yang aman.
 - Perbaikan dokumentasi (`README.md`, `CONTRIBUTING.md`, dll).
@@ -58,6 +58,10 @@ Isi minimal:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
+
+# Optional (recommended for production distributed rate limit)
+KV_REST_API_URL=your_kv_rest_api_url
+KV_REST_API_TOKEN=your_kv_rest_api_token
 ```
 
 Jika mengerjakan fitur Supabase, isi juga variable Supabase pada `.env`.

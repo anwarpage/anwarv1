@@ -3,7 +3,7 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { navItems, profile } from '$lib/content/site';
+	import { navItems, profile } from '$lib/config/site';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import {

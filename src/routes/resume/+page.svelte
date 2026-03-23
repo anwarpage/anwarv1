@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { profile } from '$lib/content/site';
+	import { profile } from '$lib/config/site';
 	import {
 		shortDescription,
 		mySkills,

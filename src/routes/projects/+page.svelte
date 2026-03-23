@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
-	import { defaultSortOptions, type SortOption } from '$lib/content/listing';
+	import EmptyState from '$lib/components/listing/EmptyState.svelte';
+	import FilterSelect from '$lib/components/listing/FilterSelect.svelte';
+	import SearchField from '$lib/components/listing/SearchField.svelte';
+	import { projectsPageCopy } from '$lib/content/projects/page';
+	import { defaultSortOptions, type SortOption } from '$lib/config/sort-options';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
-	import { Search, ChevronDown, ArrowUpRight, Github, X } from '@lucide/svelte';
+	import { getSearchParamValue, syncQueryStateFromRoute } from '$lib/utils/route-query';
+	import { ArrowUpRight, Github, X } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -17,8 +22,6 @@
 	let syncedRouteQuery = '';
 	let sortBy: SortBy = 'newest';
 	let tagFilter: TagFilter = 'all';
-	let sortDetailsEl: HTMLDetailsElement | null = null;
-	let tagDetailsEl: HTMLDetailsElement | null = null;
 	let activeProject: ProjectItem | null = null;
 
 	const items: readonly ProjectItem[] = data.projects;
@@ -36,16 +39,10 @@
 
 	function selectSort(nextSort: SortBy) {
 		sortBy = nextSort;
-		if (sortDetailsEl) {
-			sortDetailsEl.open = false;
-		}
 	}
 
 	function selectTag(nextTag: TagFilter) {
 		tagFilter = nextTag;
-		if (tagDetailsEl) {
-			tagDetailsEl.open = false;
-		}
 	}
 
 	function openDetails(project: ProjectItem) {
@@ -62,16 +59,20 @@
 		}
 	}
 
-	$: routeQuery = browser ? (page.url.searchParams.get('q')?.trim() ?? '') : '';
-	$: if (routeQuery !== syncedRouteQuery) {
-		query = routeQuery;
-		syncedRouteQuery = routeQuery;
-	}
+	$: routeQuery = browser ? getSearchParamValue(page.url) : '';
+	$: ({ query, syncedRouteQuery } = syncQueryStateFromRoute(routeQuery, {
+		query,
+		syncedRouteQuery
+	}));
 
 	$: tagOptions = buildTagOptions(items);
+	$: tagFilterOptions = [
+		{ value: 'all', label: projectsPageCopy.tagFilterAllLabel },
+		...tagOptions.map((option) => ({ value: option, label: option }))
+	];
 	$: selectedSortLabel =
 		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
-	$: selectedTagLabel = tagFilter === 'all' ? 'All tags' : tagFilter;
+	$: selectedTagLabel = tagFilter === 'all' ? projectsPageCopy.tagFilterAllLabel : tagFilter;
 
 	$: filteredByQuery = items.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -106,10 +107,10 @@
 <svelte:window on:keydown={handleWindowKeydown} />
 
 <svelte:head>
-	<title>Projects - M. Kaspul Anwar</title>
+	<title>{projectsPageCopy.seoTitle}</title>
 	<meta
 		name="description"
-		content="Selected projects by M. Kaspul Anwar across AI, data, and modern web development."
+		content={projectsPageCopy.seoDescription}
 	/>
 </svelte:head>
 
@@ -117,7 +118,7 @@
 	<section class="py-8 sm:py-9">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<h1 class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]">
-				All Projects
+				{projectsPageCopy.title}
 			</h1>
 
 			<a
@@ -126,91 +127,42 @@
 				rel="noreferrer"
 				class="project-header-github inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2.5 text-[14px] font-semibold text-black/72"
 			>
-				GitHub
+				{projectsPageCopy.githubButtonLabel}
 				<Github size={15} strokeWidth={2} />
 			</a>
 		</div>
 
 		<div class="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_180px_180px]">
-			<div class="relative">
-				<div class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-black/35">
-					<Search size={16} strokeWidth={2} />
-				</div>
-
-				<input
-					bind:value={query}
-					type="text"
-					placeholder="Search projects, tags, or dates"
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
-				/>
-			</div>
-
-			<details bind:this={tagDetailsEl} class="project-filter-details">
-				<summary class="project-filter-summary">
-					<span>{selectedTagLabel}</span>
-					<ChevronDown size={16} strokeWidth={2.2} class="project-filter-icon" />
-				</summary>
-
-				<div class="project-filter-panel" role="listbox" aria-label="Filter by tag">
-					<button
-						type="button"
-						class={`project-filter-item ${tagFilter === 'all' ? 'project-filter-item-active' : ''}`}
-						on:click={() => selectTag('all')}
-					>
-						All tags
-					</button>
-					{#each tagOptions as option}
-						<button
-							type="button"
-							class={`project-filter-item ${tagFilter === option ? 'project-filter-item-active' : ''}`}
-							on:click={() => selectTag(option)}
-						>
-							{option}
-						</button>
-					{/each}
-				</div>
-			</details>
-
-			<details bind:this={sortDetailsEl} class="project-filter-details">
-				<summary class="project-filter-summary">
-					<span>{selectedSortLabel}</span>
-					<ChevronDown size={16} strokeWidth={2.2} class="project-filter-icon" />
-				</summary>
-
-				<div class="project-filter-panel" role="listbox" aria-label="Sort projects">
-					{#each sortOptions as option}
-						<button
-							type="button"
-							class={`project-filter-item ${sortBy === option.value ? 'project-filter-item-active' : ''}`}
-							on:click={() => selectSort(option.value)}
-						>
-							{option.label}
-						</button>
-					{/each}
-				</div>
-			</details>
+			<SearchField bind:value={query} placeholder={projectsPageCopy.searchPlaceholder} />
+			<FilterSelect
+				selectedLabel={selectedTagLabel}
+				selectedValue={tagFilter}
+				options={tagFilterOptions}
+				ariaLabel={projectsPageCopy.tagFilterAriaLabel}
+				on:select={(event) => selectTag(event.detail as TagFilter)}
+			/>
+			<FilterSelect
+				selectedLabel={selectedSortLabel}
+				selectedValue={sortBy}
+				options={sortOptions}
+				ariaLabel={projectsPageCopy.sortAriaLabel}
+				on:select={(event) => selectSort(event.detail as SortBy)}
+			/>
 		</div>
 	</section>
 
 	<section class="pb-10 sm:pb-12">
 		{#if !hasProjects}
-			<div class="project-empty-state">
-				<h2 class="project-empty-title">No projects published yet.</h2>
-				<p class="project-empty-copy">
-					This section is still empty while I prepare selected projects for public release.
-				</p>
-				<p class="project-empty-copy project-empty-copy-muted">
-					Shipping soon, after the "just one more polish" phase is finally over.
-				</p>
-				<div class="project-empty-links">
-					<a href="/blog" class="project-empty-link">Read Blog</a>
-					<a href="/resume" class="project-empty-link">Open Resume</a>
-				</div>
-			</div>
+			<EmptyState
+				title={projectsPageCopy.emptyState.title}
+				description={projectsPageCopy.emptyState.description}
+				mutedDescription={projectsPageCopy.emptyState.mutedDescription}
+				links={projectsPageCopy.emptyState.links}
+			/>
 		{:else if hasNoResults}
 			<div class="py-10 text-center">
 				<p class="text-[15px] text-black/55">
-					No projects match your search. Try another keyword or reset the tag filter.
+					{projectsPageCopy.noResultsMessage}
 				</p>
 			</div>
 		{:else}
@@ -262,7 +214,7 @@
 										rel="noreferrer"
 										class="project-action-btn project-action-btn-secondary"
 									>
-										View GitHub
+										View {projectsPageCopy.githubButtonLabel}
 										<Github size={14} strokeWidth={2} />
 									</a>
 								{/if}
@@ -425,156 +377,6 @@
 		border-color: rgb(var(--accent-rgb) / 0.3);
 		background-color: rgb(var(--accent-rgb) / 0.1);
 		color: rgb(var(--accent-rgb) / 0.95);
-	}
-
-	.project-filter-details {
-		position: relative;
-	}
-
-	.project-filter-summary {
-		display: flex;
-		height: 3rem;
-		width: 100%;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 1rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 1rem;
-		background-color: var(--surface);
-		color: rgb(var(--text-rgb));
-		font-size: 0.95rem;
-		font-weight: 600;
-		cursor: pointer;
-		list-style: none;
-		transition:
-			border-color 150ms ease,
-			background-color 150ms ease;
-	}
-
-	.project-filter-summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.project-filter-summary:hover {
-		border-color: rgb(var(--text-rgb) / 0.22);
-		background-color: rgb(var(--text-rgb) / 0.015);
-	}
-
-	.project-filter-details[open] .project-filter-summary {
-		border-color: rgb(var(--accent-rgb) / 0.55);
-	}
-
-	.project-filter-icon {
-		color: rgb(var(--text-rgb) / 0.62);
-		transition:
-			color 150ms ease,
-			transform 150ms ease;
-	}
-
-	.project-filter-details[open] .project-filter-icon {
-		color: rgb(var(--accent-rgb) / 0.9);
-		transform: rotate(180deg);
-	}
-
-	.project-filter-panel {
-		position: absolute;
-		top: calc(100% + 0.45rem);
-		right: 0;
-		left: 0;
-		z-index: 20;
-		padding: 0.35rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 0.9rem;
-		background-color: var(--surface);
-	}
-
-	.project-filter-item {
-		display: block;
-		width: 100%;
-		padding: 0.55rem 0.65rem;
-		border: 0;
-		border-radius: 0.6rem;
-		background: transparent;
-		color: rgb(var(--text-rgb) / 0.82);
-		font-size: 0.92rem;
-		font-weight: 500;
-		text-align: left;
-		cursor: pointer;
-		transition:
-			background-color 140ms ease,
-			color 140ms ease;
-	}
-
-	.project-filter-item:hover {
-		background-color: rgb(var(--text-rgb) / 0.04);
-		color: rgb(var(--text-rgb));
-	}
-
-	.project-filter-item-active {
-		background-color: rgb(var(--accent-rgb) / 0.14);
-		color: rgb(var(--accent-rgb) / 0.95);
-		font-weight: 600;
-	}
-
-	.project-empty-state {
-		padding: 2.25rem 1.25rem;
-		background-color: transparent;
-		text-align: center;
-	}
-
-	.project-empty-title {
-		margin: 0;
-		font-size: 1.25rem;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		color: rgb(var(--text-rgb));
-	}
-
-	.project-empty-copy {
-		margin: 0.65rem auto 0;
-		max-width: 37rem;
-		font-size: 0.96rem;
-		line-height: 1.64;
-		color: rgb(var(--text-rgb) / 0.7);
-	}
-
-	.project-empty-copy-muted {
-		margin-top: 0.35rem;
-		font-size: 0.9rem;
-		color: rgb(var(--text-rgb) / 0.58);
-	}
-
-	.project-empty-links {
-		margin-top: 1rem;
-		display: inline-flex;
-		gap: 0.55rem;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-
-	.project-empty-link {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.42rem 0.78rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 999px;
-		background-color: var(--surface);
-		font-size: 0.79rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.72);
-		transition:
-			border-color 150ms ease,
-			color 150ms ease,
-			background-color 150ms ease;
-	}
-
-	.project-empty-link:hover {
-		border-color: rgb(var(--accent-rgb) / 0.44);
-		color: rgb(var(--accent-rgb) / 0.96);
-		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 
 	.project-modal-overlay {

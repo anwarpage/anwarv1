@@ -9,7 +9,7 @@
 		homeTechStackItems,
 		type HomeStatKey
 	} from '$lib/content/home';
-	import { profile } from '$lib/content/site';
+	import { profile } from '$lib/config/site';
 	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
 	import type { PageData } from './$types';
 

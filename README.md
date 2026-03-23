@@ -72,7 +72,8 @@ flowchart LR
   U["User Browser"] --> W["SvelteKit Pages"]
   U --> A["POST /api/assistant"]
   A --> G["Groq API"]
-  W -. "content" .-> D["src/lib/content/site.ts"]
+  W -. "page content" .-> D["src/lib/content/home.ts"]
+  W -. "global site config" .-> C["src/lib/config/site.ts"]
   W -. "backend data layer (planned/active by env)" .-> S["Supabase"]
   A -. "server-side data enrichment (optional)" .-> S
 ```
@@ -83,8 +84,14 @@ flowchart LR
 anwar.dev/
 |- src/
 |  |- lib/
-|  |  |- content/site.ts
+|  |  |- content/home.ts
 |  |  |- content/resume.ts
+|  |  |- content/blog/page.ts
+|  |  |- content/projects/page.ts
+|  |  |- content/publications/page.ts
+|  |  |- config/site.ts
+|  |  |- config/sort-options.ts
+|  |  |- components/listing/
 |  |  |- server/assistant-context.ts
 |  |- routes/
 |  |  |- +layout.svelte
@@ -153,10 +160,14 @@ Gunakan template dari [`.env.example`](./.env.example).
 | `PUBLIC_SUPABASE_ANON_KEY` | Yes* | Client/Server | Anon key Supabase untuk akses dengan RLS. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional** | Server | Key privileged untuk operasi server-only. |
 | `SUPABASE_DB_URL` | Optional | Server/Tools | PostgreSQL connection string (migrasi/ops tooling). |
+| `KV_REST_API_URL` | Optional*** | Server | URL REST endpoint untuk shared rate limit (Vercel KV/Upstash). |
+| `KV_REST_API_TOKEN` | Optional*** | Server | Token REST untuk operasi rate limit di KV. |
 
 `*` Wajib saat fitur Supabase diaktifkan di source.
 
 `**` Jangan pernah expose ke client.
+
+`***` Direkomendasikan untuk production agar rate limit konsisten di multi-instance serverless.
 
 Contoh:
 
@@ -167,6 +178,9 @@ PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 SUPABASE_DB_URL=postgresql://postgres:password@db.your-project-id.supabase.co:5432/postgres
+
+KV_REST_API_URL=your_kv_rest_api_url
+KV_REST_API_TOKEN=your_kv_rest_api_token
 ```
 
 ## Available Scripts
@@ -232,10 +246,18 @@ Panduan kontribusi tersedia di [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 Untuk update konten website:
 
-- Profile/nav:
-  `src/lib/content/site.ts`
+- Home page content:
+  `src/lib/content/home.ts`
 - Resume content:
   `src/lib/content/resume.ts`
+- Blog page copy:
+  `src/lib/content/blog/page.ts`
+- Projects page copy:
+  `src/lib/content/projects/page.ts`
+- Publications page copy:
+  `src/lib/content/publications/page.ts`
+- Global nav/profile config:
+  `src/lib/config/site.ts`
 - Persona/rules assistant:
   `src/lib/server/assistant-context.ts`
 - Global layout:

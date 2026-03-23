@@ -1,8 +1,12 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
+	import EmptyState from '$lib/components/listing/EmptyState.svelte';
+	import FilterSelect from '$lib/components/listing/FilterSelect.svelte';
+	import SearchField from '$lib/components/listing/SearchField.svelte';
+	import { publicationsPageCopy } from '$lib/content/publications/page';
 	import { getItemTags, sortContentItems } from '$lib/utils/content-list';
-	import { Search, ChevronDown } from '@lucide/svelte';
+	import { getSearchParamValue, syncQueryStateFromRoute } from '$lib/utils/route-query';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -15,7 +19,6 @@
 	let query = '';
 	let syncedRouteQuery = '';
 	let yearFilter: YearFilter = 'all';
-	let yearDetailsEl: HTMLDetailsElement | null = null;
 
 	const getDoiHref = (doi: string | null) => {
 		if (!doi) return null;
@@ -31,19 +34,20 @@
 
 	function selectYear(nextYear: YearFilter) {
 		yearFilter = nextYear;
-		if (yearDetailsEl) {
-			yearDetailsEl.open = false;
-		}
 	}
 
-	$: routeQuery = browser ? (page.url.searchParams.get('q')?.trim() ?? '') : '';
-	$: if (routeQuery !== syncedRouteQuery) {
-		query = routeQuery;
-		syncedRouteQuery = routeQuery;
-	}
+	$: routeQuery = browser ? getSearchParamValue(page.url) : '';
+	$: ({ query, syncedRouteQuery } = syncQueryStateFromRoute(routeQuery, {
+		query,
+		syncedRouteQuery
+	}));
 
 	$: yearOptions = buildYearOptions(items);
-	$: selectedYearLabel = yearFilter === 'all' ? 'All years' : yearFilter;
+	$: yearFilterOptions = [
+		{ value: 'all', label: publicationsPageCopy.yearFilterAllLabel },
+		...yearOptions.map((option) => ({ value: option, label: option }))
+	];
+	$: selectedYearLabel = yearFilter === 'all' ? publicationsPageCopy.yearFilterAllLabel : yearFilter;
 
 	$: filteredByQuery = items.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -75,10 +79,10 @@
 </script>
 
 <svelte:head>
-	<title>Publications - M. Kaspul Anwar</title>
+	<title>{publicationsPageCopy.seoTitle}</title>
 	<meta
 		name="description"
-		content="Published research papers and literature reviews by M. Kaspul Anwar."
+		content={publicationsPageCopy.seoDescription}
 	/>
 </svelte:head>
 
@@ -88,72 +92,34 @@
 			<h1
 				class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]"
 			>
-				All Publications
+				{publicationsPageCopy.title}
 			</h1>
 		</div>
 
 		<div class="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_210px]">
-			<div class="relative">
-				<div class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-black/35">
-					<Search size={16} strokeWidth={2} />
-				</div>
-
-				<input
-					bind:value={query}
-					type="text"
-					placeholder="Search title, journal, or year"
-					class="h-12 w-full rounded-2xl border border-black/10 bg-white pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
-				/>
-			</div>
-
-			<details bind:this={yearDetailsEl} class="publication-sort-details">
-				<summary class="publication-sort-summary">
-					<span>{selectedYearLabel}</span>
-					<ChevronDown size={16} strokeWidth={2.2} class="publication-sort-icon" />
-				</summary>
-
-				<div class="publication-sort-panel" role="listbox" aria-label="Filter by year">
-					<button
-						type="button"
-						class={`publication-sort-item ${yearFilter === 'all' ? 'publication-sort-item-active' : ''}`}
-						on:click={() => selectYear('all')}
-					>
-						All years
-					</button>
-					{#each yearOptions as option}
-						<button
-							type="button"
-							class={`publication-sort-item ${yearFilter === option ? 'publication-sort-item-active' : ''}`}
-							on:click={() => selectYear(option)}
-						>
-							{option}
-						</button>
-					{/each}
-				</div>
-			</details>
+			<SearchField bind:value={query} placeholder={publicationsPageCopy.searchPlaceholder} />
+			<FilterSelect
+				selectedLabel={selectedYearLabel}
+				selectedValue={yearFilter}
+				options={yearFilterOptions}
+				ariaLabel={publicationsPageCopy.yearFilterAriaLabel}
+				on:select={(event) => selectYear(event.detail as YearFilter)}
+			/>
 		</div>
 	</section>
 
 	<section class="pb-10 sm:pb-12">
 		{#if !hasPublications}
-			<div class="publication-empty-state">
-				<h2 class="publication-empty-title">Publications are coming soon.</h2>
-				<p class="publication-empty-copy">
-					I am currently turning ongoing work into publish-ready manuscripts.
-				</p>
-				<p class="publication-empty-copy publication-empty-copy-muted">
-					Translation: too many edits, too many references, and one classic
-					"final-final-v3.docx".
-				</p>
-				<div class="publication-empty-links">
-					<a href="/projects" class="publication-empty-link">View Projects</a>
-					<a href="/blog" class="publication-empty-link">Read Blog</a>
-				</div>
-			</div>
+			<EmptyState
+				title={publicationsPageCopy.emptyState.title}
+				description={publicationsPageCopy.emptyState.description}
+				mutedDescription={publicationsPageCopy.emptyState.mutedDescription}
+				links={publicationsPageCopy.emptyState.links}
+			/>
 		{:else if hasNoResults}
 			<div class="py-10 text-center">
 				<p class="text-[15px] text-black/55">
-					No publications match your search. Try a different keyword or reset the year filter.
+					{publicationsPageCopy.noResultsMessage}
 				</p>
 			</div>
 		{:else}
@@ -248,155 +214,5 @@
 
 	.doi-link:hover {
 		color: rgb(var(--accent-rgb) / 0.92);
-	}
-
-	.publication-sort-details {
-		position: relative;
-	}
-
-	.publication-sort-summary {
-		display: flex;
-		height: 3rem;
-		width: 100%;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 1rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 1rem;
-		background-color: var(--surface);
-		color: rgb(var(--text-rgb));
-		font-size: 0.95rem;
-		font-weight: 600;
-		cursor: pointer;
-		list-style: none;
-		transition:
-			border-color 150ms ease,
-			background-color 150ms ease;
-	}
-
-	.publication-sort-summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.publication-sort-summary:hover {
-		border-color: rgb(var(--text-rgb) / 0.22);
-		background-color: rgb(var(--text-rgb) / 0.015);
-	}
-
-	.publication-sort-details[open] .publication-sort-summary {
-		border-color: rgb(var(--accent-rgb) / 0.55);
-	}
-
-	.publication-sort-icon {
-		color: rgb(var(--text-rgb) / 0.62);
-		transition:
-			color 150ms ease,
-			transform 150ms ease;
-	}
-
-	.publication-sort-details[open] .publication-sort-icon {
-		color: rgb(var(--accent-rgb) / 0.9);
-		transform: rotate(180deg);
-	}
-
-	.publication-sort-panel {
-		position: absolute;
-		top: calc(100% + 0.45rem);
-		right: 0;
-		left: 0;
-		z-index: 20;
-		padding: 0.35rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 0.9rem;
-		background-color: var(--surface);
-	}
-
-	.publication-sort-item {
-		display: block;
-		width: 100%;
-		padding: 0.55rem 0.65rem;
-		border: 0;
-		border-radius: 0.6rem;
-		background: transparent;
-		color: rgb(var(--text-rgb) / 0.82);
-		font-size: 0.92rem;
-		font-weight: 500;
-		text-align: left;
-		cursor: pointer;
-		transition:
-			background-color 140ms ease,
-			color 140ms ease;
-	}
-
-	.publication-sort-item:hover {
-		background-color: rgb(var(--text-rgb) / 0.04);
-		color: rgb(var(--text-rgb));
-	}
-
-	.publication-sort-item-active {
-		background-color: rgb(var(--accent-rgb) / 0.14);
-		color: rgb(var(--accent-rgb) / 0.95);
-		font-weight: 600;
-	}
-
-	.publication-empty-state {
-		padding: 2.25rem 1.25rem;
-		background-color: transparent;
-		text-align: center;
-	}
-
-	.publication-empty-title {
-		margin: 0;
-		font-size: 1.25rem;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		color: rgb(var(--text-rgb));
-	}
-
-	.publication-empty-copy {
-		margin: 0.65rem auto 0;
-		max-width: 37rem;
-		font-size: 0.96rem;
-		line-height: 1.64;
-		color: rgb(var(--text-rgb) / 0.7);
-	}
-
-	.publication-empty-copy-muted {
-		margin-top: 0.35rem;
-		font-size: 0.9rem;
-		color: rgb(var(--text-rgb) / 0.58);
-	}
-
-	.publication-empty-links {
-		margin-top: 1rem;
-		display: inline-flex;
-		gap: 0.55rem;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-
-	.publication-empty-link {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0.42rem 0.78rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
-		border-radius: 999px;
-		background-color: var(--surface);
-		font-size: 0.79rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.72);
-		transition:
-			border-color 150ms ease,
-			color 150ms ease,
-			background-color 150ms ease;
-	}
-
-	.publication-empty-link:hover {
-		border-color: rgb(var(--accent-rgb) / 0.44);
-		color: rgb(var(--accent-rgb) / 0.96);
-		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 </style>
