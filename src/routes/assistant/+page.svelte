@@ -7,6 +7,9 @@
 		content: string;
 	};
 
+	const MAX_CONTEXT_MESSAGES = 12;
+	const MAX_INPUT_LENGTH = 2_000;
+
 	let message = '';
 	let loading = false;
 	let threadEl: HTMLDivElement | null = null;
@@ -44,6 +47,17 @@
 	async function sendMessage() {
 		const trimmed = message.trim();
 		if (!trimmed || loading) return;
+		if (trimmed.length > MAX_INPUT_LENGTH) {
+			messages = [
+				...messages,
+				{
+					role: 'assistant',
+					content: `Please keep your message under ${MAX_INPUT_LENGTH} characters.`
+				}
+			];
+			void scrollThreadToBottom();
+			return;
+		}
 
 		const userMessage: ChatMessage = {
 			role: 'user',
@@ -51,6 +65,7 @@
 		};
 
 		const nextMessages = [...messages, userMessage];
+		const payloadMessages = nextMessages.slice(-MAX_CONTEXT_MESSAGES);
 		messages = nextMessages;
 		message = '';
 		loading = true;
@@ -61,13 +76,16 @@
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
-					messages: nextMessages
+					messages: payloadMessages
 				})
 			});
 
 			const data = await response.json();
 
 			if (!response.ok) {
+				if (response.status === 429) {
+					throw new Error('Too many requests. Please wait about a minute and try again.');
+				}
 				throw new Error(data?.error || 'Failed to get assistant response.');
 			}
 
