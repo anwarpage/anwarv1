@@ -83,7 +83,7 @@
 			<img
 				src="/profile-closeup.jpg"
 				alt={data.post.author.name}
-				class="h-8 w-8 rounded-full object-cover object-[50%_18%]"
+				class="author-avatar-mobile h-9 w-9 rounded-full border object-cover object-center"
 			/>
 			<span class="text-[14px] font-medium text-[rgb(var(--text-rgb)/0.74)]">{data.post.author.name}</span>
 		</div>
@@ -108,13 +108,13 @@
 					<section class="hidden border-b border-black/10 pb-5 sm:block">
 						<div class="flex items-center gap-3">
 							<div
-								class="flex h-14 w-14 items-center justify-center rounded-full border border-black/15 bg-gradient-to-br from-black/[0.055] to-black/[0.02] p-[2px]"
+								class="author-avatar-frame flex h-[3.7rem] w-[3.7rem] items-center justify-center rounded-full border p-[2px]"
 							>
 								<div class="h-full w-full overflow-hidden rounded-full">
 									<img
 										src="/profile-closeup.jpg"
 										alt={data.post.author.name}
-										class="h-full w-full scale-[1.35] object-cover object-[50%_18%]"
+										class="h-full w-full object-cover object-center"
 									/>
 								</div>
 							</div>
@@ -179,7 +179,7 @@
 	</div>
 </div>
 
-<div class="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-2 sm:right-7 sm:bottom-7">
+<div class="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-2.5 sm:right-7 sm:bottom-7">
 	<div
 		class="reading-progress-ring"
 		style={`--progress:${scrollProgress};`}
@@ -194,7 +194,7 @@
 		aria-label="Back to top"
 		class="reading-progress-button"
 	>
-		<ArrowUp size={18} strokeWidth={2.2} />
+		<ArrowUp size={19} strokeWidth={2.2} />
 	</button>
 </div>
 
@@ -423,6 +423,19 @@
 		white-space: nowrap;
 	}
 
+	.author-avatar-mobile {
+		border-color: rgb(var(--accent-rgb) / 0.38);
+	}
+
+	.author-avatar-frame {
+		border-color: rgb(var(--accent-rgb) / 0.42);
+		background: linear-gradient(
+			145deg,
+			rgb(var(--accent-rgb) / 0.2),
+			rgb(var(--accent-rgb) / 0.06)
+		);
+	}
+
 	.reading-progress-ring {
 		align-items: center;
 		background: conic-gradient(
@@ -430,12 +443,13 @@
 			rgb(var(--text-rgb) / 0.12) 0
 		);
 		border-radius: 9999px;
+		box-shadow: 0 8px 18px rgb(0 0 0 / 0.08);
 		display: flex;
-		height: 2.6rem;
+		height: 2.95rem;
 		justify-content: center;
-		padding: 2px;
+		padding: 2.5px;
 		transition: background 180ms linear;
-		width: 2.6rem;
+		width: 2.95rem;
 	}
 
 	.reading-progress-ring-inner {
@@ -445,7 +459,7 @@
 		border-radius: 9999px;
 		color: rgb(var(--text-rgb) / 0.64);
 		display: flex;
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 700;
 		height: 100%;
 		justify-content: center;
@@ -458,15 +472,16 @@
 		background: rgb(var(--surface-rgb) / 0.92);
 		border: 1px solid rgb(var(--text-rgb) / 0.15);
 		border-radius: 9999px;
+		box-shadow: 0 8px 18px rgb(0 0 0 / 0.08);
 		color: rgb(var(--text-rgb) / 0.68);
 		display: inline-flex;
-		height: 2.75rem;
+		height: 3.05rem;
 		justify-content: center;
 		transition:
 			border-color 160ms ease,
 			color 160ms ease,
 			transform 160ms ease;
-		width: 2.75rem;
+		width: 3.05rem;
 	}
 
 	.reading-progress-button:hover {
@@ -509,13 +524,13 @@
 		}
 
 		.reading-progress-ring {
-			height: 2.35rem;
-			width: 2.35rem;
+			height: 2.62rem;
+			width: 2.62rem;
 		}
 
 		.reading-progress-button {
-			height: 2.45rem;
-			width: 2.45rem;
+			height: 2.72rem;
+			width: 2.72rem;
 		}
 	}
 </style>
