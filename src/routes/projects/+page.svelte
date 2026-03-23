@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
+	import { defaultSortOptions, type SortOption } from '$lib/content/listing';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ChevronDown, ArrowUpRight, Github, X } from '@lucide/svelte';
 	import type { PageData } from './$types';
@@ -8,7 +9,6 @@
 	export let data: PageData;
 
 	type ProjectItem = PageData['projects'][number];
-	type SortOption = { value: SortBy; label: string };
 	type TagFilter = 'all' | string;
 
 	const githubProfileUrl = 'https://github.com/mkaspulanwar';
@@ -23,11 +23,7 @@
 
 	const items: readonly ProjectItem[] = data.projects;
 
-	const sortOptions: SortOption[] = [
-		{ value: 'newest', label: 'Newest first' },
-		{ value: 'oldest', label: 'Oldest first' },
-		{ value: 'title', label: 'Title A-Z' }
-	];
+	const sortOptions: readonly SortOption[] = defaultSortOptions;
 	const MAX_VISIBLE_TAGS = 3;
 
 	const buildTagOptions = (entries: readonly ProjectItem[]) => {

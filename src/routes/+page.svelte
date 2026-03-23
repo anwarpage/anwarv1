@@ -1,180 +1,31 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import {
+		homeAssistantPrompts,
+		homeSectionCopy,
+		homeSeo,
+		homeStatDefinitions,
+		homeTechStackItems,
+		type HomeStatKey
+	} from '$lib/content/home';
 	import { profile } from '$lib/content/site';
 	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
-	type StatKey = 'projects' | 'certificates' | 'blogAndPublications' | 'experience';
+	type StatKey = HomeStatKey;
 	type StatCard = {
 		key: StatKey;
 		label: string;
 		target: number;
 	};
 
-	type TechItem = {
-		name: string;
-		icon: string;
-		fallback: string;
-		scale?: number;
-		grayLight?: number;
-		grayDark?: number;
-		contrastLight?: number;
-		contrastDark?: number;
-		darkInvert?: boolean;
-	};
-
-	const techStackItems: TechItem[] = [
-		{
-			name: 'Python',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-			fallback: 'Py',
-			scale: 1.18,
-			grayLight: 0.8,
-			grayDark: 1.22
-		},
-		{
-			name: 'JupyterLab',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
-			fallback: 'JL',
-			grayLight: 0.95,
-			grayDark: 1.2
-		},
-		{
-			name: 'C++',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
-			fallback: 'C++',
-			scale: 1.2,
-			grayLight: 0.9,
-			grayDark: 1.16
-		},
-		{
-			name: 'Svelte',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg',
-			fallback: 'Sv',
-			grayLight: 0.94,
-			grayDark: 1.16
-		},
-		{
-			name: 'Next.js',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
-			fallback: 'Nx',
-			grayLight: 0.9,
-			grayDark: 1.05,
-			darkInvert: true
-		},
-		{
-			name: 'FastAPI',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
-			fallback: 'Fa',
-			grayLight: 0.96,
-			grayDark: 1.12
-		},
-		{
-			name: 'Git',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-			fallback: 'Git',
-			grayLight: 0.94,
-			grayDark: 1.12
-		},
-		{
-			name: 'TypeScript',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-			fallback: 'TS',
-			grayLight: 0.94,
-			grayDark: 1.14
-		},
-		{
-			name: 'Vite',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
-			fallback: 'Vi',
-			grayLight: 0.95,
-			grayDark: 1.14
-		},
-		{
-			name: 'Tailwind',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-			fallback: 'Tw',
-			grayLight: 0.95,
-			grayDark: 1.14
-		},
-		{
-			name: 'TensorFlow',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
-			fallback: 'Tf',
-			grayLight: 0.94,
-			grayDark: 1.12
-		},
-		{
-			name: 'PyTorch',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
-			fallback: 'Pt',
-			grayLight: 0.93,
-			grayDark: 1.12
-		},
-		{
-			name: 'Power BI',
-			icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23F2C811',
-			fallback: 'BI',
-			grayLight: 0.94,
-			grayDark: 1.14
-		},
-		{
-			name: 'Tableau',
-			icon: 'https://api.iconify.design/simple-icons:tableau.svg?color=%23E97627',
-			fallback: 'Tb',
-			grayLight: 0.94,
-			grayDark: 1.14
-		},
-		{
-			name: 'Anaconda',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg',
-			fallback: 'An',
-			grayLight: 0.95,
-			grayDark: 1.12
-		},
-		{
-			name: 'Google Colab',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
-			fallback: 'GC',
-			grayLight: 0.95,
-			grayDark: 1.14
-		},
-		{
-			name: 'Appwrite',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/appwrite/appwrite-original.svg',
-			fallback: 'Aw',
-			grayLight: 0.95,
-			grayDark: 1.14
-		},
-		{
-			name: 'Supabase',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
-			fallback: 'Sb',
-			grayLight: 0.94,
-			grayDark: 1.13
-		},
-		{
-			name: 'Vercel',
-			icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
-			fallback: 'Vc',
-			grayLight: 0.86,
-			grayDark: 1.04,
-			darkInvert: true
-		}
-	];
-
-	const assistantPrompts = ['What are my key skills?', 'What projects have I built?'];
-
 	let statsCards: StatCard[] = [];
-	let animatedStats: Record<StatKey, number> = {
-		projects: 0,
-		certificates: 0,
-		blogAndPublications: 0,
-		experience: 0
-	};
+	let animatedStats = Object.fromEntries(
+		homeStatDefinitions.map((definition) => [definition.key, 0])
+	) as Record<StatKey, number>;
 	let typedPrompt = '';
 	let currentPromptIndex = 0;
 	let currentCharIndex = 0;
@@ -188,28 +39,11 @@
 	const pauseAtEnd = 1400;
 	const pauseBetweenPrompts = 480;
 
-	$: statsCards = [
-		{
-			key: 'projects',
-			label: 'Projects',
-			target: data.stats.projectsCount
-		},
-		{
-			key: 'certificates',
-			label: 'Certificates',
-			target: data.stats.certificatesCount
-		},
-		{
-			key: 'blogAndPublications',
-			label: 'Writing',
-			target: data.stats.blogPublicationsCount
-		},
-		{
-			key: 'experience',
-			label: 'Experience',
-			target: data.stats.experienceCount
-		}
-	];
+	$: statsCards = homeStatDefinitions.map((definition) => ({
+		key: definition.key,
+		label: definition.label,
+		target: data.stats[definition.dataField]
+	}));
 
 	const formatStatValue = (value: number) => new Intl.NumberFormat('en-US').format(value);
 
@@ -258,7 +92,7 @@
 	};
 
 	const typePrompt = () => {
-		const activePrompt = assistantPrompts[currentPromptIndex];
+		const activePrompt = homeAssistantPrompts[currentPromptIndex];
 		if (!activePrompt) {
 			return;
 		}
@@ -280,7 +114,7 @@
 		typedPrompt = activePrompt.slice(0, Math.max(0, currentCharIndex));
 		if (currentCharIndex <= 0) {
 			isDeleting = false;
-			currentPromptIndex = (currentPromptIndex + 1) % assistantPrompts.length;
+			currentPromptIndex = (currentPromptIndex + 1) % homeAssistantPrompts.length;
 			scheduleTyping(pauseBetweenPrompts);
 			return;
 		}
@@ -303,11 +137,8 @@
 </script>
 
 <svelte:head>
-	<title>{profile.name} - AI Engineer & Data Scientist</title>
-	<meta
-		name="description"
-		content="Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation."
-	/>
+	<title>{profile.name} - {homeSeo.titleSuffix}</title>
+	<meta name="description" content={homeSeo.description} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
@@ -343,7 +174,7 @@
 						</span>
 
 						<div class="w-full">
-							<p class="text-[15px] leading-7 font-medium text-black/44">Try asking:</p>
+							<p class="text-[15px] leading-7 font-medium text-black/44">{homeSectionCopy.assistantPromptLabel}</p>
 							<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
 								{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
 							</p>
@@ -357,7 +188,7 @@
 						class="primary-cta inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 					>
 						<MessageCircle size={16} strokeWidth={2.1} />
-						Ask My Assistant
+						{homeSectionCopy.assistantCtaLabel}
 					</a>
 				</div>
 			</div>
@@ -366,7 +197,7 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Statistics</h2>
+			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">{homeSectionCopy.statsTitle}</h2>
 		</div>
 
 		<div class="stats-rail mt-7">
@@ -385,11 +216,11 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">Tech Stack</h2>
+			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">{homeSectionCopy.techStackTitle}</h2>
 		</div>
 
 		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
-			{#each techStackItems as item (item.name)}
+			{#each homeTechStackItems as item (item.name)}
 				<div class="group flex flex-col items-center text-center">
 					<div class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]">
 						{#if failedIcons[item.name]}
@@ -427,10 +258,10 @@
 			</div>
 
 			<h2 class="mt-4 text-[1.65rem] leading-[1] font-extrabold tracking-[-0.05em] text-black sm:text-[1.85rem]">
-				Available for AI Engineer Roles
+				{homeSectionCopy.availabilityTitle}
 			</h2>
 			<p class="mx-auto mt-4 max-w-2xl text-[15px] leading-[1.9] text-black/58 sm:text-[16px]">
-				Open to full-time opportunities and selected collaborations in machine learning, AI systems, and data-driven product development.
+				{homeSectionCopy.availabilityDescription}
 			</p>
 
 			<div class="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -438,7 +269,7 @@
 					href={`mailto:${profile.email}`}
 					class="hire-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
-					Get in Touch
+					{homeSectionCopy.getInTouchLabel}
 					<ArrowUpRight size={15} strokeWidth={2.1} />
 				</a>
 
@@ -446,7 +277,7 @@
 					href={resolve(profile.resume)}
 					class="hire-btn-secondary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
-					View Resume
+					{homeSectionCopy.viewResumeLabel}
 				</a>
 			</div>
 		</div>

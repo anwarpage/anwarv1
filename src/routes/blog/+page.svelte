@@ -2,6 +2,7 @@
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { defaultSortOptions, type SortOption } from '$lib/content/listing';
 	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { Search, ChevronDown } from '@lucide/svelte';
 	import type { PageData } from './$types';
@@ -9,7 +10,6 @@
 	export let data: PageData;
 
 	type WritingItem = PageData['posts'][number];
-	type SortOption = { value: SortBy; label: string };
 
 	let query = '';
 	let syncedRouteQuery = '';
@@ -17,11 +17,7 @@
 	let sortDetailsEl: HTMLDetailsElement | null = null;
 
 	const items: readonly WritingItem[] = data.posts;
-	const sortOptions: SortOption[] = [
-		{ value: 'newest', label: 'Newest first' },
-		{ value: 'oldest', label: 'Oldest first' },
-		{ value: 'title', label: 'Title A-Z' }
-	];
+	const sortOptions: readonly SortOption[] = defaultSortOptions;
 
 	function selectSort(nextSort: SortBy) {
 		sortBy = nextSort;
