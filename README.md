@@ -72,7 +72,7 @@ flowchart LR
   U["User Browser"] --> W["SvelteKit Pages"]
   U --> A["POST /api/assistant"]
   A --> G["Groq API"]
-  W -. "content/data" .-> D["src/lib/data/site.ts"]
+  W -. "content" .-> D["src/lib/content/site.ts"]
   W -. "backend data layer (planned/active by env)" .-> S["Supabase"]
   A -. "server-side data enrichment (optional)" .-> S
 ```
@@ -83,7 +83,8 @@ flowchart LR
 anwar.dev/
 |- src/
 |  |- lib/
-|  |  |- data/site.ts
+|  |  |- content/site.ts
+|  |  |- content/resume.ts
 |  |  |- server/assistant-context.ts
 |  |- routes/
 |  |  |- +layout.svelte
@@ -231,8 +232,10 @@ Panduan kontribusi tersedia di [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 Untuk update konten website:
 
-- Profile/nav/tech stack/projects/blog/publications:
-  `src/lib/data/site.ts`
+- Profile/nav:
+  `src/lib/content/site.ts`
+- Resume content:
+  `src/lib/content/resume.ts`
 - Persona/rules assistant:
   `src/lib/server/assistant-context.ts`
 - Global layout:

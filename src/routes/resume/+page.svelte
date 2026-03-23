@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { profile } from '$lib/data/site';
+	import { profile } from '$lib/content/site';
 	import {
 		shortDescription,
 		mySkills,
@@ -8,7 +8,7 @@
 		organizations,
 		awards,
 		certifications
-	} from '$lib/data/resume';
+	} from '$lib/content/resume';
 	import {
 		Download,
 		Instagram,

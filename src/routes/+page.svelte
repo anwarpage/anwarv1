@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { profile } from '$lib/data/site';
+	import { profile } from '$lib/content/site';
 	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
 	import type { PageData } from './$types';
 

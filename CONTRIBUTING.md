@@ -22,7 +22,7 @@ Kontribusi yang diterima:
 - Perbaikan bug UI/UX.
 - Perbaikan aksesibilitas dan responsivitas.
 - Peningkatan performa frontend.
-- Peningkatan struktur data konten (`src/lib/data/site.ts`).
+- Peningkatan struktur data konten (`src/lib/content/site.ts`).
 - Peningkatan endpoint assistant (`src/routes/api/assistant/+server.ts`).
 - Integrasi backend Supabase (server/client) yang aman.
 - Perbaikan dokumentasi (`README.md`, `CONTRIBUTING.md`, dll).

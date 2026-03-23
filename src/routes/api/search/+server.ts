@@ -7,8 +7,8 @@ import {
 	mySkills,
 	organizations,
 	shortDescription
-} from '$lib/data/resume';
-import { navItems } from '$lib/data/site';
+} from '$lib/content/resume';
+import { navItems } from '$lib/content/site';
 import { getPublishedBlogPosts } from '$lib/server/blog-content';
 import { getPublishedProjects } from '$lib/server/projects-content';
 import { getPublishedPublications } from '$lib/server/publications-content';

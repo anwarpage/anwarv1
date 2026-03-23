@@ -1,4 +1,4 @@
-import { profile } from '$lib/data/site';
+import { profile } from '$lib/content/site';
 import { renderMarkdownToHtml } from '$lib/server/markdown';
 
 type RawMarkdownModuleMap = Record<string, string>;

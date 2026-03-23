@@ -1,4 +1,4 @@
-﻿import { profile } from '$lib/data/site';
+import { profile } from '$lib/content/site';
 
 const publicationModules = import.meta.glob('/src/lib/content/publications/*.md', {
 	query: '?raw',

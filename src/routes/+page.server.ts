@@ -1,4 +1,4 @@
-import { certifications, experiences } from '$lib/data/resume';
+import { certifications, experiences } from '$lib/content/resume';
 import { getPublishedBlogPosts } from '$lib/server/blog-content';
 import { getPublishedProjects } from '$lib/server/projects-content';
 import { getPublishedPublications } from '$lib/server/publications-content';
