@@ -38,7 +38,7 @@ export type PublicationListItem = {
 };
 
 const PUBLICATION_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
-	month: 'long',
+	month: 'short',
 	day: 'numeric',
 	year: 'numeric'
 });

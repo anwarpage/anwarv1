@@ -4,6 +4,9 @@ export type ResumeTimelineItem = {
 	organization: string;
 	description: string;
 	logo?: string;
+	gpa?: string;
+	location?: string;
+	activityType?: string;
 };
 
 export type ResumeAwardItem = {
@@ -12,7 +15,30 @@ export type ResumeAwardItem = {
 	issuer: string;
 	description: string;
 	logo?: string;
+	credentialUrl?: string;
 };
+
+const RESUME_PERIOD_FORMATTER = new Intl.DateTimeFormat('en-US', {
+	month: 'short',
+	year: 'numeric'
+});
+
+function formatResumeMonth(value: string) {
+	const match = value.match(/^(\d{4})-(\d{2})$/);
+	if (!match) return value;
+
+	const year = Number(match[1]);
+	const month = Number(match[2]);
+	if (month < 1 || month > 12) return value;
+
+	return RESUME_PERIOD_FORMATTER.format(new Date(year, month - 1, 1));
+}
+
+function formatResumePeriod(start: string, end?: string) {
+	const startLabel = formatResumeMonth(start);
+	const endLabel = end ? formatResumeMonth(end) : 'Present';
+	return `${startLabel} - ${endLabel}`;
+}
 
 export const shortDescription =
 	"I'm M. Kaspul Anwar, an undergraduate student majoring in Information Technology at Universitas Islam Negeri Antasari. I'm passionate about data science and machine learning, with a solid foundation in Python, machine learning algorithms, TensorFlow, and database systems. I thrive on turning complex data into actionable insights and building intelligent solutions that solve real-world problems. I'm driven by curiosity, and committed to contributing to impactful, data-driven projects that make a difference.";
@@ -35,17 +61,22 @@ export const mySkills = [
 export const education: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Universitas Islam Negeri Antasari Banjarmasin',
-		title: 'Bachelor of Information Technology - S. kom',
-		period: 'Sep 2023 - Now',
+		title: 'Bachelor of Information Technology (S. Kom)',
+		period: formatResumePeriod('2023-09'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uin-antasari.png',
+		gpa: 'GPA: 3.90/4.00',
+		location: 'Banjarmasin, Indonesia',
 		description:
 			'Focused on artificial intelligence, software development, and data-related work through coursework, academic projects, and independent exploration.'
 	},
 	{
-		organization: 'SMA AL Mazaya Islamic High School',
+		organization: 'SMA AL Mazaya Islamic Senior High School',
 		title: 'Science & Mathematics Major',
-		period: 'Jul 2018 - Mei 2021',
+		period: formatResumePeriod('2018-07', '2021-05'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/amz.png',
+		location: 'Banjarmasin, Indonesia',
 		description:
-			'Excelled in science and mathematics subjects, participated in various science competitions, and developed a strong foundation for pursuing a career in technology and data science.'
+			'Built a strong foundation in mathematics, science, and analytical thinking.'
 	}
 ];
 
@@ -53,14 +84,20 @@ export const experiences: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'DBS Coding Camp 2026',
 		title: 'AI Engineer Cohort (Progressif)',
-		period: 'Feb 2026 - Now',
+		period: formatResumePeriod('2026-02'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dbs.png',
+		location: 'Remote',
+		activityType: 'Cohort Program',
 		description:
 			'Selected for the prestigious AI Engineer Cohort in the DBS Coding Camp 2026, where I am currently undergoing intensive training and hands-on projects to develop advanced AI solutions and applications.'
 	},
 	{
 		organization: 'Google Cloud Skills Boost',
 		title: 'Google Cloud Arcade Facilitator 2025',
-		period: 'Jun 2025 - Des 2025',
+		period: formatResumePeriod('2025-06', '2025-12'),
+		logo: 'https://img.icons8.com/color/480/google-cloud.png',
+		location: 'Remote',
+		activityType: 'Facilitator Program',
 		description:
 			'Mastered the Machine Learning path on Google Cloud through intensive, hands-on learning and practical application in the Google Cloud Arcade 2025 program.'
 	}
@@ -70,7 +107,8 @@ export const organizations: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Antasari Programming Team',
 		title: 'Active Member',
-		period: 'Jan 2024 - Now',
+		period: formatResumePeriod('2024-01'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
 		description:
 			'Contributed to various programming projects, participated in coding competitions, and collaborated with fellow members to enhance our collective coding skills and knowledge.'
 	},
@@ -78,18 +116,19 @@ export const organizations: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Himpunan Mahasiswa Teknologi Informasi',
 		title: 'Vice President',
-		period: 'Jan 2025 - Des 2026',
+		period: formatResumePeriod('2025-01', '2026-12'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
 		description:
 			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
 	}
-
 ];
 
 export const awards: readonly ResumeAwardItem[] = [
 	{
 		title: 'The 1st Best Novelty in Science and Technology',
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
-		period: 'Sept 2024',
+		period: formatResumeMonth('2024-09'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uinsi.png',
 		description:
 			'Awarded for the most innovative and original research project in the field of science and technology, demonstrating creativity and significant contribution to the academic community.'
 	},
@@ -97,7 +136,8 @@ export const awards: readonly ResumeAwardItem[] = [
 	{
 		title: 'The 3rd Best Presentation in Science and Technology',
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
-		period: 'Sept 2024',
+		period: formatResumeMonth('2024-09'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uinsi.png',
 		description:
 			'Recognized for delivering an outstanding presentation that effectively communicated complex scientific concepts and research findings, engaging the audience and showcasing strong communication skills.'
 	}
@@ -106,8 +146,10 @@ export const awards: readonly ResumeAwardItem[] = [
 export const certifications: readonly ResumeAwardItem[] = [
 	{
 		title: 'TensorFlow Developer Certificate',
-		issuer: 'TensorFlow',
-		period: 'Apr 2025',
+		issuer: 'Dicoding Indonesia',
+		period: formatResumeMonth('2025-04'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
+		credentialUrl: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
 	}
