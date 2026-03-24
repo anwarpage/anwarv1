@@ -131,11 +131,11 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="border-b border-black/10 py-7 sm:py-8">
 		<div class="max-w-2xl">
-			<h1 class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]">
+			<h1 class="type-page-title text-black">
 				Ask My Assistant
 			</h1>
 
-			<p class="mt-2 max-w-xl text-[14px] leading-7 text-black/56 sm:text-[15px]">
+			<p class="mt-2 max-w-xl type-body text-black/56">
 				Ask about my projects, background, writing, publications, and technical interests.
 			</p>
 		</div>
@@ -146,7 +146,7 @@
 			<div class="border-b border-black/10 px-5 py-3.5 sm:px-6">
 				<div class="flex items-center justify-between gap-4">
 					<div>
-						<p class="nav-font text-[1.02rem] font-bold tracking-[-0.03em] text-black/92">
+						<p class="type-item-title-md text-black/92">
 							Anwar's Assistant
 						</p>
 						<p class="assistant-online-status mt-1 inline-flex items-center gap-1.5">
@@ -174,7 +174,7 @@
 									: 'rounded-[1.1rem] rounded-bl-md border border-black/10 bg-white text-black/70'
 							}`}
 						>
-							<p class="text-[14px] leading-[1.8] sm:text-[15px]">{item.content}</p>
+							<p class="type-body">{item.content}</p>
 						</div>
 					</div>
 				{/each}
@@ -184,14 +184,14 @@
 						<div
 							class="max-w-[85%] rounded-[1.1rem] rounded-bl-md border border-black/10 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
 						>
-							<p class="text-[14px] leading-[1.8] text-black/50 sm:text-[15px]">Thinking...</p>
+							<p class="type-body text-black/50">Thinking...</p>
 						</div>
 					</div>
 				{/if}
 			</div>
 
 			<div class="border-t border-black/10 px-4 py-4 sm:px-6">
-				<p class="mb-2 text-[11px] font-semibold tracking-[0.08em] text-black/44 uppercase">
+				<p class="mb-2 type-meta-wide text-black/44 uppercase">
 					Suggested question
 				</p>
 
@@ -212,7 +212,7 @@
 							bind:value={message}
 							rows="2"
 							placeholder="Ask about projects, skills, writing, or publications..."
-							class="min-h-[74px] w-full resize-none bg-transparent text-[15px] leading-7 text-black outline-none placeholder:text-black/35"
+							class="min-h-[74px] w-full resize-none bg-transparent type-body-lg text-black outline-none placeholder:text-black/35"
 							on:keydown={handleKeydown}
 						></textarea>
 
@@ -232,7 +232,7 @@
 						</div>
 					</div>
 
-					<p class="text-[11px] leading-5 text-black/40 sm:text-right">
+					<p class="type-meta text-black/40 sm:text-right">
 						This assistant answers based on Anwar's website context and profile.
 					</p>
 				</form>

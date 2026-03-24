@@ -48,14 +48,6 @@ export const mySkills = [
 	'Machine Learning',
 	'Natural Language Processing',
 	'Data Analysis',
-	'Data Visualization',
-	'Fullstack Web Development',
-	'UI Implementation',
-	'API Development',
-	'Research Writing',
-	'Technical Writing',
-	'Python',
-	'TypeScript'
 ] as const;
 
 export const education: readonly ResumeTimelineItem[] = [
@@ -145,11 +137,20 @@ export const awards: readonly ResumeAwardItem[] = [
 
 export const certifications: readonly ResumeAwardItem[] = [
 	{
-		title: 'TensorFlow Developer Certificate',
+		title: 'Belajar Machine Learning untuk Pemula',
 		issuer: 'Dicoding Indonesia',
 		period: formatResumeMonth('2025-04'),
 		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
-		credentialUrl: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
+		credentialUrl: 'https://www.dicoding.com/certificates/L4PQ96262PO1',
+		description:
+			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
+	},
+	{
+		title: 'Belajar Data Science',
+		issuer: 'Dicoding Indonesia',
+		period: formatResumeMonth('2025-04'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
+		credentialUrl: 'https://www.dicoding.com/certificates/JLX15J4L5Z72',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
 	}

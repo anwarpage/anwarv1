@@ -146,7 +146,7 @@
 		class="flex min-h-[calc(100svh-73px)] items-center justify-center py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
 	>
 		<div class="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-			<p class="nav-font text-[12px] font-semibold tracking-[0.12em] text-black/46 sm:text-[13px]">
+			<p class="type-meta text-black/46">
 				{profile.role}
 			</p>
 
@@ -156,7 +156,7 @@
 				{profile.homeHeadline}
 			</h1>
 
-			<p class="mt-4 max-w-xl text-[15px] leading-7 text-black/56 sm:text-[16px]">
+			<p class="mt-4 max-w-xl type-body-lg text-black/56">
 				{profile.homeDescription}
 			</p>
 
@@ -174,7 +174,7 @@
 						</span>
 
 						<div class="w-full">
-							<p class="text-[15px] leading-7 font-medium text-black/44">{homeSectionCopy.assistantPromptLabel}</p>
+							<p class="type-body-lg font-medium text-black/44">{homeSectionCopy.assistantPromptLabel}</p>
 							<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
 								{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
 							</p>
@@ -197,7 +197,7 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">{homeSectionCopy.statsTitle}</h2>
+			<h2 class="type-section-title text-black">{homeSectionCopy.statsTitle}</h2>
 		</div>
 
 		<div class="stats-rail mt-7">
@@ -216,7 +216,7 @@
 
 	<section class="py-10 sm:py-12">
 		<div>
-			<h2 class="text-[1.75rem] font-extrabold tracking-[-0.05em] text-black">{homeSectionCopy.techStackTitle}</h2>
+			<h2 class="type-section-title text-black">{homeSectionCopy.techStackTitle}</h2>
 		</div>
 
 		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
@@ -257,10 +257,10 @@
 				/>
 			</div>
 
-			<h2 class="mt-4 text-[1.65rem] leading-[1] font-extrabold tracking-[-0.05em] text-black sm:text-[1.85rem]">
+			<h2 class="mt-4 type-section-title leading-[1] text-black">
 				{homeSectionCopy.availabilityTitle}
 			</h2>
-			<p class="mx-auto mt-4 max-w-2xl text-[15px] leading-[1.9] text-black/58 sm:text-[16px]">
+			<p class="mx-auto mt-4 max-w-2xl type-body-lg text-black/58">
 				{homeSectionCopy.availabilityDescription}
 			</p>
 

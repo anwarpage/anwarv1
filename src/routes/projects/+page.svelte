@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
@@ -117,7 +117,7 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<div class="flex flex-wrap items-center justify-between gap-3">
-			<h1 class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]">
+			<h1 class="type-page-title text-black">
 				{projectsPageCopy.title}
 			</h1>
 
@@ -183,11 +183,11 @@
 
 						<p class="mt-2.5 text-[12px] font-medium text-black/46">{item.dateLabel}</p>
 
-						<h2 class="mt-1.5 text-[1.14rem] leading-tight font-bold tracking-[-0.03em] text-black sm:text-[1.25rem]">
+						<h2 class="mt-1.5 type-item-title-md text-black">
 							{item.title}
 						</h2>
 
-						<p class="project-description mt-2 text-[13px] leading-6 text-black/56 sm:text-[14px]">
+						<p class="project-description type-body-compact mt-2 text-black/56">
 							{item.overview}
 						</p>
 
@@ -485,3 +485,4 @@
 		}
 	}
 </style>
+

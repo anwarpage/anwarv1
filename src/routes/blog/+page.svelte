@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -65,7 +65,7 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<div>
-			<h1 class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]">
+			<h1 class="type-page-title text-black">
 				{blogPageCopy.title}
 			</h1>
 		</div>
@@ -100,10 +100,10 @@
 			<div>
 				{#each sortedItems as item (item.slug)}
 					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="text-[14px] leading-6 text-black/55 sm:text-[15px]">{item.dateLabel}</div>
+						<div class="type-date text-black/55">{item.dateLabel}</div>
 
 						<div class="mt-3 md:mt-0">
-							<h2 class="text-[1.24rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.5rem]">
+							<h2 class="type-item-title-lg text-black">
 								<a
 									href={resolve(`/blog/${item.slug}`)}
 									class="blog-title-link"
@@ -123,7 +123,7 @@
 							</div>
 
 							{#if item.description}
-								<p class="mt-4 text-[14px] leading-7 text-black/56 sm:text-[15px]">
+								<p class="mt-4 type-body text-black/56">
 									{item.description}
 								</p>
 							{/if}
@@ -151,4 +151,5 @@
 		border-radius: 0.22rem;
 	}
 </style>
+
 

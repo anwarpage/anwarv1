@@ -79,6 +79,148 @@ h6,
 		sans-serif;
 }
 
+.type-brand,
+.type-page-title,
+.type-section-title,
+.type-article-title,
+.type-item-title-lg,
+.type-item-title-md {
+	font-family:
+		'Manrope',
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		sans-serif;
+}
+
+.type-brand,
+.type-page-title {
+	font-size: 1.55rem;
+	font-weight: 800;
+	letter-spacing: -0.06em;
+}
+
+.type-section-title {
+	font-size: 1.5rem;
+	font-weight: 800;
+	letter-spacing: -0.05em;
+}
+
+.type-article-title {
+	font-size: 1.58rem;
+	line-height: 1.17;
+	font-weight: 800;
+	letter-spacing: -0.028em;
+}
+
+.type-item-title-lg {
+	font-size: 1.24rem;
+	line-height: 1.2;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.type-item-title-md {
+	font-size: 1.14rem;
+	line-height: 1.2;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+
+.type-date {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.type-meta {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+
+.type-meta-wide {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+.type-body {
+	font-size: 14px;
+	line-height: 1.75;
+}
+
+.type-body-lg {
+	font-size: 15px;
+	line-height: 1.75;
+}
+
+.type-body-compact {
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+	.type-brand,
+	.type-page-title {
+		font-size: 1.8rem;
+	}
+
+	.type-section-title {
+		font-size: 1.72rem;
+	}
+
+	.type-article-title {
+		font-size: 1.86rem;
+	}
+
+	.type-item-title-lg {
+		font-size: 1.5rem;
+	}
+
+	.type-item-title-md {
+		font-size: 1.28rem;
+	}
+
+	.type-date {
+		font-size: 15px;
+	}
+
+	.type-meta,
+	.type-meta-wide {
+		font-size: 13px;
+	}
+
+	.type-body {
+		font-size: 15px;
+	}
+
+	.type-body-lg {
+		font-size: 16px;
+	}
+
+	.type-body-compact {
+		font-size: 14px;
+	}
+}
+
+@media (min-width: 768px) {
+	.type-article-title {
+		font-size: 2.12rem;
+	}
+
+	.type-item-title-md {
+		font-size: 1.34rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.type-article-title {
+		font-size: 2.2rem;
+	}
+}
+
 a {
 	color: inherit;
 	text-decoration: none;

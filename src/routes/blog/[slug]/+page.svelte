@@ -68,12 +68,12 @@
 <div class="mx-auto max-w-6xl px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
 	<header class="mx-auto max-w-5xl border-b border-black/10 py-10 text-left sm:py-11 sm:text-center">
 		<h1
-			class="mr-auto max-w-[22ch] text-[1.58rem] leading-[1.17] font-extrabold tracking-[-0.028em] text-black sm:mx-auto sm:max-w-none sm:text-[1.86rem] md:text-[2.12rem] lg:text-[2.2rem]"
+			class="mr-auto max-w-[22ch] type-article-title text-black sm:mx-auto sm:max-w-none"
 		>
 			{data.post.title}
 		</h1>
 
-		<div class="mt-5 flex items-center gap-2 text-[14px] font-medium text-[rgb(var(--text-rgb)/0.58)] sm:hidden">
+		<div class="mt-5 flex items-center gap-2 type-date font-medium text-[rgb(var(--text-rgb)/0.58)] sm:hidden">
 			<span>{data.post.readTimeMinutes} min read</span>
 			<span aria-hidden="true" class="text-black/35">·</span>
 			<span>{data.post.dateLabel}</span>
@@ -85,7 +85,7 @@
 				alt={data.post.author.name}
 				class="author-avatar-mobile h-9 w-9 rounded-full border object-cover object-center"
 			/>
-			<span class="text-[14px] font-medium text-[rgb(var(--text-rgb)/0.74)]">{data.post.author.name}</span>
+			<span class="type-date font-medium text-[rgb(var(--text-rgb)/0.74)]">{data.post.author.name}</span>
 		</div>
 
 		<div
@@ -119,15 +119,15 @@
 								</div>
 							</div>
 							<div>
-								<p class="text-[15px] font-bold text-black/88">{data.post.author.name}</p>
-								<p class="text-[12px] font-semibold text-black/56">{data.post.author.role}</p>
+								<p class="type-body-lg font-bold text-black/88">{data.post.author.name}</p>
+								<p class="type-meta text-black/56">{data.post.author.role}</p>
 							</div>
 						</div>
 					</section>
 
 					{#if data.post.tags.length > 0}
 						<section class="border-b border-black/10 pb-5">
-							<p class="text-[11px] font-semibold tracking-[0.16em] text-black/45 uppercase">Tags</p>
+							<p class="type-meta-wide text-black/45 uppercase">Tags</p>
 							<div class="mt-3 flex flex-wrap gap-2">
 								{#each data.post.tags as tag (`${data.post.slug}-${tag}`)}
 									<span
@@ -142,10 +142,10 @@
 
 					{#if data.post.previousArticle}
 						<section class="border-b border-black/10 pb-5">
-							<p class="text-[11px] font-semibold tracking-[0.16em] text-black/45 uppercase">Previous Article</p>
+							<p class="type-meta-wide text-black/45 uppercase">Previous Article</p>
 							<a
 								href={`/blog/${data.post.previousArticle.slug}`}
-								class="mt-2 inline-block text-[14px] leading-6 font-semibold tracking-[-0.005em] text-black/72 transition hover:text-black"
+								class="mt-2 inline-block type-date font-semibold tracking-[-0.005em] text-black/72 transition hover:text-black"
 							>
 								{data.post.previousArticle.title}
 							</a>
@@ -154,7 +154,7 @@
 
 					<a
 						href="/blog"
-						class="inline-flex items-center gap-2 text-[15px] font-semibold text-black/70 transition hover:text-black"
+						class="inline-flex items-center gap-2 type-body-lg font-semibold text-black/70 transition hover:text-black"
 					>
 						<ArrowLeft size={16} strokeWidth={2} />
 						Back to blog

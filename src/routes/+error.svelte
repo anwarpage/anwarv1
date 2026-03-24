@@ -17,7 +17,7 @@
 >
 	<section class="w-full py-12 sm:py-16">
 		<div class="mx-auto max-w-3xl text-center">
-			<p class="nav-font text-[11px] font-semibold tracking-[0.24em] text-black/35 uppercase">
+			<p class="type-meta-wide text-black/35 uppercase">
 				Error {status}
 			</p>
 
@@ -27,7 +27,7 @@
 				Page not found
 			</h1>
 
-			<p class="mx-auto mt-5 max-w-xl text-[15px] leading-8 text-black/58 sm:text-[16px]">
+			<p class="mx-auto mt-5 max-w-xl type-body-lg text-black/58">
 				{errorMessage}
 			</p>
 

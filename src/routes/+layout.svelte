@@ -1,4 +1,4 @@
-<!-- eslint-disable svelte/no-navigation-without-resolve -->
+﻿<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
@@ -273,7 +273,7 @@
 
 					<div class="min-w-0">
 						<div
-							class="nav-font truncate text-[1.55rem] font-extrabold tracking-[-0.06em] sm:text-[1.8rem]"
+							class="type-brand truncate"
 						>
 							Anwar
 						</div>
@@ -564,3 +564,4 @@
 		</div>
 	</footer>
 </div>
+

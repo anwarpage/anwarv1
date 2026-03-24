@@ -1,4 +1,4 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
@@ -90,7 +90,7 @@
 	<section class="py-8 sm:py-9">
 		<div>
 			<h1
-				class="nav-font text-[1.55rem] font-extrabold tracking-[-0.06em] text-black sm:text-[1.8rem]"
+				class="type-page-title text-black"
 			>
 				{publicationsPageCopy.title}
 			</h1>
@@ -126,13 +126,13 @@
 			<div>
 				{#each sortedItems as item (item.slug)}
 					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="text-[14px] leading-6 text-black/55 sm:text-[15px]">
+						<div class="type-date text-black/55">
 							{item.dateLabel}
 						</div>
 
 						<div class="mt-3 md:mt-0">
 								<h2
-									class="text-[1.24rem] leading-tight font-bold tracking-[-0.02em] text-black sm:text-[1.5rem]"
+									class="type-item-title-lg text-black"
 								>
 								{#if item.journalUrl}
 									<a
@@ -149,7 +149,7 @@
 							</h2>
 
 							<p class="mt-2 text-[12px] font-semibold tracking-[0.1em] text-black/48 uppercase">
-								{item.type} · {item.journal}
+								{item.type} Â· {item.journal}
 							</p>
 							<p class="mt-2 text-[14px] text-black/56">{item.author}</p>
 							{#if item.doi}
@@ -216,3 +216,4 @@
 		color: rgb(var(--accent-rgb) / 0.92);
 	}
 </style>
+
