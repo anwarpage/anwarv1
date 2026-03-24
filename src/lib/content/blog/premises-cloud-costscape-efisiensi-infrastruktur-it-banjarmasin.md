@@ -85,7 +85,7 @@ Agar pembaca mendapat konteks yang utuh, berikut beberapa visual dari paper yang
 
 <p align="center">
   <img
-    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Arsitektur-Cloud-Computing.jpg"
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/blog/Arsitektur-Cloud-Computing.jpg"
     alt="Arsitektur Cloud Computing"
   />
 </p>
@@ -95,7 +95,7 @@ Diagram pertama membantu menjelaskan bahwa cloud bukan sekadar “server di inte
 
 <p align="center">
   <img
-    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Cloud-Deployment-Model.jpg"
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/blog/Cloud-Deployment-Model.jpg"
     alt="Empat model deployment cloud dalam satu kerangka"
   />
 </p>
@@ -122,7 +122,7 @@ Setelah data terkumpul, saya menggunakan dua pendekatan analisis:
 
 <p align="center">
   <img
-    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Alur-Prosedur-Metode-Penelitian.jpg"
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/blog/Alur-Prosedur-Metode-Penelitian.jpg"
     alt="Alur prosedur penelitian"
   />
 </p>
@@ -498,7 +498,7 @@ Karena UIN Antasari saya jadikan titik acuan, saya juga menghitung efisiensi rel
 
 <p align="center">
   <img
-    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/Grafik-Efisiensi-Relatif.jpg"
+    src="https://patbgrya5hry2dxm.public.blob.vercel-storage.com/blog/Grafik-Efisiensi-Relatif.jpg"
     alt="Grafik efisiensi relatif 2019–2023"
   />
 </p>
