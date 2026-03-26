@@ -65,8 +65,7 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
-		<p class="type-meta text-black/46">Let's collaborate</p>
-		<h1 class="mt-3 type-page-title text-black">Contact</h1>
+		<h1 class="type-page-title text-black">Contact Me</h1>
 		<p class="mt-4 max-w-3xl type-body-lg text-black/58">
 			For opportunities, product collaboration, or AI engineering work, feel free to reach out. I keep
 			the process straightforward and communication clear.
@@ -78,14 +77,14 @@
 			<div>
 				<p class="type-meta-wide text-black/50">Preferred Channel</p>
 				<h2 class="mt-3 type-section-title text-black">Email First</h2>
-				<p class="mt-3 type-body text-black/58">
+				<p class="mt-4 type-body text-black/58">
 					Send a short message with context about your team, role, or project scope. I usually respond
 					within one business day.
 				</p>
 
 				<a
 					href={mailtoHref}
-					class="contact-mail-btn mt-5 inline-flex items-center gap-2 rounded-[0.75rem] border px-4 py-2.5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+					class="contact-mail-btn type-body-compact mt-5 inline-flex items-center gap-2 rounded-[0.75rem] border px-4 py-2.5 font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
 					Send Email
 					<ArrowUpRight size={15} strokeWidth={2} />
@@ -109,7 +108,7 @@
 				<p class="type-meta-wide text-black/50">Other Channels</p>
 				<h2 class="mt-3 type-section-title text-black">Social & Professional</h2>
 
-				<div class="contact-list mt-4 border-y border-black/10">
+				<div class="contact-list mt-5 border-y border-black/10">
 					{#each contactChannels as channel (channel.label)}
 						<a
 							href={channel.href}
@@ -123,7 +122,7 @@
 
 							<div class="min-w-0 flex-1">
 								<p class="type-meta-wide text-black/50">{channel.label}</p>
-								<p class="mt-1 truncate text-[15px] font-semibold text-black/88">{channel.value}</p>
+								<p class="type-body-lg mt-1 truncate font-semibold text-black/88">{channel.value}</p>
 								<p class="mt-1 type-body-compact text-black/56">{channel.description}</p>
 							</div>
 
@@ -138,7 +137,7 @@
 					{#each quickLinks as item (item.label)}
 						<a
 							href={item.href}
-							class="contact-secondary-btn inline-flex items-center gap-2 rounded-[0.75rem] border px-3.5 py-2.5 text-[13px] font-semibold"
+							class="contact-secondary-btn type-body-compact inline-flex items-center gap-2 rounded-[0.75rem] border px-3.5 py-2.5 font-semibold"
 						>
 							{item.label}
 							<svelte:component this={item.icon} size={14} strokeWidth={2} />
