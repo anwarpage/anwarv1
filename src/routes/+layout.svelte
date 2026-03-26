@@ -10,7 +10,7 @@
 	import {
 		Menu,
 		X,
-		Sparkles,
+		Flame,
 		Github,
 		Linkedin,
 		Mail,
@@ -269,7 +269,7 @@
 					<div
 						class="brand-mark flex h-10 w-10 items-center justify-center rounded-full border border-black/10 sm:h-11 sm:w-11"
 					>
-						<Sparkles size={18} strokeWidth={2} />
+						<Flame size={18} strokeWidth={2} />
 					</div>
 
 					<div class="min-w-0">
