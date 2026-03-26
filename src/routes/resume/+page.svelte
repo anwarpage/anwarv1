@@ -1,4 +1,5 @@
 ﻿<script lang="ts">
+	import { resolve } from '$app/paths';
 	import { profile } from '$lib/config/site';
 	import {
 		shortDescription,
@@ -40,7 +41,7 @@
 		},
 		{
 			label: 'Get In Touch',
-			href: `mailto:${profile.email}`,
+			href: resolve(profile.contact),
 			icon: Mail
 		}
 	] as const;

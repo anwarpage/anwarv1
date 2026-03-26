@@ -266,7 +266,7 @@
 
 			<div class="mt-7 flex flex-wrap items-center justify-center gap-3">
 				<a
-					href={`mailto:${profile.email}`}
+					href={resolve(profile.contact)}
 					class="hire-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
 					{homeSectionCopy.getInTouchLabel}

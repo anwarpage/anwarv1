@@ -3,7 +3,8 @@
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'Publications', href: '/publications' },
-	{ label: 'My Assistant', href: '/assistant' }
+	{ label: 'Contact', href: '/contact' },
+	{ label: 'Assistant', href: '/assistant' }
 ] as const;
 
 export const profile = {
@@ -11,6 +12,7 @@ export const profile = {
 	role: 'AI Engineer & Data Scientist',
 	email: 'mkaspulanwar2002@gmail.com',
 	resume: '/resume',
+	contact: '/contact',
 	assistant: '/assistant',
 	homeHeadline: 'M. Kaspul Anwar',
 	homeDescription:
