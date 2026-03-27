@@ -195,7 +195,6 @@
 	}
 
 	.project-section {
-		border-top: 1px solid rgb(var(--text-rgb) / 0.12);
 		padding-top: 1.05rem;
 	}
 
@@ -266,7 +265,6 @@
 	}
 
 	.project-side-section {
-		border-top: 1px solid rgb(var(--text-rgb) / 0.12);
 		padding-top: 1rem;
 	}
 
