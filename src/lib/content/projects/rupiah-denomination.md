@@ -2,6 +2,8 @@
 title: Rupiah Currency Denomination & Sum Detection
 date: 2024-05-01
 tags: AI, Computer Vision, Assistive Technology, YOLOv8, Accessibility
+category: Competitions
+type: AI System
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/rupiah_denomination.png
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/rupiah-currency-detection

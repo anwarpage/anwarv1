@@ -9,12 +9,7 @@
 		awards,
 		certifications
 	} from '$lib/content/resume';
-	import {
-		Download,
-		Mail,
-		ExternalLink,
-		Award
-	} from '@lucide/svelte';
+	import { Download, Mail, ExternalLink } from '@lucide/svelte';
 
 	type ContactLink = {
 		label: string;

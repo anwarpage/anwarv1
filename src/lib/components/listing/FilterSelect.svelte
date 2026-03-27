@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { createEventDispatcher } from 'svelte';
 	import { ChevronDown } from '@lucide/svelte';
 
@@ -21,6 +22,31 @@
 			detailsEl.open = false;
 		}
 	}
+
+	onMount(() => {
+		const handlePointerDown = (event: PointerEvent) => {
+			if (!detailsEl?.open) return;
+			const target = event.target;
+			if (!(target instanceof Node)) return;
+			if (!detailsEl.contains(target)) {
+				detailsEl.open = false;
+			}
+		};
+
+		const handleEscape = (event: KeyboardEvent) => {
+			if (event.key === 'Escape' && detailsEl?.open) {
+				detailsEl.open = false;
+			}
+		};
+
+		document.addEventListener('pointerdown', handlePointerDown);
+		window.addEventListener('keydown', handleEscape);
+
+		return () => {
+			document.removeEventListener('pointerdown', handlePointerDown);
+			window.removeEventListener('keydown', handleEscape);
+		};
+	});
 </script>
 
 <details bind:this={detailsEl} class="filter-details">

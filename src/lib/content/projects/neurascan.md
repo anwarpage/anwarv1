@@ -2,6 +2,8 @@
 title: NeuraScan - Brain MRI Tumor Segmentation
 date: 2025-02-01
 tags: AI, Computer Vision, Healthcare, Medical Imaging
+category: Personal Projects
+type: AI Web App
 team: M. Kaspul Anwar, Andri Rahmadani
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/neurascan.png
 project_url: /projects

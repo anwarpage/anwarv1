@@ -6,8 +6,11 @@ const projectModules = import.meta.glob('/src/lib/content/projects/*.md', {
 
 type ProjectFrontmatter = {
 	title?: string;
+	slug?: string;
 	date?: string;
 	tags?: string[];
+	category?: string;
+	projectType?: string;
 	team?: string[];
 	image?: string;
 	projectUrl?: string;
@@ -21,10 +24,13 @@ type ProjectFrontmatter = {
 };
 
 export type ProjectListItem = {
+	slug: string;
 	title: string;
 	date: string;
 	dateLabel: string;
 	tags: string[];
+	category: string;
+	projectType: string;
 	team: string[];
 	imageUrl: string | null;
 	projectUrl: string | null;
@@ -89,6 +95,16 @@ function titleFromFileStem(fileStem: string) {
 		.join(' ');
 }
 
+function normalizeSlug(value: string) {
+	return value
+		.toLowerCase()
+		.trim()
+		.replace(/[^a-z0-9\s-]/g, '')
+		.replace(/\s+/g, '-')
+		.replace(/-+/g, '-')
+		.replace(/^-+|-+$/g, '');
+}
+
 function parseFrontmatter(rawMarkdown: string) {
 	const normalizedRawMarkdown = rawMarkdown.replace(/^\uFEFF/, '');
 	const frontmatterMatch = normalizedRawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
@@ -138,8 +154,23 @@ function parseFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
+		if (key === 'slug') {
+			frontmatter.slug = value;
+			continue;
+		}
+
 		if (key === 'date') {
 			frontmatter.date = value;
+			continue;
+		}
+
+		if (key === 'category' || key === 'project_category' || key === 'projectCategory') {
+			frontmatter.category = value;
+			continue;
+		}
+
+		if (key === 'type' || key === 'project_type' || key === 'projectType') {
+			frontmatter.projectType = value;
 			continue;
 		}
 
@@ -184,9 +215,11 @@ function parseFrontmatter(rawMarkdown: string) {
 const allPublishedProjects: ProjectListItem[] = Object.entries(projectModules)
 	.map(([filePath, rawMarkdown]) => {
 		const fallbackFileStem = fileStemFromFilename(filePath);
+		const fallbackSlug = normalizeSlug(fallbackFileStem) || 'untitled-project';
 		const { frontmatter } = parseFrontmatter(rawMarkdown);
 		const published = frontmatter.published ?? true;
 
+		const slug = normalizeSlug(frontmatter.slug?.trim() || fallbackFileStem) || fallbackSlug;
 		const title = frontmatter.title?.trim() || titleFromFileStem(fallbackFileStem);
 		const date = frontmatter.date?.trim() || new Date().toISOString().slice(0, 10);
 		const overview =
@@ -196,10 +229,13 @@ const allPublishedProjects: ProjectListItem[] = Object.entries(projectModules)
 		return {
 			published,
 			project: {
+				slug,
 				title,
 				date,
 				dateLabel: formatDateLabel(date),
 				tags: frontmatter.tags ?? [],
+				category: frontmatter.category?.trim() || 'Personal Projects',
+				projectType: frontmatter.projectType?.trim() || 'General Software',
 				team: frontmatter.team ?? [],
 				imageUrl: frontmatter.image?.trim() || null,
 				projectUrl: frontmatter.projectUrl?.trim() || null,
@@ -222,4 +258,13 @@ const allPublishedProjects: ProjectListItem[] = Object.entries(projectModules)
 
 export function getPublishedProjects() {
 	return allPublishedProjects;
+}
+
+export function getPublishedProjectBySlug(slug: string) {
+	const normalized = normalizeSlug(slug);
+	return allPublishedProjects.find((project) => project.slug === normalized) ?? null;
+}
+
+export function getPublishedProjectEntries() {
+	return allPublishedProjects.map((project) => ({ slug: project.slug }));
 }

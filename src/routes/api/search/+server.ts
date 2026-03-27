@@ -165,10 +165,10 @@ function buildSearchEntries() {
 		entries.push(
 			createEntry({
 				title: item.title,
-				href: createHrefWithQuery('/projects', item.title),
+				href: `/projects/${item.slug}`,
 				type: 'Project',
 				snippet: `${item.dateLabel}. ${item.overview}`,
-				keywords: ['project', ...item.tags, ...item.techStack, ...item.team],
+				keywords: ['project', item.category, item.projectType, ...item.tags, ...item.techStack, ...item.team],
 				priority: 105
 			})
 		);
