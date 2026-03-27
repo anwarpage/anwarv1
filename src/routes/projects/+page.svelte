@@ -122,10 +122,10 @@
 				href={githubProfileUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="project-header-github inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-2.5 text-[14px] font-semibold text-black/72"
+				class="project-header-github inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white"
 			>
 				{projectsPageCopy.githubButtonLabel}
-				<Github size={15} strokeWidth={2} />
+				<Github size={18} strokeWidth={2} />
 			</a>
 		</div>
 
@@ -245,21 +245,6 @@
 </div>
 
 <style>
-	.project-card {
-		transition:
-			border-color 160ms ease,
-			background-color 160ms ease,
-			box-shadow 160ms ease,
-			transform 160ms ease;
-	}
-
-	.project-card:hover {
-		border-color: rgb(var(--accent-rgb) / 0.24);
-		background-color: rgb(var(--surface-rgb) / 0.95);
-		box-shadow: 0 16px 34px rgb(0 0 0 / 0.07);
-		transform: translateY(-2px);
-	}
-
 	.project-image {
 		aspect-ratio: 16 / 8.3;
 	}
@@ -282,7 +267,26 @@
 		overflow: hidden;
 	}
 
-	.project-header-github,
+	.project-header-github {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.52rem;
+		padding: 0.7rem 1.05rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 0.82rem;
+		background-color: var(--surface);
+		color: rgb(var(--text-rgb) / 0.74);
+		font-size: 0.9rem;
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		transition:
+			color 140ms ease,
+			border-color 140ms ease,
+			background-color 140ms ease;
+	}
+
 	.project-action-btn {
 		display: inline-flex;
 		align-items: center;
