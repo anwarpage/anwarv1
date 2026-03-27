@@ -18,6 +18,7 @@
 		Search,
 		Moon,
 		Sun,
+		ChevronDown,
 		MessageCircle,
 		ArrowUpRight
 	} from '@lucide/svelte';
@@ -33,6 +34,7 @@
 	const themeStorageKey = 'anwar.dev-theme';
 
 	let mobileOpen = false;
+	let desktopMoreOpen = false;
 	let theme: ThemeMode = 'light';
 	let searchOpen = false;
 	let searchQuery = '';
@@ -47,9 +49,21 @@
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
 	const isActive = (href: string) => page.url.pathname === href;
-	const hiddenNavbarHrefs = new Set(['/publications']);
-	const navbarItems = navItems.filter((item) => !hiddenNavbarHrefs.has(item.href));
-	const mobileNavItems = navbarItems.filter((item) => item.href !== profile.assistant);
+	const primaryNavOrder = [
+		'/resume',
+		'/projects',
+		'/blog',
+		'/assistant',
+		'/contact'
+	] as const;
+	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
+	const primaryNavbarItems = primaryNavOrder
+		.map((href) => navItemByHref.get(href))
+		.filter((item): item is (typeof navItems)[number] => Boolean(item));
+	const mobilePrimaryNavbarItems = primaryNavbarItems.filter((item) => item.href !== profile.assistant);
+	const primaryNavbarHrefSet = new Set(primaryNavbarItems.map((item) => item.href));
+	const moreNavbarItems = navItems.filter((item) => !primaryNavbarHrefSet.has(item.href));
+	$: moreMenuActive = moreNavbarItems.some((item) => isActive(item.href));
 
 	const focusSearchInput = () => {
 		requestAnimationFrame(() => {
@@ -131,6 +145,7 @@
 
 	const openSearchPanel = () => {
 		mobileOpen = false;
+		desktopMoreOpen = false;
 		searchQuery = page.url.searchParams.get('q') ?? '';
 		searchOpen = true;
 		searchError = '';
@@ -183,6 +198,10 @@
 		if (event.key === 'Escape') {
 			if (searchOpen) {
 				closeSearchPanel();
+				return;
+			}
+			if (desktopMoreOpen) {
+				desktopMoreOpen = false;
 				return;
 			}
 			if (mobileOpen) {
@@ -243,11 +262,21 @@
 			applyTheme(event.matches ? 'dark' : 'light');
 		};
 
+		const handlePointerDown = (event: MouseEvent) => {
+			const target = event.target as HTMLElement | null;
+			if (!target) return;
+			if (desktopMoreOpen && !target.closest('[data-more-menu]')) {
+				desktopMoreOpen = false;
+			}
+		};
+
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
+		window.addEventListener('mousedown', handlePointerDown);
 		return () => {
 			clearSearchDebounce();
 			abortSearchRequest();
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
+			window.removeEventListener('mousedown', handlePointerDown);
 		};
 	});
 </script>
@@ -285,7 +314,7 @@
 
 				<div class="hidden items-center gap-4 lg:flex">
 					<nav class="flex items-center gap-6 xl:gap-8">
-						{#each navbarItems as item (item.href)}
+						{#each primaryNavbarItems as item (item.href)}
 							<a
 								href={resolve(item.href)}
 								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
@@ -297,6 +326,51 @@
 								{item.label}
 							</a>
 						{/each}
+
+						{#if moreNavbarItems.length > 0}
+							<div class="relative" data-more-menu>
+								<button
+									type="button"
+									class={`nav-font inline-flex items-center gap-1.5 border-b py-1 text-[15px] font-medium transition ${
+										moreMenuActive || desktopMoreOpen
+											? 'border-black text-black nav-link-active'
+											: 'border-transparent text-black/55 hover:border-black/20 hover:text-black'
+									}`}
+									aria-haspopup="menu"
+									aria-expanded={desktopMoreOpen}
+									on:click={() => (desktopMoreOpen = !desktopMoreOpen)}
+								>
+									More
+									<ChevronDown
+										size={14}
+										strokeWidth={2}
+										class={`transition ${desktopMoreOpen ? 'rotate-180' : ''}`}
+									/>
+								</button>
+
+								{#if desktopMoreOpen}
+									<div
+										class="absolute top-[calc(100%+10px)] right-0 min-w-[190px] rounded-xl border border-black/12 bg-white p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.12)]"
+										role="menu"
+									>
+										{#each moreNavbarItems as item (item.href)}
+											<a
+												href={resolve(item.href)}
+												role="menuitem"
+												class={`block rounded-lg px-3 py-2 text-[14px] font-medium transition ${
+													isActive(item.href)
+														? 'bg-black/[0.04] text-black'
+														: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
+												}`}
+												on:click={() => (desktopMoreOpen = false)}
+											>
+												{item.label}
+											</a>
+										{/each}
+									</div>
+								{/if}
+							</div>
+						{/if}
 					</nav>
 
 					<div class="flex items-center gap-2">
@@ -351,7 +425,10 @@
 						type="button"
 						class={iconActionButtonClass}
 						aria-label="Open menu"
-						on:click={() => (mobileOpen = true)}
+						on:click={() => {
+							desktopMoreOpen = false;
+							mobileOpen = true;
+						}}
 					>
 						<Menu size={18} strokeWidth={2} />
 					</button>
@@ -398,7 +475,7 @@
 						Home
 					</a>
 
-					{#each mobileNavItems as item (item.href)}
+					{#each mobilePrimaryNavbarItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
 							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
@@ -409,6 +486,32 @@
 							{item.label}
 						</a>
 					{/each}
+
+					{#if moreNavbarItems.length > 0}
+						<div class="mt-3 rounded-2xl border border-black/10 bg-black/[0.015] p-3.5">
+							<div class="flex items-center justify-between">
+								<p class="text-[11px] font-semibold tracking-[0.12em] text-black/45 uppercase">More</p>
+								<span class="text-[10px] font-semibold tracking-[0.12em] text-black/40 uppercase">
+									Extra
+								</span>
+							</div>
+							<div class="mt-2 flex flex-col gap-1">
+								{#each moreNavbarItems as item (item.href)}
+									<a
+										href={resolve(item.href)}
+										class={`rounded-xl px-2.5 py-2.5 text-[1.02rem] font-semibold tracking-[-0.02em] transition ${
+											isActive(item.href)
+												? 'bg-black/[0.05] text-black'
+												: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
+										}`}
+										on:click={() => (mobileOpen = false)}
+									>
+										{item.label}
+									</a>
+								{/each}
+							</div>
+						</div>
+					{/if}
 				</nav>
 
 				<div class="mt-auto pt-6">
