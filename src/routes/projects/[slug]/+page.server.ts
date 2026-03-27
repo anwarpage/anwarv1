@@ -1,15 +1,8 @@
 import {
-	getPublishedProjectBySlug,
-	getPublishedProjectEntries
+	getPublishedProjectBySlug
 } from '$lib/server/projects-content';
 import { error } from '@sveltejs/kit';
-import type { EntryGenerator, PageServerLoad } from './$types';
-
-export const prerender = true;
-
-export const entries: EntryGenerator = async () => {
-	return getPublishedProjectEntries();
-};
+import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const project = getPublishedProjectBySlug(params.slug);

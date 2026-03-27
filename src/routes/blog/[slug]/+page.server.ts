@@ -1,12 +1,6 @@
-﻿import { getPublishedBlogPostBySlug, getPublishedBlogPostEntries } from '$lib/server/blog-content';
+import { getPublishedBlogPostBySlug } from '$lib/server/blog-content';
 import { error } from '@sveltejs/kit';
-import type { EntryGenerator, PageServerLoad } from './$types';
-
-export const prerender = true;
-
-export const entries: EntryGenerator = async () => {
-	return getPublishedBlogPostEntries();
-};
+import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
 	const post = getPublishedBlogPostBySlug(params.slug);
