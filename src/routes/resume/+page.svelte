@@ -6,7 +6,6 @@
 		mySkills,
 		education,
 		experiences,
-		organizations,
 		awards,
 		certifications
 	} from '$lib/content/resume';
@@ -14,11 +13,7 @@
 		Download,
 		Mail,
 		ExternalLink,
-		GraduationCap,
-		Briefcase,
-		Users,
-		Award,
-		BadgeCheck
+		Award
 	} from '@lucide/svelte';
 
 	type ContactLink = {
@@ -45,6 +40,10 @@
 			icon: Mail
 		}
 	] as const;
+
+	const linkedInExperienceUrl = 'https://www.linkedin.com/in/mkaspulanwar/details/experience/';
+	const linkedInCertificationsUrl =
+		'https://www.linkedin.com/in/mkaspulanwar/details/certifications/';
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -159,15 +158,12 @@
 
 	{#if education.length > 0}
 		<section class="py-3 sm:py-4">
-			<div class="flex items-center gap-2.5">
-				<GraduationCap size={16} strokeWidth={2} />
-				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						Education
-					</h2>
-				</div>
+			<div>
+				<h2
+					class="type-section-title text-black"
+				>
+					Education
+				</h2>
 			</div>
 
 			<div class="mt-1.5">
@@ -236,15 +232,21 @@
 
 	{#if experiences.length > 0}
 		<section class="py-3 sm:py-4">
-			<div class="flex items-center gap-2.5">
-				<Briefcase size={16} strokeWidth={2} />
-				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						Experience
-					</h2>
-				</div>
+			<div class="flex items-center justify-between gap-3">
+				<h2
+					class="type-section-title text-black"
+				>
+					Experience
+				</h2>
+				<a
+					href={linkedInExperienceUrl}
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black"
+				>
+					Show more
+					<ExternalLink size={14} strokeWidth={2} />
+				</a>
 			</div>
 
 			<div class="mt-1.5">
@@ -302,75 +304,19 @@
 						</div>
 					</article>
 				{/each}
-			</div>
-		</section>
-	{/if}
 
-	{#if organizations.length > 0}
-		<section class="py-3 sm:py-4">
-			<div class="flex items-center gap-2.5">
-				<Users size={16} strokeWidth={2} />
-				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						Organization
-					</h2>
-				</div>
-			</div>
-
-			<div class="mt-1.5">
-				{#each organizations as item (`${item.organization}-${item.period}`)}
-					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">
-							{item.period}
-						</div>
-
-						<div class="mt-1.5 md:mt-0">
-							<h3
-								class="type-item-title-md text-black"
-							>
-								{item.title}
-							</h3>
-
-							<div class="mt-2.5 flex items-center gap-2.5">
-								{#if item.logo}
-									<img
-										src={item.logo}
-										alt={`Logo ${item.organization}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white p-0.5 object-contain shadow-[0_1px_0_rgba(15,23,32,0.04)]"
-										loading="lazy"
-									/>
-								{/if}
-								<p
-									class="type-meta-wide text-black/50"
-								>
-									{item.organization}
-								</p>
-							</div>
-
-							<p class="mt-2 type-body text-black/56">
-								{item.description}
-							</p>
-
-						</div>
-					</article>
-				{/each}
 			</div>
 		</section>
 	{/if}
 
 	{#if awards.length > 0}
 		<section class="py-3 sm:py-4">
-			<div class="flex items-center gap-2.5">
-				<Award size={16} strokeWidth={2} />
-				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						Awards
-					</h2>
-				</div>
+			<div>
+				<h2
+					class="type-section-title text-black"
+				>
+					Awards
+				</h2>
 			</div>
 
 			<div class="mt-1.5">
@@ -416,15 +362,21 @@
 
 	{#if certifications.length > 0}
 		<section class="py-3 sm:py-4">
-			<div class="flex items-center gap-2.5">
-				<BadgeCheck size={16} strokeWidth={2} />
-				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						Certification
-					</h2>
-				</div>
+			<div class="flex items-center justify-between gap-3">
+				<h2
+					class="type-section-title text-black"
+				>
+					Certification
+				</h2>
+				<a
+					href={linkedInCertificationsUrl}
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black"
+				>
+					Show more
+					<ExternalLink size={14} strokeWidth={2} />
+				</a>
 			</div>
 
 			<div class="mt-1.5">
@@ -471,6 +423,7 @@
 						</div>
 					</article>
 				{/each}
+
 			</div>
 		</section>
 	{/if}

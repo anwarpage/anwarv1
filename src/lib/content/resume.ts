@@ -84,6 +84,16 @@ export const experiences: readonly ResumeTimelineItem[] = [
 			'Selected for the prestigious AI Engineer Cohort in the DBS Coding Camp 2026, where I am currently undergoing intensive training and hands-on projects to develop advanced AI solutions and applications.'
 	},
 	{
+		organization: 'Himpunan Mahasiswa Teknologi Informasi',
+		title: 'Vice President',
+		period: formatResumePeriod('2025-04', '2026-02'),
+		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
+		location: 'Banjarbaru, Indonesia',
+		activityType: 'Organization',
+		description:
+			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
+	},
+	{
 		organization: 'Google Cloud Skills Boost',
 		title: 'Google Cloud Arcade Facilitator 2025',
 		period: formatResumePeriod('2025-06', '2025-12'),
@@ -96,23 +106,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 ];
 
 export const organizations: readonly ResumeTimelineItem[] = [
-	{
-		organization: 'Antasari Programming Team',
-		title: 'Active Member',
-		period: formatResumePeriod('2024-01'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
-		description:
-			'Contributed to various programming projects, participated in coding competitions, and collaborated with fellow members to enhance our collective coding skills and knowledge.'
-	},
-
-	{
-		organization: 'Himpunan Mahasiswa Teknologi Informasi',
-		title: 'Vice President',
-		period: formatResumePeriod('2025-01', '2026-12'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
-		description:
-			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
-	}
+	
 ];
 
 export const awards: readonly ResumeAwardItem[] = [
