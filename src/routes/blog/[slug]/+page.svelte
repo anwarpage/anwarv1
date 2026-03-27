@@ -1,6 +1,6 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { onMount } from 'svelte';
-	import { ArrowLeft, ArrowUp, Clock3 } from '@lucide/svelte';
+	import { ArrowLeft, ArrowUp, CalendarDays } from '@lucide/svelte';
 	import 'highlight.js/styles/github-dark.css';
 	import type { PageData } from './$types';
 
@@ -36,8 +36,7 @@
 			const rows = Array.from(table.querySelectorAll('tr'));
 			const rowCells = rows.map((row) =>
 				Array.from(row.children).filter(
-					(cell): cell is HTMLTableCellElement =>
-						cell instanceof HTMLTableCellElement
+					(cell): cell is HTMLTableCellElement => cell instanceof HTMLTableCellElement
 				)
 			);
 			const firstCellText = rowCells[0]?.[0]?.textContent?.trim().toLowerCase() ?? '';
@@ -65,115 +64,88 @@
 	<meta name="description" content={data.post.description || data.post.title} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 pb-14 sm:px-7 md:px-9 lg:px-10">
-	<header class="mx-auto max-w-5xl border-b border-black/10 py-10 text-left sm:py-11 sm:text-center">
-		<h1
-			class="mr-auto max-w-[22ch] type-article-title text-black sm:mx-auto sm:max-w-none"
+<div class="mx-auto max-w-6xl px-7 pb-16 sm:px-7 md:px-9 lg:px-10">
+	<div class="py-8 sm:py-10">
+		<a
+			href="/blog"
+			class="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-black/62 transition hover:text-black"
 		>
-			{data.post.title}
-		</h1>
+			<ArrowLeft size={16} strokeWidth={2.2} />
+			Back to blog
+		</a>
 
-		<div class="mt-5 flex items-center gap-2 type-date font-medium text-[rgb(var(--text-rgb)/0.58)] sm:hidden">
-			<span>{data.post.readTimeMinutes} min read</span>
-			<span aria-hidden="true" class="text-black/35">·</span>
-			<span>{data.post.dateLabel}</span>
-		</div>
+		<header class="mt-5">
+			<h1 class="text-[1.92rem] font-black tracking-[-0.05em] text-black sm:text-[2.45rem]">
+				{data.post.title}
+			</h1>
 
-		<div class="mt-4 inline-flex items-center gap-2.5 sm:hidden">
-			<img
-				src="/profile-closeup.jpg"
-				alt={data.post.author.name}
-				class="author-avatar-mobile h-9 w-9 rounded-full border object-cover object-center"
-			/>
-			<span class="type-date font-medium text-[rgb(var(--text-rgb)/0.74)]">{data.post.author.name}</span>
-		</div>
+			<div class="project-meta-row mt-4">
+				<span class="project-meta-item">
+					<CalendarDays size={14} strokeWidth={2} />
+					{data.post.dateLabel}
+				</span>
+				<span class="project-meta-pill">{data.post.readTimeMinutes} min read</span>
+			</div>
+		</header>
 
-		<div
-			class="mt-6 hidden flex-wrap items-center justify-center gap-3 rounded-full border border-black/10 px-4 py-2 text-[13.5px] font-medium text-black/68 sm:inline-flex"
-		>
-			<span>{data.post.dateLabel}</span>
-			<span class="text-black/35">•</span>
-			<span class="inline-flex items-center gap-1.5">
-				<Clock3 size={14} strokeWidth={2} />
-				{data.post.readTimeMinutes} min read
-			</span>
-		</div>
-
-	</header>
-
-	<div class="pt-8 sm:pt-10">
-		<div class="grid items-start gap-8 sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
-			<aside class="order-2 lg:order-1 lg:sticky lg:top-24 lg:self-start">
-				<div class="space-y-6 lg:pr-2">
-					<section class="hidden sm:block">
-						<div class="flex items-center gap-3">
-							<div
-								class="author-avatar-frame flex h-[3.7rem] w-[3.7rem] items-center justify-center rounded-full border p-[2px]"
-							>
-								<div class="h-full w-full overflow-hidden rounded-full">
-									<img
-										src="/profile-closeup.jpg"
-										alt={data.post.author.name}
-										class="h-full w-full object-cover object-center"
-									/>
-								</div>
-							</div>
-							<div>
-								<p class="type-meta-wide text-black/45 uppercase">Written by</p>
-								<p class="type-body-lg font-bold text-black/88">{data.post.author.name}</p>
+		<div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.78fr)] lg:gap-10">
+			<aside class="project-side order-2 lg:sticky lg:order-1 lg:top-24">
+				<section class="project-side-section">
+					<h3 class="project-side-title">Author</h3>
+					<div class="author-card mt-3">
+						<div class="author-avatar-frame">
+							<div class="h-full w-full overflow-hidden rounded-full">
+								<img
+									src="/profile-closeup.jpg"
+									alt={data.post.author.name}
+									class="h-full w-full object-cover object-center"
+								/>
 							</div>
 						</div>
+						<p class="author-name">{data.post.author.name}</p>
+					</div>
+				</section>
+
+				{#if data.post.tags.length > 0}
+					<section class="project-side-section">
+						<h3 class="project-side-title">Tags</h3>
+						<div class="fact-chips mt-3">
+							{#each data.post.tags as tag (`${data.post.slug}-${tag}`)}
+								<span class="project-chip">{tag}</span>
+							{/each}
+						</div>
 					</section>
-
-					{#if data.post.tags.length > 0}
-						<section>
-							<p class="type-meta-wide text-black/45 uppercase">Tags</p>
-							<div class="mt-3 flex flex-wrap gap-2">
-								{#each data.post.tags as tag (`${data.post.slug}-${tag}`)}
-									<span
-										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.12em] text-black/55 uppercase"
-									>
-										{tag}
-									</span>
-								{/each}
-							</div>
-						</section>
-					{/if}
-
-					{#if data.post.previousArticle}
-						<section>
-							<p class="type-meta-wide text-black/45 uppercase">Previous Article</p>
-							<a
-								href={`/blog/${data.post.previousArticle.slug}`}
-								class="mt-2 inline-block type-date font-semibold tracking-[-0.005em] text-black/72 transition hover:text-black"
-							>
-								{data.post.previousArticle.title}
-							</a>
-						</section>
-					{/if}
-
-					<a
-						href="/blog"
-						class="inline-flex items-center gap-2 type-body-lg font-semibold text-black/70 transition hover:text-black"
-					>
-						<ArrowLeft size={16} strokeWidth={2} />
-						Back to blog
-					</a>
-				</div>
-			</aside>
-
-			<article class="order-1 min-w-0 lg:order-2 lg:pr-3">
-				{#if data.post.coverImageUrl}
-					<img
-						src={data.post.coverImageUrl}
-						alt={data.post.title}
-						class="mb-8 h-auto w-full rounded-2xl border border-black/10 object-cover"
-					/>
 				{/if}
 
-				<div class="article-body max-w-none text-[16px] leading-8">
-					{@html data.post.contentHtml}
-				</div>
+				{#if data.post.previousArticle}
+					<section class="project-side-section">
+						<h3 class="project-side-title">Previous Article</h3>
+						<a
+							href={`/blog/${data.post.previousArticle.slug}`}
+							class="previous-article-link mt-3"
+						>
+							{data.post.previousArticle.title}
+						</a>
+					</section>
+				{/if}
+			</aside>
+
+			<article class="order-1 min-w-0 space-y-8 lg:order-2">
+				{#if data.post.coverImageUrl}
+					<figure class="project-hero">
+						<img
+							src={data.post.coverImageUrl}
+							alt={data.post.title}
+							class="project-cover w-full object-cover"
+						/>
+					</figure>
+				{/if}
+
+				<section class="project-section">
+					<div class="article-body max-w-none">
+						{@html data.post.contentHtml}
+					</div>
+				</section>
 			</article>
 		</div>
 	</div>
@@ -199,8 +171,138 @@
 </div>
 
 <style>
+	.project-meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.project-meta-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.34rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		background-color: rgb(var(--text-rgb) / 0.02);
+		font-size: 0.74rem;
+		font-weight: 700;
+		color: rgb(var(--text-rgb) / 0.6);
+	}
+
+	.project-meta-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.34rem 0.68rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 999px;
+		background-color: rgb(var(--text-rgb) / 0.02);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.project-hero {
+		overflow: hidden;
+		border-radius: 1.15rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		background:
+			linear-gradient(120deg, rgb(var(--accent-rgb) / 0.06), transparent 42%),
+			rgb(var(--text-rgb) / 0.03);
+	}
+
+	.project-cover {
+		display: block;
+		aspect-ratio: 16 / 9.3;
+	}
+
+	.project-section {
+		padding-top: 1.05rem;
+	}
+
+	.project-side-title {
+		font-size: 0.8rem;
+		font-weight: 800;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: rgb(var(--accent-rgb) / 0.95);
+	}
+
+	.project-side {
+		display: grid;
+		gap: 1.35rem;
+		align-self: start;
+	}
+
+	.project-side-section {
+		padding-top: 1rem;
+	}
+
+	.author-card {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+	}
+
+	.author-avatar-frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 3.15rem;
+		width: 3.15rem;
+		padding: 2px;
+		border-radius: 999px;
+		border: 1px solid rgb(var(--text-rgb) / 0.16);
+		background: rgb(var(--text-rgb) / 0.02);
+	}
+
+	.author-name {
+		font-size: 0.97rem;
+		font-weight: 800;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		color: rgb(var(--text-rgb) / 0.86);
+	}
+
+	.fact-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.project-chip {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.34rem 0.62rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.13);
+		border-radius: 0.62rem;
+		background-color: rgb(var(--text-rgb) / 0.02);
+		font-size: 0.72rem;
+		font-weight: 700;
+		line-height: 1.25;
+		color: rgb(var(--text-rgb) / 0.68);
+	}
+
+	.previous-article-link {
+		display: inline-block;
+		font-size: 0.93rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.6;
+		color: rgb(var(--text-rgb) / 0.72);
+		text-decoration: none;
+		transition: color 140ms ease;
+	}
+
+	.previous-article-link:hover {
+		color: rgb(var(--accent-rgb) / 0.95);
+	}
+
 	:global(.article-body) {
-		color: rgb(var(--text-rgb) / 0.84);
+		color: rgb(var(--text-rgb) / 0.78);
 		max-width: 100%;
 		overflow-wrap: anywhere;
 	}
@@ -215,43 +317,41 @@
 	:global(.article-body h4) {
 		color: rgb(var(--text-rgb) / 0.95);
 		font-weight: 800;
-		letter-spacing: -0.02em;
-		line-height: 1.24;
+		letter-spacing: -0.018em;
+		line-height: 1.28;
 	}
 
 	:global(.article-body h1) {
-		font-size: clamp(1.28rem, 1.9vw, 1.66rem);
+		font-size: clamp(1.28rem, 1.9vw, 1.62rem);
 		margin-bottom: 0.9rem;
-		margin-top: 2.35rem;
-	}
-
-	:global(.article-body h2) {
-		color: rgb(var(--text-rgb) / 0.96);
-		font-size: clamp(1.18rem, 1.55vw, 1.48rem);
-		margin-bottom: 0.82rem;
 		margin-top: 2.2rem;
 	}
 
+	:global(.article-body h2) {
+		font-size: clamp(1.18rem, 1.55vw, 1.42rem);
+		margin-bottom: 0.76rem;
+		margin-top: 2rem;
+	}
+
 	:global(.article-body h3) {
-		color: rgb(var(--text-rgb) / 0.9);
-		font-size: clamp(1.08rem, 1.2vw, 1.28rem);
-		margin-bottom: 0.68rem;
-		margin-top: 1.85rem;
+		font-size: clamp(1.04rem, 1.2vw, 1.24rem);
+		margin-bottom: 0.62rem;
+		margin-top: 1.72rem;
 	}
 
 	:global(.article-body h4) {
 		color: rgb(var(--text-rgb) / 0.84);
-		font-size: clamp(1.06rem, 1.25vw, 1.18rem);
+		font-size: clamp(1rem, 1.1vw, 1.12rem);
 		font-weight: 700;
-		margin-bottom: 0.65rem;
-		margin-top: 1.8rem;
+		margin-bottom: 0.56rem;
+		margin-top: 1.55rem;
 	}
 
 	:global(.article-body p) {
-		color: rgb(var(--text-rgb) / 0.86);
-		font-size: 1.045rem;
+		color: rgb(var(--text-rgb) / 0.8);
+		font-size: 0.99rem;
 		line-height: 1.9;
-		margin-bottom: 1.2rem;
+		margin-bottom: 1.15rem;
 		overflow-wrap: anywhere;
 	}
 
@@ -423,19 +523,6 @@
 		white-space: nowrap;
 	}
 
-	.author-avatar-mobile {
-		border-color: rgb(var(--accent-rgb) / 0.38);
-	}
-
-	.author-avatar-frame {
-		border-color: rgb(var(--accent-rgb) / 0.42);
-		background: linear-gradient(
-			145deg,
-			rgb(var(--accent-rgb) / 0.2),
-			rgb(var(--accent-rgb) / 0.06)
-		);
-	}
-
 	.reading-progress-ring {
 		align-items: center;
 		background: conic-gradient(
@@ -491,27 +578,30 @@
 	}
 
 	@media (max-width: 640px) {
-		:global(.article-body) {
-			font-size: 0.98rem;
-			line-height: 1.82;
+		.project-cover {
+			aspect-ratio: 16 / 9.9;
+		}
+
+		.author-name {
+			font-size: 0.95rem;
 		}
 
 		:global(.article-body h2) {
-			font-size: 1.24rem;
-			margin-top: 2.05rem;
+			font-size: 1.2rem;
+			margin-top: 1.92rem;
 		}
 
 		:global(.article-body h3) {
-			font-size: 1.12rem;
+			font-size: 1.08rem;
 		}
 
 		:global(.article-body h4) {
-			font-size: 1.04rem;
+			font-size: 1.02rem;
 		}
 
 		:global(.article-body p) {
-			font-size: 1rem;
-			line-height: 1.84;
+			font-size: 0.95rem;
+			line-height: 1.82;
 		}
 
 		:global(.article-body p[align='center'] em) {
