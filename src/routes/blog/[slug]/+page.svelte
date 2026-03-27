@@ -105,7 +105,7 @@
 		<div class="grid items-start gap-8 sm:gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
 			<aside class="order-2 lg:order-1 lg:sticky lg:top-24 lg:self-start">
 				<div class="space-y-6 lg:pr-2">
-					<section class="hidden border-b border-black/10 pb-5 sm:block">
+					<section class="hidden sm:block">
 						<div class="flex items-center gap-3">
 							<div
 								class="author-avatar-frame flex h-[3.7rem] w-[3.7rem] items-center justify-center rounded-full border p-[2px]"
@@ -119,14 +119,14 @@
 								</div>
 							</div>
 							<div>
+								<p class="type-meta-wide text-black/45 uppercase">Written by</p>
 								<p class="type-body-lg font-bold text-black/88">{data.post.author.name}</p>
-								<p class="type-meta text-black/56">{data.post.author.role}</p>
 							</div>
 						</div>
 					</section>
 
 					{#if data.post.tags.length > 0}
-						<section class="border-b border-black/10 pb-5">
+						<section>
 							<p class="type-meta-wide text-black/45 uppercase">Tags</p>
 							<div class="mt-3 flex flex-wrap gap-2">
 								{#each data.post.tags as tag (`${data.post.slug}-${tag}`)}
@@ -141,7 +141,7 @@
 					{/if}
 
 					{#if data.post.previousArticle}
-						<section class="border-b border-black/10 pb-5">
+						<section>
 							<p class="type-meta-wide text-black/45 uppercase">Previous Article</p>
 							<a
 								href={`/blog/${data.post.previousArticle.slug}`}
