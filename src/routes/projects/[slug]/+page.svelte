@@ -19,7 +19,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 pb-16 sm:px-7 md:px-9 lg:px-10">
-	<div class="mx-auto max-w-5xl py-8 sm:py-10">
+	<div class="py-8 sm:py-10">
 		<a
 			href="/projects"
 			class="inline-flex items-center gap-2 text-[14px] font-semibold tracking-[-0.01em] text-black/62 transition hover:text-black"
