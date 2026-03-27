@@ -47,7 +47,9 @@
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
 	const isActive = (href: string) => page.url.pathname === href;
-	const mobileNavItems = navItems.filter((item) => item.href !== profile.assistant);
+	const hiddenNavbarHrefs = new Set(['/publications']);
+	const navbarItems = navItems.filter((item) => !hiddenNavbarHrefs.has(item.href));
+	const mobileNavItems = navbarItems.filter((item) => item.href !== profile.assistant);
 
 	const focusSearchInput = () => {
 		requestAnimationFrame(() => {
@@ -283,7 +285,7 @@
 
 				<div class="hidden items-center gap-4 lg:flex">
 					<nav class="flex items-center gap-6 xl:gap-8">
-						{#each navItems as item (item.href)}
+						{#each navbarItems as item (item.href)}
 							<a
 								href={resolve(item.href)}
 								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
