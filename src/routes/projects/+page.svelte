@@ -40,14 +40,6 @@
 
 	const getDetailsHref = (project: ProjectItem) => `/projects/${project.slug}`;
 
-	const getProjectHref = (project: ProjectItem) => {
-		const projectUrl = project.projectUrl?.trim();
-		if (!projectUrl || projectUrl === '/projects') {
-			return getDetailsHref(project);
-		}
-		return projectUrl;
-	};
-
 	function selectCategory(nextValue: FilterValue) {
 		categoryFilter = nextValue;
 	}
@@ -168,8 +160,6 @@
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
 				{#each sortedItems as item}
 					{@const detailsHref = getDetailsHref(item)}
-					{@const projectHref = getProjectHref(item)}
-					{@const projectExternal = projectHref.startsWith('http://') || projectHref.startsWith('https://')}
 
 					<article class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4">
 						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
@@ -191,34 +181,26 @@
 							{item.overview}
 						</p>
 
-						<div class="mt-3 space-y-2">
-							<a href={detailsHref} class="project-action-btn project-action-btn-primary w-full">
+						<div class="mt-3 grid grid-cols-2 gap-2">
+							<a
+								href={detailsHref}
+								class={`project-action-btn project-action-btn-primary ${item.githubUrl ? '' : 'col-span-2'}`}
+							>
 								{projectsPageCopy.detailButtonLabel}
+								<ArrowUpRight size={15} strokeWidth={2} />
 							</a>
 
-							<div class="grid grid-cols-2 gap-2">
+							{#if item.githubUrl}
 								<a
-									href={projectHref}
-									target={projectExternal ? '_blank' : undefined}
-									rel={projectExternal ? 'noopener noreferrer' : undefined}
-									class={`project-action-btn project-action-btn-secondary ${item.githubUrl ? '' : 'col-span-2'}`}
+									href={item.githubUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="project-action-btn"
 								>
-									{projectsPageCopy.projectButtonLabel}
-									<ArrowUpRight size={14} strokeWidth={2} />
+									View {projectsPageCopy.githubButtonLabel}
+									<Github size={15} strokeWidth={2} />
 								</a>
-
-								{#if item.githubUrl}
-									<a
-										href={item.githubUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="project-action-btn project-action-btn-secondary"
-									>
-										View {projectsPageCopy.githubButtonLabel}
-										<Github size={14} strokeWidth={2} />
-									</a>
-								{/if}
-							</div>
+							{/if}
 						</div>
 
 						<div class="mt-2.5 flex flex-wrap gap-2">
@@ -291,13 +273,13 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.45rem;
-		padding: 0.52rem 0.74rem;
+		gap: 0.48rem;
+		padding: 0.58rem 0.84rem;
 		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		border-radius: 0.68rem;
+		border-radius: 0.7rem;
 		background-color: var(--surface);
 		color: rgb(var(--text-rgb) / 0.74);
-		font-size: 0.8rem;
+		font-size: 0.83rem;
 		font-weight: 600;
 		line-height: 1;
 		text-decoration: none;
