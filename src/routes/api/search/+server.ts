@@ -181,7 +181,7 @@ function buildSearchEntries() {
 				href: `/blog/${item.slug}`,
 				type: 'Blog',
 				snippet: `${item.dateLabel}. ${item.description}`,
-				keywords: ['blog', 'article', ...item.tags],
+				keywords: ['blog', 'article', item.category],
 				priority: 108
 			})
 		);

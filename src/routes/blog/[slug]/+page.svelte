@@ -64,7 +64,7 @@
 	<meta name="description" content={data.post.description || data.post.title} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 pb-16 sm:px-7 md:px-9 lg:px-10">
+<div class="mx-auto max-w-6xl px-7 pb-8 sm:px-7 sm:pb-10 md:px-9 lg:px-10">
 	<div class="py-8 sm:py-10">
 		<a
 			href="/blog"
@@ -106,28 +106,36 @@
 					</div>
 				</section>
 
-				{#if data.post.tags.length > 0}
-					<section class="project-side-section">
-						<h3 class="project-side-title">Tags</h3>
-						<div class="fact-chips mt-3">
-							{#each data.post.tags as tag (`${data.post.slug}-${tag}`)}
+				<section class="project-side-section">
+					<h3 class="project-side-title">Tags</h3>
+					<div class="fact-chips mt-3">
+						{#if data.post.tags.length > 0}
+							{#each data.post.tags as tag}
 								<span class="project-chip">{tag}</span>
+							{/each}
+						{:else}
+							<span class="project-chip">General</span>
+						{/if}
+					</div>
+				</section>
+
+				{#if data.post.suggestedArticles.length > 0}
+					<section class="project-side-section">
+						<h3 class="project-side-title">Suggested Articles</h3>
+						<div class="suggested-articles-list mt-3">
+							{#each data.post.suggestedArticles as article}
+								<a
+									href={`/blog/${article.slug}`}
+									class="suggested-article-link"
+								>
+									<span class="suggested-article-title">{article.title}</span>
+									<span class="suggested-article-date">{article.dateLabel}</span>
+								</a>
 							{/each}
 						</div>
 					</section>
 				{/if}
 
-				{#if data.post.previousArticle}
-					<section class="project-side-section">
-						<h3 class="project-side-title">Previous Article</h3>
-						<a
-							href={`/blog/${data.post.previousArticle.slug}`}
-							class="previous-article-link mt-3"
-						>
-							{data.post.previousArticle.title}
-						</a>
-					</section>
-				{/if}
 			</aside>
 
 			<article class="order-1 min-w-0 space-y-8 lg:order-2">
@@ -286,19 +294,47 @@
 		color: rgb(var(--text-rgb) / 0.68);
 	}
 
-	.previous-article-link {
-		display: inline-block;
-		font-size: 0.93rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-		line-height: 1.6;
-		color: rgb(var(--text-rgb) / 0.72);
-		text-decoration: none;
-		transition: color 140ms ease;
+	.suggested-articles-list {
+		display: grid;
+		gap: 0.7rem;
 	}
 
-	.previous-article-link:hover {
+	.suggested-article-link {
+		display: grid;
+		gap: 0.2rem;
+		text-decoration: none;
+		transition: transform 140ms ease;
+	}
+
+	.suggested-article-link:hover {
+		transform: translateX(2px);
+	}
+
+	.suggested-article-title {
+		font-size: 0.88rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.5;
+		color: rgb(var(--text-rgb) / 0.74);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+		transition:
+			color 140ms ease,
+			text-decoration-color 140ms ease;
+	}
+
+	.suggested-article-link:hover .suggested-article-title {
 		color: rgb(var(--accent-rgb) / 0.95);
+		text-decoration-color: rgb(var(--accent-rgb) / 0.45);
+	}
+
+	.suggested-article-date {
+		font-size: 0.74rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.5);
 	}
 
 	:global(.article-body) {

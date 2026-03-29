@@ -2,8 +2,7 @@
 title: HafalQ - Al Qur’an App with the Tasmi’ Method
 date: 2025-06-22
 tags: Mobile App, Flutter, EdTech, Islamic Learning, Quran App
-category: Academic Projects
-type: Mobile App
+type: Academic Projects
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/hafalq_app.png
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/HafalQ

@@ -38,7 +38,6 @@
 					<CalendarDays size={14} strokeWidth={2} />
 					{project.dateLabel}
 				</span>
-				<span class="project-meta-pill">{project.category}</span>
 				<span class="project-meta-pill">{project.projectType}</span>
 			</div>
 		</header>

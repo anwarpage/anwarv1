@@ -1,8 +1,9 @@
 ---
 title: Prototipe Fungsional Deteksi dan Penghitung Uang Berbasis Deep Learning untuk Membantu Tunanetra di Kalimantan Selatan
+date: 2024-05-30
 slug: prototipe-deteksi-dan-penghitung-uang-berbasis-deep-learning-untuk-membantu-tunanetra
 excerpt: Adaptasi populer dari karya tulis ilmiah lomba tahun 2024 tentang prototipe deteksi dan penghitung uang berbasis deep learning sebagai solusi asistif bagi tunanetra di Kalimantan Selatan.
-tags: Deep Learning, Computer Vision, YOLOv8, Teknologi Asistif, Tunanetra
+tags: Machine Learning, Computer Vision, Deep Learning
 published: true
 ---
 

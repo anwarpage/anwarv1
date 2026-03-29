@@ -5,8 +5,8 @@
 	import { goto } from '$app/navigation';
 	import { navItems, profile } from '$lib/config/site';
 	import favicon from '$lib/assets/favicon.svg';
-	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { page } from '$app/stores';
+	import { base, resolve } from '$app/paths';
 	import {
 		Menu,
 		X,
@@ -48,7 +48,23 @@
 
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
-	const isActive = (href: string) => page.url.pathname === href;
+	const normalizePath = (path: string) => {
+		const pathOnly = path.split(/[?#]/)[0] || '/';
+		if (pathOnly === '/') return '/';
+		return pathOnly.replace(/\/+$/, '');
+	};
+	const withBase = (href: string) => {
+		if (!href.startsWith('/')) return href;
+		return `${base}${href}`;
+	};
+	const matchesActivePath = (currentPath: string, href: string) => {
+		const targetPath = normalizePath(withBase(href));
+		if (targetPath === '/') return currentPath === '/';
+		return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+	};
+	let currentPath = '/';
+	let homeMenuActive = false;
+	let activeHrefSet = new Set<string>();
 	const primaryNavOrder = [
 		'/resume',
 		'/projects',
@@ -63,7 +79,16 @@
 	const mobilePrimaryNavbarItems = primaryNavbarItems.filter((item) => item.href !== profile.assistant);
 	const primaryNavbarHrefSet = new Set(primaryNavbarItems.map((item) => item.href));
 	const moreNavbarItems = navItems.filter((item) => !primaryNavbarHrefSet.has(item.href));
-	$: moreMenuActive = moreNavbarItems.some((item) => isActive(item.href));
+	$: currentPath = normalizePath($page.url.pathname);
+	$: homeMenuActive = matchesActivePath(currentPath, '/');
+	$: {
+		activeHrefSet = new Set(
+			navItems
+				.filter((item) => matchesActivePath(currentPath, item.href))
+				.map((item) => item.href)
+		);
+	}
+	$: moreMenuActive = moreNavbarItems.some((item) => activeHrefSet.has(item.href));
 
 	const focusSearchInput = () => {
 		requestAnimationFrame(() => {
@@ -146,7 +171,7 @@
 	const openSearchPanel = () => {
 		mobileOpen = false;
 		desktopMoreOpen = false;
-		searchQuery = page.url.searchParams.get('q') ?? '';
+		searchQuery = $page.url.searchParams.get('q') ?? '';
 		searchOpen = true;
 		searchError = '';
 
@@ -318,7 +343,7 @@
 							<a
 								href={resolve(item.href)}
 								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
-									isActive(item.href)
+									activeHrefSet.has(item.href)
 										? 'border-black text-black nav-link-active'
 										: 'border-transparent text-black/55 hover:border-black/20 hover:text-black'
 								}`}
@@ -358,7 +383,7 @@
 												href={resolve(item.href)}
 												role="menuitem"
 												class={`block rounded-lg px-3 py-2 text-[14px] font-medium transition ${
-													isActive(item.href)
+													activeHrefSet.has(item.href)
 														? 'bg-black/[0.04] text-black'
 														: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
 												}`}
@@ -468,7 +493,7 @@
 					<a
 						href={resolve('/')}
 						class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-							page.url.pathname === '/' ? 'text-black' : 'text-black/78'
+							homeMenuActive ? 'text-black' : 'text-black/78'
 						}`}
 						on:click={() => (mobileOpen = false)}
 					>
@@ -479,7 +504,7 @@
 						<a
 							href={resolve(item.href)}
 							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-								isActive(item.href) ? 'text-black' : 'text-black/78'
+								activeHrefSet.has(item.href) ? 'text-black' : 'text-black/78'
 							}`}
 							on:click={() => (mobileOpen = false)}
 						>
@@ -500,7 +525,7 @@
 									<a
 										href={resolve(item.href)}
 										class={`rounded-xl px-2.5 py-2.5 text-[1.02rem] font-semibold tracking-[-0.02em] transition ${
-											isActive(item.href)
+											activeHrefSet.has(item.href)
 												? 'bg-black/[0.05] text-black'
 												: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
 										}`}

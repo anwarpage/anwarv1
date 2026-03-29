@@ -20,7 +20,7 @@
 
 	let query = '';
 	let syncedRouteQuery = '';
-	let categoryFilter: FilterValue = 'all';
+	let tagFilter: FilterValue = 'all';
 	let typeFilter: FilterValue = 'all';
 
 	const items: readonly ProjectItem[] = data.projects;
@@ -40,8 +40,8 @@
 
 	const getDetailsHref = (project: ProjectItem) => `/projects/${project.slug}`;
 
-	function selectCategory(nextValue: FilterValue) {
-		categoryFilter = nextValue;
+	function selectTag(nextValue: FilterValue) {
+		tagFilter = nextValue;
 	}
 
 	function selectType(nextValue: FilterValue) {
@@ -54,12 +54,11 @@
 		syncedRouteQuery
 	}));
 
-	$: categoryOptions = toUniqueSortedList(items.map((item) => item.category));
+	$: tagOptions = toUniqueSortedList(items.flatMap((item) => item.tags));
 	$: typeOptions = toUniqueSortedList(items.map((item) => item.projectType));
-	$: categoryFilterOptions = buildOptions(categoryOptions, projectsPageCopy.categoryFilterAllLabel);
+	$: tagFilterOptions = buildOptions(tagOptions, projectsPageCopy.tagFilterAllLabel);
 	$: typeFilterOptions = buildOptions(typeOptions, projectsPageCopy.typeFilterAllLabel);
-	$: selectedCategoryLabel =
-		categoryFilter === 'all' ? projectsPageCopy.categoryFilterAllLabel : categoryFilter;
+	$: selectedTagLabel = tagFilter === 'all' ? projectsPageCopy.tagFilterAllLabel : tagFilter;
 	$: selectedTypeLabel = typeFilter === 'all' ? projectsPageCopy.typeFilterAllLabel : typeFilter;
 
 	$: filteredByQuery = items.filter((item) => {
@@ -74,7 +73,6 @@
 			item.title.toLowerCase().includes(q) ||
 			item.overview.toLowerCase().includes(q) ||
 			item.dateLabel.toLowerCase().includes(q) ||
-			item.category.toLowerCase().includes(q) ||
 			item.projectType.toLowerCase().includes(q) ||
 			item.goal.toLowerCase().includes(q) ||
 			item.solution.toLowerCase().includes(q) ||
@@ -85,9 +83,9 @@
 	});
 
 	$: filteredItems = filteredByQuery.filter((item) => {
-		const isCategoryMatch = categoryFilter === 'all' || item.category === categoryFilter;
+		const isTagMatch = tagFilter === 'all' || item.tags.includes(tagFilter);
 		const isTypeMatch = typeFilter === 'all' || item.projectType === typeFilter;
-		return isCategoryMatch && isTypeMatch;
+		return isTagMatch && isTypeMatch;
 	});
 
 	$: sortedItems = sortContentItems(filteredItems, 'newest');
@@ -121,16 +119,14 @@
 			</a>
 		</div>
 
-		<div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
-			<div class="col-span-2 md:col-span-1">
-				<SearchField bind:value={query} placeholder={projectsPageCopy.searchPlaceholder} />
-			</div>
+		<div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
+			<SearchField bind:value={query} placeholder={projectsPageCopy.searchPlaceholder} />
 			<FilterSelect
-				selectedLabel={selectedCategoryLabel}
-				selectedValue={categoryFilter}
-				options={categoryFilterOptions}
-				ariaLabel={projectsPageCopy.categoryFilterAriaLabel}
-				on:select={(event) => selectCategory(event.detail as FilterValue)}
+				selectedLabel={selectedTagLabel}
+				selectedValue={tagFilter}
+				options={tagFilterOptions}
+				ariaLabel={projectsPageCopy.tagFilterAriaLabel}
+				on:select={(event) => selectTag(event.detail as FilterValue)}
 			/>
 			<FilterSelect
 				selectedLabel={selectedTypeLabel}

@@ -12,6 +12,7 @@
 	export let selectedValue = '';
 	export let options: readonly FilterOption[] = [];
 	export let ariaLabel = 'Select option';
+	export let animatedIcon = false;
 
 	const dispatch = createEventDispatcher<{ select: string }>();
 	let detailsEl: HTMLDetailsElement | null = null;
@@ -52,7 +53,13 @@
 <details bind:this={detailsEl} class="filter-details">
 	<summary class="filter-summary">
 		<span>{selectedLabel}</span>
-		<ChevronDown size={16} strokeWidth={2.2} class="filter-icon" />
+		<span class="filter-icon-wrap">
+			<ChevronDown
+				size={16}
+				strokeWidth={2.2}
+				class={`filter-icon ${animatedIcon ? 'filter-icon-animated' : ''}`}
+			/>
+		</span>
 	</summary>
 
 	<div class="filter-panel" role="listbox" aria-label={ariaLabel}>
@@ -108,14 +115,44 @@
 
 	.filter-icon {
 		color: rgb(var(--text-rgb) / 0.62);
-		transition:
-			color 150ms ease,
-			transform 150ms ease;
+		transition: color 150ms ease;
+	}
+
+	.filter-icon-wrap {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition: transform 150ms ease;
 	}
 
 	.filter-details[open] .filter-icon {
 		color: rgb(var(--accent-rgb) / 0.9);
+	}
+
+	.filter-details[open] .filter-icon-wrap {
 		transform: rotate(180deg);
+	}
+
+	.filter-details[open] .filter-icon-animated {
+		animation: filter-chevron-bounce 320ms ease-out;
+	}
+
+	@keyframes filter-chevron-bounce {
+		0% {
+			transform: translateY(0);
+		}
+
+		35% {
+			transform: translateY(-2px);
+		}
+
+		70% {
+			transform: translateY(1px);
+		}
+
+		100% {
+			transform: translateY(0);
+		}
 	}
 
 	.filter-panel {

@@ -8,6 +8,7 @@ type BlogPostFrontmatter = {
 	slug?: string;
 	excerpt?: string;
 	date?: string;
+	category?: string;
 	tags?: string[];
 	coverImageUrl?: string;
 	published?: boolean;
@@ -17,6 +18,7 @@ export type BlogPostListItem = {
 	title: string;
 	slug: string;
 	description: string;
+	category: string;
 	tags: string[];
 	date: string;
 	dateLabel: string;
@@ -26,10 +28,11 @@ export type BlogPostListItem = {
 export type BlogPostDetail = BlogPostListItem & {
 	contentHtml: string;
 	readTimeMinutes: number;
-	previousArticle: {
+	suggestedArticles: {
 		title: string;
 		slug: string;
-	} | null;
+		dateLabel: string;
+	}[];
 	author: {
 		name: string;
 		role: string;
@@ -84,6 +87,28 @@ function parseTags(value: string) {
 		.filter(Boolean);
 }
 
+function toUniqueTags(values: readonly string[]) {
+	return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
+}
+
+function normalizeTag(tag: string) {
+	return tag.trim().toLowerCase();
+}
+
+function countSharedTags(sourceTags: readonly string[], candidateTags: readonly string[]) {
+	const sourceTagSet = new Set(sourceTags.map(normalizeTag).filter(Boolean));
+	if (sourceTagSet.size === 0) return 0;
+
+	let sharedCount = 0;
+	for (const tag of candidateTags) {
+		if (sourceTagSet.has(normalizeTag(tag))) {
+			sharedCount += 1;
+		}
+	}
+
+	return sharedCount;
+}
+
 function parseFrontmatter(rawMarkdown: string) {
 	const frontmatterMatch = rawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 
@@ -110,8 +135,18 @@ function parseFrontmatter(rawMarkdown: string) {
 
 		if (!value) continue;
 
+		if (key === 'category' || key === 'post_category' || key === 'postCategory') {
+			frontmatter.category = value;
+			continue;
+		}
+
 		if (key === 'tags') {
-			frontmatter.tags = parseTags(value);
+			const parsedTags = parseTags(value);
+			frontmatter.tags = parsedTags;
+
+			if (!frontmatter.category) {
+				frontmatter.category = parsedTags[0];
+			}
 			continue;
 		}
 
@@ -184,6 +219,7 @@ type InternalBlogPost = {
 	title: string;
 	slug: string;
 	description: string;
+	category: string;
 	tags: string[];
 	date: string;
 	dateLabel: string;
@@ -205,7 +241,9 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 		const title = frontmatter.title?.trim() || titleFromSlug(slug);
 		const date = frontmatter.date?.trim() || new Date().toISOString().slice(0, 10);
 		const description = frontmatter.excerpt?.trim() || extractExcerpt(content);
-		const tags = frontmatter.tags ?? [];
+		const categoryTags = frontmatter.category ? parseTags(frontmatter.category) : [];
+		const tags = toUniqueTags([...(frontmatter.tags ?? []), ...categoryTags]);
+		const category = categoryTags[0] || frontmatter.category?.trim() || tags[0] || 'General';
 		const coverImageUrl = frontmatter.coverImageUrl?.trim() || null;
 		const published = frontmatter.published ?? true;
 
@@ -215,6 +253,7 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 				title,
 				slug,
 				description,
+				category,
 				tags,
 				date,
 				dateLabel: formatBlogDate(date),
@@ -237,6 +276,7 @@ export function getPublishedBlogPosts(): BlogPostListItem[] {
 		title: post.title,
 		slug: post.slug,
 		description: post.description,
+		category: post.category,
 		tags: post.tags,
 		date: post.date,
 		dateLabel: post.dateLabel,
@@ -249,24 +289,41 @@ export function getPublishedBlogPostBySlug(slug: string): BlogPostDetail | null 
 	const foundPost = foundIndex >= 0 ? allPublishedPosts[foundIndex] : null;
 	if (!foundPost) return null;
 
-	const olderPost = foundIndex < allPublishedPosts.length - 1 ? allPublishedPosts[foundIndex + 1] : null;
+	const suggestedArticles = allPublishedPosts
+		.filter((post) => post.slug !== foundPost.slug)
+		.map((post) => ({
+			title: post.title,
+			slug: post.slug,
+			date: post.date,
+			dateLabel: post.dateLabel,
+			sharedTagCount: countSharedTags(foundPost.tags, post.tags)
+		}))
+		.sort((a, b) => {
+			if (b.sharedTagCount !== a.sharedTagCount) {
+				return b.sharedTagCount - a.sharedTagCount;
+			}
+
+			return Date.parse(b.date) - Date.parse(a.date);
+		})
+		.slice(0, 3)
+		.map(({ title, slug: suggestedSlug, dateLabel }) => ({
+			title,
+			slug: suggestedSlug,
+			dateLabel
+		}));
 
 	return {
 		title: foundPost.title,
 		slug: foundPost.slug,
 		description: foundPost.description,
+		category: foundPost.category,
 		tags: foundPost.tags,
 		date: foundPost.date,
 		dateLabel: foundPost.dateLabel,
 		coverImageUrl: foundPost.coverImageUrl,
 		contentHtml: foundPost.contentHtml,
 		readTimeMinutes: foundPost.readTimeMinutes,
-		previousArticle: olderPost
-			? {
-					title: olderPost.title,
-					slug: olderPost.slug
-				}
-			: null,
+		suggestedArticles,
 		author: foundPost.author
 	};
 }

@@ -1,26 +1,53 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { browser } from '$app/environment';
-	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
 	import FilterSelect from '$lib/components/listing/FilterSelect.svelte';
 	import SearchField from '$lib/components/listing/SearchField.svelte';
 	import { blogPageCopy } from '$lib/content/blog/page';
-	import { defaultSortOptions, type SortOption } from '$lib/config/sort-options';
-	import { getItemTags, sortContentItems, type SortBy } from '$lib/utils/content-list';
+	import { sortContentItems, type SortBy } from '$lib/utils/content-list';
 	import { getSearchParamValue, syncQueryStateFromRoute } from '$lib/utils/route-query';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	type WritingItem = PageData['posts'][number];
+	type FilterValue = 'all' | string;
+	type SortOption = {
+		value: SortBy;
+		label: string;
+	};
+
+	const MAX_VISIBLE_TAGS = 3;
 
 	let query = '';
 	let syncedRouteQuery = '';
+	let tagFilter: FilterValue = 'all';
 	let sortBy: SortBy = 'newest';
 
 	const items: readonly WritingItem[] = data.posts;
-	const sortOptions: readonly SortOption[] = defaultSortOptions;
+	const sortOptions: readonly SortOption[] = [
+		{ value: 'newest', label: 'Newest' },
+		{ value: 'oldest', label: 'Oldest' }
+	];
+
+	const buildOptions = (entries: readonly string[], allLabel: string) => [
+		{ value: 'all', label: allLabel },
+		...entries.map((entry) => ({ value: entry, label: entry }))
+	];
+
+	const toUniqueSortedList = (values: readonly string[]) =>
+		Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) =>
+			a.localeCompare(b)
+		);
+
+	const getVisibleTags = (item: WritingItem) => item.tags.slice(0, MAX_VISIBLE_TAGS);
+	const getHiddenTagCount = (item: WritingItem) => Math.max(0, item.tags.length - MAX_VISIBLE_TAGS);
+
+	function selectTag(nextValue: FilterValue) {
+		tagFilter = nextValue;
+	}
 
 	function selectSort(nextSort: SortBy) {
 		sortBy = nextSort;
@@ -32,11 +59,17 @@
 		syncedRouteQuery
 	}));
 
-	$: filteredItems = items.filter((item) => {
+	$: tagOptions = toUniqueSortedList(items.flatMap((item) => item.tags));
+	$: tagFilterOptions = buildOptions(tagOptions, blogPageCopy.tagFilterAllLabel);
+	$: selectedTagLabel = tagFilter === 'all' ? blogPageCopy.tagFilterAllLabel : tagFilter;
+	$: selectedSortLabel =
+		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
+
+	$: filteredByQuery = items.filter((item) => {
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
+		const tags = item.tags.join(' ').toLowerCase();
 
-		const tags = getItemTags(item).join(' ').toLowerCase();
 		return (
 			item.title.toLowerCase().includes(q) ||
 			(item.description ?? '').toLowerCase().includes(q) ||
@@ -45,9 +78,11 @@
 		);
 	});
 
+	$: filteredItems = filteredByQuery.filter((item) => {
+		return tagFilter === 'all' || item.tags.includes(tagFilter);
+	});
+
 	$: sortedItems = sortContentItems(filteredItems, sortBy);
-	$: selectedSortLabel =
-		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
 	$: hasPosts = items.length > 0;
 	$: hasNoResults = hasPosts && sortedItems.length === 0;
 </script>
@@ -70,13 +105,21 @@
 			</h1>
 		</div>
 
-		<div class="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_210px]">
+		<div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
 			<SearchField bind:value={query} placeholder={blogPageCopy.searchPlaceholder} />
+			<FilterSelect
+				selectedLabel={selectedTagLabel}
+				selectedValue={tagFilter}
+				options={tagFilterOptions}
+				ariaLabel={blogPageCopy.tagFilterAriaLabel}
+				on:select={(event) => selectTag(event.detail as FilterValue)}
+			/>
 			<FilterSelect
 				selectedLabel={selectedSortLabel}
 				selectedValue={sortBy}
 				options={sortOptions}
 				ariaLabel={blogPageCopy.sortAriaLabel}
+				animatedIcon={true}
 				on:select={(event) => selectSort(event.detail as SortBy)}
 			/>
 		</div>
@@ -99,10 +142,12 @@
 		{:else}
 			<div>
 				{#each sortedItems as item (item.slug)}
-					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">{item.dateLabel}</div>
+					<article class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+						<div class="text-[12px] font-semibold tracking-[0.02em] text-black/46 md:type-date md:text-black/55">
+							{item.dateLabel}
+						</div>
 
-						<div class="mt-3 md:mt-0">
+						<div class="mt-2.5 md:mt-0">
 							<h2 class="type-item-title-lg text-black">
 								<a
 									href={resolve(`/blog/${item.slug}`)}
@@ -113,17 +158,24 @@
 							</h2>
 
 							<div class="mt-3 flex flex-wrap gap-2">
-								{#each getItemTags(item) as tag (`${item.slug}-${tag}`)}
+								{#each getVisibleTags(item) as tag}
 									<span
 										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/55 uppercase"
 									>
 										{tag}
 									</span>
 								{/each}
+								{#if getHiddenTagCount(item) > 0}
+									<span
+										class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/50 uppercase"
+									>
+										+{getHiddenTagCount(item)}
+									</span>
+								{/if}
 							</div>
 
 							{#if item.description}
-								<p class="mt-4 type-body text-black/56">
+								<p class="blog-description mt-3 text-[0.96rem] leading-7 text-black/56 md:mt-4 md:text-base">
 									{item.description}
 								</p>
 							{/if}
@@ -136,7 +188,13 @@
 </div>
 
 <style>
+	.blog-list-item:first-child {
+		padding-top: 0;
+	}
+
 	.blog-title-link {
+		color: inherit;
+		text-decoration: none;
 		transition: color 160ms ease;
 	}
 
@@ -150,6 +208,12 @@
 		outline-offset: 0.14em;
 		border-radius: 0.22rem;
 	}
+
+	.blog-description {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
 </style>
-
-
