@@ -76,6 +76,13 @@
 					</section>
 				{/if}
 
+				{#if project.team.length > 0}
+					<section class="project-side-section">
+						<h3 class="project-side-title">Team</h3>
+						<p class="fact-team mt-3">{project.team.join(', ')}</p>
+					</section>
+				{/if}
+
 				{#if project.tags.length > 0}
 					<section class="project-side-section">
 						<h3 class="project-side-title">Tags</h3>
@@ -95,13 +102,6 @@
 								<span class="project-chip">{stack}</span>
 							{/each}
 						</div>
-					</section>
-				{/if}
-
-				{#if project.team.length > 0}
-					<section class="project-side-section">
-						<h3 class="project-side-title">Team</h3>
-						<p class="fact-team mt-3">{project.team.join(', ')}</p>
 					</section>
 				{/if}
 			</aside>
@@ -195,10 +195,18 @@
 	}
 
 	.project-section {
-		padding-top: 1.05rem;
+		padding-top: 0;
 	}
 
-	.project-section-title,
+	.project-section-title {
+		margin: 0;
+		font-size: clamp(1.18rem, 1.55vw, 1.42rem);
+		font-weight: 800;
+		letter-spacing: -0.018em;
+		line-height: 1.28;
+		color: rgb(var(--text-rgb) / 0.95);
+	}
+
 	.project-side-title {
 		font-size: 0.8rem;
 		font-weight: 800;
@@ -209,10 +217,10 @@
 
 	.project-section-copy,
 	.fact-team {
-		margin-top: 0.72rem;
-		font-size: 0.97rem;
+		margin-top: 0.76rem;
+		font-size: 0.99rem;
 		line-height: 1.9;
-		color: rgb(var(--text-rgb) / 0.72);
+		color: rgb(var(--text-rgb) / 0.8);
 	}
 
 	.project-links-row {
