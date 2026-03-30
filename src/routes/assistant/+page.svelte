@@ -14,8 +14,6 @@
 	let loading = false;
 	let threadEl: HTMLDivElement | null = null;
 
-	const quickPrompt = "What are Anwar's key AI projects?";
-
 	let messages: ChatMessage[] = [
 		{
 			role: 'assistant',
@@ -28,13 +26,6 @@
 		await tick();
 		if (!threadEl) return;
 		threadEl.scrollTop = threadEl.scrollHeight;
-	}
-
-	async function usePrompt(text: string) {
-		if (loading) return;
-		message = text;
-		await tick();
-		await sendMessage();
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
@@ -187,19 +178,6 @@
 			</div>
 
 			<div class="border-t border-black/10 px-4 py-4 sm:px-6">
-				<p class="type-meta-wide mb-2 text-black/44 uppercase">Suggested question</p>
-
-				<div class="mb-3 flex flex-wrap gap-2">
-					<button
-						type="button"
-						disabled={loading}
-						on:click={() => void usePrompt(quickPrompt)}
-						class="rounded-full border border-black/10 bg-white px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-black/56 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black/72 disabled:cursor-not-allowed disabled:opacity-55 sm:text-[12px]"
-					>
-						{quickPrompt}
-					</button>
-				</div>
-
 				<form class="space-y-2.5" on:submit|preventDefault={sendMessage}>
 					<div
 						class="assistant-input-shell rounded-[0.95rem] border border-black/10 bg-white px-4 py-3"
