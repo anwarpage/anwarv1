@@ -589,5 +589,5 @@ Kalau saya boleh merumuskan satu kalimat penutup yang paling jujur dari peneliti
 Artikel ini merupakan adaptasi dari paper proceeding saya:
 
 **Muhammad Kaspul Anwar & Muhammad Lutfan**  
-*Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin*  
+_Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin_  
 **The Proceedings of the 8th Borneo Undergraduate Academic Forum, 2024**

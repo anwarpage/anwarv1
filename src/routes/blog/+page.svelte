@@ -91,10 +91,7 @@
 
 <svelte:head>
 	<title>{blogPageCopy.seoTitle}</title>
-	<meta
-		name="description"
-		content={blogPageCopy.seoDescription}
-	/>
+	<meta name="description" content={blogPageCopy.seoDescription} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
@@ -142,17 +139,18 @@
 		{:else}
 			<div>
 				{#each sortedItems as item (item.slug)}
-					<article class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="text-[12px] font-semibold tracking-[0.02em] text-black/46 md:type-date md:text-black/55">
+					<article
+						class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
+					>
+						<div
+							class="md:type-date text-[12px] font-semibold tracking-[0.02em] text-black/46 md:text-black/55"
+						>
 							{item.dateLabel}
 						</div>
 
 						<div class="mt-2.5 md:mt-0">
 							<h2 class="type-item-title-lg text-black">
-								<a
-									href={resolve(`/blog/${item.slug}`)}
-									class="blog-title-link"
-								>
+								<a href={resolve(`/blog/${item.slug}`)} class="blog-title-link">
 									{item.title}
 								</a>
 							</h2>
@@ -175,7 +173,9 @@
 							</div>
 
 							{#if item.description}
-								<p class="blog-description mt-3 text-[0.96rem] leading-7 text-black/56 md:mt-4 md:text-base">
+								<p
+									class="blog-description mt-3 text-[0.96rem] leading-7 text-black/56 md:mt-4 md:text-base"
+								>
 									{item.description}
 								</p>
 							{/if}

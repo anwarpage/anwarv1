@@ -192,7 +192,7 @@ function extractExcerpt(markdownContent: string) {
 	const withoutCodeBlocks = markdownContent.replace(/```[\s\S]*?```/g, '');
 	const lines = withoutCodeBlocks
 		.split(/\r?\n/)
-		.map((line) => line.replace(/[#>*`_\-\[\]]/g, '').trim())
+		.map((line) => line.replace(/[#>*`_[\]-]/g, '').trim())
 		.filter(Boolean);
 
 	return lines[0] ?? 'No excerpt available.';
@@ -204,7 +204,7 @@ function estimateReadTimeMinutes(markdownContent: string) {
 		.replace(/`[^`]*`/g, ' ')
 		.replace(/!\[[^\]]*]\([^)]+\)/g, ' ')
 		.replace(/\[[^\]]*]\([^)]+\)/g, ' ')
-		.replace(/[>#*_~\-]/g, ' ');
+		.replace(/[>#*_~-]/g, ' ');
 
 	const words = plainText
 		.split(/\s+/)

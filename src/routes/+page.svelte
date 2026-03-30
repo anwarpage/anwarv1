@@ -156,7 +156,7 @@
 				{profile.homeHeadline}
 			</h1>
 
-			<p class="mt-4 max-w-xl type-body-lg text-black/56">
+			<p class="type-body-lg mt-4 max-w-xl text-black/56">
 				{profile.homeDescription}
 			</p>
 
@@ -174,7 +174,9 @@
 						</span>
 
 						<div class="w-full">
-							<p class="type-body-lg font-medium text-black/44">{homeSectionCopy.assistantPromptLabel}</p>
+							<p class="type-body-lg font-medium text-black/44">
+								{homeSectionCopy.assistantPromptLabel}
+							</p>
 							<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
 								{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
 							</p>
@@ -203,7 +205,9 @@
 		<div class="stats-rail mt-7">
 			{#each statsCards as stat (stat.key)}
 				<article class="stat-slot px-4 py-5 sm:px-6 sm:py-6">
-					<p class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]">
+					<p
+						class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]"
+					>
 						{formatStatValue(animatedStats[stat.key])}+
 					</p>
 					<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
@@ -222,7 +226,9 @@
 		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
 			{#each homeTechStackItems as item (item.name)}
 				<div class="group flex flex-col items-center text-center">
-					<div class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]">
+					<div
+						class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]"
+					>
 						{#if failedIcons[item.name]}
 							<span class="tech-fallback">{item.fallback}</span>
 						{:else}
@@ -257,10 +263,10 @@
 				/>
 			</div>
 
-			<h2 class="mt-4 type-section-title leading-[1] text-black">
+			<h2 class="type-section-title mt-4 leading-[1] text-black">
 				{homeSectionCopy.availabilityTitle}
 			</h2>
-			<p class="mx-auto mt-4 max-w-2xl type-body-lg text-black/58">
+			<p class="type-body-lg mx-auto mt-4 max-w-2xl text-black/58">
 				{homeSectionCopy.availabilityDescription}
 			</p>
 
@@ -396,8 +402,7 @@
 
 	.tech-icon-image {
 		opacity: 0.84;
-		filter:
-			grayscale(1) saturate(0) contrast(var(--tech-contrast-light, 1.03))
+		filter: grayscale(1) saturate(0) contrast(var(--tech-contrast-light, 1.03))
 			brightness(var(--tech-gray-light, 0.95));
 		transform: scale(var(--tech-icon-scale, 1));
 		transition:
@@ -408,8 +413,7 @@
 
 	:root.dark .tech-icon-image {
 		opacity: 0.9;
-		filter:
-			grayscale(1) saturate(0) contrast(var(--tech-contrast-dark, 1.07))
+		filter: grayscale(1) saturate(0) contrast(var(--tech-contrast-dark, 1.07))
 			brightness(var(--tech-gray-dark, 1.14)) invert(var(--tech-dark-invert, 0));
 	}
 

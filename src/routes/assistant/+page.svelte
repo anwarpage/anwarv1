@@ -131,11 +131,9 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="border-b border-black/10 py-7 sm:py-8">
 		<div class="max-w-2xl">
-			<h1 class="type-page-title text-black">
-				Ask My Assistant
-			</h1>
+			<h1 class="type-page-title text-black">Ask My Assistant</h1>
 
-			<p class="mt-2 max-w-xl type-body text-black/56">
+			<p class="type-body mt-2 max-w-xl text-black/56">
 				Ask about my projects, background, writing, publications, and technical interests.
 			</p>
 		</div>
@@ -146,9 +144,7 @@
 			<div class="border-b border-black/10 px-5 py-3.5 sm:px-6">
 				<div class="flex items-center justify-between gap-4">
 					<div>
-						<p class="type-item-title-md text-black/92">
-							Anwar's Assistant
-						</p>
+						<p class="type-item-title-md text-black/92">Anwar's Assistant</p>
 						<p class="assistant-online-status mt-1 inline-flex items-center gap-1.5">
 							<span class="assistant-online-dot"></span>
 							Online
@@ -163,7 +159,7 @@
 
 			<div
 				bind:this={threadEl}
-				class="assistant-thread flex h-[46vh] min-h-[280px] max-h-[560px] flex-col gap-4 overflow-y-scroll bg-black/[0.015] px-4 py-5 sm:h-[50vh] sm:px-6 sm:py-6"
+				class="assistant-thread flex h-[46vh] max-h-[560px] min-h-[280px] flex-col gap-4 overflow-y-scroll bg-black/[0.015] px-4 py-5 sm:h-[50vh] sm:px-6 sm:py-6"
 			>
 				{#each messages as item, index (index)}
 					<div class={`flex ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -191,9 +187,7 @@
 			</div>
 
 			<div class="border-t border-black/10 px-4 py-4 sm:px-6">
-				<p class="mb-2 type-meta-wide text-black/44 uppercase">
-					Suggested question
-				</p>
+				<p class="type-meta-wide mb-2 text-black/44 uppercase">Suggested question</p>
 
 				<div class="mb-3 flex flex-wrap gap-2">
 					<button
@@ -207,12 +201,14 @@
 				</div>
 
 				<form class="space-y-2.5" on:submit|preventDefault={sendMessage}>
-					<div class="assistant-input-shell rounded-[0.95rem] border border-black/10 bg-white px-4 py-3">
+					<div
+						class="assistant-input-shell rounded-[0.95rem] border border-black/10 bg-white px-4 py-3"
+					>
 						<textarea
 							bind:value={message}
 							rows="2"
 							placeholder="Ask about projects, skills, writing, or publications..."
-							class="min-h-[74px] w-full resize-none bg-transparent type-body-lg text-black outline-none placeholder:text-black/35"
+							class="type-body-lg min-h-[74px] w-full resize-none bg-transparent text-black outline-none placeholder:text-black/35"
 							on:keydown={handleKeydown}
 						></textarea>
 
@@ -322,4 +318,3 @@
 		}
 	}
 </style>
-

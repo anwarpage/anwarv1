@@ -1,6 +1,4 @@
-import {
-	getPublishedProjectBySlug
-} from '$lib/server/projects-content';
+import { getPublishedProjectBySlug } from '$lib/server/projects-content';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 

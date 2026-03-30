@@ -14,7 +14,7 @@ published: true
 
 ## Teknologi seharusnya tidak hanya canggih, tetapi juga berguna
 
-Ketika orang membicarakan kecerdasan buatan, yang sering muncul biasanya adalah hal-hal besar: model bahasa, mobil otonom, *generative AI*, atau robot masa depan. Namun bagi saya, ada pertanyaan yang jauh lebih penting: **bisakah teknologi membantu seseorang menjalani aktivitas sehari-hari dengan lebih mandiri?**
+Ketika orang membicarakan kecerdasan buatan, yang sering muncul biasanya adalah hal-hal besar: model bahasa, mobil otonom, _generative AI_, atau robot masa depan. Namun bagi saya, ada pertanyaan yang jauh lebih penting: **bisakah teknologi membantu seseorang menjalani aktivitas sehari-hari dengan lebih mandiri?**
 
 Pertanyaan itulah yang menjadi inti dari karya tulis ilmiah ini.
 
@@ -30,13 +30,13 @@ Kesulitan membedakan nominal uang tidak hanya memperlambat transaksi, tetapi jug
 
 Ketergantungan seperti ini mungkin terlihat kecil dari luar, tetapi sebenarnya menyangkut sesuatu yang sangat penting: **kemandirian**.
 
-Dari sinilah ide penelitian ini bermula. Bagaimana jika kamera dan model *computer vision* bisa mengambil alih tugas mengenali uang? Bagaimana jika hasil pengenalan itu dapat diterjemahkan menjadi informasi yang mudah diakses pengguna, misalnya melalui suara? Dan bagaimana jika sistem tersebut juga bisa menghitung total uang yang sedang dipegang?
+Dari sinilah ide penelitian ini bermula. Bagaimana jika kamera dan model _computer vision_ bisa mengambil alih tugas mengenali uang? Bagaimana jika hasil pengenalan itu dapat diterjemahkan menjadi informasi yang mudah diakses pengguna, misalnya melalui suara? Dan bagaimana jika sistem tersebut juga bisa menghitung total uang yang sedang dipegang?
 
 ---
 
 ## Gagasan intinya: mengajarkan model untuk mengenali uang rupiah
 
-Solusi yang saya kembangkan berbentuk **prototipe deteksi dan penghitung uang berbasis YOLOv8**, salah satu arsitektur *object detection* modern yang dikenal cepat dan efektif.
+Solusi yang saya kembangkan berbentuk **prototipe deteksi dan penghitung uang berbasis YOLOv8**, salah satu arsitektur _object detection_ modern yang dikenal cepat dan efektif.
 
 Secara sederhana, sistem ini bekerja seperti berikut:
 
@@ -54,7 +54,7 @@ Hal ini penting, karena dalam situasi nyata seseorang tidak selalu memegang satu
 
 ## Mengapa memilih YOLOv8
 
-Dalam penelitian ini saya memilih **YOLOv8** karena model ini dirancang untuk pendeteksian objek secara efisien dan *real-time*. Dibanding pendekatan yang lebih berat atau lebih lambat, YOLO memiliki keunggulan pada kecepatan inferensi sekaligus kemampuan mengenali objek langsung dari citra.
+Dalam penelitian ini saya memilih **YOLOv8** karena model ini dirancang untuk pendeteksian objek secara efisien dan _real-time_. Dibanding pendekatan yang lebih berat atau lebih lambat, YOLO memiliki keunggulan pada kecepatan inferensi sekaligus kemampuan mengenali objek langsung dari citra.
 
 Untuk kasus uang kertas, itu berarti model harus bisa:
 
@@ -184,7 +184,7 @@ Pada pengujian per nominal dalam kondisi berbeda, akurasi berada pada kisaran be
 
 Ada satu hal yang langsung terlihat dari hasil ini: **model cukup kuat pada kondisi normal dan pencahayaan minim**, tetapi performanya turun cukup jauh saat gambar kabur.
 
-Ini adalah temuan yang menarik. Banyak sistem *computer vision* justru langsung jatuh saat cahaya rendah, tetapi dalam penelitian ini model masih mampu menjaga akurasi di atas 90% untuk banyak nominal dalam kondisi minim pencahayaan. Artinya, sistem punya potensi untuk tetap bermanfaat di situasi yang tidak terlalu ideal.
+Ini adalah temuan yang menarik. Banyak sistem _computer vision_ justru langsung jatuh saat cahaya rendah, tetapi dalam penelitian ini model masih mampu menjaga akurasi di atas 90% untuk banyak nominal dalam kondisi minim pencahayaan. Artinya, sistem punya potensi untuk tetap bermanfaat di situasi yang tidak terlalu ideal.
 
 Sebaliknya, blur menjadi tantangan yang jauh lebih berat. Hal ini masuk akal karena gambar kabur menghilangkan detail visual yang justru penting untuk membedakan nominal uang.
 
@@ -216,7 +216,7 @@ Dari evaluasi per nominal, akurasi yang dicatat adalah:
 
 Di sini terlihat bahwa **Rp2.000** menjadi kelas yang paling menantang, dengan akurasi hanya **80%**, lebih rendah dibanding nominal lain yang mayoritas berada di sekitar atau di atas 90%.
 
-Temuan ini menunjukkan bahwa dalam *object detection*, tantangan bukan hanya soal “bisa mendeteksi uang atau tidak”, tetapi juga soal **seberapa mudah tiap kelas dibedakan secara visual**. Bisa jadi ada kemiripan fitur, keterbatasan variasi data, atau kondisi latar belakang tertentu yang membuat model lebih sering salah pada kelas tersebut.
+Temuan ini menunjukkan bahwa dalam _object detection_, tantangan bukan hanya soal “bisa mendeteksi uang atau tidak”, tetapi juga soal **seberapa mudah tiap kelas dibedakan secara visual**. Bisa jadi ada kemiripan fitur, keterbatasan variasi data, atau kondisi latar belakang tertentu yang membuat model lebih sering salah pada kelas tersebut.
 
 ---
 
@@ -303,13 +303,13 @@ Beberapa hal penting yang dapat dibaca dari hasil ini:
 - **F1-score 0.92** menunjukkan keseimbangan yang baik antara precision dan recall.
 - **mAP@0.5 sebesar 0.952** untuk semua kelas menunjukkan kualitas deteksi yang kuat secara keseluruhan.
 
-Menariknya, evaluasi juga menunjukkan bahwa model mencapai performa optimal di sekitar **confidence 0.5**, sedangkan precision dapat mencapai **1.00** pada *confidence* sekitar **0.888**. Ini memberi gambaran bahwa ada titik operasi tertentu yang dapat dipilih tergantung kebutuhan sistem: apakah ingin lebih ketat untuk mengurangi *false positive*, atau lebih longgar agar tidak terlalu banyak melewatkan objek.
+Menariknya, evaluasi juga menunjukkan bahwa model mencapai performa optimal di sekitar **confidence 0.5**, sedangkan precision dapat mencapai **1.00** pada _confidence_ sekitar **0.888**. Ini memberi gambaran bahwa ada titik operasi tertentu yang dapat dipilih tergantung kebutuhan sistem: apakah ingin lebih ketat untuk mengurangi _false positive_, atau lebih longgar agar tidak terlalu banyak melewatkan objek.
 
 ---
 
 ## Apa arti penelitian ini sebenarnya
 
-Di atas kertas, penelitian ini berbicara tentang dataset, anotasi, YOLOv8, *confusion matrix*, kurva *precision-recall*, dan evaluasi model. Namun jika dilihat lebih dalam, inti sebenarnya jauh lebih manusiawi.
+Di atas kertas, penelitian ini berbicara tentang dataset, anotasi, YOLOv8, _confusion matrix_, kurva _precision-recall_, dan evaluasi model. Namun jika dilihat lebih dalam, inti sebenarnya jauh lebih manusiawi.
 
 Penelitian ini adalah tentang **membuat aktivitas finansial yang sederhana menjadi lebih aksesibel**.
 
@@ -346,7 +346,7 @@ Selain itu, prototipe ini juga berpotensi diarahkan ke bentuk implementasi yang 
 
 - aplikasi mobile,
 - perangkat berbasis kamera dengan keluaran audio,
-- atau sistem *embedded* yang lebih ringan dan mudah dibawa.
+- atau sistem _embedded_ yang lebih ringan dan mudah dibawa.
 
 ---
 
@@ -354,7 +354,7 @@ Selain itu, prototipe ini juga berpotensi diarahkan ke bentuk implementasi yang 
 
 Menulis dan mengembangkan karya ini membuat saya semakin yakin bahwa inovasi tidak selalu harus dimulai dari sesuatu yang besar. Kadang, inovasi yang paling berarti justru hadir dari persoalan yang tampak sederhana, tetapi berdampak besar dalam kehidupan sehari-hari seseorang.
 
-Bagi saya, proyek ini bukan hanya tentang mendeteksi uang. Ini adalah tentang bagaimana **AI, *computer vision*, dan *deep learning* bisa diterjemahkan menjadi alat bantu yang lebih inklusif**.
+Bagi saya, proyek ini bukan hanya tentang mendeteksi uang. Ini adalah tentang bagaimana **AI, _computer vision_, dan _deep learning_ bisa diterjemahkan menjadi alat bantu yang lebih inklusif**.
 
 Masih ada banyak ruang perbaikan, tentu. Tetapi sebagai prototipe awal, penelitian ini menunjukkan bahwa arah tersebut layak untuk diteruskan.
 

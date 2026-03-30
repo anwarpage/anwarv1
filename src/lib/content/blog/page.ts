@@ -11,7 +11,8 @@ export const blogPageCopy = {
 	emptyState: {
 		title: 'No posts yet.',
 		description: 'I have not published any blog entries yet, but drafts are already in progress.',
-		mutedDescription: 'Still brewing ideas, editing headlines, and pretending each draft is the final one.',
+		mutedDescription:
+			'Still brewing ideas, editing headlines, and pretending each draft is the final one.',
 		links: [
 			{ href: '/projects', label: 'View Projects' },
 			{ href: '/resume', label: 'Open Resume' }

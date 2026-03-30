@@ -50,12 +50,7 @@ function getClientIdentifier(request: Request) {
 	let hash = 2_166_136_261;
 	for (let index = 0; index < fingerprintRaw.length; index += 1) {
 		hash ^= fingerprintRaw.charCodeAt(index);
-		hash +=
-			(hash << 1) +
-			(hash << 4) +
-			(hash << 7) +
-			(hash << 8) +
-			(hash << 24);
+		hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
 	}
 	const normalizedHash = (hash >>> 0).toString(36);
 

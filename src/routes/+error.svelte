@@ -27,7 +27,7 @@
 				Page not found
 			</h1>
 
-			<p class="mx-auto mt-5 max-w-xl type-body-lg text-black/58">
+			<p class="type-body-lg mx-auto mt-5 max-w-xl text-black/58">
 				{errorMessage}
 			</p>
 

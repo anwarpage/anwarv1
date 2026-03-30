@@ -47,7 +47,8 @@
 		{ value: 'all', label: publicationsPageCopy.yearFilterAllLabel },
 		...yearOptions.map((option) => ({ value: option, label: option }))
 	];
-	$: selectedYearLabel = yearFilter === 'all' ? publicationsPageCopy.yearFilterAllLabel : yearFilter;
+	$: selectedYearLabel =
+		yearFilter === 'all' ? publicationsPageCopy.yearFilterAllLabel : yearFilter;
 
 	$: filteredByQuery = items.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -80,18 +81,13 @@
 
 <svelte:head>
 	<title>{publicationsPageCopy.seoTitle}</title>
-	<meta
-		name="description"
-		content={publicationsPageCopy.seoDescription}
-	/>
+	<meta name="description" content={publicationsPageCopy.seoDescription} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<div>
-			<h1
-				class="type-page-title text-black"
-			>
+			<h1 class="type-page-title text-black">
 				{publicationsPageCopy.title}
 			</h1>
 		</div>
@@ -131,9 +127,7 @@
 						</div>
 
 						<div class="mt-3 md:mt-0">
-								<h2
-									class="type-item-title-lg text-black"
-								>
+							<h2 class="type-item-title-lg text-black">
 								{#if item.journalUrl}
 									<a
 										href={item.journalUrl}
@@ -216,4 +210,3 @@
 		color: rgb(var(--accent-rgb) / 0.92);
 	}
 </style>
-

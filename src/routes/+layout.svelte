@@ -30,10 +30,15 @@
 		type: string;
 		snippet: string;
 	};
+	type MenuNavItem = {
+		label: string;
+		href?: string;
+	};
 
 	const themeStorageKey = 'anwar.dev-theme';
 
 	let mobileOpen = false;
+	let mobileMoreOpen = false;
 	let desktopMoreOpen = false;
 	let theme: ThemeMode = 'light';
 	let searchOpen = false;
@@ -57,38 +62,62 @@
 		if (!href.startsWith('/')) return href;
 		return `${base}${href}`;
 	};
-	const matchesActivePath = (currentPath: string, href: string) => {
+	const normalizeHash = (value: string) => value.toLowerCase();
+	const getTargetHash = (href: string) => {
+		const hashIndex = href.indexOf('#');
+		if (hashIndex === -1) return '';
+		return normalizeHash(href.slice(hashIndex));
+	};
+	const matchesActivePath = (currentPath: string, currentHash: string, href: string) => {
 		const targetPath = normalizePath(withBase(href));
-		if (targetPath === '/') return currentPath === '/';
-		return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+		const targetHash = getTargetHash(href);
+		const pathMatches =
+			targetPath === '/'
+				? currentPath === '/'
+				: currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+		if (!pathMatches) return false;
+		if (!targetHash) return true;
+		return normalizeHash(currentHash) === targetHash;
 	};
 	let currentPath = '/';
+	let currentHash = '';
 	let homeMenuActive = false;
 	let activeHrefSet = new Set<string>();
-	const primaryNavOrder = [
-		'/resume',
-		'/projects',
-		'/blog',
-		'/assistant',
-		'/contact'
-	] as const;
+	const primaryNavOrder = ['/resume', '/projects', '/blog', '/assistant', '/contact'] as const;
 	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
 	const primaryNavbarItems = primaryNavOrder
 		.map((href) => navItemByHref.get(href))
 		.filter((item): item is (typeof navItems)[number] => Boolean(item));
-	const mobilePrimaryNavbarItems = primaryNavbarItems.filter((item) => item.href !== profile.assistant);
+	const mobilePrimaryNavbarItems = primaryNavbarItems.filter(
+		(item) => item.href !== profile.assistant
+	);
 	const primaryNavbarHrefSet = new Set(primaryNavbarItems.map((item) => item.href));
-	const moreNavbarItems = navItems.filter((item) => !primaryNavbarHrefSet.has(item.href));
+	const moreNavbarItems: MenuNavItem[] = navItems
+		.filter((item) => !primaryNavbarHrefSet.has(item.href))
+		.map((item) => ({ label: item.label, href: item.href }));
+	const extraMoreNavbarItems: MenuNavItem[] = [{ label: 'Certifications' }];
+	const moreNavbarItemsWithExtras: MenuNavItem[] = [
+		...moreNavbarItems,
+		...extraMoreNavbarItems.filter(
+			(extraItem) =>
+				!moreNavbarItems.some((item) => item.label.toLowerCase() === extraItem.label.toLowerCase())
+		)
+	];
+	const isNavItemActive = (href: string | undefined, path: string, hash: string) =>
+		typeof href === 'string' && matchesActivePath(path, hash, href);
 	$: currentPath = normalizePath($page.url.pathname);
-	$: homeMenuActive = matchesActivePath(currentPath, '/');
+	$: currentHash = $page.url.hash;
+	$: homeMenuActive = isNavItemActive('/', currentPath, currentHash);
 	$: {
 		activeHrefSet = new Set(
 			navItems
-				.filter((item) => matchesActivePath(currentPath, item.href))
+				.filter((item) => isNavItemActive(item.href, currentPath, currentHash))
 				.map((item) => item.href)
 		);
 	}
-	$: moreMenuActive = moreNavbarItems.some((item) => activeHrefSet.has(item.href));
+	$: moreMenuActive = moreNavbarItemsWithExtras.some((item) =>
+		isNavItemActive(item.href, currentPath, currentHash)
+	);
 
 	const focusSearchInput = () => {
 		requestAnimationFrame(() => {
@@ -108,10 +137,7 @@
 		searchAbortController = null;
 	};
 
-	const fetchUniversalSearch = async (
-		query: string,
-		options: { showLoading?: boolean } = {}
-	) => {
+	const fetchUniversalSearch = async (query: string, options: { showLoading?: boolean } = {}) => {
 		const { showLoading = true } = options;
 		const normalizedQuery = query.trim();
 
@@ -133,9 +159,12 @@
 		searchError = '';
 
 		try {
-			const response = await fetch(`/api/search?limit=12&q=${encodeURIComponent(normalizedQuery)}`, {
-				signal: controller.signal
-			});
+			const response = await fetch(
+				`/api/search?limit=12&q=${encodeURIComponent(normalizedQuery)}`,
+				{
+					signal: controller.signal
+				}
+			);
 			if (!response.ok) {
 				throw new Error('Search request failed');
 			}
@@ -267,7 +296,8 @@
 	};
 
 	onMount(() => {
-		const initialTheme = readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+		const initialTheme =
+			readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 		applyTheme(initialTheme);
 		const prefetchDefaultSearch = () => {
 			void fetchUniversalSearch('', { showLoading: false });
@@ -329,41 +359,43 @@
 					</div>
 
 					<div class="min-w-0">
-						<div
-							class="type-brand truncate"
-						>
-							Anwar
-						</div>
+						<div class="type-brand truncate">Anwar</div>
 					</div>
 				</a>
 
-				<div class="hidden items-center gap-4 lg:flex">
-					<nav class="flex items-center gap-6 xl:gap-8">
+				<div class="hidden h-full items-center gap-4 lg:flex">
+					<nav class="flex h-full items-center gap-6 xl:gap-8">
 						{#each primaryNavbarItems as item (item.href)}
 							<a
 								href={resolve(item.href)}
 								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
 									activeHrefSet.has(item.href)
-										? 'border-black text-black nav-link-active'
-										: 'border-transparent text-black/55 hover:border-black/20 hover:text-black'
+										? 'nav-link-active border-black text-black'
+										: 'nav-link-hover-accent border-transparent text-black'
 								}`}
 							>
 								{item.label}
 							</a>
 						{/each}
 
-						{#if moreNavbarItems.length > 0}
-							<div class="relative" data-more-menu>
+						{#if moreNavbarItemsWithExtras.length > 0}
+							<div
+								class="relative flex h-full items-center"
+								role="presentation"
+								data-more-menu
+								on:mouseenter={() => (desktopMoreOpen = true)}
+								on:mouseleave={() => (desktopMoreOpen = false)}
+							>
 								<button
 									type="button"
-									class={`nav-font inline-flex items-center gap-1.5 border-b py-1 text-[15px] font-medium transition ${
+									class={`desktop-more-toggle nav-font inline-flex items-center gap-1.5 border-b py-1 text-[15px] font-medium transition ${
 										moreMenuActive || desktopMoreOpen
-											? 'border-black text-black nav-link-active'
-											: 'border-transparent text-black/55 hover:border-black/20 hover:text-black'
+											? 'nav-link-active border-black text-black'
+											: 'nav-link-hover-accent border-transparent text-black'
 									}`}
 									aria-haspopup="menu"
 									aria-expanded={desktopMoreOpen}
-									on:click={() => (desktopMoreOpen = !desktopMoreOpen)}
+									on:click={() => (desktopMoreOpen = true)}
 								>
 									More
 									<ChevronDown
@@ -375,23 +407,35 @@
 
 								{#if desktopMoreOpen}
 									<div
-										class="absolute top-[calc(100%+10px)] right-0 min-w-[190px] rounded-xl border border-black/12 bg-white p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.12)]"
+										class="absolute top-full right-0 z-30 w-[236px] rounded-t-none rounded-b-lg border border-black/12 bg-white p-2"
 										role="menu"
 									>
-										{#each moreNavbarItems as item (item.href)}
-											<a
-												href={resolve(item.href)}
-												role="menuitem"
-												class={`block rounded-lg px-3 py-2 text-[14px] font-medium transition ${
-													activeHrefSet.has(item.href)
-														? 'bg-black/[0.04] text-black'
-														: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
-												}`}
-												on:click={() => (desktopMoreOpen = false)}
-											>
-												{item.label}
-											</a>
-										{/each}
+										<div class="flex flex-col gap-1">
+											{#each moreNavbarItemsWithExtras as item (`${item.label}-${item.href ?? 'none'}`)}
+												{#if item.href}
+													<a
+														href={withBase(item.href)}
+														role="menuitem"
+														class={`nav-font block px-2 py-2 text-[15px] font-medium transition ${
+															isNavItemActive(item.href, currentPath, currentHash)
+																? 'nav-link-active-text'
+																: 'nav-link-hover-accent-text text-black'
+														}`}
+														on:click={() => (desktopMoreOpen = false)}
+													>
+														{item.label}
+													</a>
+												{:else}
+													<span
+														role="menuitem"
+														aria-disabled="true"
+														class="nav-font block cursor-default px-2 py-2 text-[15px] font-medium text-black"
+													>
+														{item.label}
+													</span>
+												{/if}
+											{/each}
+										</div>
 									</div>
 								{/if}
 							</div>
@@ -427,7 +471,12 @@
 				</div>
 
 				<div class="flex items-center gap-2 lg:hidden">
-					<button type="button" aria-label="Search" class={iconActionButtonClass} on:click={openSearchPanel}>
+					<button
+						type="button"
+						aria-label="Search"
+						class={iconActionButtonClass}
+						on:click={openSearchPanel}
+					>
 						<Search size={17} strokeWidth={2} />
 					</button>
 
@@ -452,6 +501,7 @@
 						aria-label="Open menu"
 						on:click={() => {
 							desktopMoreOpen = false;
+							mobileMoreOpen = false;
 							mobileOpen = true;
 						}}
 					>
@@ -468,7 +518,10 @@
 				type="button"
 				class="absolute inset-0 bg-black/25 backdrop-blur-[2px]"
 				aria-label="Close menu overlay"
-				on:click={() => (mobileOpen = false)}
+				on:click={() => {
+					mobileMoreOpen = false;
+					mobileOpen = false;
+				}}
 			></button>
 
 			<aside
@@ -481,7 +534,10 @@
 						type="button"
 						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 transition hover:border-black/20 hover:bg-black/[0.03]"
 						aria-label="Close menu"
-						on:click={() => (mobileOpen = false)}
+						on:click={() => {
+							mobileMoreOpen = false;
+							mobileOpen = false;
+						}}
 					>
 						<X size={20} strokeWidth={2} />
 					</button>
@@ -489,61 +545,96 @@
 
 				<div class="mt-5 border-t border-black/8"></div>
 
-				<nav class="mt-5 flex flex-col gap-1">
-					<a
-						href={resolve('/')}
-						class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-							homeMenuActive ? 'text-black' : 'text-black/78'
-						}`}
-						on:click={() => (mobileOpen = false)}
-					>
-						Home
-					</a>
-
-					{#each mobilePrimaryNavbarItems as item (item.href)}
+				<div class="mobile-menu-scroll mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
+					<nav class="flex flex-col gap-1">
 						<a
-							href={resolve(item.href)}
+							href={resolve('/')}
 							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-								activeHrefSet.has(item.href) ? 'text-black' : 'text-black/78'
+								homeMenuActive ? 'nav-link-active-text' : 'text-black'
 							}`}
-							on:click={() => (mobileOpen = false)}
+							on:click={() => {
+								mobileMoreOpen = false;
+								mobileOpen = false;
+							}}
 						>
-							{item.label}
+							Home
 						</a>
-					{/each}
 
-					{#if moreNavbarItems.length > 0}
-						<div class="mt-3 rounded-2xl border border-black/10 bg-black/[0.015] p-3.5">
-							<div class="flex items-center justify-between">
-								<p class="text-[11px] font-semibold tracking-[0.12em] text-black/45 uppercase">More</p>
-								<span class="text-[10px] font-semibold tracking-[0.12em] text-black/40 uppercase">
-									Extra
-								</span>
-							</div>
-							<div class="mt-2 flex flex-col gap-1">
-								{#each moreNavbarItems as item (item.href)}
-									<a
-										href={resolve(item.href)}
-										class={`rounded-xl px-2.5 py-2.5 text-[1.02rem] font-semibold tracking-[-0.02em] transition ${
-											activeHrefSet.has(item.href)
-												? 'bg-black/[0.05] text-black'
-												: 'text-black/72 hover:bg-black/[0.03] hover:text-black'
-										}`}
-										on:click={() => (mobileOpen = false)}
-									>
-										{item.label}
-									</a>
-								{/each}
-							</div>
-						</div>
-					{/if}
-				</nav>
+						{#each mobilePrimaryNavbarItems as item (item.href)}
+							<a
+								href={resolve(item.href)}
+								class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
+									activeHrefSet.has(item.href) ? 'nav-link-active-text' : 'text-black'
+								}`}
+								on:click={() => {
+									mobileMoreOpen = false;
+									mobileOpen = false;
+								}}
+							>
+								{item.label}
+							</a>
+						{/each}
 
-				<div class="mt-auto pt-6">
+						{#if moreNavbarItemsWithExtras.length > 0}
+							<div class="mt-1">
+								<button
+									type="button"
+									class={`mobile-more-toggle flex w-full items-center justify-between py-3 text-left transition ${
+										moreMenuActive ? 'nav-link-active-text' : 'text-black'
+									}`}
+									aria-expanded={mobileMoreOpen}
+									on:click={() => (mobileMoreOpen = !mobileMoreOpen)}
+								>
+									<span class="mobile-top-menu-label">More</span>
+									<ChevronDown
+										size={16}
+										strokeWidth={2}
+										class={`transition ${mobileMoreOpen ? 'rotate-180' : ''}`}
+									/>
+								</button>
+
+								{#if mobileMoreOpen}
+									<div class="mt-0.5 flex flex-col border-l border-black/8 pl-3">
+										{#each moreNavbarItemsWithExtras as item (`${item.label}-${item.href ?? 'none'}`)}
+											{#if item.href}
+												<a
+													href={withBase(item.href)}
+													class={`py-2.5 text-[1.12rem] font-semibold tracking-[-0.02em] transition ${
+														isNavItemActive(item.href, currentPath, currentHash)
+															? 'nav-link-active-text'
+															: 'text-black'
+													}`}
+													on:click={() => {
+														mobileMoreOpen = false;
+														mobileOpen = false;
+													}}
+												>
+													{item.label}
+												</a>
+											{:else}
+												<span
+													aria-disabled="true"
+													class="py-2.5 text-[1.12rem] font-semibold tracking-[-0.02em] text-black"
+												>
+													{item.label}
+												</span>
+											{/if}
+										{/each}
+									</div>
+								{/if}
+							</div>
+						{/if}
+					</nav>
+				</div>
+
+				<div class="pt-6">
 					<a
 						href={resolve(profile.assistant)}
 						class="primary-cta flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
-						on:click={() => (mobileOpen = false)}
+						on:click={() => {
+							mobileMoreOpen = false;
+							mobileOpen = false;
+						}}
 					>
 						<span class="flex items-center gap-3">
 							<MessageCircle size={18} strokeWidth={2} />
@@ -569,7 +660,9 @@
 				class="relative mx-auto flex h-[58dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
 			>
 				<form on:submit={handleSearchSubmit}>
-					<div class="flex h-12 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5">
+					<div
+						class="flex h-12 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5"
+					>
 						<Search size={16} strokeWidth={2} class="text-black/50" />
 						<input
 							bind:this={searchInputEl}
@@ -596,7 +689,9 @@
 					</kbd>
 				</div>
 
-				<div class="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[0.95rem] border border-black/10">
+				<div
+					class="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[0.95rem] border border-black/10"
+				>
 					{#if searchLoading}
 						<p class="px-4 py-3 text-[13px] text-black/55">Searching...</p>
 					{:else if searchError}
@@ -607,7 +702,7 @@
 						{#each searchResults as result}
 							<a
 								href={result.href}
-								class="group block border-b border-black/8 px-4 py-3 last:border-b-0 transition hover:bg-black/[0.02]"
+								class="group block border-b border-black/8 px-4 py-3 transition last:border-b-0 hover:bg-black/[0.02]"
 								on:click|preventDefault={() => handleResultClick(result.href)}
 							>
 								<div class="flex items-start justify-between gap-3">
@@ -696,3 +791,30 @@
 	</footer>
 </div>
 
+<style>
+	.desktop-more-toggle {
+		font: inherit;
+	}
+
+	.mobile-more-toggle {
+		font-family: inherit;
+	}
+
+	.mobile-top-menu-label {
+		font-size: 1.38rem;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+	}
+
+	.mobile-menu-scroll {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+
+	.mobile-menu-scroll::-webkit-scrollbar {
+		width: 0;
+		height: 0;
+		display: none;
+	}
+</style>

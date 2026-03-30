@@ -9,8 +9,9 @@
 		project.projectUrl && project.projectUrl !== '/projects'
 			? project.projectUrl
 			: `/projects/${project.slug}`;
-	$: projectExternal =
-		projectHref ? projectHref.startsWith('http://') || projectHref.startsWith('https://') : false;
+	$: projectExternal = projectHref
+		? projectHref.startsWith('http://') || projectHref.startsWith('https://')
+		: false;
 </script>
 
 <svelte:head>
@@ -43,7 +44,7 @@
 		</header>
 
 		<div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.78fr)] lg:gap-10">
-			<aside class="project-side order-2 lg:sticky lg:order-1 lg:top-24">
+			<aside class="project-side order-2 lg:sticky lg:top-24 lg:order-1">
 				{#if projectHref || project.githubUrl}
 					<section class="project-side-section">
 						<h3 class="project-side-title">Links</h3>

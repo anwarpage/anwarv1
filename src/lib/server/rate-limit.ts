@@ -64,7 +64,9 @@ function consumeMemoryRateLimit(options: ConsumeRateLimitOptions): RateLimitResu
 	};
 }
 
-async function consumeKvRateLimit(options: ConsumeRateLimitOptions): Promise<RateLimitResult | null> {
+async function consumeKvRateLimit(
+	options: ConsumeRateLimitOptions
+): Promise<RateLimitResult | null> {
 	const kvRestApiUrl = env.KV_REST_API_URL?.trim();
 	const kvRestApiToken = env.KV_REST_API_TOKEN?.trim();
 

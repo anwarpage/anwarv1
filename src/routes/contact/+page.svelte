@@ -66,20 +66,20 @@
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<h1 class="type-page-title text-black">Contact Me</h1>
-		<p class="mt-4 max-w-3xl type-body-lg text-black/58">
-			For opportunities, product collaboration, or AI engineering work, feel free to reach out. I keep
-			the process straightforward and communication clear.
+		<p class="type-body-lg mt-4 max-w-3xl text-black/58">
+			For opportunities, product collaboration, or AI engineering work, feel free to reach out. I
+			keep the process straightforward and communication clear.
 		</p>
 	</section>
 
 	<section class="pb-10 sm:pb-12">
 		<div class="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)] lg:gap-10">
-			<div>
+			<div class="min-w-0">
 				<p class="type-meta-wide text-black/50">Preferred Channel</p>
-				<h2 class="mt-3 type-section-title text-black">Email First</h2>
-				<p class="mt-4 type-body text-black/58">
-					Send a short message with context about your team, role, or project scope. I usually respond
-					within one business day.
+				<h2 class="type-section-title mt-3 text-black">Email First</h2>
+				<p class="type-body mt-4 text-black/58">
+					Send a short message with context about your team, role, or project scope. I usually
+					respond within one business day.
 				</p>
 
 				<a
@@ -104,9 +104,9 @@
 				</div>
 			</div>
 
-			<div>
+			<div class="min-w-0">
 				<p class="type-meta-wide text-black/50">Other Channels</p>
-				<h2 class="mt-3 type-section-title text-black">Social & Professional</h2>
+				<h2 class="type-section-title mt-3 text-black">Social & Professional</h2>
 
 				<div class="contact-list mt-5 border-y border-black/10">
 					{#each contactChannels as channel (channel.label)}
@@ -116,14 +116,18 @@
 							rel={channel.external ? 'noreferrer' : undefined}
 							class="contact-row group"
 						>
-							<div class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white">
+							<div
+								class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white"
+							>
 								<svelte:component this={channel.icon} size={16} strokeWidth={2} />
 							</div>
 
 							<div class="min-w-0 flex-1">
 								<p class="type-meta-wide text-black/50">{channel.label}</p>
-								<p class="type-body-lg mt-1 truncate font-semibold text-black/88">{channel.value}</p>
-								<p class="mt-1 type-body-compact text-black/56">{channel.description}</p>
+								<p class="type-body-lg mt-1 truncate font-semibold text-black/88">
+									{channel.value}
+								</p>
+								<p class="type-body-compact mt-1 text-black/56">{channel.description}</p>
 							</div>
 
 							<span class="contact-arrow shrink-0 text-black/45">
@@ -197,5 +201,4 @@
 		color: rgb(var(--accent-rgb) / 0.95);
 		border-color: rgb(var(--accent-rgb) / 0.42);
 	}
-
 </style>

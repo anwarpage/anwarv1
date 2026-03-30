@@ -52,18 +52,18 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | SvelteKit 2 |
-| UI | Svelte 5 |
-| Language | TypeScript |
-| Styling | Tailwind CSS 4 |
-| Icons | Lucide Svelte |
-| Fonts | Fontsource (Inter, Manrope) |
-| AI Provider | Groq Chat Completions API |
-| Backend Service | Supabase (PostgreSQL) |
-| Deployment | Vercel + `@sveltejs/adapter-vercel` |
-| Tooling | Vite, ESLint, Prettier, svelte-check |
+| Layer           | Technology                           |
+| --------------- | ------------------------------------ |
+| Framework       | SvelteKit 2                          |
+| UI              | Svelte 5                             |
+| Language        | TypeScript                           |
+| Styling         | Tailwind CSS 4                       |
+| Icons           | Lucide Svelte                        |
+| Fonts           | Fontsource (Inter, Manrope)          |
+| AI Provider     | Groq Chat Completions API            |
+| Backend Service | Supabase (PostgreSQL)                |
+| Deployment      | Vercel + `@sveltejs/adapter-vercel`  |
+| Tooling         | Vite, ESLint, Prettier, svelte-check |
 
 ## Architecture
 
@@ -153,15 +153,15 @@ Open: `http://localhost:5173`
 
 Gunakan template dari [`.env.example`](./.env.example).
 
-| Variable | Required | Scope | Description |
-|---|---|---|---|
-| `GROQ_API_KEY` | Yes | Server | API key untuk request Groq di `/api/assistant`. |
-| `PUBLIC_SUPABASE_URL` | Yes* | Client/Server | URL project Supabase. |
-| `PUBLIC_SUPABASE_ANON_KEY` | Yes* | Client/Server | Anon key Supabase untuk akses dengan RLS. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional** | Server | Key privileged untuk operasi server-only. |
-| `SUPABASE_DB_URL` | Optional | Server/Tools | PostgreSQL connection string (migrasi/ops tooling). |
-| `KV_REST_API_URL` | Optional*** | Server | URL REST endpoint untuk shared rate limit (Vercel KV/Upstash). |
-| `KV_REST_API_TOKEN` | Optional*** | Server | Token REST untuk operasi rate limit di KV. |
+| Variable                    | Required       | Scope         | Description                                                    |
+| --------------------------- | -------------- | ------------- | -------------------------------------------------------------- |
+| `GROQ_API_KEY`              | Yes            | Server        | API key untuk request Groq di `/api/assistant`.                |
+| `PUBLIC_SUPABASE_URL`       | Yes\*          | Client/Server | URL project Supabase.                                          |
+| `PUBLIC_SUPABASE_ANON_KEY`  | Yes\*          | Client/Server | Anon key Supabase untuk akses dengan RLS.                      |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional\*\*   | Server        | Key privileged untuk operasi server-only.                      |
+| `SUPABASE_DB_URL`           | Optional       | Server/Tools  | PostgreSQL connection string (migrasi/ops tooling).            |
+| `KV_REST_API_URL`           | Optional\*\*\* | Server        | URL REST endpoint untuk shared rate limit (Vercel KV/Upstash). |
+| `KV_REST_API_TOKEN`         | Optional\*\*\* | Server        | Token REST untuk operasi rate limit di KV.                     |
 
 `*` Wajib saat fitur Supabase diaktifkan di source.
 
@@ -185,15 +185,15 @@ KV_REST_API_TOKEN=your_kv_rest_api_token
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Menjalankan local development server. |
-| `npm run build` | Build production bundle. |
-| `npm run preview` | Menjalankan preview dari hasil build. |
-| `npm run check` | Type check via `svelte-check`. |
-| `npm run check:watch` | Type check mode watch. |
-| `npm run lint` | Jalankan Prettier check + ESLint. |
-| `npm run format` | Format code dengan Prettier. |
+| Command               | Description                           |
+| --------------------- | ------------------------------------- |
+| `npm run dev`         | Menjalankan local development server. |
+| `npm run build`       | Build production bundle.              |
+| `npm run preview`     | Menjalankan preview dari hasil build. |
+| `npm run check`       | Type check via `svelte-check`.        |
+| `npm run check:watch` | Type check mode watch.                |
+| `npm run lint`        | Jalankan Prettier check + ESLint.     |
+| `npm run format`      | Format code dengan Prettier.          |
 
 ## Assistant API (Groq)
 
@@ -266,14 +266,17 @@ Untuk update konten website:
 ## Troubleshooting
 
 `Missing GROQ_API_KEY`
+
 - Pastikan `.env` terisi `GROQ_API_KEY`.
 - Restart dev server setelah ubah env.
 
 Assistant error response dari Groq
+
 - Cek API key masih aktif.
 - Cek quota atau rate limit Groq account.
 
 Static asset tidak muncul
+
 - Pastikan file ada di folder `static/`.
 - Akses dengan root path, contoh: `/profile.jpg`.
 

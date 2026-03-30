@@ -7,10 +7,7 @@ export function getSearchParamValue(url: URL, key = 'q') {
 	return url.searchParams.get(key)?.trim() ?? '';
 }
 
-export function syncQueryStateFromRoute(
-	routeQuery: string,
-	state: QuerySyncState
-): QuerySyncState {
+export function syncQueryStateFromRoute(routeQuery: string, state: QuerySyncState): QuerySyncState {
 	if (routeQuery === state.syncedRouteQuery) {
 		return state;
 	}

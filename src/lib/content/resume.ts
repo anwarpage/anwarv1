@@ -47,7 +47,7 @@ export const mySkills = [
 	'Artificial Intelligence',
 	'Machine Learning',
 	'Natural Language Processing',
-	'Data Analysis',
+	'Data Analysis'
 ] as const;
 
 export const education: readonly ResumeTimelineItem[] = [
@@ -67,8 +67,7 @@ export const education: readonly ResumeTimelineItem[] = [
 		period: formatResumePeriod('2018-07', '2021-05'),
 		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/amz.png',
 		location: 'Banjarmasin, Indonesia',
-		description:
-			'Built a strong foundation in mathematics, science, and analytical thinking.'
+		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
 	}
 ];
 
@@ -105,9 +104,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 	}
 ];
 
-export const organizations: readonly ResumeTimelineItem[] = [
-	
-];
+export const organizations: readonly ResumeTimelineItem[] = [];
 
 export const awards: readonly ResumeAwardItem[] = [
 	{

@@ -27,6 +27,7 @@ Artikel ini dirancang sebagai panduan fundamental yang tidak berhenti di teori. 
 Kesalahan paling umum dalam proyek AI adalah pertanyaan awal yang salah.
 
 Contoh:
+
 - Pertanyaan salah: "Model apa paling bagus buat churn?"
 - Pertanyaan benar: "Keputusan apa yang ingin diambil tim retention, dan seberapa cepat keputusan itu harus tersedia?"
 
@@ -54,11 +55,13 @@ f(X) -> y
 `X` adalah fitur, `y` adalah target. Tujuan kita bukan mencari fungsi yang sempurna di data lama, tetapi fungsi yang cukup baik untuk data baru.
 
 Karena itu, konsep paling penting justru:
+
 - **generalization**, bukan hafalan,
 - **bias-variance tradeoff**,
 - **signal vs noise**.
 
 Intuisi singkat:
+
 - **Underfitting**: model terlalu sederhana, gagal menangkap pola.
 - **Overfitting**: model terlalu hafal data latih, gagal di data baru.
 - **Good fit**: model menangkap pola yang stabil dan tetap masuk akal saat diuji.
@@ -77,6 +80,7 @@ Prinsip data yang wajib dijaga:
 4. **Terukur**: kualitas data harus punya indikator, bukan asumsi.
 
 Checklist leakage cepat:
+
 - Apakah fitur dibuat dari data setelah timestamp prediksi?
 - Apakah ada agregasi global yang diam-diam melihat masa depan?
 - Apakah train/test split dilakukan sebelum feature engineering temporal?
@@ -117,6 +121,7 @@ pip freeze > requirements.txt
 ```
 
 Prinsip setup:
+
 - pakai virtual environment,
 - lock dependency,
 - simpan model artifact (`.pkl`/`.joblib`) dengan versi,
@@ -184,6 +189,7 @@ print(classification_report(y_test, pred))
 ```
 
 Catatan penting:
+
 - threshold `0.5` bukan aturan sakral,
 - threshold harus disetel berdasarkan biaya bisnis dari masing-masing jenis error.
 
@@ -196,6 +202,7 @@ Untuk klasifikasi tidak seimbang, akurasi sering menipu.
 Misal churn rate hanya 8%, model yang selalu menjawab "tidak churn" bisa dapat akurasi 92%, tapi tidak punya nilai bisnis.
 
 Gunakan metrik sesuai konteks:
+
 - **Precision**: relevan jika false positive mahal.
 - **Recall**: relevan jika false negative mahal.
 - **F1-score**: kompromi precision-recall.
@@ -203,6 +210,7 @@ Gunakan metrik sesuai konteks:
 - **Calibration**: apakah probabilitas model bisa dipercaya.
 
 Praktik yang lebih matang:
+
 - laporkan metrik per segmen (region, channel, tier user),
 - tampilkan confusion matrix,
 - bandingkan performa antar-window waktu.
@@ -212,6 +220,7 @@ Praktik yang lebih matang:
 ## 7) Validasi yang jujur lebih penting dari skor tinggi
 
 Eksperimen yang rapi minimal harus mencatat:
+
 - versi dataset,
 - versi fitur,
 - parameter model,
@@ -261,6 +270,7 @@ uvicorn src.inference:app --host 0.0.0.0 --port 8000
 ```
 
 Hal minimal sebelum endpoint dipakai:
+
 - validasi schema input,
 - fallback jika nilai kategori baru muncul,
 - logging request dan output model,
@@ -273,6 +283,7 @@ Hal minimal sebelum endpoint dipakai:
 Setelah deployment, tantangan utama adalah **drift**.
 
 Jenis drift yang paling sering:
+
 - **data drift**: distribusi fitur berubah,
 - **concept drift**: hubungan fitur-target berubah,
 - **upstream drift**: ada perubahan dari sistem sumber data.
@@ -294,18 +305,22 @@ Prinsip praktis: buat alert lebih awal, retraining tidak perlu terlalu sering te
 Kalau Anda ingin naik level secara terstruktur:
 
 **Minggu 1**
+
 - ulang konsep supervised learning, bias-variance, dan metrik,
 - kerjakan 1 dataset kecil end-to-end.
 
 **Minggu 2**
+
 - bangun pipeline preprocessing yang rapi,
 - bandingkan minimal 2 baseline model.
 
 **Minggu 3**
+
 - latih model dengan validasi temporal,
 - buat analisis error per segmen.
 
 **Minggu 4**
+
 - deploy model jadi API,
 - tambah logging, monitoring sederhana, dan dokumentasi keputusan threshold.
 
@@ -316,6 +331,7 @@ Di akhir 30 hari, target utamanya bukan "jadi ahli semua algoritma", tetapi puny
 ## Penutup
 
 Fundamental machine learning yang paling penting bukan formula yang rumit, melainkan disiplin berpikir:
+
 - mulai dari keputusan bisnis,
 - validasi data dengan jujur,
 - ukur model dengan metrik yang tepat,

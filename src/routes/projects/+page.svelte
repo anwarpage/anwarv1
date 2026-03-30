@@ -95,10 +95,7 @@
 
 <svelte:head>
 	<title>{projectsPageCopy.seoTitle}</title>
-	<meta
-		name="description"
-		content={projectsPageCopy.seoDescription}
-	/>
+	<meta name="description" content={projectsPageCopy.seoDescription} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
@@ -157,7 +154,9 @@
 				{#each sortedItems as item}
 					{@const detailsHref = getDetailsHref(item)}
 
-					<article class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4">
+					<article
+						class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4"
+					>
 						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
 							<img
 								src={item.imageUrl ?? '/profile.jpg'}
@@ -169,7 +168,7 @@
 
 						<p class="mt-2.5 text-[12px] font-medium text-black/46">{item.dateLabel}</p>
 
-						<h2 class="mt-2 type-item-title-md text-black">
+						<h2 class="type-item-title-md mt-2 text-black">
 							<a href={detailsHref} class="project-title-link">{item.title}</a>
 						</h2>
 

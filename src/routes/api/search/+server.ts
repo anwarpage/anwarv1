@@ -168,7 +168,14 @@ function buildSearchEntries() {
 				href: `/projects/${item.slug}`,
 				type: 'Project',
 				snippet: `${item.dateLabel}. ${item.overview}`,
-				keywords: ['project', item.category, item.projectType, ...item.tags, ...item.techStack, ...item.team],
+				keywords: [
+					'project',
+					item.category,
+					item.projectType,
+					...item.tags,
+					...item.techStack,
+					...item.team
+				],
 				priority: 105
 			})
 		);
@@ -194,7 +201,14 @@ function buildSearchEntries() {
 				href: createHrefWithQuery('/publications', item.title),
 				type: 'Publication',
 				snippet: `${item.dateLabel}. ${item.journal}. ${item.description}`,
-				keywords: ['publication', 'paper', item.type, item.journal, ...item.tags, ...item.indexedIn],
+				keywords: [
+					'publication',
+					'paper',
+					item.type,
+					item.journal,
+					...item.tags,
+					...item.indexedIn
+				],
 				priority: 102
 			})
 		);

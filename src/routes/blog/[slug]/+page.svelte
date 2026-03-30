@@ -89,7 +89,7 @@
 		</header>
 
 		<div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.78fr)] lg:gap-10">
-			<aside class="project-side order-2 lg:sticky lg:order-1 lg:top-24">
+			<aside class="project-side order-2 lg:sticky lg:top-24 lg:order-1">
 				<section class="project-side-section">
 					<h3 class="project-side-title">Author</h3>
 					<div class="author-card mt-3">
@@ -124,10 +124,7 @@
 						<h3 class="project-side-title">Suggested Articles</h3>
 						<div class="suggested-articles-list mt-3">
 							{#each data.post.suggestedArticles as article}
-								<a
-									href={`/blog/${article.slug}`}
-									class="suggested-article-link"
-								>
+								<a href={`/blog/${article.slug}`} class="suggested-article-link">
 									<span class="suggested-article-title">{article.title}</span>
 									<span class="suggested-article-date">{article.dateLabel}</span>
 								</a>
@@ -135,7 +132,6 @@
 						</div>
 					</section>
 				{/if}
-
 			</aside>
 
 			<article class="order-1 min-w-0 space-y-8 lg:order-2">
@@ -160,10 +156,7 @@
 </div>
 
 <div class="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-2.5 sm:right-7 sm:bottom-7">
-	<div
-		class="reading-progress-ring"
-		style={`--progress:${scrollProgress};`}
-	>
+	<div class="reading-progress-ring" style={`--progress:${scrollProgress};`}>
 		<div class="reading-progress-ring-inner">
 			{Math.round(scrollProgress)}%
 		</div>
@@ -534,10 +527,18 @@
 		display: block;
 		font-size: 0.95rem;
 		margin: 1rem 0 1.5rem;
+		max-width: 100%;
 		overflow-x: auto;
 		-webkit-overflow-scrolling: touch;
-		width: max-content;
+		width: 100%;
+	}
+
+	:global(.article-body table > thead),
+	:global(.article-body table > tbody),
+	:global(.article-body table > tfoot) {
+		display: table;
 		min-width: 100%;
+		width: max-content;
 	}
 
 	:global(.article-body table th),

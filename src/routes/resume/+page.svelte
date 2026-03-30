@@ -57,7 +57,9 @@
 
 	<section class="pb-8 sm:pb-9">
 		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
-			<div class="mx-auto w-full max-w-[clamp(170px,58vw,220px)] sm:max-w-[240px] lg:mx-0 lg:max-w-[260px]">
+			<div
+				class="mx-auto w-full max-w-[clamp(170px,58vw,220px)] sm:max-w-[240px] lg:mx-0 lg:max-w-[260px]"
+			>
 				<div
 					class="rounded-[1rem] border border-black/12 bg-white p-2 sm:rounded-[1.2rem] sm:p-2.5"
 				>
@@ -76,11 +78,11 @@
 					{profile.name}
 				</h2>
 
-				<p class="mt-3 text-center type-body-lg font-medium text-black/52 lg:text-left">
+				<p class="type-body-lg mt-3 text-center font-medium text-black/52 lg:text-left">
 					{profile.role}
 				</p>
 
-				<p class="mt-4 max-w-3xl type-body-lg text-black/58">
+				<p class="type-body-lg mt-4 max-w-3xl text-black/58">
 					{shortDescription}
 				</p>
 
@@ -131,11 +133,7 @@
 
 			<div class="min-w-0 lg:col-start-2">
 				<div>
-					<h2
-						class="type-section-title text-black"
-					>
-						My Skills
-					</h2>
+					<h2 class="type-section-title text-black">My Skills</h2>
 				</div>
 
 				<div class="mt-4 flex flex-wrap gap-2">
@@ -154,11 +152,7 @@
 	{#if education.length > 0}
 		<section class="py-3 sm:py-4">
 			<div>
-				<h2
-					class="type-section-title text-black"
-				>
-					Education
-				</h2>
+				<h2 class="type-section-title text-black">Education</h2>
 			</div>
 
 			<div class="mt-1.5">
@@ -174,29 +168,25 @@
 									<img
 										src={item.logo}
 										alt={`Logo ${item.organization}`}
-										class="h-[2.95rem] w-[2.95rem] shrink-0 rounded-lg border border-black/12 bg-white p-[0.38rem] object-contain shadow-[0_1px_0_rgba(15,23,32,0.04)]"
+										class="h-[2.95rem] w-[2.95rem] shrink-0 rounded-lg border border-black/12 bg-white object-contain p-[0.38rem] shadow-[0_1px_0_rgba(15,23,32,0.04)]"
 										loading="lazy"
 									/>
 								{/if}
 								<div class="min-w-0">
-									<h3
-										class="type-item-title-md text-black"
-									>
+									<h3 class="type-item-title-md text-black">
 										{item.organization}
 									</h3>
-									<p
-										class="mt-1 hidden type-meta text-black/52 md:block"
-									>
+									<p class="type-meta mt-1 hidden text-black/52 md:block">
 										{item.title}
 									</p>
 								</div>
 							</div>
 
-							<p class="mt-1 type-meta text-black/52 md:hidden">
+							<p class="type-meta mt-1 text-black/52 md:hidden">
 								{item.title}
 							</p>
 
-							<p class="mt-2 type-body text-black/56">
+							<p class="type-body mt-2 text-black/56">
 								{item.description}
 							</p>
 
@@ -228,11 +218,7 @@
 	{#if experiences.length > 0}
 		<section class="py-3 sm:py-4">
 			<div class="flex items-center justify-between gap-3">
-				<h2
-					class="type-section-title text-black"
-				>
-					Experience
-				</h2>
+				<h2 class="type-section-title text-black">Experience</h2>
 				<a
 					href={linkedInExperienceUrl}
 					target="_blank"
@@ -252,9 +238,7 @@
 						</div>
 
 						<div class="mt-1.5 md:mt-0">
-							<h3
-								class="type-item-title-md text-black"
-							>
+							<h3 class="type-item-title-md text-black">
 								{item.title}
 							</h3>
 
@@ -263,18 +247,16 @@
 									<img
 										src={item.logo}
 										alt={`Logo ${item.organization}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white p-0.5 object-contain shadow-[0_1px_0_rgba(15,23,32,0.04)]"
+										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
 										loading="lazy"
 									/>
 								{/if}
-								<p
-									class="type-meta-wide text-black/50"
-								>
+								<p class="type-meta-wide text-black/50">
 									{item.organization}
 								</p>
 							</div>
 
-							<p class="mt-2 type-body text-black/56">
+							<p class="type-body mt-2 text-black/56">
 								{item.description}
 							</p>
 
@@ -299,7 +281,6 @@
 						</div>
 					</article>
 				{/each}
-
 			</div>
 		</section>
 	{/if}
@@ -307,11 +288,7 @@
 	{#if awards.length > 0}
 		<section class="py-3 sm:py-4">
 			<div>
-				<h2
-					class="type-section-title text-black"
-				>
-					Awards
-				</h2>
+				<h2 class="type-section-title text-black">Awards</h2>
 			</div>
 
 			<div class="mt-1.5">
@@ -322,9 +299,7 @@
 						</div>
 
 						<div class="mt-1.5 md:mt-0">
-							<h3
-								class="type-item-title-md text-black"
-							>
+							<h3 class="type-item-title-md text-black">
 								{item.title}
 							</h3>
 
@@ -333,21 +308,18 @@
 									<img
 										src={item.logo}
 										alt={`Logo ${item.issuer}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white p-0.5 object-contain shadow-[0_1px_0_rgba(15,23,32,0.04)]"
+										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
 										loading="lazy"
 									/>
 								{/if}
-								<p
-									class="type-meta-wide text-black/50"
-								>
+								<p class="type-meta-wide text-black/50">
 									{item.issuer}
 								</p>
 							</div>
 
-							<p class="mt-2 type-body text-black/56">
+							<p class="type-body mt-2 text-black/56">
 								{item.description}
 							</p>
-
 						</div>
 					</article>
 				{/each}
@@ -358,11 +330,7 @@
 	{#if certifications.length > 0}
 		<section class="py-3 sm:py-4">
 			<div class="flex items-center justify-between gap-3">
-				<h2
-					class="type-section-title text-black"
-				>
-					Certification
-				</h2>
+				<h2 class="type-section-title text-black">Certification</h2>
 				<a
 					href={linkedInCertificationsUrl}
 					target="_blank"
@@ -382,9 +350,7 @@
 						</div>
 
 						<div class="mt-1.5 md:mt-0">
-							<h3
-								class="type-item-title-md text-black"
-							>
+							<h3 class="type-item-title-md text-black">
 								{item.title}
 							</h3>
 
@@ -393,13 +359,11 @@
 									<img
 										src={item.logo}
 										alt={`Logo ${item.issuer}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white p-0.5 object-contain shadow-[0_1px_0_rgba(15,23,32,0.04)]"
+										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
 										loading="lazy"
 									/>
 								{/if}
-								<p
-									class="type-meta-wide text-black/50"
-								>
+								<p class="type-meta-wide text-black/50">
 									{item.issuer}
 								</p>
 							</div>
@@ -418,9 +382,7 @@
 						</div>
 					</article>
 				{/each}
-
 			</div>
 		</section>
 	{/if}
 </div>
-

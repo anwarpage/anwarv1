@@ -30,7 +30,10 @@ export const homeSeo = {
 		'Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation.'
 } as const;
 
-export const homeAssistantPrompts = ['What are my key skills?', 'What projects have I built?'] as const;
+export const homeAssistantPrompts = [
+	'What are my key skills?',
+	'What projects have I built?'
+] as const;
 
 export const homeStatDefinitions: readonly HomeStatDefinition[] = [
 	{ key: 'projects', label: 'Projects', dataField: 'projectsCount' },
