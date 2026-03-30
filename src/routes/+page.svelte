@@ -45,7 +45,12 @@
 		target: data.stats[definition.dataField]
 	}));
 
-	const formatStatValue = (value: number) => new Intl.NumberFormat('en-US').format(value);
+	const formatStatValue = (key: StatKey, value: number) => {
+		if (key === 'yearsActive') {
+			return value.toFixed(1);
+		}
+		return new Intl.NumberFormat('en-US').format(value);
+	};
 
 	const setIconFailed = (name: string) => {
 		failedIcons = {
@@ -74,7 +79,9 @@
 			const nextState = { ...animatedStats };
 
 			for (const stat of statsCards) {
-				nextState[stat.key] = Math.round(stat.target * eased);
+				const nextValue = stat.target * eased;
+				nextState[stat.key] =
+					stat.key === 'yearsActive' ? Number(nextValue.toFixed(1)) : Math.round(nextValue);
 			}
 
 			animatedStats = nextState;
@@ -208,7 +215,7 @@
 					<p
 						class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]"
 					>
-						{formatStatValue(animatedStats[stat.key])}+
+						{formatStatValue(stat.key, animatedStats[stat.key])}+
 					</p>
 					<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
 						{stat.label}

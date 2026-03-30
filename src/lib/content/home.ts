@@ -1,10 +1,10 @@
-export type HomeStatKey = 'projects' | 'certificates' | 'blogAndPublications' | 'experience';
+export type HomeStatKey = 'projects' | 'certificates' | 'blogAndPublications' | 'yearsActive';
 
 export type HomeStatDataField =
 	| 'projectsCount'
 	| 'certificatesCount'
 	| 'blogPublicationsCount'
-	| 'experienceCount';
+	| 'yearsActiveCount';
 
 export type HomeStatDefinition = {
 	key: HomeStatKey;
@@ -39,7 +39,7 @@ export const homeStatDefinitions: readonly HomeStatDefinition[] = [
 	{ key: 'projects', label: 'Projects', dataField: 'projectsCount' },
 	{ key: 'certificates', label: 'Certificates', dataField: 'certificatesCount' },
 	{ key: 'blogAndPublications', label: 'Writing', dataField: 'blogPublicationsCount' },
-	{ key: 'experience', label: 'Experience', dataField: 'experienceCount' }
+	{ key: 'yearsActive', label: 'Years Active', dataField: 'yearsActiveCount' }
 ] as const;
 
 export const homeSectionCopy = {
