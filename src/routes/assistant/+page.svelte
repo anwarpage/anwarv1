@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { SendHorizontal, Sparkles } from '@lucide/svelte';
+	import { Check, CheckCheck, SendHorizontal, Sparkles } from '@lucide/svelte';
 
 	type ChatMessage = {
 		role: 'user' | 'assistant';
 		content: string;
+		createdAt: number;
 	};
 
 	const MAX_CONTEXT_MESSAGES = 12;
@@ -13,14 +14,30 @@
 	let message = '';
 	let loading = false;
 	let threadEl: HTMLDivElement | null = null;
+	let hasMounted = false;
+	const assistantAvatarSrc = '/profile-closeup.jpg';
+	const timeFormatter = new Intl.DateTimeFormat(undefined, {
+		hour: '2-digit',
+		minute: '2-digit'
+	});
 
 	let messages: ChatMessage[] = [
 		{
 			role: 'assistant',
 			content:
-				"Hi, I'm Anwar's assistant. Ask me about projects, skills, writing, publications, or background."
+				"Hi, I'm Anwar's assistant. Ask me about projects, skills, writing, publications, or background.",
+			createdAt: Date.now()
 		}
 	];
+
+	function formatMessageTime(timestamp: number) {
+		if (!hasMounted) return '';
+		return timeFormatter.format(new Date(timestamp));
+	}
+
+	function hasAssistantReplyAfter(index: number) {
+		return messages.slice(index + 1).some((entry) => entry.role === 'assistant');
+	}
 
 	async function scrollThreadToBottom() {
 		await tick();
@@ -43,7 +60,8 @@
 				...messages,
 				{
 					role: 'assistant',
-					content: `Please keep your message under ${MAX_INPUT_LENGTH} characters.`
+					content: `Please keep your message under ${MAX_INPUT_LENGTH} characters.`,
+					createdAt: Date.now()
 				}
 			];
 			void scrollThreadToBottom();
@@ -52,7 +70,8 @@
 
 		const userMessage: ChatMessage = {
 			role: 'user',
-			content: trimmed
+			content: trimmed,
+			createdAt: Date.now()
 		};
 
 		const nextMessages = [...messages, userMessage];
@@ -84,7 +103,8 @@
 				...nextMessages,
 				{
 					role: 'assistant',
-					content: data.reply ?? 'Sorry, I could not generate a response.'
+					content: data.reply ?? 'Sorry, I could not generate a response.',
+					createdAt: Date.now()
 				}
 			];
 			void scrollThreadToBottom();
@@ -96,7 +116,8 @@
 					content:
 						error instanceof Error
 							? `Sorry, something went wrong: ${error.message}`
-							: 'Sorry, something went wrong.'
+							: 'Sorry, something went wrong.',
+					createdAt: Date.now()
 				}
 			];
 			void scrollThreadToBottom();
@@ -107,6 +128,7 @@
 	}
 
 	onMount(() => {
+		hasMounted = true;
 		void scrollThreadToBottom();
 	});
 </script>
@@ -120,7 +142,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="border-b border-black/10 py-7 sm:py-8">
+	<section class="py-8 sm:py-9">
 		<div class="max-w-2xl">
 			<h1 class="type-page-title text-black">Ask My Assistant</h1>
 
@@ -130,7 +152,7 @@
 		</div>
 	</section>
 
-	<section class="py-7 sm:py-8">
+	<section class="pb-7 sm:pb-8">
 		<div class="assistant-shell overflow-hidden rounded-[1.15rem] border border-black/10 bg-white">
 			<div class="border-b border-black/10 px-5 py-3.5 sm:px-6">
 				<div class="flex items-center justify-between gap-4">
@@ -154,24 +176,63 @@
 			>
 				{#each messages as item, index (index)}
 					<div class={`flex ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-						<div
-							class={`max-w-[85%] px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5 ${
-								item.role === 'user'
-									? 'assistant-user-bubble rounded-[1.1rem] rounded-br-md'
-									: 'rounded-[1.1rem] rounded-bl-md border border-black/10 bg-white text-black/70'
-							}`}
-						>
-							<p class="type-body">{item.content}</p>
-						</div>
+						{#if item.role === 'assistant'}
+							<div class="assistant-message-row">
+								<img
+									src={assistantAvatarSrc}
+									alt="Anwar profile"
+									class="assistant-avatar"
+									loading="lazy"
+								/>
+
+								<div class="assistant-message-stack">
+									<div
+										class="assistant-bubble-shell assistant-message-bubble rounded-[1.1rem] rounded-tl-md border border-black/10 bg-white px-4 py-3 text-black/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
+									>
+										<p class="type-body">{item.content}</p>
+									</div>
+									<p class="bubble-time bubble-time-assistant">{formatMessageTime(item.createdAt)}</p>
+								</div>
+							</div>
+						{:else}
+							<div class="user-message-row">
+								<div
+									class="assistant-user-bubble user-message-bubble rounded-[1.1rem] rounded-tr-md px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
+								>
+									<p class="type-body">{item.content}</p>
+								</div>
+
+								<div class="bubble-meta bubble-meta-user">
+									<p class="bubble-time bubble-time-user">{formatMessageTime(item.createdAt)}</p>
+									<span class="bubble-status" aria-label="Message status">
+										{#if hasAssistantReplyAfter(index)}
+											<CheckCheck size={12} strokeWidth={2.3} />
+										{:else}
+											<Check size={12} strokeWidth={2.3} />
+										{/if}
+									</span>
+								</div>
+							</div>
+						{/if}
 					</div>
 				{/each}
 
 				{#if loading}
 					<div class="flex justify-start">
-						<div
-							class="max-w-[85%] rounded-[1.1rem] rounded-bl-md border border-black/10 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
-						>
-							<p class="type-body text-black/50">Thinking...</p>
+						<div class="assistant-message-row">
+							<img
+								src={assistantAvatarSrc}
+								alt="Anwar profile"
+								class="assistant-avatar"
+								loading="lazy"
+							/>
+							<div class="assistant-message-stack">
+								<div
+									class="assistant-bubble-shell assistant-message-bubble rounded-[1.1rem] rounded-tl-md border border-black/10 bg-white px-4 py-3 text-black/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
+								>
+									<p class="type-body text-black/50">Thinking...</p>
+								</div>
+							</div>
 						</div>
 					</div>
 				{/if}
@@ -273,6 +334,83 @@
 		border: 1px solid rgb(var(--accent-rgb) / 0.38);
 		background-color: rgb(var(--accent-rgb) / 0.18);
 		color: rgb(var(--text-rgb));
+	}
+
+	.assistant-message-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.62rem;
+		max-width: 90%;
+	}
+
+	.assistant-message-stack {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.26rem;
+	}
+
+	.user-message-row {
+		max-width: 84%;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.26rem;
+	}
+
+	.assistant-avatar {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		object-fit: cover;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		box-shadow: 0 1px 1px rgb(0 0 0 / 0.05);
+		flex-shrink: 0;
+		margin-top: 0.1rem;
+	}
+
+	.assistant-bubble-shell {
+		position: relative;
+	}
+
+	.assistant-message-bubble,
+	.user-message-bubble {
+		max-width: 100%;
+	}
+
+	.bubble-meta {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.22rem;
+	}
+
+	.bubble-meta-user {
+		color: rgb(var(--accent-rgb) / 0.8);
+	}
+
+	.bubble-time {
+		font-size: 0.68rem;
+		line-height: 1;
+		text-align: right;
+		color: rgb(var(--text-rgb) / 0.42);
+		letter-spacing: 0.02em;
+	}
+
+	.bubble-time-user {
+		color: rgb(var(--text-rgb) / 0.54);
+	}
+
+	.bubble-time-assistant {
+		padding-left: 0.15rem;
+	}
+
+	.bubble-status {
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+		opacity: 0.92;
 	}
 
 	.assistant-input-shell {
