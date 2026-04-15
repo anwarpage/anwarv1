@@ -599,7 +599,7 @@
 											{#if item.href}
 												<a
 													href={withBase(item.href)}
-													class={`py-2.5 text-[1.12rem] font-normal tracking-[-0.02em] transition ${
+													class={`py-2.5 text-[1.12rem] font-medium tracking-[-0.02em] transition ${
 														isNavItemActive(item.href, currentPath, currentHash)
 															? 'nav-link-active-text'
 															: 'text-black'
@@ -614,7 +614,7 @@
 											{:else}
 												<span
 													aria-disabled="true"
-													class="py-2.5 text-[1.12rem] font-normal tracking-[-0.02em] text-black"
+													class="py-2.5 text-[1.12rem] font-medium tracking-[-0.02em] text-black"
 												>
 													{item.label}
 												</span>
