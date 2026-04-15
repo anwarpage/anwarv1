@@ -96,7 +96,7 @@
 						<div class="author-avatar-frame">
 							<div class="h-full w-full overflow-hidden rounded-full">
 								<img
-									src="/profile-closeup.jpg"
+									src="/documents/profile-closeup.jpg"
 									alt={data.post.author.name}
 									class="h-full w-full object-cover object-center"
 								/>

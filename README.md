@@ -104,7 +104,10 @@ anwar.dev/
 |  |  |- resume/+page.svelte
 |- static/
 |  |- favicon.svg
-|  |- profile.jpg
+|  |- documents/
+|  |  |- profile.jpg
+|  |  |- profile-closeup.jpg
+|  |  |- resume.pdf
 |- .env.example
 |- svelte.config.js
 |- vite.config.ts
@@ -278,7 +281,7 @@ Assistant error response dari Groq
 Static asset tidak muncul
 
 - Pastikan file ada di folder `static/`.
-- Akses dengan root path, contoh: `/profile.jpg`.
+- Akses dengan root path, contoh: `/documents/profile.jpg`.
 
 ## Security Notes
 

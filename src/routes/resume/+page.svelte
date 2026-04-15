@@ -24,7 +24,7 @@
 	const contactLinks: ContactLink[] = [
 		{
 			label: 'Download Resume',
-			href: '/resume.pdf',
+			href: '/documents/resume.pdf',
 			download: 'resume-m-kaspul-anwar.pdf',
 			icon: Download,
 			isPrimary: true
@@ -64,7 +64,7 @@
 					class="rounded-[1rem] border border-black/12 bg-white p-2 sm:rounded-[1.2rem] sm:p-2.5"
 				>
 					<img
-						src="/profile.jpg"
+						src="/documents/profile.jpg"
 						alt={`Portrait of ${profile.name}`}
 						class="aspect-[4/5] w-full rounded-[0.9rem] border border-black/8 object-cover sm:rounded-[1rem]"
 					/>

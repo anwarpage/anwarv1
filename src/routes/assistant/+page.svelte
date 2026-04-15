@@ -15,7 +15,7 @@
 	let loading = false;
 	let threadEl: HTMLDivElement | null = null;
 	let hasMounted = false;
-	const assistantAvatarSrc = '/profile-closeup.jpg';
+	const assistantAvatarSrc = '/documents/profile-closeup.jpg';
 	const timeFormatter = new Intl.DateTimeFormat(undefined, {
 		hour: '2-digit',
 		minute: '2-digit'

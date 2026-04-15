@@ -264,7 +264,7 @@
 		<div class="hire-panel mx-auto max-w-3xl rounded-[1rem] px-6 py-7 text-center sm:px-8 sm:py-9">
 			<div class="mx-auto w-fit rounded-full p-1.5">
 				<img
-					src="/profile-closeup.jpg"
+					src="/documents/profile-closeup.jpg"
 					alt={`Portrait of ${profile.name}`}
 					class="hire-avatar h-[4.5rem] w-[4.5rem] rounded-full object-cover sm:h-[5rem] sm:w-[5rem]"
 				/>

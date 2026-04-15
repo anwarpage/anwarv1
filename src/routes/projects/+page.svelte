@@ -159,7 +159,7 @@
 					>
 						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
 							<img
-								src={item.imageUrl ?? '/profile.jpg'}
+								src={item.imageUrl ?? '/documents/profile.jpg'}
 								alt={`${item.title} preview`}
 								class="project-image w-full object-cover"
 								loading="lazy"

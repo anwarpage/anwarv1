@@ -55,7 +55,7 @@ export const education: readonly ResumeTimelineItem[] = [
 		organization: 'Universitas Islam Negeri Antasari Banjarmasin',
 		title: 'Bachelor of Information Technology (S. Kom)',
 		period: formatResumePeriod('2023-09'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uin-antasari.png',
+		logo: '/logos/uin-antasari.png',
 		gpa: 'GPA: 3.90/4.00',
 		location: 'Banjarmasin, Indonesia',
 		description:
@@ -65,7 +65,7 @@ export const education: readonly ResumeTimelineItem[] = [
 		organization: 'SMA AL Mazaya Islamic Senior High School',
 		title: 'Science & Mathematics Major',
 		period: formatResumePeriod('2018-07', '2021-05'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/amz.png',
+		logo: '/logos/amz.png',
 		location: 'Banjarmasin, Indonesia',
 		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
 	}
@@ -76,7 +76,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		organization: 'DBS Coding Camp 2026',
 		title: 'AI Engineer Cohort (Progressif)',
 		period: formatResumePeriod('2026-02'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dbs.png',
+		logo: '/logos/dbs.png',
 		location: 'Remote',
 		activityType: 'Cohort Program',
 		description:
@@ -86,7 +86,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		organization: 'Himpunan Mahasiswa Teknologi Informasi',
 		title: 'Vice President',
 		period: formatResumePeriod('2025-04', '2026-02'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/hmti.png',
+		logo: '/logos/hmti.png',
 		location: 'Banjarbaru, Indonesia',
 		activityType: 'Organization',
 		description:
@@ -111,7 +111,7 @@ export const awards: readonly ResumeAwardItem[] = [
 		title: 'The 1st Best Novelty in Science and Technology',
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
 		period: formatResumeMonth('2024-09'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uinsi.png',
+		logo: '/logos/uinsi.png',
 		description:
 			'Awarded for the most innovative and original research project in the field of science and technology, demonstrating creativity and significant contribution to the academic community.'
 	},
@@ -120,7 +120,7 @@ export const awards: readonly ResumeAwardItem[] = [
 		title: 'The 3rd Best Presentation in Science and Technology',
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
 		period: formatResumeMonth('2024-09'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/uinsi.png',
+		logo: '/logos/uinsi.png',
 		description:
 			'Recognized for delivering an outstanding presentation that effectively communicated complex scientific concepts and research findings, engaging the audience and showcasing strong communication skills.'
 	}
@@ -131,7 +131,7 @@ export const certifications: readonly ResumeAwardItem[] = [
 		title: 'Belajar Machine Learning untuk Pemula',
 		issuer: 'Dicoding Indonesia',
 		period: formatResumeMonth('2025-04'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
+		logo: '/logos/dicoding.jpeg',
 		credentialUrl: 'https://www.dicoding.com/certificates/L4PQ96262PO1',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
@@ -140,7 +140,7 @@ export const certifications: readonly ResumeAwardItem[] = [
 		title: 'Belajar Data Science',
 		issuer: 'Dicoding Indonesia',
 		period: formatResumeMonth('2025-04'),
-		logo: 'https://patbgrya5hry2dxm.public.blob.vercel-storage.com/logos/dicoding.jpeg',
+		logo: '/logos/dicoding.jpeg',
 		credentialUrl: 'https://www.dicoding.com/certificates/JLX15J4L5Z72',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
