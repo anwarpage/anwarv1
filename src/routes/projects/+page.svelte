@@ -123,6 +123,7 @@
 				selectedValue={tagFilter}
 				options={tagFilterOptions}
 				ariaLabel={projectsPageCopy.tagFilterAriaLabel}
+				maxVisibleOptions={6}
 				on:select={(event) => selectTag(event.detail as FilterValue)}
 			/>
 			<FilterSelect
@@ -130,6 +131,7 @@
 				selectedValue={typeFilter}
 				options={typeFilterOptions}
 				ariaLabel={projectsPageCopy.typeFilterAriaLabel}
+				maxVisibleOptions={6}
 				on:select={(event) => selectType(event.detail as FilterValue)}
 			/>
 		</div>

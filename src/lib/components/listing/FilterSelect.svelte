@@ -13,6 +13,7 @@
 	export let options: readonly FilterOption[] = [];
 	export let ariaLabel = 'Select option';
 	export let animatedIcon = false;
+	export let maxVisibleOptions = 0;
 
 	const dispatch = createEventDispatcher<{ select: string }>();
 	let detailsEl: HTMLDetailsElement | null = null;
@@ -48,9 +49,18 @@
 			window.removeEventListener('keydown', handleEscape);
 		};
 	});
+
+	$: panelMaxHeight =
+		maxVisibleOptions > 0
+			? `min(calc(${maxVisibleOptions} * 2.25rem + 0.7rem), 55vh)`
+			: '';
 </script>
 
-<details bind:this={detailsEl} class="filter-details">
+<details
+	bind:this={detailsEl}
+	class="filter-details"
+	style={panelMaxHeight ? `--filter-panel-max-height: ${panelMaxHeight};` : undefined}
+>
 	<summary class="filter-summary">
 		<span>{selectedLabel}</span>
 		<span class="filter-icon-wrap">
@@ -165,6 +175,9 @@
 		border: 1px solid rgb(var(--text-rgb) / 0.14);
 		border-radius: 0.9rem;
 		background-color: var(--surface);
+		max-height: var(--filter-panel-max-height, none);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.filter-item {

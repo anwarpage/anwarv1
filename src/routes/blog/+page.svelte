@@ -109,6 +109,7 @@
 				selectedValue={tagFilter}
 				options={tagFilterOptions}
 				ariaLabel={blogPageCopy.tagFilterAriaLabel}
+				maxVisibleOptions={6}
 				on:select={(event) => selectTag(event.detail as FilterValue)}
 			/>
 			<FilterSelect
