@@ -36,6 +36,7 @@
 	};
 
 	const themeStorageKey = 'anwar.dev-theme';
+	const universalSearchHighlightParam = 'hl';
 
 	let mobileOpen = false;
 	let mobileMoreOpen = false;
@@ -49,6 +50,8 @@
 	let searchInputEl: HTMLInputElement | null = null;
 	let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 	let searchAbortController: AbortController | null = null;
+	let universalSearchHighlightFrame: number | null = null;
+	let universalSearchSelectionActive = false;
 	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
 	const iconActionButtonClass =
@@ -123,6 +126,121 @@
 		requestAnimationFrame(() => {
 			searchInputEl?.focus();
 		});
+	};
+
+	const normalizeSearchPhrase = (value: string) => value.replace(/\s+/g, ' ').trim();
+	const clearUniversalSearchSelection = () => {
+		if (typeof window === 'undefined') return;
+		window.getSelection()?.removeAllRanges();
+		universalSearchSelectionActive = false;
+	};
+	const clearUniversalSearchHighlightParamFromUrl = () => {
+		if (typeof window === 'undefined') return;
+		const nextUrl = new URL(window.location.href);
+		if (!nextUrl.searchParams.has(universalSearchHighlightParam)) return;
+		nextUrl.searchParams.delete(universalSearchHighlightParam);
+		const nextSearch = nextUrl.searchParams.toString();
+		const nextHref = `${nextUrl.pathname}${nextSearch ? `?${nextSearch}` : ''}${nextUrl.hash}`;
+		window.history.replaceState(window.history.state, '', nextHref);
+	};
+	const clearUniversalSearchHighlightState = () => {
+		clearUniversalSearchSelection();
+		clearUniversalSearchHighlightParamFromUrl();
+	};
+	const buildHighlightTerms = (query: string) => {
+		const normalizedQuery = normalizeSearchPhrase(query);
+		if (!normalizedQuery) return [];
+		const terms = new Set<string>([normalizedQuery]);
+		for (const rawTerm of normalizedQuery.split(' ')) {
+			const term = rawTerm.trim();
+			if (term.length >= 2) {
+				terms.add(term);
+			}
+		}
+		return Array.from(terms).sort((a, b) => b.length - a.length);
+	};
+	const findFirstSelectionRange = (root: HTMLElement, terms: string[]) => {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+			acceptNode(textNode) {
+				const parent = textNode.parentElement;
+				if (!parent) return NodeFilter.FILTER_REJECT;
+				if (!textNode.textContent?.trim()) return NodeFilter.FILTER_REJECT;
+				if (
+					parent.closest('script, style, noscript, textarea, input, select, option, pre, code, kbd, samp')
+				) {
+					return NodeFilter.FILTER_REJECT;
+				}
+				return NodeFilter.FILTER_ACCEPT;
+			}
+		});
+		let nextNode = walker.nextNode();
+		while (nextNode) {
+			const textNode = nextNode as Text;
+			const textValue = textNode.nodeValue ?? '';
+			const normalizedText = textValue.toLocaleLowerCase();
+			for (const term of terms) {
+				const normalizedTerm = term.toLocaleLowerCase();
+				const startIndex = normalizedText.indexOf(normalizedTerm);
+				if (startIndex === -1) continue;
+				const range = document.createRange();
+				range.setStart(textNode, startIndex);
+				range.setEnd(textNode, startIndex + term.length);
+				return range;
+			}
+			nextNode = walker.nextNode();
+		}
+		return null;
+	};
+	const applyUniversalSearchHighlight = (query: string) => {
+		clearUniversalSearchSelection();
+		if (typeof window === 'undefined') return;
+		const terms = buildHighlightTerms(query);
+		if (terms.length === 0) return;
+		const mainEl = document.querySelector('main');
+		if (!mainEl) return;
+		const matchRange = findFirstSelectionRange(mainEl, terms);
+		if (!matchRange) return;
+		const selection = window.getSelection();
+		if (!selection) return;
+		selection.removeAllRanges();
+		selection.addRange(matchRange);
+		universalSearchSelectionActive = true;
+		const targetElement =
+			matchRange.startContainer instanceof Text
+				? matchRange.startContainer.parentElement
+				: (matchRange.startContainer as HTMLElement | null);
+		targetElement?.scrollIntoView({
+			block: 'center',
+			inline: 'nearest',
+			behavior: 'smooth'
+		});
+	};
+	const queueUniversalSearchHighlight = (query: string) => {
+		if (typeof window === 'undefined') return;
+		if (universalSearchHighlightFrame !== null) {
+			window.cancelAnimationFrame(universalSearchHighlightFrame);
+		}
+		universalSearchHighlightFrame = window.requestAnimationFrame(() => {
+			universalSearchHighlightFrame = null;
+			applyUniversalSearchHighlight(query);
+		});
+	};
+	const cancelQueuedUniversalSearchHighlight = () => {
+		if (typeof window === 'undefined') return;
+		if (universalSearchHighlightFrame === null) return;
+		window.cancelAnimationFrame(universalSearchHighlightFrame);
+		universalSearchHighlightFrame = null;
+	};
+	const createUniversalSearchNavigationTarget = (href: string, query: string) => {
+		if (typeof window === 'undefined') return href;
+		const targetUrl = new URL(href, window.location.origin);
+		const normalizedQuery = normalizeSearchPhrase(query);
+		if (normalizedQuery) {
+			targetUrl.searchParams.set(universalSearchHighlightParam, normalizedQuery);
+		} else {
+			targetUrl.searchParams.delete(universalSearchHighlightParam);
+		}
+		return `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
 	};
 
 	const shouldAutoFocusSearchInput = () => {
@@ -232,7 +350,8 @@
 
 	const handleResultClick = async (href: string) => {
 		closeSearchPanel();
-		await goto(href);
+		const destination = createUniversalSearchNavigationTarget(href, searchQuery);
+		await goto(destination);
 	};
 
 	const handleSearchInput = () => {
@@ -326,23 +445,35 @@
 			applyTheme(event.matches ? 'dark' : 'light');
 		};
 
-		const handlePointerDown = (event: MouseEvent) => {
+		const handlePointerDown = (event: PointerEvent) => {
 			const target = event.target as HTMLElement | null;
 			if (!target) return;
 			if (desktopMoreOpen && !target.closest('[data-more-menu]')) {
 				desktopMoreOpen = false;
 			}
+			if (universalSearchSelectionActive) {
+				clearUniversalSearchHighlightState();
+			}
 		};
 
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
-		window.addEventListener('mousedown', handlePointerDown);
+		window.addEventListener('pointerdown', handlePointerDown);
+		queueUniversalSearchHighlight(
+			new URL(window.location.href).searchParams.get(universalSearchHighlightParam) ?? ''
+		);
 		return () => {
 			clearSearchDebounce();
 			abortSearchRequest();
+			cancelQueuedUniversalSearchHighlight();
+			clearUniversalSearchSelection();
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
-			window.removeEventListener('mousedown', handlePointerDown);
+			window.removeEventListener('pointerdown', handlePointerDown);
 		};
 	});
+
+	$: if (typeof window !== 'undefined') {
+		queueUniversalSearchHighlight($page.url.searchParams.get(universalSearchHighlightParam) ?? '');
+	}
 </script>
 
 <svelte:head>
