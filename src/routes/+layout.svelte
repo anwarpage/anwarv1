@@ -125,6 +125,13 @@
 		});
 	};
 
+	const shouldAutoFocusSearchInput = () => {
+		if (typeof window === 'undefined') return false;
+		const isSmallViewport = window.matchMedia('(max-width: 767px)').matches;
+		const isTouchPointer = window.matchMedia('(pointer: coarse)').matches;
+		return !(isSmallViewport && isTouchPointer);
+	};
+
 	const clearSearchDebounce = () => {
 		if (searchDebounceTimer) {
 			clearTimeout(searchDebounceTimer);
@@ -212,7 +219,9 @@
 			void fetchUniversalSearch(searchQuery);
 		}
 
-		focusSearchInput();
+		if (shouldAutoFocusSearchInput()) {
+			focusSearchInput();
+		}
 	};
 
 	const closeSearchPanel = () => {
