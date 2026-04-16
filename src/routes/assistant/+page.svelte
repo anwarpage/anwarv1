@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { assistantPageCopy } from '$lib/content/assistant';
 	import { Check, CheckCheck, SendHorizontal, Sparkles } from '@lucide/svelte';
 
 	type ChatMessage = {
@@ -24,8 +25,7 @@
 	let messages: ChatMessage[] = [
 		{
 			role: 'assistant',
-			content:
-				"Hi, I'm Anwar's assistant. Ask me about projects, skills, writing, publications, or background.",
+			content: assistantPageCopy.initialMessage,
 			createdAt: Date.now()
 		}
 	];
@@ -60,7 +60,7 @@
 				...messages,
 				{
 					role: 'assistant',
-					content: `Please keep your message under ${MAX_INPUT_LENGTH} characters.`,
+					content: `${assistantPageCopy.maxInputLengthMessagePrefix} ${MAX_INPUT_LENGTH} characters.`,
 					createdAt: Date.now()
 				}
 			];
@@ -134,20 +134,17 @@
 </script>
 
 <svelte:head>
-	<title>Ask My Assistant - M. Kaspul Anwar</title>
-	<meta
-		name="description"
-		content="Ask Anwar's assistant about projects, writing, publications, and technical background."
-	/>
+	<title>{assistantPageCopy.seoTitle}</title>
+	<meta name="description" content={assistantPageCopy.seoDescription} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<div class="max-w-2xl">
-			<h1 class="type-page-title text-black">Ask My Assistant</h1>
+			<h1 class="type-page-title text-black">{assistantPageCopy.title}</h1>
 
 			<p class="type-body mt-2 max-w-xl text-black/56">
-				Ask about my projects, background, writing, publications, and technical interests.
+				{assistantPageCopy.subtitle}
 			</p>
 		</div>
 	</section>
@@ -157,10 +154,10 @@
 			<div class="border-b border-black/10 px-5 py-3.5 sm:px-6">
 				<div class="flex items-center justify-between gap-4">
 					<div>
-						<p class="type-item-title-md text-black/92">Anwar's Assistant</p>
+						<p class="type-item-title-md text-black/92">{assistantPageCopy.panelTitle}</p>
 						<p class="assistant-online-status mt-1 inline-flex items-center gap-1.5">
 							<span class="assistant-online-dot"></span>
-							Online
+							{assistantPageCopy.panelStatus}
 						</p>
 					</div>
 
@@ -230,7 +227,7 @@
 								<div
 									class="assistant-bubble-shell assistant-message-bubble rounded-[1.1rem] rounded-tl-md border border-black/10 bg-white px-4 py-3 text-black/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:px-5"
 								>
-									<p class="type-body text-black/50">Thinking...</p>
+									<p class="type-body text-black/50">{assistantPageCopy.thinkingMessage}</p>
 								</div>
 							</div>
 						</div>
@@ -246,7 +243,7 @@
 						<textarea
 							bind:value={message}
 							rows="2"
-							placeholder="Ask about projects, skills, writing, or publications..."
+							placeholder={assistantPageCopy.inputPlaceholder}
 							class="type-body-lg min-h-[74px] w-full resize-none bg-transparent text-black outline-none placeholder:text-black/35"
 							on:keydown={handleKeydown}
 						></textarea>
@@ -258,9 +255,9 @@
 								class="primary-cta inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-black/10 px-4 text-sm font-semibold text-black transition hover:border-black/20 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-[110px] sm:shrink-0"
 							>
 								{#if loading}
-									Sending...
+									{assistantPageCopy.sendingLabel}
 								{:else}
-									Send
+									{assistantPageCopy.sendLabel}
 								{/if}
 								<SendHorizontal size={15} strokeWidth={2} />
 							</button>
@@ -268,7 +265,7 @@
 					</div>
 
 					<p class="type-meta text-black/40 sm:text-right">
-						This assistant answers based on Anwar's website context and profile.
+						{assistantPageCopy.footerNote}
 					</p>
 				</form>
 			</div>
