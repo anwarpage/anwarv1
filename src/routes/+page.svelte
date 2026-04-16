@@ -209,19 +209,21 @@
 			<h2 class="type-section-title text-black">{homeSectionCopy.statsTitle}</h2>
 		</div>
 
-		<div class="stats-rail mt-7">
-			{#each statsCards as stat (stat.key)}
-				<article class="stat-slot px-4 py-5 sm:px-6 sm:py-6">
-					<p
-						class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]"
-					>
-						{formatStatValue(stat.key, animatedStats[stat.key])}+
-					</p>
-					<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
-						{stat.label}
-					</p>
-				</article>
-			{/each}
+		<div class="stats-card mt-7">
+			<div class="stats-rail">
+				{#each statsCards as stat (stat.key)}
+					<article class="stat-slot px-4 py-5 text-center sm:px-6 sm:py-6">
+						<p
+							class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]"
+						>
+							{formatStatValue(stat.key, animatedStats[stat.key])}
+						</p>
+						<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
+							{stat.label}
+						</p>
+					</article>
+				{/each}
+			</div>
 		</div>
 	</section>
 
@@ -326,34 +328,29 @@
 		animation: blink-caret 0.95s steps(1, end) infinite;
 	}
 
+	.stats-card {
+		border: 1px solid rgb(var(--text-rgb) / 0.13);
+		border-radius: 1.1rem;
+		background-color: transparent;
+		padding: 0.15rem;
+	}
+
 	.stats-rail {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-bottom: 1px solid rgb(var(--text-rgb) / 0.1);
-	}
-
-	.stat-slot:nth-child(odd) {
-		border-right: 1px solid rgb(var(--text-rgb) / 0.1);
-	}
-
-	.stat-slot:nth-child(n + 3) {
-		border-top: 1px solid rgb(var(--text-rgb) / 0.1);
+		gap: 0;
 	}
 
 	@media (min-width: 1024px) {
 		.stats-rail {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
+	}
 
-		.stat-slot {
-			border-top: 0;
-			border-right: 1px solid rgb(var(--text-rgb) / 0.1);
-		}
-
-		.stat-slot:last-child {
-			border-right: 0;
-		}
+	.stat-slot {
+		border: 0;
+		border-radius: 0;
+		background-color: transparent;
 	}
 
 	.hire-panel {
