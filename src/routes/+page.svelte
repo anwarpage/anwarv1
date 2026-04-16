@@ -212,15 +212,15 @@
 		<div class="stats-card mt-7">
 			<div class="stats-rail">
 				{#each statsCards as stat (stat.key)}
-					<article class="stat-slot px-4 py-5 text-center sm:px-6 sm:py-6">
-						<p
-							class="text-[2.15rem] leading-none font-extrabold tracking-[-0.07em] text-black sm:text-[2.4rem]"
-						>
-							{formatStatValue(stat.key, animatedStats[stat.key])}
-						</p>
-						<p class="mt-2.5 text-[11px] font-semibold tracking-[0.18em] text-black/46 uppercase">
-							{stat.label}
-						</p>
+					<article class="stat-slot px-4 py-5 text-center sm:px-6 sm:py-6" data-stat-key={stat.key}>
+						<div class="stat-content">
+							<p class="stat-value text-[2.15rem] leading-none font-extrabold text-black sm:text-[2.4rem]">
+								{formatStatValue(stat.key, animatedStats[stat.key])}
+							</p>
+							<p class="stat-label mt-2.5 text-[11px] font-semibold text-black/46 uppercase">
+								{stat.label}
+							</p>
+						</div>
 					</article>
 				{/each}
 			</div>
@@ -332,13 +332,31 @@
 		border: 1px solid rgb(var(--text-rgb) / 0.13);
 		border-radius: 1.1rem;
 		background-color: transparent;
-		padding: 0.15rem;
+		padding: 3px;
 	}
 
 	.stats-rail {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0;
+	}
+
+	@media (max-width: 1023.98px) {
+		.stat-slot[data-stat-key='projects'] {
+			order: 1;
+		}
+
+		.stat-slot[data-stat-key='blogAndPublications'] {
+			order: 2;
+		}
+
+		.stat-slot[data-stat-key='certificates'] {
+			order: 3;
+		}
+
+		.stat-slot[data-stat-key='yearsActive'] {
+			order: 4;
+		}
 	}
 
 	@media (min-width: 1024px) {
@@ -351,6 +369,29 @@
 		border: 0;
 		border-radius: 0;
 		background-color: transparent;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.stat-content {
+		width: min(100%, 8.75rem);
+		margin-inline: auto;
+	}
+
+	@media (min-width: 640px) {
+		.stat-content {
+			width: min(100%, 9.5rem);
+		}
+	}
+
+	.stat-value {
+		letter-spacing: -0.052em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stat-label {
+		letter-spacing: 0.14em;
 	}
 
 	.hire-panel {
