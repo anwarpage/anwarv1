@@ -657,40 +657,50 @@
 			></button>
 
 			<div
-				class="relative mx-auto flex h-[58dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
+				class="search-panel relative mx-auto flex h-[58dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.5rem] border border-black/12 bg-white p-3 shadow-[0_26px_80px_rgba(0,0,0,0.18)] sm:h-[64vh] sm:p-4 lg:h-[60vh]"
 			>
 				<form on:submit={handleSearchSubmit}>
-					<div
-						class="flex h-12 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5"
-					>
-						<Search size={16} strokeWidth={2} class="text-black/50" />
-						<input
-							bind:this={searchInputEl}
-							bind:value={searchQuery}
-							type="text"
-							placeholder="Search resume, projects, blog, publications"
-							class="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-black outline-none placeholder:text-black/38"
-							on:input={handleSearchInput}
-						/>
-						<kbd
-							class="hidden rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase sm:inline-flex"
+					<div class="flex items-center gap-2.5">
+						<div
+							class="search-input-shell flex h-12 min-w-0 flex-1 items-center gap-3 rounded-[0.9rem] border border-black/12 bg-black/[0.015] px-3.5"
 						>
-							Enter
-						</kbd>
+							<Search size={16} strokeWidth={2} class="text-black/50" />
+							<input
+								bind:this={searchInputEl}
+								bind:value={searchQuery}
+								type="text"
+								placeholder="Search resume, projects, blog, publications"
+								class="h-full min-w-0 flex-1 border-0 bg-transparent text-[15px] text-black outline-none placeholder:text-black/38"
+								on:input={handleSearchInput}
+							/>
+							<kbd
+								class="search-hotkey-kbd hidden rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase sm:inline-flex"
+							>
+								Enter
+							</kbd>
+						</div>
+						<button
+							type="button"
+							class="search-close-btn inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[0.9rem] border border-black/12 bg-black/[0.015] text-black/58 transition hover:border-black/20 hover:bg-black/[0.04] hover:text-black"
+							aria-label="Close search"
+							on:click={closeSearchPanel}
+						>
+							<X size={16} strokeWidth={2.2} />
+						</button>
 					</div>
 				</form>
 
 				<div class="mt-3 flex items-center justify-between border-t border-black/10 pt-3">
 					<p class="text-[12px] text-black/50">Universal search</p>
 					<kbd
-						class="inline-flex rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase"
+						class="search-hotkey-kbd inline-flex rounded-md border border-black/12 px-2 py-1 text-[11px] font-semibold tracking-[0.06em] text-black/45 uppercase"
 					>
 						Esc
 					</kbd>
 				</div>
 
 				<div
-					class="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[0.95rem] border border-black/10"
+					class="search-results-shell mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[0.95rem] border border-black/10"
 				>
 					{#if searchLoading}
 						<p class="px-4 py-3 text-[13px] text-black/55">Searching...</p>
@@ -702,7 +712,7 @@
 						{#each searchResults as result}
 							<a
 								href={result.href}
-								class="group block border-b border-black/8 px-4 py-3 transition last:border-b-0 hover:bg-black/[0.02]"
+								class="search-result-item group block border-b border-black/8 px-4 py-3 transition last:border-b-0 hover:bg-black/[0.02]"
 								on:click|preventDefault={() => handleResultClick(result.href)}
 							>
 								<div class="flex items-start justify-between gap-3">
@@ -711,7 +721,7 @@
 										<p class="mt-1 text-[12px] leading-5 text-black/56">{result.snippet}</p>
 									</div>
 									<span
-										class="shrink-0 rounded-md border border-black/12 px-2 py-1 text-[10px] font-semibold tracking-[0.08em] text-black/48 uppercase"
+										class="search-result-type shrink-0 rounded-md border border-black/12 px-2 py-1 text-[10px] font-semibold tracking-[0.08em] text-black/48 uppercase"
 									>
 										{result.type}
 									</span>
@@ -816,5 +826,62 @@
 		width: 0;
 		height: 0;
 		display: none;
+	}
+
+	.search-panel {
+		border-color: rgb(var(--accent-rgb) / 0.24) !important;
+		box-shadow:
+			0 26px 80px rgba(0, 0, 0, 0.18),
+			0 0 0 1px rgb(var(--accent-rgb) / 0.1);
+	}
+
+	.search-input-shell {
+		border-color: rgb(var(--accent-rgb) / 0.24) !important;
+		transition:
+			border-color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.search-input-shell:focus-within {
+		border-color: rgb(var(--accent-rgb) / 0.55) !important;
+	}
+
+	.search-close-btn {
+		border-color: rgb(var(--accent-rgb) / 0.32) !important;
+		color: rgb(var(--accent-rgb) / 0.88) !important;
+		background-color: rgb(var(--accent-rgb) / 0.1) !important;
+	}
+
+	.search-close-btn:hover {
+		border-color: rgb(var(--accent-rgb) / 0.52) !important;
+		color: rgb(var(--accent-rgb)) !important;
+		background-color: rgb(var(--accent-rgb) / 0.18) !important;
+	}
+
+	.search-hotkey-kbd {
+		border-color: rgb(var(--accent-rgb) / 0.25) !important;
+		color: rgb(var(--accent-rgb) / 0.78) !important;
+		background-color: rgb(var(--accent-rgb) / 0.06);
+	}
+
+	.search-results-shell {
+		border-color: rgb(var(--accent-rgb) / 0.24) !important;
+	}
+
+	.search-result-item {
+		transition:
+			background-color 160ms ease,
+			border-color 160ms ease;
+	}
+
+	.search-result-item:hover {
+		background-color: rgb(var(--accent-rgb) / 0.08) !important;
+		border-color: rgb(var(--accent-rgb) / 0.22) !important;
+	}
+
+	.search-result-type {
+		border-color: rgb(var(--accent-rgb) / 0.34) !important;
+		color: rgb(var(--accent-rgb) / 0.86) !important;
+		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 </style>
