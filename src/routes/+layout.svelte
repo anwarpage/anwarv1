@@ -31,7 +31,7 @@
 		snippet: string;
 	};
 	type MenuNavItem = {
-		label: string;
+		label: string; 
 		href?: string;
 	};
 
