@@ -45,10 +45,7 @@
 		target: data.stats[definition.dataField]
 	}));
 
-	const formatStatValue = (key: StatKey, value: number) => {
-		if (key === 'yearsActive') {
-			return value.toFixed(1);
-		}
+	const formatStatValue = (_key: StatKey, value: number) => {
 		return new Intl.NumberFormat('en-US').format(value);
 	};
 
@@ -80,8 +77,7 @@
 
 			for (const stat of statsCards) {
 				const nextValue = stat.target * eased;
-				nextState[stat.key] =
-					stat.key === 'yearsActive' ? Number(nextValue.toFixed(1)) : Math.round(nextValue);
+				nextState[stat.key] = Math.round(nextValue);
 			}
 
 			animatedStats = nextState;

@@ -1,11 +1,4 @@
 <script lang="ts">
-	import {
-		CalendarDays,
-		GitBranch,
-		Star,
-		Users,
-		UserRoundPlus
-	} from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -28,7 +21,6 @@
 	};
 
 	const numberFormatter = new Intl.NumberFormat('en-US');
-	const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
 	const tooltipMonthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long' });
 	const dayIndexes = [0, 1, 2, 3, 4, 5, 6] as const;
 	const dayAxisLabels = ['', 'Mon', '', 'Wed', '', 'Fri', ''] as const;
@@ -204,43 +196,36 @@
 	$: selectedContribution =
 		contributionYears.find((item) => item.id === selectedContributionId) ?? contributionYears[0];
 	$: selectedHeatmap = selectedContribution ? buildHeatmapModel(selectedContribution) : null;
+	$: allTimeContributions = data.stats
+		? data.stats.contributionYears
+				.filter((window) => !window.isRollingWindow)
+				.reduce((total, window) => total + window.totalContributions, 0)
+		: 0;
 	$: metricCards = data.stats
 		? [
 				{
+					label: 'Total Contributions (All Time)',
+					value: numberFormatter.format(allTimeContributions)
+				},
+				{
 					label: `Total Contributions (${selectedContribution?.selectorLabel ?? ''})`,
-					value: numberFormatter.format(selectedContribution?.totalContributions ?? 0),
-					helper: 'Commits, PRs, issues, reviews, and other tracked activities.',
-					icon: CalendarDays
+					value: numberFormatter.format(selectedContribution?.totalContributions ?? 0)
 				},
 				{
 					label: 'Public Repositories',
-					value: numberFormatter.format(data.stats.publicRepos),
-					helper: `${numberFormatter.format(data.stats.forkedRepos)} forked repositories`,
-					icon: GitBranch
+					value: numberFormatter.format(data.stats.publicRepos)
 				},
 				{
 					label: 'Followers',
-					value: numberFormatter.format(data.stats.followers),
-					helper: 'GitHub account followers',
-					icon: Users
+					value: numberFormatter.format(data.stats.followers)
 				},
 				{
 					label: 'Following',
-					value: numberFormatter.format(data.stats.following),
-					helper: 'Accounts followed on GitHub',
-					icon: UserRoundPlus
+					value: numberFormatter.format(data.stats.following)
 				},
 				{
 					label: 'Total Stars (Public Repos)',
-					value: numberFormatter.format(data.stats.totalStars),
-					helper: `${numberFormatter.format(data.stats.totalForks)} total forks`,
-					icon: Star
-				},
-				{
-					label: 'Profile Since',
-					value: dateFormatter.format(new Date(data.stats.accountCreatedAt)),
-					helper: `${numberFormatter.format(data.stats.archivedRepos)} archived repos`,
-					icon: CalendarDays
+					value: numberFormatter.format(data.stats.totalStars)
 				}
 			]
 		: [];
@@ -258,23 +243,13 @@
 	{#if data.stats}
 		<section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
 			{#each metricCards as card (`${card.label}-${card.value}`)}
-				<article class="metric-card rounded-[1.25rem] border border-black/10 p-5">
-					<div class="flex items-start justify-between gap-3">
-						<div>
-							<p class="text-[11px] font-semibold tracking-[0.16em] text-black/48 uppercase">
-								{card.label}
-							</p>
-							<p class="mt-3 text-[2rem] leading-none font-extrabold tracking-[-0.06em] text-black">
-								{card.value}
-							</p>
-						</div>
-						<span
-							class="inline-flex h-10 w-10 items-center justify-center rounded-[0.85rem] border border-black/10 bg-white/95"
-						>
-							<svelte:component this={card.icon} size={17} strokeWidth={2} class="text-black/65" />
-						</span>
-					</div>
-					<p class="mt-4 text-[13px] leading-6 text-black/55">{card.helper}</p>
+				<article class="metric-card rounded-[1.25rem] border border-black/10 p-5 text-center">
+					<p class="text-[11px] font-semibold tracking-[0.16em] text-black/48 uppercase">
+						{card.label}
+					</p>
+					<p class="mt-3 text-[2rem] leading-none font-extrabold tracking-[-0.06em] text-black">
+						{card.value}
+					</p>
 				</article>
 			{/each}
 		</section>
@@ -368,7 +343,7 @@
 							{#each yearSelectorOptions as item (item.id)}
 								<button
 									type="button"
-									class={`year-pill year-pill-rail rounded-[1.05rem] border px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.08em] uppercase ${
+									class={`year-pill year-pill-rail rounded-[0.65rem] border px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.08em] uppercase ${
 										item.id === selectedContributionId
 											? 'year-pill-active border-black/20 text-black'
 											: 'border-black/10 text-black/58'
@@ -438,7 +413,6 @@
 		background:
 			linear-gradient(180deg, rgb(var(--surface-rgb)), rgb(var(--surface-rgb) / 0.95)),
 			radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.1), transparent 48%);
-		box-shadow: 0 12px 30px -28px rgb(12 18 28 / 0.7);
 	}
 
 	.calendar-layout {
@@ -473,7 +447,7 @@
 	}
 
 	.year-pill-rail {
-		width: 100%;
+		width: auto;
 		text-align: center;
 	}
 
@@ -681,6 +655,25 @@
 		.contrib-heatmap {
 			--cell-size: 9px;
 			--cell-gap: 3px;
+		}
+
+		.contrib-calendar-scroll {
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+		}
+
+		.contrib-calendar-scroll::-webkit-scrollbar {
+			display: none;
+		}
+
+		.year-rail-list {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.45rem;
+		}
+
+		.year-pill-rail {
+			width: 100%;
 		}
 	}
 </style>
