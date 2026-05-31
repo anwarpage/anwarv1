@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import {
-		homeAssistantPrompts,
 		homeSectionCopy,
 		homeSeo,
 		homeStatDefinitions,
@@ -10,7 +9,8 @@
 		type HomeStatKey
 	} from '$lib/content/home';
 	import { profile } from '$lib/config/site';
-	import { ArrowUpRight, MessageCircle, Search } from '@lucide/svelte';
+	import GitHubContributionCalendar from '$lib/components/statistics/GitHubContributionCalendar.svelte';
+	import { ArrowRight, ArrowUpRight, FileText, FolderOpen } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -21,23 +21,19 @@
 		label: string;
 		target: number;
 	};
+	type ProjectItem = PageData['latestProjects'][number];
+	type BlogItem = PageData['latestPosts'][number];
+	type GitHubMetricCard = {
+		label: string;
+		value: number;
+	};
 
 	let statsCards: StatCard[] = [];
 	let animatedStats = Object.fromEntries(
 		homeStatDefinitions.map((definition) => [definition.key, 0])
 	) as Record<StatKey, number>;
-	let typedPrompt = '';
-	let currentPromptIndex = 0;
-	let currentCharIndex = 0;
-	let isDeleting = false;
 	let failedIcons: Record<string, boolean> = {};
-	let typingTimer: ReturnType<typeof setTimeout> | undefined;
 	let statsAnimationFrame: number | undefined;
-
-	const typingSpeed = 56;
-	const deletingSpeed = 32;
-	const pauseAtEnd = 1400;
-	const pauseBetweenPrompts = 480;
 
 	$: statsCards = homeStatDefinitions.map((definition) => ({
 		key: definition.key,
@@ -48,6 +44,7 @@
 	const formatStatValue = (_key: StatKey, value: number) => {
 		return new Intl.NumberFormat('en-US').format(value);
 	};
+	const formatGitHubMetric = (value: number) => new Intl.NumberFormat('en-US').format(value);
 
 	const setIconFailed = (name: string) => {
 		failedIcons = {
@@ -55,6 +52,9 @@
 			[name]: true
 		};
 	};
+
+	const getVisibleProjectTags = (project: ProjectItem) => project.tags.slice(0, 2);
+	const getVisibleBlogTags = (post: BlogItem) => post.tags.slice(0, 2);
 
 	const animateStats = () => {
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,53 +90,31 @@
 		statsAnimationFrame = requestAnimationFrame(tick);
 	};
 
-	const scheduleTyping = (delay: number) => {
-		typingTimer = setTimeout(typePrompt, delay);
-	};
-
-	const typePrompt = () => {
-		const activePrompt = homeAssistantPrompts[currentPromptIndex];
-		if (!activePrompt) {
-			return;
-		}
-
-		if (!isDeleting) {
-			currentCharIndex += 1;
-			typedPrompt = activePrompt.slice(0, currentCharIndex);
-			if (currentCharIndex >= activePrompt.length) {
-				isDeleting = true;
-				scheduleTyping(pauseAtEnd);
-				return;
-			}
-
-			scheduleTyping(typingSpeed);
-			return;
-		}
-
-		currentCharIndex -= 1;
-		typedPrompt = activePrompt.slice(0, Math.max(0, currentCharIndex));
-		if (currentCharIndex <= 0) {
-			isDeleting = false;
-			currentPromptIndex = (currentPromptIndex + 1) % homeAssistantPrompts.length;
-			scheduleTyping(pauseBetweenPrompts);
-			return;
-		}
-
-		scheduleTyping(deletingSpeed);
-	};
-
 	onMount(() => {
-		scheduleTyping(420);
 		animateStats();
 		return () => {
-			if (typingTimer) {
-				clearTimeout(typingTimer);
-			}
 			if (statsAnimationFrame) {
 				cancelAnimationFrame(statsAnimationFrame);
 			}
 		};
 	});
+
+	$: rollingContributionWindow = data.githubStats?.contributionYears.find(
+		(window) => window.isRollingWindow
+	);
+	$: githubMetricCards = data.githubStats
+		? ([
+				{ label: 'Total Contributions All Time', value: data.githubStats.allTimeContributions },
+				{
+					label: 'Total Contributions Last 12 Months',
+					value: rollingContributionWindow?.totalContributions ?? 0
+				},
+				{ label: 'Public Repositories', value: data.githubStats.publicRepos },
+				{ label: 'Followers', value: data.githubStats.followers },
+				{ label: 'Following', value: data.githubStats.following },
+				{ label: 'Total Stars', value: data.githubStats.totalStars }
+			] satisfies GitHubMetricCard[])
+		: [];
 </script>
 
 <svelte:head>
@@ -146,81 +124,134 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section
-		class="flex min-h-[calc(100svh-73px)] items-center justify-center py-10 sm:min-h-[calc(100svh-81px)] sm:py-12"
+		class="hero-section flex min-h-[calc(100svh-73px)] items-center sm:min-h-[calc(100svh-81px)]"
 	>
-		<div class="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-			<p class="type-meta text-black/46">
-				{profile.role}
-			</p>
+		<div class="hero-copy mx-auto max-w-4xl text-center">
+			<div class="hero-intro">
+				<p class="hero-name">{profile.name}</p>
+				<span class="hero-intro-divider" aria-hidden="true"></span>
+				<p class="hero-role">{profile.role}</p>
+			</div>
 
-			<h1
-				class="mt-6 max-w-[11ch] text-[3rem] leading-[0.9] font-extrabold tracking-[-0.08em] text-black sm:max-w-none sm:text-[4.3rem] md:text-[5.2rem]"
-			>
+			<h1 class="hero-title font-extrabold text-black">
 				{profile.homeHeadline}
 			</h1>
 
-			<p class="type-body-lg mt-4 max-w-xl text-black/56">
+			<p class="hero-description type-body-lg mx-auto mt-5 max-w-2xl text-black/58">
 				{profile.homeDescription}
 			</p>
 
-			<div
-				class="mt-9 w-full rounded-[1.3rem] border border-black/10 bg-white p-4 shadow-[0_18px_44px_-34px_rgba(15,23,32,0.36)] sm:p-6"
-			>
-				<div
-					class="rounded-[1rem] border border-black/10 bg-black/[0.015] px-4 py-4 text-left sm:px-6 sm:py-5"
+			<div class="hero-actions mt-7 flex flex-wrap items-center justify-center gap-3">
+				<a
+					href={resolve('/projects')}
+					class="hero-action hero-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
 				>
-					<div class="flex items-center gap-3">
-						<span
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white text-black"
-						>
-							<Search size={17} strokeWidth={2.2} />
-						</span>
+					<FolderOpen size={15} strokeWidth={2.1} />
+					Explore Projects
+				</a>
 
-						<div class="w-full">
-							<p class="type-body-lg font-medium text-black/44">
-								{homeSectionCopy.assistantPromptLabel}
-							</p>
-							<p class="search-typing-text text-[17px] leading-7 font-semibold text-black/88">
-								{typedPrompt}<span class="typing-caret" aria-hidden="true"></span>
-							</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="mt-4 flex justify-end">
-					<a
-						href={resolve(profile.assistant)}
-						class="primary-cta inline-flex items-center gap-2 rounded-[0.9rem] border border-black/12 bg-white px-3.5 py-2.5 text-sm font-semibold text-black shadow-[0_1px_0_rgba(15,23,32,0.02)] transition-all duration-200 hover:border-black/25 hover:shadow-[0_10px_24px_-20px_rgba(15,23,32,0.55)] focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-					>
-						<MessageCircle size={16} strokeWidth={2.1} />
-						{homeSectionCopy.assistantCtaLabel}
-					</a>
-				</div>
+				<a
+					href={resolve(profile.resume)}
+					class="hero-action hero-btn-secondary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+				>
+					<FileText size={15} strokeWidth={2.1} />
+					{homeSectionCopy.viewResumeLabel}
+				</a>
 			</div>
 		</div>
 	</section>
 
 	<section class="py-10 sm:py-12">
-		<div>
-			<h2 class="type-section-title text-black">{homeSectionCopy.statsTitle}</h2>
+		<h2 class="type-section-title text-black">Statistics</h2>
+		<p class="mt-1 text-[13px] text-black/58">A quick snapshot of my work and GitHub activity.</p>
+
+		<div class="stats-grid mt-6" aria-label={homeSectionCopy.statsTitle}>
+			{#each statsCards as stat (stat.key)}
+				<article class="stat-slot" data-stat-key={stat.key}>
+					<p
+						class="stat-value text-[2.2rem] leading-none font-semibold text-black sm:text-[2.45rem]"
+					>
+						{formatStatValue(stat.key, animatedStats[stat.key])}
+					</p>
+					<p class="stat-label mt-3 text-[11px] font-medium text-black/46 uppercase">
+						{stat.label}
+					</p>
+				</article>
+			{/each}
 		</div>
 
-		<div class="stats-card mt-7">
-			<div class="stats-rail">
-				{#each statsCards as stat (stat.key)}
-					<article class="stat-slot px-4 py-5 text-center sm:px-6 sm:py-6" data-stat-key={stat.key}>
-						<div class="stat-content">
-							<p class="stat-value text-[2.15rem] leading-none font-extrabold text-black sm:text-[2.4rem]">
-								{formatStatValue(stat.key, animatedStats[stat.key])}
-							</p>
-							<p class="stat-label mt-2.5 text-[11px] font-semibold text-black/46 uppercase">
-								{stat.label}
-							</p>
-						</div>
+		{#if data.githubStats}
+			<div class="github-stats-block mt-9">
+				<div>
+					<h3 class="text-[15px] font-bold tracking-[-0.02em] text-black">GitHub Activity</h3>
+					<p class="mt-1 text-[13px] text-black/58">
+						An overview of my public GitHub profile and contributions.
+					</p>
+				</div>
+
+				<div class="github-metrics-grid mt-5">
+					{#each githubMetricCards as metric (metric.label)}
+						<article class="github-metric-card">
+							<p class="github-metric-value text-black">{formatGitHubMetric(metric.value)}</p>
+							<p class="github-metric-label">{metric.label}</p>
+						</article>
+					{/each}
+				</div>
+
+				<h3 class="mt-8 text-[15px] font-bold tracking-[-0.02em] text-black">
+					GitHub Contribution Calendar
+				</h3>
+
+				<div class="mt-5">
+					<GitHubContributionCalendar
+						contributionYears={data.githubStats.contributionYears}
+						defaultContributionId={data.githubStats.defaultContributionId}
+					/>
+				</div>
+
+				<div class="github-badges-grid mt-7">
+					<article class="github-badge-card">
+						<p class="github-badge-label">GitHub Streak</p>
+						<a
+							class="github-badge-link"
+							href="https://git.io/streak-stats"
+							target="_blank"
+							rel="noreferrer"
+							aria-label="View GitHub streak statistics"
+						>
+							<img
+								class="github-badge-image"
+								src={`https://streak-stats.demolab.com?user=${encodeURIComponent(data.githubStats.username)}&hide_border=true`}
+								alt="GitHub streak statistics"
+								loading="lazy"
+							/>
+						</a>
 					</article>
-				{/each}
+
+					<article class="github-badge-card">
+						<p class="github-badge-label">Top Languages</p>
+						<a
+							class="github-badge-link"
+							href={`${data.githubStats.profileUrl}?tab=repositories`}
+							target="_blank"
+							rel="noreferrer"
+							aria-label="View GitHub repositories"
+						>
+							<img
+								class="github-badge-image top-languages-badge-image"
+								src={`https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=${encodeURIComponent(data.githubStats.username)}&layout=compact`}
+								alt="GitHub top languages"
+								loading="lazy"
+							/>
+						</a>
+					</article>
+				</div>
 			</div>
-		</div>
+		{:else}
+			<div class="mt-9 rounded-[1rem] border border-black/10 px-4 py-5 text-[13px] text-black/55">
+				GitHub statistics are temporarily unavailable.
+			</div>
+		{/if}
 	</section>
 
 	<section class="py-10 sm:py-12">
@@ -255,6 +286,104 @@
 					</p>
 				</div>
 			{/each}
+		</div>
+	</section>
+
+	<section class="py-10 sm:py-12">
+		<h2 class="type-section-title text-black">{homeSectionCopy.latestProjectsTitle}</h2>
+
+		<div class="latest-projects-grid mt-6">
+			{#each data.latestProjects as project}
+				<article class="latest-project-card">
+					<a href={resolve(`/projects/${project.slug}`)} class="latest-project-image-link">
+						<img
+							src={project.imageUrl ?? '/documents/profile.jpg'}
+							alt={`${project.title} preview`}
+							class="latest-project-image"
+							loading="lazy"
+						/>
+					</a>
+
+					<div class="pt-4">
+						<p class="text-[12px] font-medium text-black/46">{project.dateLabel}</p>
+
+						<h3 class="latest-project-title mt-2 text-black">
+							<a href={resolve(`/projects/${project.slug}`)}>{project.title}</a>
+						</h3>
+
+						<p class="latest-project-description type-body-compact mt-2 text-black/56">
+							{project.overview}
+						</p>
+
+						<div class="mt-3 flex flex-wrap gap-2">
+							{#each getVisibleProjectTags(project) as tag}
+								<span class="latest-project-tag">{tag}</span>
+							{/each}
+						</div>
+
+						<a
+							href={resolve(`/projects/${project.slug}`)}
+							class="latest-project-action mt-4 inline-flex items-center gap-2 text-sm font-semibold"
+						>
+							{homeSectionCopy.viewProjectLabel}
+							<ArrowUpRight size={15} strokeWidth={2.1} />
+						</a>
+					</div>
+				</article>
+			{/each}
+		</div>
+
+		<div class="mt-7 flex justify-center">
+			<a href={resolve('/projects')} class="view-all-projects-btn">
+				{homeSectionCopy.viewAllProjectsLabel}
+				<ArrowRight size={15} strokeWidth={2.1} />
+			</a>
+		</div>
+	</section>
+
+	<section class="py-10 sm:py-12">
+		<h2 class="type-section-title text-black">{homeSectionCopy.latestBlogTitle}</h2>
+
+		<div class="latest-blog-grid mt-6">
+			{#each data.latestPosts as post, index (post.slug)}
+				<article class="latest-blog-card">
+					<div class="latest-blog-meta">
+						<span class="latest-blog-index">{String(index + 1).padStart(2, '0')}</span>
+						<p class="text-[12px] font-medium text-black/46">{post.dateLabel}</p>
+					</div>
+
+					<div class="latest-blog-content">
+						<h3 class="latest-blog-title text-black">
+							<a href={resolve(`/blog/${post.slug}`)}>{post.title}</a>
+						</h3>
+
+						<p class="latest-blog-description type-body-compact mt-2 text-black/56">
+							{post.description}
+						</p>
+
+						<div class="mt-3 flex flex-wrap gap-2">
+							{#each getVisibleBlogTags(post) as tag}
+								<span class="latest-blog-tag">{tag}</span>
+							{/each}
+						</div>
+					</div>
+
+					<a
+						href={resolve(`/blog/${post.slug}`)}
+						class="latest-blog-action inline-flex items-center gap-2 text-sm font-semibold"
+					>
+						{homeSectionCopy.readArticleLabel}
+						<ArrowUpRight size={15} strokeWidth={2.1} />
+					</a>
+				</article>
+			{/each}
+		</div>
+
+		<div class="mt-7 flex justify-center">
+			<a href={resolve('/blog')} class="view-all-blog-btn">
+				{homeSectionCopy.viewAllBlogLabel}
+				<ArrowRight size={15} strokeWidth={2.1} />
+			</a>
 		</div>
 	</section>
 
@@ -296,98 +425,487 @@
 </div>
 
 <style>
-	.search-typing-text {
-		height: 3.5rem;
-		overflow: hidden;
-		word-break: break-word;
-		display: -webkit-box;
-		line-clamp: 2;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
+	.hero-title {
+		max-width: 13ch;
+		margin-inline: auto;
+		font-size: clamp(2.75rem, 8vw, 5.5rem);
+		line-height: 0.98;
+		letter-spacing: -0.085em;
 	}
 
-	@media (min-width: 640px) {
-		.search-typing-text {
-			height: 2rem;
-			line-clamp: 1;
-			-webkit-line-clamp: 1;
-		}
-	}
-
-	.typing-caret {
-		display: inline-block;
-		margin-left: 0.12rem;
-		height: 1em;
-		width: 2px;
-		transform: translateY(2px);
-		background-color: rgb(var(--text-rgb) / 0.72);
-		animation: blink-caret 0.95s steps(1, end) infinite;
-	}
-
-	.stats-card {
-		border: 1px solid rgb(var(--text-rgb) / 0.13);
-		border-radius: 1.1rem;
-		background-color: transparent;
-		padding: 3px;
-	}
-
-	.stats-rail {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0;
-	}
-
-	@media (max-width: 1023.98px) {
-		.stat-slot[data-stat-key='projects'] {
-			order: 1;
-		}
-
-		.stat-slot[data-stat-key='blogAndPublications'] {
-			order: 2;
-		}
-
-		.stat-slot[data-stat-key='certificates'] {
-			order: 3;
-		}
-
-		.stat-slot[data-stat-key='yearsActive'] {
-			order: 4;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.stats-rail {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-
-	.stat-slot {
-		border: 0;
-		border-radius: 0;
-		background-color: transparent;
+	.hero-intro {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		gap: 0.45rem;
+		margin-bottom: 1.65rem;
 	}
 
-	.stat-content {
-		width: min(100%, 8.75rem);
+	.hero-name,
+	.hero-role {
+		font-size: 0.69rem;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.hero-name {
+		color: rgb(var(--text-rgb) / 0.78);
+	}
+
+	.hero-role {
+		color: rgb(var(--accent-rgb));
+	}
+
+	.hero-intro-divider {
+		display: block;
+		width: 1.8rem;
+		height: 1px;
+		background-color: rgb(var(--text-rgb) / 0.22);
+	}
+
+	.hero-description {
+		line-height: 1.7;
+	}
+
+	.hero-actions {
+		flex-direction: column;
+		width: min(100%, 15.5rem);
 		margin-inline: auto;
 	}
 
-	@media (min-width: 640px) {
-		.stat-content {
-			width: min(100%, 9.5rem);
-		}
+	.hero-action {
+		width: 100%;
+	}
+
+	.hero-btn-primary {
+		border-color: rgb(var(--accent-rgb) / 0.55);
+		background-color: rgb(var(--accent-rgb) / 0.15);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.hero-btn-primary:hover {
+		border-color: rgb(var(--accent-rgb) / 0.72);
+		background-color: rgb(var(--accent-rgb) / 0.24);
+	}
+
+	.hero-btn-secondary {
+		border-color: rgb(var(--text-rgb) / 0.16);
+		background-color: rgb(var(--surface-rgb) / 0.88);
+		color: rgb(var(--text-rgb) / 0.74);
+	}
+
+	.hero-btn-secondary:hover {
+		border-color: rgb(var(--accent-rgb) / 0.5);
+		background-color: rgb(var(--accent-rgb) / 0.08);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+		width: 100%;
+		overflow: hidden;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 1rem;
+		background:
+			linear-gradient(180deg, rgb(var(--surface-rgb) / 0.94), rgb(var(--surface-rgb) / 0.84)),
+			radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.1), transparent 46%);
+	}
+
+	.latest-projects-grid {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.latest-project-card {
+		min-width: 0;
+	}
+
+	.latest-project-image-link {
+		display: block;
+		overflow: hidden;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 0.9rem;
+		background-color: rgb(var(--text-rgb) / 0.025);
+		transition: border-color 180ms ease;
+	}
+
+	.latest-project-image {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		transition: transform 220ms ease;
+	}
+
+	.latest-project-image-link:hover {
+		border-color: rgb(var(--accent-rgb) / 0.38);
+	}
+
+	.latest-project-image-link:hover .latest-project-image {
+		transform: scale(1.018);
+	}
+
+	.latest-project-title {
+		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.08rem;
+		line-height: 1.25;
+		font-weight: 800;
+		letter-spacing: -0.035em;
+	}
+
+	.latest-project-title a:hover {
+		color: rgb(var(--accent-rgb));
+	}
+
+	.latest-project-description {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		line-clamp: 3;
+		-webkit-line-clamp: 3;
+	}
+
+	.latest-project-tag {
+		display: inline-flex;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.38rem;
+		padding: 0.3rem 0.46rem;
+		color: rgb(var(--text-rgb) / 0.54);
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.latest-project-action {
+		color: rgb(var(--accent-rgb));
+	}
+
+	.latest-project-action:hover {
+		color: rgb(var(--accent-rgb) / 0.78);
+	}
+
+	.view-all-projects-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.48rem;
+		border: 1px solid rgb(var(--accent-rgb) / 0.38);
+		border-radius: 0.8rem;
+		padding: 0.72rem 0.92rem;
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb));
+		font-size: 0.84rem;
+		font-weight: 700;
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease;
+	}
+
+	.view-all-projects-btn:hover {
+		border-color: rgb(var(--accent-rgb) / 0.62);
+		background-color: rgb(var(--accent-rgb) / 0.17);
+	}
+
+	.latest-blog-action:hover {
+		color: rgb(var(--accent-rgb) / 0.76);
+	}
+
+	.latest-blog-grid {
+		display: grid;
+		gap: 0.7rem;
+	}
+
+	.latest-blog-card {
+		display: grid;
+		gap: 0.95rem;
+		min-width: 0;
+		border: 1px solid transparent;
+		border-radius: 0.9rem;
+		padding: 1rem;
+		background-color: rgb(var(--text-rgb) / 0.018);
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease;
+	}
+
+	.latest-blog-card:hover {
+		border-color: rgb(var(--accent-rgb) / 0.12);
+		background-color: rgb(var(--accent-rgb) / 0.025);
+	}
+
+	.latest-blog-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8rem;
+	}
+
+	.latest-blog-index {
+		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		color: rgb(var(--accent-rgb) / 0.88);
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+	}
+
+	.latest-blog-title {
+		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.08rem;
+		line-height: 1.35;
+		font-weight: 800;
+		letter-spacing: -0.035em;
+	}
+
+	.latest-blog-title a:hover {
+		color: rgb(var(--accent-rgb));
+	}
+
+	.latest-blog-description {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		line-clamp: 3;
+		-webkit-line-clamp: 3;
+	}
+
+	.latest-blog-tag {
+		display: inline-flex;
+		border-radius: 999px;
+		padding: 0.32rem 0.5rem;
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb) / 0.9);
+		font-size: 0.64rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.latest-blog-action {
+		color: rgb(var(--accent-rgb));
+	}
+
+	.view-all-blog-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.48rem;
+		border: 1px solid rgb(var(--accent-rgb) / 0.38);
+		border-radius: 0.8rem;
+		padding: 0.72rem 0.92rem;
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb));
+		font-size: 0.84rem;
+		font-weight: 700;
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease;
+	}
+
+	.view-all-blog-btn:hover {
+		border-color: rgb(var(--accent-rgb) / 0.62);
+		background-color: rgb(var(--accent-rgb) / 0.17);
+	}
+
+	.stat-slot {
+		min-height: 7.4rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 1.25rem 0.85rem;
+		text-align: center;
 	}
 
 	.stat-value {
-		letter-spacing: -0.052em;
+		letter-spacing: 0;
 		font-variant-numeric: tabular-nums;
 	}
 
 	.stat-label {
 		letter-spacing: 0.14em;
+	}
+
+	.github-metrics-grid,
+	.github-badges-grid {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.github-metrics-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.github-badges-grid {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.github-metric-card,
+	.github-badge-card {
+		min-width: 0;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.9rem;
+		background:
+			linear-gradient(180deg, rgb(var(--surface-rgb) / 0.96), rgb(var(--surface-rgb) / 0.88)),
+			radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.08), transparent 50%);
+	}
+
+	.github-metric-card {
+		padding: 0.9rem 0.75rem;
+		text-align: center;
+	}
+
+	.github-metric-value {
+		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.6rem;
+		line-height: 1;
+		font-weight: 700;
+		letter-spacing: -0.055em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.github-metric-label,
+	.github-badge-label {
+		color: rgb(var(--text-rgb) / 0.48);
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.github-metric-label {
+		margin-top: 0.7rem;
+		line-height: 1.45;
+	}
+
+	.github-badge-card {
+		display: flex;
+		flex-direction: column;
+		padding: 1rem;
+		overflow: hidden;
+	}
+
+	.github-badge-link {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		min-height: 11rem;
+		margin-top: 0.8rem;
+		overflow: hidden;
+		border-radius: 0.7rem;
+		background-color: rgb(var(--surface-rgb));
+	}
+
+	.github-badge-image {
+		width: 100%;
+		max-width: 31rem;
+		height: auto;
+		object-fit: contain;
+	}
+
+	.top-languages-badge-image {
+		width: 88%;
+		max-width: 25rem;
+	}
+
+	@media (min-width: 640px) {
+		.hero-intro {
+			flex-direction: row;
+			justify-content: center;
+			gap: 0.75rem;
+			margin-bottom: 1.8rem;
+		}
+
+		.hero-intro-divider {
+			width: 1px;
+			height: 0.85rem;
+		}
+
+		.hero-actions {
+			flex-direction: row;
+			width: auto;
+		}
+
+		.hero-action {
+			width: auto;
+		}
+
+		.stats-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.github-metrics-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.github-badges-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.stat-slot {
+			min-height: 8.35rem;
+			padding: 1.45rem 1rem;
+		}
+
+		.latest-projects-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.latest-blog-card {
+			grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+			align-items: start;
+			gap: 1.2rem;
+			padding: 1.1rem 1.2rem;
+		}
+
+		.latest-blog-meta {
+			display: grid;
+			justify-items: start;
+			gap: 0.55rem;
+		}
+	}
+
+	@media (max-width: 639.98px) {
+		.hero-copy {
+			max-width: 20rem;
+			padding-block: 2rem;
+		}
+
+		.hero-title {
+			max-width: 11ch;
+			font-size: clamp(2.55rem, 12vw, 3rem);
+			line-height: 0.99;
+			letter-spacing: -0.075em;
+		}
+
+		.hero-intro {
+			gap: 0.38rem;
+			margin-bottom: 1.45rem;
+		}
+
+		.hero-name,
+		.hero-role {
+			font-size: 0.64rem;
+			letter-spacing: 0.14em;
+		}
+
+		.hero-intro-divider {
+			width: 1.45rem;
+		}
+
+		.hero-description {
+			max-width: 19rem;
+			margin-top: 1.15rem;
+			font-size: 0.91rem;
+			line-height: 1.65;
+		}
+
+		.hero-actions {
+			margin-top: 1.45rem;
+			gap: 0.62rem;
+		}
 	}
 
 	.hire-panel {
@@ -473,16 +991,5 @@
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		color: rgb(var(--text-rgb) / 0.62);
-	}
-
-	@keyframes blink-caret {
-		0%,
-		48% {
-			opacity: 1;
-		}
-		49%,
-		100% {
-			opacity: 0;
-		}
 	}
 </style>

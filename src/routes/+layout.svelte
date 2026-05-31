@@ -5,12 +5,15 @@
 	import { goto } from '$app/navigation';
 	import { navItems, profile } from '$lib/config/site';
 	import favicon from '$lib/assets/favicon.svg';
+	import interRegularFont from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+	import interBoldFont from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
+	import manropeMediumFont from '@fontsource/manrope/files/manrope-latin-500-normal.woff2?url';
+	import manropeExtraBoldFont from '@fontsource/manrope/files/manrope-latin-800-normal.woff2?url';
 	import { page } from '$app/stores';
 	import { base, resolve } from '$app/paths';
 	import {
 		Menu,
 		X,
-		Flame,
 		Github,
 		Linkedin,
 		Mail,
@@ -31,7 +34,7 @@
 		snippet: string;
 	};
 	type MenuNavItem = {
-		label: string; 
+		label: string;
 		href?: string;
 	};
 
@@ -166,7 +169,9 @@
 				if (!parent) return NodeFilter.FILTER_REJECT;
 				if (!textNode.textContent?.trim()) return NodeFilter.FILTER_REJECT;
 				if (
-					parent.closest('script, style, noscript, textarea, input, select, option, pre, code, kbd, samp')
+					parent.closest(
+						'script, style, noscript, textarea, input, select, option, pre, code, kbd, samp'
+					)
 				) {
 					return NodeFilter.FILTER_REJECT;
 				}
@@ -478,6 +483,16 @@
 
 <svelte:head>
 	<link rel="icon" type="image/svg+xml" href={favicon} />
+	<link rel="preload" href={interRegularFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={interBoldFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={manropeMediumFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link
+		rel="preload"
+		href={manropeExtraBoldFont}
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 	<title>anwar.dev</title>
 	<meta
 		name="description"
@@ -491,16 +506,8 @@
 	<header class="sticky top-0 z-50 border-b border-black/10 bg-white/88 backdrop-blur-md">
 		<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 			<div class="flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6">
-				<a href={resolve('/')} class="flex min-w-0 items-center gap-3">
-					<div
-						class="brand-mark flex h-10 w-10 items-center justify-center rounded-full border border-black/10 sm:h-11 sm:w-11"
-					>
-						<Flame size={18} strokeWidth={2} />
-					</div>
-
-					<div class="min-w-0">
-						<div class="type-brand truncate">Anwar</div>
-					</div>
+				<a href={resolve('/')} class="flex min-w-0 items-center">
+					<img src="/logos/logo.png" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
 				</a>
 
 				<div class="hidden h-full items-center gap-4 lg:flex">

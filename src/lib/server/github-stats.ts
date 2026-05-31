@@ -1,8 +1,10 @@
+import { env } from '$env/dynamic/private';
 import sanitizeHtml from 'sanitize-html';
 
 const GITHUB_API_BASE_URL = 'https://api.github.com';
 const GITHUB_WEB_BASE_URL = 'https://github.com';
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
+const KV_TIMEOUT_MS = 3_000;
 const MAX_REPO_PAGES = 10;
 
 type GitHubUserResponse = {
@@ -67,6 +69,7 @@ export type GitHubStatistics = {
 	archivedRepos: number;
 	forkedRepos: number;
 	distinctLanguages: number;
+	allTimeContributions: number;
 	defaultContributionId: string;
 	contributionYears: ContributionYear[];
 	fetchedAt: string;
@@ -78,6 +81,77 @@ type CacheEntry = {
 };
 
 const cacheByUsername = new Map<string, CacheEntry>();
+
+function buildCacheEntry(payload: GitHubStatistics): CacheEntry {
+	const fetchedAt = Date.parse(payload.fetchedAt);
+	const createdAt = Number.isNaN(fetchedAt) ? Date.now() : fetchedAt;
+
+	return {
+		expiresAt: createdAt + CACHE_TTL_MS,
+		payload
+	};
+}
+
+function buildKvCacheKey(username: string) {
+	return `github-stats:v2:${username.toLowerCase()}`;
+}
+
+async function runKvPipeline(commands: unknown[][]) {
+	const kvRestApiUrl = env.KV_REST_API_URL?.trim();
+	const kvRestApiToken = env.KV_REST_API_TOKEN?.trim();
+	if (!kvRestApiUrl || !kvRestApiToken) {
+		return null;
+	}
+
+	const controller = new AbortController();
+	const timeout = setTimeout(() => controller.abort(), KV_TIMEOUT_MS);
+
+	try {
+		const response = await fetch(`${kvRestApiUrl}/pipeline`, {
+			method: 'POST',
+			headers: {
+				Authorization: `Bearer ${kvRestApiToken}`,
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify(commands),
+			signal: controller.signal
+		});
+
+		if (!response.ok) {
+			throw new Error(`KV REST pipeline failed with status ${response.status}`);
+		}
+
+		return (await response.json()) as unknown;
+	} catch (error) {
+		console.error('GitHub statistics KV cache request failed.', error);
+		return null;
+	} finally {
+		clearTimeout(timeout);
+	}
+}
+
+async function readKvCachedStatistics(username: string) {
+	const payload = await runKvPipeline([['GET', buildKvCacheKey(username)]]);
+	const firstCommand = Array.isArray(payload) ? payload[0] : null;
+	const rawValue =
+		firstCommand && typeof firstCommand === 'object' && 'result' in firstCommand
+			? (firstCommand as { result?: unknown }).result
+			: null;
+	if (typeof rawValue !== 'string') {
+		return null;
+	}
+
+	try {
+		return buildCacheEntry(JSON.parse(rawValue) as GitHubStatistics);
+	} catch (error) {
+		console.error('GitHub statistics KV cache contained invalid JSON.', error);
+		return null;
+	}
+}
+
+async function writeKvCachedStatistics(username: string, payload: GitHubStatistics) {
+	await runKvPipeline([['SET', buildKvCacheKey(username), JSON.stringify(payload)]]);
+}
 
 const contributionTextSanitizeOptions: sanitizeHtml.IOptions = {
 	allowedTags: ['span', 'strong'],
@@ -308,11 +382,16 @@ function summarizeContributionDays(days: ContributionDay[]) {
 }
 
 async function fetchJson<T>(fetchFn: typeof fetch, url: string) {
+	const headers: Record<string, string> = {
+		Accept: 'application/vnd.github+json',
+		'User-Agent': 'anwar-dev-github-stats'
+	};
+	if (env.GITHUB_TOKEN) {
+		headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+	}
+
 	const response = await fetchFn(url, {
-		headers: {
-			Accept: 'application/vnd.github+json',
-			'User-Agent': 'anwar-dev-github-stats'
-		}
+		headers
 	});
 
 	if (!response.ok) {
@@ -320,6 +399,21 @@ async function fetchJson<T>(fetchFn: typeof fetch, url: string) {
 	}
 
 	return (await response.json()) as T;
+}
+
+async function fetchText(fetchFn: typeof fetch, url: string) {
+	const response = await fetchFn(url, {
+		headers: {
+			Accept: 'text/html',
+			'User-Agent': 'anwar-dev-github-stats'
+		}
+	});
+
+	if (!response.ok) {
+		throw new Error(`GitHub web request failed (${response.status}) for ${url}`);
+	}
+
+	return response.text();
 }
 
 async function fetchAllPublicRepos(fetchFn: typeof fetch, username: string) {
@@ -338,6 +432,135 @@ async function fetchAllPublicRepos(fetchFn: typeof fetch, username: string) {
 	}
 
 	return repositories;
+}
+
+function extractFirstMatch(input: string, pattern: RegExp) {
+	return input.match(pattern)?.[1]?.trim() ?? '';
+}
+
+function parseGitHubWebCount(input: string) {
+	return parseNumericText(decodeHtmlEntities(stripTags(input)));
+}
+
+function extractGitHubWebProfile(rawHtml: string, username: string): GitHubUserResponse {
+	const publicRepos = parseGitHubWebCount(
+		extractFirstMatch(rawHtml, /Repositories\s*<span[^>]*title="([^"]+)"/i)
+	);
+	const followers = parseGitHubWebCount(
+		extractFirstMatch(rawHtml, /href="[^"]+\?tab=followers"[\s\S]*?<span[^>]*>([\d,.]+)<\/span>/i)
+	);
+	const following = parseGitHubWebCount(
+		extractFirstMatch(rawHtml, /href="[^"]+\?tab=following"[\s\S]*?<span[^>]*>([\d,.]+)<\/span>/i)
+	);
+	const displayName = decodeHtmlEntities(
+		stripTags(
+			extractFirstMatch(rawHtml, /<span[^>]*class="[^"]*\bp-name\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i)
+		)
+	);
+	const bio = decodeHtmlEntities(extractFirstMatch(rawHtml, /data-bio-text="([^"]*)"/i));
+	const avatarUrl = decodeHtmlEntities(
+		extractFirstMatch(rawHtml, /<meta\s+property="og:image"\s+content="([^"]+)"/i)
+	);
+
+	if (!/\?tab=followers/i.test(rawHtml) || !/Repositories\s*<span/i.test(rawHtml)) {
+		throw new Error('GitHub public profile fallback did not contain expected account metrics.');
+	}
+
+	return {
+		login: username,
+		name: displayName || username,
+		bio,
+		avatar_url: avatarUrl,
+		html_url: `${GITHUB_WEB_BASE_URL}/${encodeURIComponent(username)}`,
+		followers,
+		following,
+		public_repos: publicRepos,
+		public_gists: 0,
+		created_at: new Date().toISOString()
+	};
+}
+
+function extractGitHubWebRepos(rawHtml: string): GitHubRepoResponse[] {
+	const repositoryItems = rawHtml.match(/<li\b[^>]*itemprop="owns"[\s\S]*?<\/li>/gi) ?? [];
+
+	return repositoryItems.map((item) => ({
+		stargazers_count: parseGitHubWebCount(
+			extractFirstMatch(item, /href="[^"]+\/stargazers"[\s\S]*?<\/svg>\s*([\d,.]+)/i)
+		),
+		forks_count: 0,
+		language:
+			decodeHtmlEntities(
+				stripTags(extractFirstMatch(item, /itemprop="programmingLanguage">([\s\S]*?)<\/span>/i))
+			) || null,
+		archived: /\bArchived\b/i.test(item),
+		fork: /\bpublic\s+fork\b/i.test(item),
+		open_issues_count: 0
+	}));
+}
+
+async function fetchGitHubWebFallback(fetchFn: typeof fetch, username: string) {
+	const encodedUsername = encodeURIComponent(username);
+	const profileHtml = await fetchText(fetchFn, `${GITHUB_WEB_BASE_URL}/${encodedUsername}`);
+	const userProfile = extractGitHubWebProfile(profileHtml, username);
+	const repositories: GitHubRepoResponse[] = [];
+	let nextUrl = `${GITHUB_WEB_BASE_URL}/${encodedUsername}?tab=repositories&sort=updated`;
+
+	for (let page = 1; page <= MAX_REPO_PAGES && nextUrl; page += 1) {
+		const pageHtml = await fetchText(fetchFn, nextUrl);
+		repositories.push(...extractGitHubWebRepos(pageHtml));
+		const nextHref = decodeHtmlEntities(
+			extractFirstMatch(pageHtml, /<a[^>]*class="next_page"[^>]*href="([^"]+)"/i)
+		);
+		nextUrl = nextHref ? new URL(nextHref, GITHUB_WEB_BASE_URL).toString() : '';
+	}
+
+	return { userProfile, repositories, usedWebFallback: true };
+}
+
+async function fetchGitHubAccountData(fetchFn: typeof fetch, username: string) {
+	try {
+		const [userProfile, repositories] = await Promise.all([
+			fetchJson<GitHubUserResponse>(
+				fetchFn,
+				`${GITHUB_API_BASE_URL}/users/${encodeURIComponent(username)}`
+			),
+			fetchAllPublicRepos(fetchFn, username)
+		]);
+
+		return { userProfile, repositories, usedWebFallback: false };
+	} catch (error) {
+		console.warn('GitHub REST API failed. Using public web fallback.', error);
+		return fetchGitHubWebFallback(fetchFn, username);
+	}
+}
+
+async function fetchStreakAllTimeContributions(fetchFn: typeof fetch, username: string) {
+	try {
+		const rawSvg = await fetchText(
+			fetchFn,
+			`https://streak-stats.demolab.com?user=${encodeURIComponent(username)}&hide_border=true`
+		);
+		const totalText = extractFirstMatch(
+			rawSvg,
+			/<!--\s*Total Contributions big number\s*-->[\s\S]*?<text\b[^>]*>\s*([\d,.\s]+)\s*<\/text>/i
+		);
+		return parseNumericText(totalText);
+	} catch (error) {
+		console.warn('GitHub streak total contribution fallback failed.', error);
+		return 0;
+	}
+}
+
+function buildRecentContributionYears() {
+	const currentYear = new Date().getUTCFullYear();
+	return [currentYear, currentYear - 1].map((year) => ({
+		id: `year-${year}`,
+		year,
+		selectorLabel: String(year),
+		isRollingWindow: false,
+		from: `${year}-01-01`,
+		to: `${year}-12-31`
+	}));
 }
 
 function buildContributionYears(accountCreatedAt: string) {
@@ -362,7 +585,11 @@ function buildContributionYears(accountCreatedAt: string) {
 		to: string;
 	}> = [];
 
-	for (let year = todayUtc.getUTCFullYear(); year >= accountCreatedUtc.getUTCFullYear(); year -= 1) {
+	for (
+		let year = todayUtc.getUTCFullYear();
+		year >= accountCreatedUtc.getUTCFullYear();
+		year -= 1
+	) {
 		const yearStart = new Date(Date.UTC(year, 0, 1));
 		const yearEnd = new Date(Date.UTC(year, 11, 31));
 		const fromDate = yearStart;
@@ -546,50 +773,74 @@ export async function getGitHubStatistics(fetchFn: typeof fetch, username: strin
 		return cachedEntry.payload;
 	}
 
-	const [userProfile, repositories] = await Promise.all([
-		fetchJson<GitHubUserResponse>(
+	const kvCachedEntry = await readKvCachedStatistics(cacheKey);
+	if (kvCachedEntry?.expiresAt && kvCachedEntry.expiresAt > Date.now()) {
+		cacheByUsername.set(cacheKey, kvCachedEntry);
+		return kvCachedEntry.payload;
+	}
+	const lastKnownGoodEntry = cachedEntry ?? kvCachedEntry;
+
+	try {
+		const { userProfile, repositories, usedWebFallback } = await fetchGitHubAccountData(
 			fetchFn,
-			`${GITHUB_API_BASE_URL}/users/${encodeURIComponent(username)}`
-		),
-		fetchAllPublicRepos(fetchFn, username)
-	]);
+			username
+		);
 
-	const contributionWindows = buildContributionYears(userProfile.created_at);
-	const yearlyContributionWindows = await Promise.all(
-		contributionWindows.map(({ id, year, selectorLabel, isRollingWindow, from, to }) =>
-			fetchContributionYear(fetchFn, username, id, year, selectorLabel, isRollingWindow, from, to)
-		)
-	);
-	const rollingContributionWindow = createRollingContributionWindow(yearlyContributionWindows);
-	const contributionYears = [rollingContributionWindow, ...yearlyContributionWindows];
+		const contributionWindows = usedWebFallback
+			? buildRecentContributionYears()
+			: buildContributionYears(userProfile.created_at);
+		const contributionResults = await Promise.allSettled(
+			contributionWindows.map(({ id, year, selectorLabel, isRollingWindow, from, to }) =>
+				fetchContributionYear(fetchFn, username, id, year, selectorLabel, isRollingWindow, from, to)
+			)
+		);
+		const yearlyContributionWindows = contributionResults
+			.filter(
+				(result): result is PromiseFulfilledResult<ContributionYear> =>
+					result.status === 'fulfilled'
+			)
+			.map((result) => result.value);
+		const rollingContributionWindow = createRollingContributionWindow(yearlyContributionWindows);
+		const contributionYears = [rollingContributionWindow, ...yearlyContributionWindows];
+		const allTimeContributions = usedWebFallback
+			? await fetchStreakAllTimeContributions(fetchFn, username)
+			: yearlyContributionWindows.reduce((total, window) => total + window.totalContributions, 0);
 
-	const repoSummary = aggregateRepoMetrics(repositories);
-	const payload: GitHubStatistics = {
-		username: userProfile.login,
-		displayName: userProfile.name || userProfile.login,
-		profileUrl: userProfile.html_url,
-		avatarUrl: userProfile.avatar_url,
-		bio: userProfile.bio || '',
-		accountCreatedAt: userProfile.created_at,
-		followers: userProfile.followers,
-		following: userProfile.following,
-		publicRepos: userProfile.public_repos,
-		publicGists: userProfile.public_gists,
-		totalStars: repoSummary.totalStars,
-		totalForks: repoSummary.totalForks,
-		totalOpenIssues: repoSummary.totalOpenIssues,
-		archivedRepos: repoSummary.archivedRepos,
-		forkedRepos: repoSummary.forkedRepos,
-		distinctLanguages: repoSummary.distinctLanguages,
-		defaultContributionId: 'rolling-12-months',
-		contributionYears,
-		fetchedAt: new Date().toISOString()
-	};
+		const repoSummary = aggregateRepoMetrics(repositories);
+		const payload: GitHubStatistics = {
+			username: userProfile.login,
+			displayName: userProfile.name || userProfile.login,
+			profileUrl: userProfile.html_url,
+			avatarUrl: userProfile.avatar_url,
+			bio: userProfile.bio || '',
+			accountCreatedAt: userProfile.created_at,
+			followers: userProfile.followers,
+			following: userProfile.following,
+			publicRepos: userProfile.public_repos,
+			publicGists: userProfile.public_gists,
+			totalStars: repoSummary.totalStars,
+			totalForks: repoSummary.totalForks,
+			totalOpenIssues: repoSummary.totalOpenIssues,
+			archivedRepos: repoSummary.archivedRepos,
+			forkedRepos: repoSummary.forkedRepos,
+			distinctLanguages: repoSummary.distinctLanguages,
+			allTimeContributions,
+			defaultContributionId: 'rolling-12-months',
+			contributionYears,
+			fetchedAt: new Date().toISOString()
+		};
 
-	cacheByUsername.set(cacheKey, {
-		expiresAt: Date.now() + CACHE_TTL_MS,
-		payload
-	});
+		cacheByUsername.set(cacheKey, buildCacheEntry(payload));
+		await writeKvCachedStatistics(cacheKey, payload);
 
-	return payload;
+		return payload;
+	} catch (error) {
+		if (lastKnownGoodEntry) {
+			console.warn('Using last known good GitHub statistics cache after refresh failed.', error);
+			cacheByUsername.set(cacheKey, lastKnownGoodEntry);
+			return lastKnownGoodEntry.payload;
+		}
+
+		throw error;
+	}
 }

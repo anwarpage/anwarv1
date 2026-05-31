@@ -163,8 +163,9 @@ Gunakan template dari [`.env.example`](./.env.example).
 | `PUBLIC_SUPABASE_ANON_KEY`  | Yes\*          | Client/Server | Anon key Supabase untuk akses dengan RLS.                      |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional\*\*   | Server        | Key privileged untuk operasi server-only.                      |
 | `SUPABASE_DB_URL`           | Optional       | Server/Tools  | PostgreSQL connection string (migrasi/ops tooling).            |
+| `GITHUB_TOKEN`              | Recommended    | Server        | Token GitHub untuk menghindari limit anonim pada statistik.    |
 | `KV_REST_API_URL`           | Optional\*\*\* | Server        | URL REST endpoint untuk shared rate limit (Vercel KV/Upstash). |
-| `KV_REST_API_TOKEN`         | Optional\*\*\* | Server        | Token REST untuk operasi rate limit di KV.                     |
+| `KV_REST_API_TOKEN`         | Optional\*\*\* | Server        | Token REST untuk rate limit dan cache statistik GitHub terakhir. |
 
 `*` Wajib saat fitur Supabase diaktifkan di source.
 
@@ -176,6 +177,7 @@ Contoh:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
+GITHUB_TOKEN=your_github_token
 
 PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key

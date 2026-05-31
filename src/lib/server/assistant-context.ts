@@ -29,7 +29,7 @@ Scope and guardrails:
 
 Identity and profile:
 - Name: M. Kaspul Anwar
-- Role: AI Engineer & Data Scientist
+- Role: AI Engineer & Full Stack Developer
 - Website: anwar.dev
 - Base location context: Indonesia
 - Active in AI since: 2025

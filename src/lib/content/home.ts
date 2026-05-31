@@ -1,10 +1,6 @@
-export type HomeStatKey = 'projects' | 'certificates' | 'blogAndPublications' | 'yearsActive';
+export type HomeStatKey = 'projects' | 'certificates' | 'blogAndPublications';
 
-export type HomeStatDataField =
-	| 'projectsCount'
-	| 'certificatesCount'
-	| 'blogPublicationsCount'
-	| 'daysActiveCount';
+export type HomeStatDataField = 'projectsCount' | 'certificatesCount' | 'blogPublicationsCount';
 
 export type HomeStatDefinition = {
 	key: HomeStatKey;
@@ -25,7 +21,7 @@ export type HomeTechItem = {
 };
 
 export const homeSeo = {
-	titleSuffix: 'AI Engineer & Data Scientist',
+	titleSuffix: 'AI Engineer & Full Stack Developer',
 	description:
 		'Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation.'
 } as const;
@@ -36,16 +32,21 @@ export const homeAssistantPrompts = [
 ] as const;
 
 export const homeStatDefinitions: readonly HomeStatDefinition[] = [
-	{ key: 'projects', label: 'Projects', dataField: 'projectsCount' },
+	{ key: 'projects', label: 'Featured Projects', dataField: 'projectsCount' },
 	{ key: 'certificates', label: 'Certificates', dataField: 'certificatesCount' },
-	{ key: 'blogAndPublications', label: 'Writing', dataField: 'blogPublicationsCount' },
-	{ key: 'yearsActive', label: 'Days Active', dataField: 'daysActiveCount' }
+	{ key: 'blogAndPublications', label: 'Writing', dataField: 'blogPublicationsCount' }
 ] as const;
 
 export const homeSectionCopy = {
 	assistantPromptLabel: 'Try asking:',
 	assistantCtaLabel: 'Ask My Assistant',
 	statsTitle: 'Statistics',
+	latestProjectsTitle: 'Latest Projects',
+	viewAllProjectsLabel: 'View All Projects',
+	viewProjectLabel: 'Explore Project',
+	latestBlogTitle: 'Latest Blog',
+	viewAllBlogLabel: 'View All Posts',
+	readArticleLabel: 'Read Article',
 	techStackTitle: 'Tech Stack',
 	availabilityTitle: 'Available for AI Engineer Roles',
 	availabilityDescription:

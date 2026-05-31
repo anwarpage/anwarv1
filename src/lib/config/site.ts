@@ -9,12 +9,12 @@
 
 export const profile = {
 	name: 'M. Kaspul Anwar',
-	role: 'AI Engineer & Data Scientist',
+	role: 'AI Engineer & Full Stack Developer',
 	email: 'mkaspulanwar2002@gmail.com',
 	resume: '/resume',
 	contact: '/contact',
 	assistant: '/assistant',
-	homeHeadline: 'M. Kaspul Anwar',
+	homeHeadline: 'Building AI solutions from data to product',
 	homeDescription:
-		'I build applied AI and data science solutions, from experimentation and model development to deployment-ready systems with measurable impact.'
+		'I combine machine learning, data, and full-stack development to create practical AI applications'
 } as const;

@@ -196,16 +196,11 @@
 	$: selectedContribution =
 		contributionYears.find((item) => item.id === selectedContributionId) ?? contributionYears[0];
 	$: selectedHeatmap = selectedContribution ? buildHeatmapModel(selectedContribution) : null;
-	$: allTimeContributions = data.stats
-		? data.stats.contributionYears
-				.filter((window) => !window.isRollingWindow)
-				.reduce((total, window) => total + window.totalContributions, 0)
-		: 0;
 	$: metricCards = data.stats
 		? [
 				{
 					label: 'Total Contributions (All Time)',
-					value: numberFormatter.format(allTimeContributions)
+					value: numberFormatter.format(data.stats.allTimeContributions)
 				},
 				{
 					label: `Total Contributions (${selectedContribution?.selectorLabel ?? ''})`,
@@ -265,7 +260,10 @@
 			<div class="calendar-layout mt-5">
 				{#if selectedHeatmap}
 					<div class="calendar-main">
-						<div bind:this={calendarWrapEl} class="contrib-calendar-wrap relative rounded-[1.05rem] border border-black/10">
+						<div
+							bind:this={calendarWrapEl}
+							class="contrib-calendar-wrap relative rounded-[1.05rem] border border-black/10"
+						>
 							<div class="contrib-calendar-scroll">
 								<table
 									class="contrib-heatmap"
@@ -385,16 +383,16 @@
 					Top Languages
 				</p>
 				<a
-					class="language-badge-link mt-3 inline-flex w-full justify-center"
-					href={`https://github.com/${encodeURIComponent(data.stats.username)}`}
+					class="streak-badge-link mt-3 inline-flex w-full overflow-hidden rounded-[0.75rem] border border-black/10 bg-white"
+					href={`${data.stats.profileUrl}?tab=repositories`}
 					target="_blank"
 					rel="noreferrer"
-					aria-label="View GitHub profile"
+					aria-label="View GitHub repositories"
 				>
 					<img
-						class="language-badge-image w-[78%] max-w-[300px]"
-						src="https://github-readme-stats.vercel.app/api/top-langs/?username=mkaspulanwar&layout=compact&theme=default&size_weight=0.5&count_weight=0.5&hide=html,css"
-						alt="Top Languages"
+						class="top-languages-badge-image"
+						src={`https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=${encodeURIComponent(data.stats.username)}&layout=compact`}
+						alt="GitHub top languages"
 						loading="lazy"
 					/>
 				</a>
@@ -402,7 +400,9 @@
 		</section>
 	{/if}
 	{#if !data.stats}
-		<div class="rounded-[1rem] border border-black/10 bg-white/72 px-4 py-5 text-[13px] text-black/55">
+		<div
+			class="rounded-[1rem] border border-black/10 bg-white/72 px-4 py-5 text-[13px] text-black/55"
+		>
 			{data.loadError}
 		</div>
 	{/if}
@@ -466,6 +466,14 @@
 		background:
 			linear-gradient(180deg, rgb(var(--surface-rgb) / 0.98), rgb(var(--surface-rgb) / 0.95)),
 			radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.08), transparent 46%);
+	}
+
+	.top-languages-badge-image {
+		width: 88%;
+		max-width: 25rem;
+		height: auto;
+		margin-inline: auto;
+		object-fit: contain;
 	}
 
 	.legend-row {
