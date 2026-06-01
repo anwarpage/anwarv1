@@ -23,7 +23,8 @@
 		Sun,
 		ChevronDown,
 		MessageCircle,
-		ArrowUpRight
+		ArrowUpRight,
+		Heart
 	} from '@lucide/svelte';
 
 	type ThemeMode = 'light' | 'dark';
@@ -485,7 +486,13 @@
 	<link rel="icon" type="image/svg+xml" href={favicon} />
 	<link rel="preload" href={interRegularFont} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="preload" href={interBoldFont} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={manropeMediumFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link
+		rel="preload"
+		href={manropeMediumFont}
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 	<link
 		rel="preload"
 		href={manropeExtraBoldFont}
@@ -942,7 +949,23 @@
 				class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between"
 			>
 				<p>(c) 2026 {profile.name}. All rights reserved.</p>
-				<p>Built, designed, and refined over a cup of coffee.</p>
+				<p class="inline-flex flex-wrap items-center gap-1.5">
+					<span>Made with</span>
+					<Heart
+						size={14}
+						strokeWidth={2.4}
+						fill="currentColor"
+						class="text-red-500"
+						aria-label="love"
+					/>
+					<span>using</span>
+					<img
+						src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"
+						alt=""
+						class="h-3.5 w-3.5"
+					/>
+					<span class="font-medium text-black/60">SvelteKit.</span>
+				</p>
 			</div>
 		</div>
 	</footer>
