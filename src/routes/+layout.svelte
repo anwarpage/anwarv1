@@ -21,7 +21,6 @@
 		Search,
 		Moon,
 		Sun,
-		ChevronDown,
 		MessageCircle,
 		ArrowUpRight,
 		Heart
@@ -34,17 +33,10 @@
 		type: string;
 		snippet: string;
 	};
-	type MenuNavItem = {
-		label: string;
-		href?: string;
-	};
-
 	const themeStorageKey = 'anwar.dev-theme';
 	const universalSearchHighlightParam = 'hl';
 
 	let mobileOpen = false;
-	let mobileMoreOpen = false;
-	let desktopMoreOpen = false;
 	let theme: ThemeMode = 'light';
 	let searchOpen = false;
 	let searchQuery = '';
@@ -56,10 +48,14 @@
 	let searchAbortController: AbortController | null = null;
 	let universalSearchHighlightFrame: number | null = null;
 	let universalSearchSelectionActive = false;
+	let navbarFloating = false;
+	let navbarScrollFrame: number | null = null;
 	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
 	const iconActionButtonClass =
 		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
+	const navbarAccentActionButtonClass =
+		'navbar-action-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
 	const normalizePath = (path: string) => {
 		const pathOnly = path.split(/[?#]/)[0] || '/';
 		if (pathOnly === '/') return '/';
@@ -98,18 +94,6 @@
 	const mobilePrimaryNavbarItems = primaryNavbarItems.filter(
 		(item) => item.href !== profile.assistant
 	);
-	const primaryNavbarHrefSet = new Set(primaryNavbarItems.map((item) => item.href));
-	const moreNavbarItems: MenuNavItem[] = navItems
-		.filter((item) => !primaryNavbarHrefSet.has(item.href))
-		.map((item) => ({ label: item.label, href: item.href }));
-	const extraMoreNavbarItems: MenuNavItem[] = [{ label: 'Certifications' }];
-	const moreNavbarItemsWithExtras: MenuNavItem[] = [
-		...moreNavbarItems,
-		...extraMoreNavbarItems.filter(
-			(extraItem) =>
-				!moreNavbarItems.some((item) => item.label.toLowerCase() === extraItem.label.toLowerCase())
-		)
-	];
 	const isNavItemActive = (href: string | undefined, path: string, hash: string) =>
 		typeof href === 'string' && matchesActivePath(path, hash, href);
 	$: currentPath = normalizePath($page.url.pathname);
@@ -122,10 +106,6 @@
 				.map((item) => item.href)
 		);
 	}
-	$: moreMenuActive = moreNavbarItemsWithExtras.some((item) =>
-		isNavItemActive(item.href, currentPath, currentHash)
-	);
-
 	const focusSearchInput = () => {
 		requestAnimationFrame(() => {
 			searchInputEl?.focus();
@@ -330,7 +310,6 @@
 
 	const openSearchPanel = () => {
 		mobileOpen = false;
-		desktopMoreOpen = false;
 		searchQuery = $page.url.searchParams.get('q') ?? '';
 		searchOpen = true;
 		searchError = '';
@@ -388,10 +367,6 @@
 				closeSearchPanel();
 				return;
 			}
-			if (desktopMoreOpen) {
-				desktopMoreOpen = false;
-				return;
-			}
 			if (mobileOpen) {
 				mobileOpen = false;
 			}
@@ -429,10 +404,27 @@
 		applyTheme(nextTheme);
 	};
 
+	const syncNavbarFloatingState = () => {
+		if (typeof window === 'undefined') return;
+		const nextNavbarFloating = navbarFloating ? window.scrollY > 12 : window.scrollY > 32;
+		if (nextNavbarFloating !== navbarFloating) {
+			navbarFloating = nextNavbarFloating;
+		}
+	};
+
+	const handleNavbarScroll = () => {
+		if (navbarScrollFrame !== null) return;
+		navbarScrollFrame = window.requestAnimationFrame(() => {
+			navbarScrollFrame = null;
+			syncNavbarFloatingState();
+		});
+	};
+
 	onMount(() => {
 		const initialTheme =
 			readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 		applyTheme(initialTheme);
+		syncNavbarFloatingState();
 		const prefetchDefaultSearch = () => {
 			void fetchUniversalSearch('', { showLoading: false });
 		};
@@ -454,9 +446,6 @@
 		const handlePointerDown = (event: PointerEvent) => {
 			const target = event.target as HTMLElement | null;
 			if (!target) return;
-			if (desktopMoreOpen && !target.closest('[data-more-menu]')) {
-				desktopMoreOpen = false;
-			}
 			if (universalSearchSelectionActive) {
 				clearUniversalSearchHighlightState();
 			}
@@ -464,6 +453,7 @@
 
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		window.addEventListener('pointerdown', handlePointerDown);
+		window.addEventListener('scroll', handleNavbarScroll, { passive: true });
 		queueUniversalSearchHighlight(
 			new URL(window.location.href).searchParams.get(universalSearchHighlightParam) ?? ''
 		);
@@ -472,8 +462,13 @@
 			abortSearchRequest();
 			cancelQueuedUniversalSearchHighlight();
 			clearUniversalSearchSelection();
+			if (navbarScrollFrame !== null) {
+				window.cancelAnimationFrame(navbarScrollFrame);
+				navbarScrollFrame = null;
+			}
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
 			window.removeEventListener('pointerdown', handlePointerDown);
+			window.removeEventListener('scroll', handleNavbarScroll);
 		};
 	});
 
@@ -510,125 +505,38 @@
 <svelte:window on:keydown={handleWindowKeydown} />
 
 <div class="min-h-screen bg-white text-black">
-	<header class="sticky top-0 z-50 border-b border-black/10 bg-white/88 backdrop-blur-md">
-		<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-			<div class="flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6">
-				<a href={resolve('/')} class="flex min-w-0 items-center">
+	<header
+		class={`site-header sticky z-50 ${navbarFloating ? 'site-header-floating' : ''}`}
+	>
+		<div class="navbar-shell mx-auto max-w-6xl px-6 sm:px-7 md:px-8 lg:px-9">
+			<div
+				class="navbar-inner flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+			>
+				<a href={resolve('/')} class="flex min-w-0 items-center lg:justify-self-start">
 					<img src="/logos/logo.png" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
 				</a>
 
-				<div class="hidden h-full items-center gap-4 lg:flex">
-					<nav class="flex h-full items-center gap-6 xl:gap-8">
-						{#each primaryNavbarItems as item (item.href)}
-							<a
-								href={resolve(item.href)}
-								class={`nav-font border-b py-1 text-[15px] font-medium transition ${
-									activeHrefSet.has(item.href)
-										? 'nav-link-active border-black text-black'
-										: 'nav-link-hover-accent border-transparent text-black'
-								}`}
-							>
-								{item.label}
-							</a>
-						{/each}
-
-						{#if moreNavbarItemsWithExtras.length > 0}
-							<div
-								class="relative flex h-full items-center"
-								role="presentation"
-								data-more-menu
-								on:mouseenter={() => (desktopMoreOpen = true)}
-								on:mouseleave={() => (desktopMoreOpen = false)}
-							>
-								<button
-									type="button"
-									class={`desktop-more-toggle nav-font inline-flex items-center gap-1.5 border-b py-1 text-[15px] font-medium transition ${
-										moreMenuActive || desktopMoreOpen
-											? 'nav-link-active border-black text-black'
-											: 'nav-link-hover-accent border-transparent text-black'
-									}`}
-									aria-haspopup="menu"
-									aria-expanded={desktopMoreOpen}
-									on:click={() => (desktopMoreOpen = true)}
-								>
-									More
-									<ChevronDown
-										size={14}
-										strokeWidth={2}
-										class={`transition ${desktopMoreOpen ? 'rotate-180' : ''}`}
-									/>
-								</button>
-
-								{#if desktopMoreOpen}
-									<div
-										class="absolute top-full right-0 z-30 w-[236px] rounded-t-none rounded-b-lg border border-black/12 bg-white p-2"
-										role="menu"
-									>
-										<div class="flex flex-col gap-1">
-											{#each moreNavbarItemsWithExtras as item (`${item.label}-${item.href ?? 'none'}`)}
-												{#if item.href}
-													<a
-														href={withBase(item.href)}
-														role="menuitem"
-														class={`nav-font block px-2 py-2 text-[15px] font-medium transition ${
-															isNavItemActive(item.href, currentPath, currentHash)
-																? 'nav-link-active-text'
-																: 'nav-link-hover-accent-text text-black'
-														}`}
-														on:click={() => (desktopMoreOpen = false)}
-													>
-														{item.label}
-													</a>
-												{:else}
-													<span
-														role="menuitem"
-														aria-disabled="true"
-														class="nav-font block cursor-default px-2 py-2 text-[15px] font-medium text-black"
-													>
-														{item.label}
-													</span>
-												{/if}
-											{/each}
-										</div>
-									</div>
-								{/if}
-							</div>
-						{/if}
-					</nav>
-
-					<div class="flex items-center gap-2">
-						<button
-							type="button"
-							aria-label="Search"
-							title="Search (Ctrl/Cmd+K)"
-							class={iconActionButtonClass}
-							on:click={openSearchPanel}
+				<nav class="hidden h-full items-center justify-center gap-6 lg:flex xl:gap-8">
+					{#each primaryNavbarItems as item (item.href)}
+						<a
+							href={resolve(item.href)}
+							class={`nav-font border-b py-1 text-[15px] font-medium transition ${
+								activeHrefSet.has(item.href)
+									? 'nav-link-active border-black text-black'
+									: 'nav-link-hover-accent border-transparent text-black'
+							}`}
 						>
-							<Search size={17} strokeWidth={2} />
-						</button>
+							{item.label}
+						</a>
+					{/each}
+				</nav>
 
-						<button
-							type="button"
-							aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-							aria-pressed={theme === 'dark'}
-							title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-							class={iconActionButtonClass}
-							on:click={toggleTheme}
-						>
-							{#if theme === 'dark'}
-								<Sun size={17} strokeWidth={2} />
-							{:else}
-								<Moon size={17} strokeWidth={2} />
-							{/if}
-						</button>
-					</div>
-				</div>
-
-				<div class="flex items-center gap-2 lg:hidden">
+				<div class="hidden items-center justify-end gap-2 lg:flex">
 					<button
 						type="button"
 						aria-label="Search"
-						class={iconActionButtonClass}
+						title="Search (Ctrl/Cmd+K)"
+						class={navbarAccentActionButtonClass}
 						on:click={openSearchPanel}
 					>
 						<Search size={17} strokeWidth={2} />
@@ -639,7 +547,33 @@
 						aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
 						aria-pressed={theme === 'dark'}
 						title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-						class={iconActionButtonClass}
+						class={navbarAccentActionButtonClass}
+						on:click={toggleTheme}
+					>
+						{#if theme === 'dark'}
+							<Sun size={17} strokeWidth={2} />
+						{:else}
+							<Moon size={17} strokeWidth={2} />
+						{/if}
+					</button>
+				</div>
+
+				<div class="flex items-center gap-2 lg:hidden">
+					<button
+						type="button"
+						aria-label="Search"
+						class={navbarAccentActionButtonClass}
+						on:click={openSearchPanel}
+					>
+						<Search size={17} strokeWidth={2} />
+					</button>
+
+					<button
+						type="button"
+						aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+						aria-pressed={theme === 'dark'}
+						title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+						class={navbarAccentActionButtonClass}
 						on:click={toggleTheme}
 					>
 						{#if theme === 'dark'}
@@ -654,8 +588,6 @@
 						class={iconActionButtonClass}
 						aria-label="Open menu"
 						on:click={() => {
-							desktopMoreOpen = false;
-							mobileMoreOpen = false;
 							mobileOpen = true;
 						}}
 					>
@@ -673,7 +605,6 @@
 				class="absolute inset-0 bg-black/25 backdrop-blur-[2px]"
 				aria-label="Close menu overlay"
 				on:click={() => {
-					mobileMoreOpen = false;
 					mobileOpen = false;
 				}}
 			></button>
@@ -689,7 +620,6 @@
 						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 transition hover:border-black/20 hover:bg-black/[0.03]"
 						aria-label="Close menu"
 						on:click={() => {
-							mobileMoreOpen = false;
 							mobileOpen = false;
 						}}
 					>
@@ -707,7 +637,6 @@
 								homeMenuActive ? 'nav-link-active-text' : 'text-black'
 							}`}
 							on:click={() => {
-								mobileMoreOpen = false;
 								mobileOpen = false;
 							}}
 						>
@@ -721,7 +650,6 @@
 									activeHrefSet.has(item.href) ? 'nav-link-active-text' : 'text-black'
 								}`}
 								on:click={() => {
-									mobileMoreOpen = false;
 									mobileOpen = false;
 								}}
 							>
@@ -729,55 +657,6 @@
 							</a>
 						{/each}
 
-						{#if moreNavbarItemsWithExtras.length > 0}
-							<div class="mt-1">
-								<button
-									type="button"
-									class={`mobile-more-toggle flex w-full items-center justify-between py-3 text-left transition ${
-										moreMenuActive ? 'nav-link-active-text' : 'text-black'
-									}`}
-									aria-expanded={mobileMoreOpen}
-									on:click={() => (mobileMoreOpen = !mobileMoreOpen)}
-								>
-									<span class="mobile-top-menu-label">More</span>
-									<ChevronDown
-										size={16}
-										strokeWidth={2}
-										class={`transition ${mobileMoreOpen ? 'rotate-180' : ''}`}
-									/>
-								</button>
-
-								{#if mobileMoreOpen}
-									<div class="mt-0.5 flex flex-col border-l border-black/8 pl-3">
-										{#each moreNavbarItemsWithExtras as item (`${item.label}-${item.href ?? 'none'}`)}
-											{#if item.href}
-												<a
-													href={withBase(item.href)}
-													class={`py-2.5 text-[1.12rem] font-medium tracking-[-0.02em] transition ${
-														isNavItemActive(item.href, currentPath, currentHash)
-															? 'nav-link-active-text'
-															: 'text-black'
-													}`}
-													on:click={() => {
-														mobileMoreOpen = false;
-														mobileOpen = false;
-													}}
-												>
-													{item.label}
-												</a>
-											{:else}
-												<span
-													aria-disabled="true"
-													class="py-2.5 text-[1.12rem] font-medium tracking-[-0.02em] text-black"
-												>
-													{item.label}
-												</span>
-											{/if}
-										{/each}
-									</div>
-								{/if}
-							</div>
-						{/if}
 					</nav>
 				</div>
 
@@ -786,7 +665,6 @@
 						href={resolve(profile.assistant)}
 						class="primary-cta flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
 						on:click={() => {
-							mobileMoreOpen = false;
 							mobileOpen = false;
 						}}
 					>
@@ -972,19 +850,93 @@
 </div>
 
 <style>
-	.desktop-more-toggle {
-		font: inherit;
+	.site-header {
+		top: 0;
+		border-bottom: 1px solid transparent;
+		background-color: rgb(var(--surface-rgb) / 0.88);
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+		transition:
+			border-color 260ms ease,
+			background-color 260ms ease;
 	}
 
-	.mobile-more-toggle {
-		font-family: inherit;
+	.site-header-floating {
+		border-color: transparent;
+		background-color: transparent;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
 	}
 
-	.mobile-top-menu-label {
-		font-size: 1.38rem;
-		font-weight: 600;
-		letter-spacing: -0.03em;
-		line-height: 1.2;
+	.navbar-shell {
+		width: 100%;
+		border: 1px solid transparent;
+		border-radius: 0;
+		background-color: transparent;
+		transform: translate3d(0, 0, 0);
+		will-change: transform;
+		transition:
+			transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 260ms ease,
+			border-radius 220ms ease,
+			background-color 260ms ease,
+			box-shadow 220ms ease;
+	}
+
+	.site-header-floating .navbar-shell {
+		width: calc(100% - 1rem);
+		max-width: 58rem;
+		padding-inline: 1rem;
+		border-color: rgb(var(--text-rgb) / 0.1);
+		border-radius: 24px;
+		background-color: rgb(var(--surface-rgb) / 0.82);
+		transform: translate3d(0, 0.75rem, 0);
+		box-shadow:
+			0 18px 60px -28px rgb(var(--text-rgb) / 0.42),
+			0 0 0 1px rgb(var(--surface-rgb) / 0.5) inset;
+		backdrop-filter: blur(12px) saturate(1.05);
+		-webkit-backdrop-filter: blur(12px) saturate(1.05);
+	}
+
+	.site-header-floating .navbar-shell img {
+		height: 2.25rem;
+	}
+
+	.site-header-floating .navbar-inner {
+		height: 3.75rem;
+	}
+
+	.navbar-action-button {
+		border-color: rgb(var(--accent-rgb) / 0.26);
+		background-color: rgb(var(--accent-rgb) / 0.08);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.navbar-action-button:hover {
+		border-color: rgb(var(--accent-rgb) / 0.48);
+		background-color: rgb(var(--accent-rgb) / 0.15);
+		color: rgb(var(--accent-rgb));
+	}
+
+	:root.dark .site-header-floating .navbar-shell {
+		background-color: rgb(var(--surface-rgb) / 0.72);
+		box-shadow:
+			0 18px 60px -28px rgba(0, 0, 0, 0.78),
+			0 0 0 1px rgb(var(--surface-rgb) / 0.45) inset;
+	}
+
+	@media (min-width: 640px) {
+		.site-header-floating .navbar-shell {
+			padding-inline: 1.75rem;
+		}
+
+		.site-header-floating .navbar-shell img {
+			height: 2.5rem;
+		}
+
+		.site-header-floating .navbar-inner {
+			height: 4rem;
+		}
 	}
 
 	.mobile-menu-scroll {
