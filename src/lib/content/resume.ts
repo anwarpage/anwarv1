@@ -47,7 +47,14 @@ export const mySkills = [
 	'Artificial Intelligence',
 	'Machine Learning',
 	'Natural Language Processing',
-	'Data Analysis'
+	'Data Analysis',
+	'Analytical Thinking',
+	'Communication',
+	'Teamwork',
+	'Adaptability',
+	'Initiative',
+	'Resilience',
+	'Leadership'
 ] as const;
 
 export const education: readonly ResumeTimelineItem[] = [

@@ -39,6 +39,7 @@
 	const linkedInExperienceUrl = 'https://www.linkedin.com/in/mkaspulanwar/details/experience/';
 	const linkedInCertificationsUrl =
 		'https://www.linkedin.com/in/mkaspulanwar/details/certifications/';
+	const skillsText = mySkills.join(' ⋅ ');
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -82,11 +83,7 @@
 					{profile.role}
 				</p>
 
-				<p class="type-body-lg mt-4 max-w-3xl text-black/58">
-					{shortDescription}
-				</p>
-
-				<div class="mx-auto mt-4 flex w-full max-w-[360px] flex-col gap-2.5 lg:hidden">
+				<div class="mx-auto mt-5 flex w-full max-w-[360px] flex-col gap-2.5 lg:hidden">
 					{#each contactLinks as link (link.label)}
 						<a
 							href={link.href}
@@ -105,6 +102,10 @@
 						</a>
 					{/each}
 				</div>
+
+				<p class="type-body-lg mt-4 max-w-3xl text-black/58">
+					{shortDescription}
+				</p>
 			</div>
 
 			<div class="lg:col-span-2"></div>
@@ -132,18 +133,14 @@
 			</div>
 
 			<div class="min-w-0 lg:col-start-2">
-				<div>
-					<h2 class="type-section-title text-black">My Skills</h2>
-				</div>
+				<div class="rounded-2xl border border-black/12 px-5 py-4.5 sm:px-6 sm:py-5">
+					<h2 class="text-[1.05rem] leading-tight font-extrabold tracking-[0.01em] text-black">
+						My Skills
+					</h2>
 
-				<div class="mt-4 flex flex-wrap gap-2">
-					{#each mySkills as skill (skill)}
-						<span
-							class="inline-flex rounded-full border border-black/10 px-3 py-1.5 text-[11px] font-semibold text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] sm:text-[12px]"
-						>
-							{skill}
-						</span>
-					{/each}
+					<p class="type-body mt-3 text-black/56" aria-label={`Skills: ${mySkills.join(', ')}`}>
+						{skillsText}
+					</p>
 				</div>
 			</div>
 		</div>
