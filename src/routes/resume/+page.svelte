@@ -70,6 +70,26 @@
 						class="aspect-[4/5] w-full rounded-[0.9rem] border border-black/8 object-cover sm:rounded-[1rem]"
 					/>
 				</div>
+
+				<div class="mt-4 hidden w-full flex-col gap-2.5 lg:flex">
+					{#each contactLinks as link (link.label)}
+						<a
+							href={link.href}
+							target={link.target}
+							rel={link.rel}
+							download={link.download}
+							class={`group inline-flex items-center justify-between rounded-xl border px-4 py-3 text-[13px] font-semibold text-black transition hover:border-black/20 sm:text-sm ${link.isPrimary ? 'primary-cta border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
+						>
+							<span>{link.label}</span>
+							<svelte:component
+								this={link.icon}
+								size={16}
+								strokeWidth={2}
+								class="transition group-hover:translate-x-[1px]"
+							/>
+						</a>
+					{/each}
+				</div>
 			</div>
 
 			<div class="min-w-0">
@@ -106,34 +126,8 @@
 				<p class="type-body-lg mt-4 max-w-3xl text-black/58">
 					{shortDescription}
 				</p>
-			</div>
 
-			<div class="lg:col-span-2"></div>
-
-			<div class="hidden lg:col-start-1 lg:block">
-				<div class="mx-auto flex w-full max-w-[340px] flex-col gap-2.5 lg:mx-0">
-					{#each contactLinks as link (link.label)}
-						<a
-							href={link.href}
-							target={link.target}
-							rel={link.rel}
-							download={link.download}
-							class={`group inline-flex items-center justify-between rounded-xl border px-4 py-3 text-[13px] font-semibold text-black transition hover:border-black/20 sm:text-sm ${link.isPrimary ? 'primary-cta border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
-						>
-							<span>{link.label}</span>
-							<svelte:component
-								this={link.icon}
-								size={16}
-								strokeWidth={2}
-								class="transition group-hover:translate-x-[1px]"
-							/>
-						</a>
-					{/each}
-				</div>
-			</div>
-
-			<div class="min-w-0 lg:col-start-2">
-				<div class="rounded-2xl border border-black/12 px-5 py-4.5 sm:px-6 sm:py-5">
+				<div class="mt-6 rounded-2xl border border-black/12 px-5 py-4.5 sm:px-6 sm:py-5">
 					<h2 class="text-[1.05rem] leading-tight font-extrabold tracking-[0.01em] text-black">
 						My Skills
 					</h2>
