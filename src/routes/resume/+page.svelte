@@ -9,7 +9,7 @@
 		awards,
 		certifications
 	} from '$lib/content/resume';
-	import { Download, Mail, ExternalLink } from '@lucide/svelte';
+	import { ChevronDown, ChevronUp, Download, Mail, ExternalLink } from '@lucide/svelte';
 
 	type ContactLink = {
 		label: string;
@@ -36,10 +36,29 @@
 		}
 	] as const;
 
-	const linkedInExperienceUrl = 'https://www.linkedin.com/in/mkaspulanwar/details/experience/';
 	const linkedInCertificationsUrl =
 		'https://www.linkedin.com/in/mkaspulanwar/details/certifications/';
+	const educationPreviewLimit = 2;
+	const experiencePreviewLimit = 3;
 	const skillsText = mySkills.join(' ⋅ ');
+
+	let showAllEducation = false;
+	let showAllExperiences = false;
+
+	function toggleEducationItems() {
+		showAllEducation = !showAllEducation;
+	}
+
+	function toggleExperienceItems() {
+		showAllExperiences = !showAllExperiences;
+	}
+
+	$: visibleEducation = showAllEducation ? education : education.slice(0, educationPreviewLimit);
+	$: visibleExperiences = showAllExperiences
+		? experiences
+		: experiences.slice(0, experiencePreviewLimit);
+	$: hasMoreEducation = education.length > educationPreviewLimit;
+	$: hasMoreExperiences = experiences.length > experiencePreviewLimit;
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -142,12 +161,17 @@
 
 	{#if education.length > 0}
 		<section class="py-3 sm:py-4">
-			<div>
+			<div class="flex items-center justify-between gap-3">
 				<h2 class="type-section-title text-black">Education</h2>
+				<span
+					class="inline-flex rounded-lg border border-black/10 px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/56"
+				>
+					{education.length} education {education.length === 1 ? 'entry' : 'entries'}
+				</span>
 			</div>
 
 			<div class="mt-1.5">
-				{#each education as item (`${item.organization}-${item.period}`)}
+				{#each visibleEducation as item, index (`${item.organization}-${item.period}-${index}`)}
 					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="type-date text-black/55">
 							{item.period}
@@ -203,6 +227,23 @@
 					</article>
 				{/each}
 			</div>
+
+			{#if hasMoreEducation}
+				<div class="mt-4 flex justify-center">
+					<button
+						type="button"
+						class="resume-toggle-btn type-body-compact inline-flex cursor-pointer items-center gap-1.5 rounded-[0.75rem] border px-3.5 py-2.5 font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+						onclick={toggleEducationItems}
+					>
+						{showAllEducation ? 'Show Less' : 'Show More'}
+						{#if showAllEducation}
+							<ChevronUp size={14} strokeWidth={2.2} />
+						{:else}
+							<ChevronDown size={14} strokeWidth={2.2} />
+						{/if}
+					</button>
+				</div>
+			{/if}
 		</section>
 	{/if}
 
@@ -210,19 +251,15 @@
 		<section class="py-3 sm:py-4">
 			<div class="flex items-center justify-between gap-3">
 				<h2 class="type-section-title text-black">Experience</h2>
-				<a
-					href={linkedInExperienceUrl}
-					target="_blank"
-					rel="noreferrer"
-					class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black"
+				<span
+					class="inline-flex rounded-lg border border-black/10 px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/56"
 				>
-					Show more
-					<ExternalLink size={14} strokeWidth={2} />
-				</a>
+					{experiences.length} experience {experiences.length === 1 ? 'entry' : 'entries'}
+				</span>
 			</div>
 
 			<div class="mt-1.5">
-				{#each experiences as item (`${item.organization}-${item.period}`)}
+				{#each visibleExperiences as item, index (`${item.organization}-${item.period}-${index}`)}
 					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="type-date text-black/55">
 							{item.period}
@@ -273,6 +310,23 @@
 					</article>
 				{/each}
 			</div>
+
+			{#if hasMoreExperiences}
+				<div class="mt-4 flex justify-center">
+					<button
+						type="button"
+						class="resume-toggle-btn type-body-compact inline-flex cursor-pointer items-center gap-1.5 rounded-[0.75rem] border px-3.5 py-2.5 font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
+						onclick={toggleExperienceItems}
+					>
+						{showAllExperiences ? 'Show Less' : 'Show More'}
+						{#if showAllExperiences}
+							<ChevronUp size={14} strokeWidth={2.2} />
+						{:else}
+							<ChevronDown size={14} strokeWidth={2.2} />
+						{/if}
+					</button>
+				</div>
+			{/if}
 		</section>
 	{/if}
 
@@ -377,3 +431,21 @@
 		</section>
 	{/if}
 </div>
+
+<style>
+	.resume-toggle-btn {
+		color: rgb(var(--accent-rgb));
+		border-color: rgb(var(--accent-rgb) / 0.38);
+		background-color: rgb(var(--accent-rgb) / 0.08);
+		transition:
+			color 140ms ease,
+			border-color 140ms ease,
+			background-color 140ms ease;
+	}
+
+	.resume-toggle-btn:hover {
+		color: rgb(var(--accent-rgb));
+		border-color: rgb(var(--accent-rgb) / 0.56);
+		background-color: rgb(var(--accent-rgb) / 0.14);
+	}
+</style>

@@ -75,6 +75,14 @@ export const education: readonly ResumeTimelineItem[] = [
 		logo: '/logos/amz.png',
 		location: 'Banjarmasin, Indonesia',
 		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
+	},
+	{
+		organization: 'SMA AL Mazaya Islamic Senior High School',
+		title: 'Science & Mathematics Major',
+		period: formatResumePeriod('2018-07', '2021-05'),
+		logo: '/logos/amz.png',
+		location: 'Banjarmasin, Indonesia',
+		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
 	}
 ];
 
@@ -108,6 +116,16 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		activityType: 'Facilitator Program',
 		description:
 			'Mastered the Machine Learning path on Google Cloud through intensive, hands-on learning and practical application in the Google Cloud Arcade 2025 program.'
+	},
+	{
+		organization: 'Himpunan Mahasiswa Teknologi Informasi',
+		title: 'Vice President',
+		period: formatResumePeriod('2025-04', '2026-02'),
+		logo: '/logos/hmti.png',
+		location: 'Banjarbaru, Indonesia',
+		activityType: 'Organization',
+		description:
+			'Assist the President in managing organizational duties and ensuring consistency across internal operations.'
 	}
 ];
 
