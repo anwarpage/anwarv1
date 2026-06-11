@@ -48,8 +48,6 @@
 	let searchAbortController: AbortController | null = null;
 	let universalSearchHighlightFrame: number | null = null;
 	let universalSearchSelectionActive = false;
-	let navbarFloating = false;
-	let navbarScrollFrame: number | null = null;
 	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
 	const iconActionButtonClass =
@@ -404,27 +402,10 @@
 		applyTheme(nextTheme);
 	};
 
-	const syncNavbarFloatingState = () => {
-		if (typeof window === 'undefined') return;
-		const nextNavbarFloating = navbarFloating ? window.scrollY > 12 : window.scrollY > 32;
-		if (nextNavbarFloating !== navbarFloating) {
-			navbarFloating = nextNavbarFloating;
-		}
-	};
-
-	const handleNavbarScroll = () => {
-		if (navbarScrollFrame !== null) return;
-		navbarScrollFrame = window.requestAnimationFrame(() => {
-			navbarScrollFrame = null;
-			syncNavbarFloatingState();
-		});
-	};
-
 	onMount(() => {
 		const initialTheme =
 			readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 		applyTheme(initialTheme);
-		syncNavbarFloatingState();
 		const prefetchDefaultSearch = () => {
 			void fetchUniversalSearch('', { showLoading: false });
 		};
@@ -453,7 +434,6 @@
 
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		window.addEventListener('pointerdown', handlePointerDown);
-		window.addEventListener('scroll', handleNavbarScroll, { passive: true });
 		queueUniversalSearchHighlight(
 			new URL(window.location.href).searchParams.get(universalSearchHighlightParam) ?? ''
 		);
@@ -462,13 +442,8 @@
 			abortSearchRequest();
 			cancelQueuedUniversalSearchHighlight();
 			clearUniversalSearchSelection();
-			if (navbarScrollFrame !== null) {
-				window.cancelAnimationFrame(navbarScrollFrame);
-				navbarScrollFrame = null;
-			}
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
 			window.removeEventListener('pointerdown', handlePointerDown);
-			window.removeEventListener('scroll', handleNavbarScroll);
 		};
 	});
 
@@ -505,9 +480,7 @@
 <svelte:window on:keydown={handleWindowKeydown} />
 
 <div class="min-h-screen bg-white text-black">
-	<header
-		class={`site-header sticky z-50 ${navbarFloating ? 'site-header-floating' : ''}`}
-	>
+	<header class="site-header sticky z-50">
 		<div class="navbar-shell mx-auto max-w-6xl px-6 sm:px-7 md:px-8 lg:px-9">
 			<div
 				class="navbar-inner flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
@@ -851,66 +824,43 @@
 
 <style>
 	.site-header {
-		top: 0;
+		top: 0.75rem;
 		border-bottom: 1px solid transparent;
-		background-color: rgb(var(--surface-rgb) / 0.88);
-		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
-		transition:
-			border-color 260ms ease,
-			background-color 260ms ease;
-	}
-
-	.site-header-floating {
-		border-color: transparent;
 		background-color: transparent;
-		backdrop-filter: none;
-		-webkit-backdrop-filter: none;
 	}
 
 	.navbar-inner {
-		transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+		height: 3.75rem;
 	}
 
 	.navbar-shell {
-		width: 100%;
-		border: 1px solid transparent;
-		border-radius: 0;
-		background-color: transparent;
-		transform: translate3d(0, 0, 0);
-		overflow: hidden;
-		will-change: transform;
-		transition:
-			width 260ms cubic-bezier(0.22, 1, 0.36, 1),
-			max-width 260ms cubic-bezier(0.22, 1, 0.36, 1),
-			transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-			border-color 220ms ease,
-			border-radius 220ms ease,
-			background-color 220ms ease,
-			box-shadow 220ms ease;
-	}
-
-	.site-header-floating .navbar-shell {
+		position: relative;
+		isolation: isolate;
 		width: calc(100% - 2rem);
 		max-width: 58rem;
-		border-color: rgb(var(--text-rgb) / 0.1);
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
 		border-radius: 24px;
-		background-color: rgb(var(--surface-rgb) / 0.82);
-		transform: translate3d(0, 0.75rem, 0);
+		background-color: rgb(var(--surface-rgb) / 0.88);
+		transform: translate3d(0, 0, 0);
+		overflow: visible;
+		backdrop-filter: blur(8px) saturate(1.04);
+		-webkit-backdrop-filter: blur(8px) saturate(1.04);
+	}
+
+	.navbar-shell::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
 		box-shadow:
-			0 18px 60px -28px rgb(var(--text-rgb) / 0.42),
-			0 0 0 1px rgb(var(--surface-rgb) / 0.5) inset;
-		backdrop-filter: blur(12px) saturate(1.05);
-		-webkit-backdrop-filter: blur(12px) saturate(1.05);
+			0 12px 34px -24px rgb(var(--text-rgb) / 0.32),
+			0 0 0 1px rgb(var(--surface-rgb) / 0.42) inset;
+		opacity: 1;
 	}
 
-	.site-header-floating .navbar-shell img {
+	.navbar-shell img {
 		height: 2.25rem;
-		transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.site-header-floating .navbar-inner {
-		height: 3.75rem;
 	}
 
 	.navbar-action-button {
@@ -925,24 +875,27 @@
 		color: rgb(var(--accent-rgb));
 	}
 
-	:root.dark .site-header-floating .navbar-shell {
-		background-color: rgb(var(--surface-rgb) / 0.72);
+	:root.dark .navbar-shell {
+		background-color: rgb(var(--surface-rgb) / 0.8);
+	}
+
+	:root.dark .navbar-shell::before {
 		box-shadow:
-			0 18px 60px -28px rgba(0, 0, 0, 0.78),
-			0 0 0 1px rgb(var(--surface-rgb) / 0.45) inset;
+			0 12px 34px -24px rgba(0, 0, 0, 0.7),
+			0 0 0 1px rgb(var(--surface-rgb) / 0.38) inset;
 	}
 
 	@media (min-width: 640px) {
-		.site-header-floating .navbar-shell {
+		.navbar-shell {
 			width: calc(100% - 2.5rem);
 			padding-inline: 1.75rem;
 		}
 
-		.site-header-floating .navbar-shell img {
+		.navbar-shell img {
 			height: 2.5rem;
 		}
 
-		.site-header-floating .navbar-inner {
+		.navbar-inner {
 			height: 4rem;
 		}
 	}
