@@ -142,7 +142,7 @@
 					{/each}
 				</div>
 
-				<p class="type-body-lg mt-4 max-w-3xl text-black/58">
+				<p class="type-body-lg mt-4 max-w-3xl whitespace-pre-line text-black/58">
 					{shortDescription}
 				</p>
 

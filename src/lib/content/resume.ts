@@ -40,8 +40,11 @@ function formatResumePeriod(start: string, end?: string) {
 	return `${startLabel} - ${endLabel}`;
 }
 
-export const shortDescription =
-	"I'm M. Kaspul Anwar, an undergraduate student majoring in Information Technology at Universitas Islam Negeri Antasari. I'm passionate about data science and machine learning, with a solid foundation in Python, machine learning algorithms, TensorFlow, and database systems. I thrive on turning complex data into actionable insights and building intelligent solutions that solve real-world problems. I'm driven by curiosity, and committed to contributing to impactful, data-driven projects that make a difference.";
+export const shortDescription = `I’m M. Kaspul Anwar, an Information Technology undergraduate student at Universitas Islam Negeri Antasari with a strong interest in Machine Learning, Data Analytics, and Artificial Intelligence.
+
+I enjoy working with data, building machine learning models, and turning information into practical insights. Through academic, personal, and learning-based projects, I have gained experience with Python, TensorFlow, databases, and software implementation.
+
+Currently, I’m continuing to improve my skills in machine learning and data-focused development, while being open to opportunities where I can learn, contribute, and grow in AI-related fields.`;
 
 export const mySkills = [
 	'Artificial Intelligence',
