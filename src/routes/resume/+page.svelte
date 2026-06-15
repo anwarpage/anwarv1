@@ -1,14 +1,7 @@
 ﻿<script lang="ts">
 	import { resolve } from '$app/paths';
 	import { profile } from '$lib/config/site';
-	import {
-		shortDescription,
-		mySkills,
-		education,
-		experiences,
-		awards,
-		certifications
-	} from '$lib/content/resume';
+	import { shortDescription, mySkills, education, experiences } from '$lib/content/resume';
 	import { ChevronDown, ChevronUp, Download, Mail, ExternalLink } from '@lucide/svelte';
 
 	type ContactLink = {
@@ -33,11 +26,16 @@
 			label: 'Get In Touch',
 			href: resolve(profile.contact),
 			icon: Mail
+		},
+		{
+			label: 'View LinkedIn',
+			href: 'https://linkedin.com/in/mkaspulanwar',
+			target: '_blank',
+			rel: 'noreferrer',
+			icon: ExternalLink
 		}
 	] as const;
 
-	const linkedInCertificationsUrl =
-		'https://www.linkedin.com/in/mkaspulanwar/details/certifications/';
 	const educationPreviewLimit = 2;
 	const experiencePreviewLimit = 3;
 	const skillsText = mySkills.join(' ⋅ ');
@@ -327,107 +325,6 @@
 					</button>
 				</div>
 			{/if}
-		</section>
-	{/if}
-
-	{#if awards.length > 0}
-		<section class="py-3 sm:py-4">
-			<div>
-				<h2 class="type-section-title text-black">Awards</h2>
-			</div>
-
-			<div class="mt-1.5">
-				{#each awards as item (`${item.title}-${item.period}`)}
-					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">
-							{item.period}
-						</div>
-
-						<div class="mt-1.5 md:mt-0">
-							<h3 class="type-item-title-md text-black">
-								{item.title}
-							</h3>
-
-							<div class="mt-2.5 flex items-center gap-2.5">
-								{#if item.logo}
-									<img
-										src={item.logo}
-										alt={`Logo ${item.issuer}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
-										loading="lazy"
-									/>
-								{/if}
-								<p class="type-meta-wide text-black/50">
-									{item.issuer}
-								</p>
-							</div>
-
-							<p class="type-body mt-2 text-black/56">
-								{item.description}
-							</p>
-						</div>
-					</article>
-				{/each}
-			</div>
-		</section>
-	{/if}
-
-	{#if certifications.length > 0}
-		<section class="py-3 sm:py-4">
-			<div class="flex items-center justify-between gap-3">
-				<h2 class="type-section-title text-black">Certification</h2>
-				<a
-					href={linkedInCertificationsUrl}
-					target="_blank"
-					rel="noreferrer"
-					class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/72 transition hover:border-black/20 hover:bg-black/[0.03] hover:text-black"
-				>
-					Show more
-					<ExternalLink size={14} strokeWidth={2} />
-				</a>
-			</div>
-
-			<div class="mt-1.5">
-				{#each certifications as item (`${item.title}-${item.period}`)}
-					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">
-							{item.period}
-						</div>
-
-						<div class="mt-1.5 md:mt-0">
-							<h3 class="type-item-title-md text-black">
-								{item.title}
-							</h3>
-
-							<div class="mt-2.5 flex items-center gap-2.5">
-								{#if item.logo}
-									<img
-										src={item.logo}
-										alt={`Logo ${item.issuer}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
-										loading="lazy"
-									/>
-								{/if}
-								<p class="type-meta-wide text-black/50">
-									{item.issuer}
-								</p>
-							</div>
-
-							{#if item.credentialUrl}
-								<a
-									href={item.credentialUrl}
-									target="_blank"
-									rel="noreferrer"
-									class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-white px-3 py-2 text-[12px] font-semibold text-black/72 transition hover:border-black/20 hover:bg-black/[0.03]"
-								>
-									Show Credential
-									<ExternalLink size={14} strokeWidth={2} />
-								</a>
-							{/if}
-						</div>
-					</article>
-				{/each}
-			</div>
 		</section>
 	{/if}
 </div>
