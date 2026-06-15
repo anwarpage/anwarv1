@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./static/logos/logo.png" alt="Anwar" width="420" />
+</p>
 <h1 align="center">anwarz.dev</h1>
 <p align="center">
   Personal website + AI assistant for M. Kaspul Anwar, built with SvelteKit, Groq, and Supabase-ready backend architecture.
