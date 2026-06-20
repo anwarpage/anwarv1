@@ -48,9 +48,9 @@ export const homeSectionCopy = {
 	viewAllBlogLabel: 'View All Posts',
 	readArticleLabel: 'Read Article',
 	techStackTitle: 'Tech Stack',
-	availabilityTitle: 'Available for AI Engineer Roles',
+	availabilityTitle: 'Open to Opportunities',
 	availabilityDescription:
-		'Open to full-time opportunities and selected collaborations in machine learning, AI systems, and data-driven product development.',
+		'Open to internship, part-time, remote, and full-time opportunities. Always excited to learn, collaborate, and build impactful solutions.',
 	getInTouchLabel: 'Get in Touch',
 	viewResumeLabel: 'View Resume'
 } as const;
