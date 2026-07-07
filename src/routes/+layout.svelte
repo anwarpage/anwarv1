@@ -44,6 +44,7 @@
 	let searchLoading = false;
 	let searchError = '';
 	let searchInputEl: HTMLInputElement | null = null;
+	let navbarShellEl: HTMLDivElement | null = null;
 	let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 	let searchAbortController: AbortController | null = null;
 	let universalSearchHighlightFrame: number | null = null;
@@ -82,7 +83,6 @@
 	};
 	let currentPath = '/';
 	let currentHash = '';
-	let homeMenuActive = false;
 	let activeHrefSet = new Set<string>();
 	const primaryNavOrder = ['/resume', '/projects', '/blog', '/assistant', '/contact'] as const;
 	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
@@ -96,7 +96,6 @@
 		typeof href === 'string' && matchesActivePath(path, hash, href);
 	$: currentPath = normalizePath($page.url.pathname);
 	$: currentHash = $page.url.hash;
-	$: homeMenuActive = isNavItemActive('/', currentPath, currentHash);
 	$: {
 		activeHrefSet = new Set(
 			navItems
@@ -427,6 +426,9 @@
 		const handlePointerDown = (event: PointerEvent) => {
 			const target = event.target as HTMLElement | null;
 			if (!target) return;
+			if (mobileOpen && navbarShellEl && !navbarShellEl.contains(target)) {
+				mobileOpen = false;
+			}
 			if (universalSearchSelectionActive) {
 				clearUniversalSearchHighlightState();
 			}
@@ -481,9 +483,12 @@
 
 <div class="min-h-screen bg-white text-black">
 	<header class="site-header sticky z-50">
-		<div class="navbar-shell mx-auto max-w-6xl px-6 sm:px-7 md:px-8 lg:px-9">
+		<div
+			bind:this={navbarShellEl}
+			class="navbar-shell mx-auto max-w-6xl px-6 sm:px-7 md:px-8 lg:px-9"
+		>
 			<div
-				class="navbar-inner flex h-18 items-center justify-between gap-4 sm:h-20 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+				class="navbar-inner flex items-center justify-between gap-4 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
 			>
 				<a href={resolve('/')} class="flex min-w-0 items-center lg:justify-self-start">
 					<img src="/logos/logo.png" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
@@ -559,98 +564,75 @@
 					<button
 						type="button"
 						class={iconActionButtonClass}
-						aria-label="Open menu"
+						aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+						aria-expanded={mobileOpen}
+						aria-controls="mobile-navbar-menu"
 						on:click={() => {
-							mobileOpen = true;
+							mobileOpen = !mobileOpen;
 						}}
 					>
-						<Menu size={18} strokeWidth={2} />
+						{#if mobileOpen}
+							<X size={18} strokeWidth={2} />
+						{:else}
+							<Menu size={18} strokeWidth={2} />
+						{/if}
 					</button>
 				</div>
 			</div>
-		</div>
-	</header>
 
-	{#if mobileOpen}
-		<div class="fixed inset-0 z-[60] lg:hidden">
-			<button
-				type="button"
-				class="absolute inset-0 bg-black/25 backdrop-blur-[2px]"
-				aria-label="Close menu overlay"
-				on:click={() => {
-					mobileOpen = false;
-				}}
-			></button>
-
-			<aside
-				class="absolute top-3 right-3 bottom-3 flex w-[72%] max-w-[360px] min-w-[260px] flex-col rounded-[2rem] border border-black/8 bg-white px-6 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
+			<div
+				id="mobile-navbar-menu"
+				class:mobile-navbar-panel-open={mobileOpen}
+				class="mobile-navbar-panel lg:hidden"
+				aria-hidden={!mobileOpen}
 			>
-				<div class="flex items-center justify-between">
-					<h2 class="text-[1.38rem] font-semibold tracking-[-0.03em] text-black/92">Menu</h2>
-
-					<button
-						type="button"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 transition hover:border-black/20 hover:bg-black/[0.03]"
-						aria-label="Close menu"
-						on:click={() => {
-							mobileOpen = false;
-						}}
-					>
-						<X size={20} strokeWidth={2} />
-					</button>
-				</div>
-
-				<div class="mt-5 border-t border-black/8"></div>
-
-				<div class="mobile-menu-scroll mt-5 min-h-0 flex-1 overflow-y-auto pr-1">
-					<nav class="flex flex-col gap-1">
+				<div class="mobile-navbar-panel-inner">
+					<nav class="mobile-menu-scroll max-h-[calc(100dvh-7.25rem)] overflow-y-auto py-2">
 						<a
 							href={resolve('/')}
-							class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-								homeMenuActive ? 'nav-link-active-text' : 'text-black'
-							}`}
+							tabindex={mobileOpen ? 0 : -1}
+							class="mobile-dropdown-link"
 							on:click={() => {
 								mobileOpen = false;
 							}}
 						>
-							Home
+							<span>Home</span>
+							<ArrowUpRight size={15} strokeWidth={2} />
 						</a>
 
 						{#each mobilePrimaryNavbarItems as item (item.href)}
 							<a
 								href={resolve(item.href)}
-								class={`py-3 text-[1.38rem] font-semibold tracking-[-0.03em] transition ${
-									activeHrefSet.has(item.href) ? 'nav-link-active-text' : 'text-black'
-								}`}
+								tabindex={mobileOpen ? 0 : -1}
+								class="mobile-dropdown-link"
 								on:click={() => {
 									mobileOpen = false;
 								}}
 							>
-								{item.label}
+								<span>{item.label}</span>
+								<ArrowUpRight size={15} strokeWidth={2} />
 							</a>
 						{/each}
 
+						<a
+							href={resolve(profile.assistant)}
+							tabindex={mobileOpen ? 0 : -1}
+							class="mobile-dropdown-cta mt-1 flex items-center justify-between rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
+							on:click={() => {
+								mobileOpen = false;
+							}}
+						>
+							<span class="flex items-center gap-2.5">
+								<MessageCircle size={17} strokeWidth={2} />
+								Ask My Assistant
+							</span>
+							<ArrowUpRight size={15} strokeWidth={2} />
+						</a>
 					</nav>
 				</div>
-
-				<div class="pt-6">
-					<a
-						href={resolve(profile.assistant)}
-						class="primary-cta flex items-center justify-between rounded-[1.25rem] border border-black/10 bg-black/[0.02] px-4 py-3.5 text-[1rem] font-semibold tracking-[-0.02em] text-black transition hover:border-black/20 hover:bg-black/[0.035]"
-						on:click={() => {
-							mobileOpen = false;
-						}}
-					>
-						<span class="flex items-center gap-3">
-							<MessageCircle size={18} strokeWidth={2} />
-							Ask My Assistant
-						</span>
-						<ArrowUpRight size={16} strokeWidth={2} />
-					</a>
-				</div>
-			</aside>
+			</div>
 		</div>
-	{/if}
+	</header>
 
 	{#if searchOpen}
 		<div class="fixed inset-0 z-[70] px-4 pt-16 sm:px-6 sm:pt-24" role="dialog" aria-modal="true">
@@ -824,23 +806,31 @@
 
 <style>
 	.site-header {
+		--navbar-radius: 24px;
+		--navbar-content-height: 3.75rem;
+		--navbar-bar-height: calc(var(--navbar-content-height) + 2px);
 		top: 0.75rem;
+		height: var(--navbar-bar-height, 3.875rem);
 		border-bottom: 1px solid transparent;
 		background-color: transparent;
+		overflow: visible;
 	}
 
 	.navbar-inner {
-		height: 3.75rem;
+		position: relative;
+		z-index: 2;
+		height: var(--navbar-content-height, 3.75rem);
 	}
 
 	.navbar-shell {
+		--navbar-bg: rgb(var(--surface-rgb) / 0.88);
 		position: relative;
 		isolation: isolate;
 		width: calc(100% - 2rem);
 		max-width: 58rem;
 		border: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-radius: 24px;
-		background-color: rgb(var(--surface-rgb) / 0.88);
+		border-radius: var(--navbar-radius);
+		background-color: var(--navbar-bg);
 		transform: translate3d(0, 0, 0);
 		overflow: visible;
 		backdrop-filter: blur(8px) saturate(1.04);
@@ -876,7 +866,7 @@
 	}
 
 	:root.dark .navbar-shell {
-		background-color: rgb(var(--surface-rgb) / 0.8);
+		--navbar-bg: rgb(var(--surface-rgb) / 0.8);
 	}
 
 	:root.dark .navbar-shell::before {
@@ -886,6 +876,11 @@
 	}
 
 	@media (min-width: 640px) {
+		.site-header {
+			--navbar-content-height: 4rem;
+			height: var(--navbar-bar-height);
+		}
+
 		.navbar-shell {
 			width: calc(100% - 2.5rem);
 			padding-inline: 1.75rem;
@@ -896,7 +891,7 @@
 		}
 
 		.navbar-inner {
-			height: 4rem;
+			height: var(--navbar-content-height);
 		}
 	}
 
@@ -909,6 +904,91 @@
 		width: 0;
 		height: 0;
 		display: none;
+	}
+
+	.mobile-navbar-panel {
+		max-height: 0;
+		opacity: 0;
+		pointer-events: none;
+		overflow: hidden;
+		transform: translateY(-0.12rem);
+		transition:
+			max-height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 180ms ease,
+			transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.mobile-navbar-panel-open {
+		max-height: calc(100dvh - var(--navbar-bar-height) - 1.5rem);
+		opacity: 1;
+		pointer-events: auto;
+		transform: translateY(0);
+	}
+
+	.mobile-navbar-panel-inner {
+		position: relative;
+		min-height: 0;
+		overflow: hidden;
+		padding-bottom: 0.45rem;
+	}
+
+	.mobile-navbar-panel-inner::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 1.5rem;
+		left: 1.5rem;
+		height: 1px;
+		background-color: rgb(var(--text-rgb) / 0.09);
+	}
+
+	.mobile-dropdown-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 3rem;
+		border-radius: 0.95rem;
+		padding: 0.76rem 0.9rem;
+		color: rgb(var(--text-rgb) / 0.76);
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.mobile-dropdown-link:hover {
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.mobile-dropdown-cta {
+		border: 1px solid rgb(var(--accent-rgb) / 0.28);
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb));
+	}
+
+	.mobile-dropdown-cta:hover {
+		border-color: rgb(var(--accent-rgb) / 0.48);
+		background-color: rgb(var(--accent-rgb) / 0.16);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mobile-navbar-panel {
+			transition: none;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.site-header {
+			height: auto;
+		}
+
+		.mobile-navbar-panel {
+			display: none;
+		}
 	}
 
 	.search-panel {
