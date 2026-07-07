@@ -82,6 +82,102 @@ type CacheEntry = {
 
 const cacheByUsername = new Map<string, CacheEntry>();
 
+function normalizeNumber(value: unknown) {
+	return typeof value === 'number' && Number.isFinite(value) ? value : 0;
+}
+
+function normalizeString(value: unknown) {
+	return typeof value === 'string' ? value : '';
+}
+
+function normalizeContributionYear(value: unknown): ContributionYear | null {
+	if (!value || typeof value !== 'object') {
+		return null;
+	}
+
+	const source = value as Partial<ContributionYear>;
+	const id = normalizeString(source.id);
+	const from = normalizeString(source.from);
+	const to = normalizeString(source.to);
+	if (!id || !from || !to || Number.isNaN(Date.parse(from)) || Number.isNaN(Date.parse(to))) {
+		return null;
+	}
+
+	const days = Array.isArray(source.days)
+		? source.days
+				.map((day) => ({
+					date: normalizeString(day?.date),
+					count: normalizeNumber(day?.count),
+					level: normalizeNumber(day?.level)
+				}))
+				.filter((day) => day.date && !Number.isNaN(Date.parse(day.date)))
+		: [];
+
+	return {
+		id,
+		year: normalizeNumber(source.year),
+		selectorLabel: normalizeString(source.selectorLabel) || id,
+		isRollingWindow: Boolean(source.isRollingWindow),
+		from,
+		to,
+		totalContributions: normalizeNumber(source.totalContributions),
+		totalLabel: normalizeString(source.totalLabel),
+		includesPrivateContributions: Boolean(source.includesPrivateContributions),
+		activeDays: normalizeNumber(source.activeDays),
+		longestStreak: normalizeNumber(source.longestStreak),
+		bestDayDate: normalizeString(source.bestDayDate),
+		bestDayCount: normalizeNumber(source.bestDayCount),
+		days
+	};
+}
+
+function normalizeGitHubStatistics(value: unknown): GitHubStatistics | null {
+	if (!value || typeof value !== 'object') {
+		return null;
+	}
+
+	const source = value as Partial<GitHubStatistics>;
+	const username = normalizeString(source.username);
+	if (!username) {
+		return null;
+	}
+
+	const contributionYears = Array.isArray(source.contributionYears)
+		? source.contributionYears
+				.map((item) => normalizeContributionYear(item))
+				.filter((item): item is ContributionYear => Boolean(item))
+		: [];
+	const defaultContributionId = contributionYears.some(
+		(item) => item.id === source.defaultContributionId
+	)
+		? normalizeString(source.defaultContributionId)
+		: (contributionYears[0]?.id ?? '');
+
+	return {
+		username,
+		displayName: normalizeString(source.displayName) || username,
+		profileUrl:
+			normalizeString(source.profileUrl) || `${GITHUB_WEB_BASE_URL}/${encodeURIComponent(username)}`,
+		avatarUrl: normalizeString(source.avatarUrl),
+		bio: normalizeString(source.bio),
+		accountCreatedAt: normalizeString(source.accountCreatedAt) || new Date().toISOString(),
+		followers: normalizeNumber(source.followers),
+		following: normalizeNumber(source.following),
+		publicRepos: normalizeNumber(source.publicRepos),
+		publicGists: normalizeNumber(source.publicGists),
+		totalStars: normalizeNumber(source.totalStars),
+		totalForks: normalizeNumber(source.totalForks),
+		totalOpenIssues: normalizeNumber(source.totalOpenIssues),
+		archivedRepos: normalizeNumber(source.archivedRepos),
+		forkedRepos: normalizeNumber(source.forkedRepos),
+		distinctLanguages: normalizeNumber(source.distinctLanguages),
+		allTimeContributions: normalizeNumber(source.allTimeContributions),
+		defaultContributionId,
+		contributionYears,
+		fetchedAt: normalizeString(source.fetchedAt) || new Date().toISOString()
+	};
+}
+
 function buildCacheEntry(payload: GitHubStatistics): CacheEntry {
 	const fetchedAt = Date.parse(payload.fetchedAt);
 	const createdAt = Number.isNaN(fetchedAt) ? Date.now() : fetchedAt;
@@ -142,7 +238,8 @@ async function readKvCachedStatistics(username: string) {
 	}
 
 	try {
-		return buildCacheEntry(JSON.parse(rawValue) as GitHubStatistics);
+		const cachedStatistics = normalizeGitHubStatistics(JSON.parse(rawValue));
+		return cachedStatistics ? buildCacheEntry(cachedStatistics) : null;
 	} catch (error) {
 		console.error('GitHub statistics KV cache contained invalid JSON.', error);
 		return null;
@@ -770,7 +867,12 @@ export async function getGitHubStatistics(fetchFn: typeof fetch, username: strin
 	const cacheKey = username.toLowerCase();
 	const cachedEntry = cacheByUsername.get(cacheKey);
 	if (cachedEntry && cachedEntry.expiresAt > Date.now()) {
-		return cachedEntry.payload;
+		const cachedStatistics = normalizeGitHubStatistics(cachedEntry.payload);
+		if (cachedStatistics) {
+			return cachedStatistics;
+		}
+
+		cacheByUsername.delete(cacheKey);
 	}
 
 	const kvCachedEntry = await readKvCachedStatistics(cacheKey);

@@ -39,6 +39,7 @@
 	let floatingTooltip = { visible: false, text: '', x: 0, y: 0 };
 
 	const toUtcDate = (dateText: string) => new Date(`${dateText}T00:00:00.000Z`);
+	const isValidDate = (date: Date) => !Number.isNaN(date.getTime());
 	const addUtcDays = (date: Date, days: number) => {
 		const next = new Date(date);
 		next.setUTCDate(next.getUTCDate() + days);
@@ -59,6 +60,13 @@
 		const dayByDate = new Map(window.days.map((day) => [day.date, day]));
 		const fromDate = toUtcDate(window.from);
 		const toDate = toUtcDate(window.to);
+		if (!isValidDate(fromDate) || !isValidDate(toDate) || fromDate > toDate) {
+			return {
+				weeks: [],
+				monthSpans: []
+			};
+		}
+
 		const gridStartDate = addUtcDays(fromDate, -fromDate.getUTCDay());
 		const gridEndDate = addUtcDays(toDate, 6 - toDate.getUTCDay());
 		const totalDays =
@@ -169,13 +177,15 @@
 										{#each selectedHeatmap.weeks as week, weekIndex (`week-${weekIndex}`)}
 											{@const cell = week[dayIndex]}
 											<td class="cell-wrapper">
-												<div
-													class={`heat-cell ${cell.inRange ? `level-${cell.level}` : 'level-none'}`}
-													role="presentation"
-													on:mouseenter={(event) => showFloatingTooltip(event, cell)}
-													on:mousemove={(event) => showFloatingTooltip(event, cell)}
-													on:mouseleave={hideFloatingTooltip}
-												></div>
+												{#if cell}
+													<div
+														class={`heat-cell ${cell.inRange ? `level-${cell.level}` : 'level-none'}`}
+														role="presentation"
+														on:mouseenter={(event) => showFloatingTooltip(event, cell)}
+														on:mousemove={(event) => showFloatingTooltip(event, cell)}
+														on:mouseleave={hideFloatingTooltip}
+													></div>
+												{/if}
 											</td>
 										{/each}
 									</tr>

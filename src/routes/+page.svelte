@@ -23,6 +23,8 @@
 	};
 	type ProjectItem = PageData['latestProjects'][number];
 	type BlogItem = PageData['latestPosts'][number];
+	type HomeGitHubStats = NonNullable<PageData['githubStats']>;
+	type HomeContributionWindow = HomeGitHubStats['contributionYears'][number];
 	type GitHubMetricCard = {
 		label: string;
 		value: number;
@@ -33,6 +35,10 @@
 		homeStatDefinitions.map((definition) => [definition.key, 0])
 	) as Record<StatKey, number>;
 	let failedIcons: Record<string, boolean> = {};
+	let failedGitHubBadges: Record<'streak' | 'languages', boolean> = {
+		streak: false,
+		languages: false
+	};
 	let statsAnimationFrame: number | undefined;
 
 	$: statsCards = homeStatDefinitions.map((definition) => ({
@@ -52,9 +58,23 @@
 			[name]: true
 		};
 	};
+	const setGitHubBadgeFailed = (name: 'streak' | 'languages') => {
+		failedGitHubBadges = {
+			...failedGitHubBadges,
+			[name]: true
+		};
+	};
 
 	const getVisibleProjectTags = (project: ProjectItem) => project.tags.slice(0, 2);
 	const getVisibleBlogTags = (post: BlogItem) => post.tags.slice(0, 2);
+	const hasValidContributionWindow = (window: HomeContributionWindow) =>
+		Boolean(
+			window.id &&
+				window.from &&
+				window.to &&
+				!Number.isNaN(Date.parse(window.from)) &&
+				!Number.isNaN(Date.parse(window.to))
+		);
 
 	const animateStats = () => {
 		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,20 +119,21 @@
 		};
 	});
 
-	$: rollingContributionWindow = data.githubStats?.contributionYears.find(
-		(window) => window.isRollingWindow
-	);
-	$: githubMetricCards = data.githubStats
+	$: githubStats = data.githubStats ?? null;
+	$: githubContributionYears =
+		githubStats?.contributionYears.filter(hasValidContributionWindow) ?? [];
+	$: rollingContributionWindow = githubContributionYears.find((window) => window.isRollingWindow);
+	$: githubMetricCards = githubStats
 		? ([
-				{ label: 'Total Contributions All Time', value: data.githubStats.allTimeContributions },
+				{ label: 'Total Contributions All Time', value: githubStats.allTimeContributions },
 				{
 					label: 'Total Contributions Last 12 Months',
 					value: rollingContributionWindow?.totalContributions ?? 0
 				},
-				{ label: 'Public Repositories', value: data.githubStats.publicRepos },
-				{ label: 'Followers', value: data.githubStats.followers },
-				{ label: 'Following', value: data.githubStats.following },
-				{ label: 'Total Stars', value: data.githubStats.totalStars }
+				{ label: 'Public Repositories', value: githubStats.publicRepos },
+				{ label: 'Followers', value: githubStats.followers },
+				{ label: 'Following', value: githubStats.following },
+				{ label: 'Total Stars', value: githubStats.totalStars }
 			] satisfies GitHubMetricCard[])
 		: [];
 </script>
@@ -180,7 +201,7 @@
 			{/each}
 		</div>
 
-		{#if data.githubStats}
+		{#if githubStats}
 			<div class="github-stats-block mt-9">
 				<div>
 					<h3 class="text-[15px] font-bold tracking-[-0.02em] text-black">GitHub Activity</h3>
@@ -203,10 +224,16 @@
 				</h3>
 
 				<div class="mt-5">
-					<GitHubContributionCalendar
-						contributionYears={data.githubStats.contributionYears}
-						defaultContributionId={data.githubStats.defaultContributionId}
-					/>
+					{#if githubContributionYears.length > 0}
+						<GitHubContributionCalendar
+							contributionYears={githubContributionYears}
+							defaultContributionId={githubStats.defaultContributionId}
+						/>
+					{:else}
+						<div class="github-fallback-panel">
+							GitHub contribution calendar is temporarily unavailable.
+						</div>
+					{/if}
 				</div>
 
 				<div class="github-badges-grid mt-7">
@@ -219,12 +246,17 @@
 							rel="noreferrer"
 							aria-label="View GitHub streak statistics"
 						>
-							<img
-								class="github-badge-image"
-								src={`https://streak-stats.demolab.com?user=${encodeURIComponent(data.githubStats.username)}&hide_border=true`}
-								alt="GitHub streak statistics"
-								loading="lazy"
-							/>
+							{#if failedGitHubBadges.streak}
+								<span class="github-badge-fallback">GitHub streak badge is unavailable.</span>
+							{:else}
+								<img
+									class="github-badge-image"
+									src={`https://streak-stats.demolab.com?user=${encodeURIComponent(githubStats.username)}&hide_border=true`}
+									alt="GitHub streak statistics"
+									loading="lazy"
+									on:error={() => setGitHubBadgeFailed('streak')}
+								/>
+							{/if}
 						</a>
 					</article>
 
@@ -232,17 +264,22 @@
 						<p class="github-badge-label">Top Languages</p>
 						<a
 							class="github-badge-link"
-							href={`${data.githubStats.profileUrl}?tab=repositories`}
+							href={`${githubStats.profileUrl}?tab=repositories`}
 							target="_blank"
 							rel="noreferrer"
 							aria-label="View GitHub repositories"
 						>
-							<img
-								class="github-badge-image top-languages-badge-image"
-								src={`https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=${encodeURIComponent(data.githubStats.username)}&layout=compact`}
-								alt="GitHub top languages"
-								loading="lazy"
-							/>
+							{#if failedGitHubBadges.languages}
+								<span class="github-badge-fallback">Top languages badge is unavailable.</span>
+							{:else}
+								<img
+									class="github-badge-image top-languages-badge-image"
+									src={`https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=${encodeURIComponent(githubStats.username)}&layout=compact`}
+									alt="GitHub top languages"
+									loading="lazy"
+									on:error={() => setGitHubBadgeFailed('languages')}
+								/>
+							{/if}
 						</a>
 					</article>
 				</div>
@@ -803,6 +840,27 @@
 		max-width: 31rem;
 		height: auto;
 		object-fit: contain;
+	}
+
+	.github-fallback-panel,
+	.github-badge-fallback {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 7rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.8rem;
+		background-color: rgb(var(--surface-rgb) / 0.88);
+		color: rgb(var(--text-rgb) / 0.55);
+		font-size: 0.82rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	.github-badge-fallback {
+		width: 100%;
+		min-height: 10rem;
+		padding: 1rem;
 	}
 
 	.top-languages-badge-image {
