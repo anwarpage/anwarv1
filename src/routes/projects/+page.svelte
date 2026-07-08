@@ -99,7 +99,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
+	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<h1 class="type-page-title text-black">
 				{projectsPageCopy.title}
@@ -137,7 +137,7 @@
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12">
+	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		{#if !hasProjects}
 			<EmptyState
 				title={projectsPageCopy.emptyState.title}
@@ -153,11 +153,14 @@
 			</div>
 		{:else}
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
-				{#each sortedItems as item}
+				{#each sortedItems as item, index}
 					{@const detailsHref = getDetailsHref(item)}
 
 					<article
 						class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4"
+						data-aos="fade-up"
+						data-aos-anchor-placement="top-bottom"
+						data-aos-delay={String((index % 6) * 45)}
 					>
 						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
 							<img

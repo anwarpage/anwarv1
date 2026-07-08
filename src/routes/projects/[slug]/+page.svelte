@@ -29,7 +29,7 @@
 			Back to projects
 		</a>
 
-		<header class="mt-5">
+		<header class="mt-5" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 			<h1 class="text-[1.92rem] font-black tracking-[-0.05em] text-black sm:text-[2.45rem]">
 				{project.title}
 			</h1>
@@ -44,7 +44,11 @@
 		</header>
 
 		<div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.78fr)] lg:gap-10">
-			<aside class="project-side order-2 lg:sticky lg:top-24 lg:order-1">
+			<aside
+				class="project-side order-2 lg:sticky lg:top-24 lg:order-1"
+				data-aos="fade-right"
+				data-aos-anchor-placement="top-bottom"
+			>
 				{#if projectHref || project.githubUrl}
 					<section class="project-side-section">
 						<h3 class="project-side-title">Links</h3>
@@ -108,7 +112,7 @@
 
 			<div class="order-1 space-y-8 lg:order-2">
 				{#if project.imageUrl}
-					<figure class="project-hero">
+					<figure class="project-hero" data-aos="zoom-in" data-aos-anchor-placement="top-bottom">
 						<img
 							src={project.imageUrl}
 							alt={`${project.title} preview`}
@@ -118,23 +122,23 @@
 				{/if}
 
 				<article class="space-y-8">
-					<section class="project-section">
+					<section class="project-section" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 						<h2 class="project-section-title">Overview</h2>
 						<p class="project-section-copy">{project.overview}</p>
 					</section>
 
-					<section class="project-section">
+					<section class="project-section" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 						<h2 class="project-section-title">Problem to Solve</h2>
 						<p class="project-section-copy">{project.goal}</p>
 					</section>
 
-					<section class="project-section">
+					<section class="project-section" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 						<h2 class="project-section-title">Solution Approach</h2>
 						<p class="project-section-copy">{project.solution}</p>
 					</section>
 
 					{#if project.impact}
-						<section class="project-section">
+						<section class="project-section" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 							<h2 class="project-section-title">Impact</h2>
 							<p class="project-section-copy">{project.impact}</p>
 						</section>

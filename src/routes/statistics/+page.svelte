@@ -237,8 +237,13 @@
 <div class="mx-auto max-w-6xl px-7 py-12 sm:px-7 md:px-9 lg:px-10">
 	{#if data.stats}
 		<section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-			{#each metricCards as card (`${card.label}-${card.value}`)}
-				<article class="metric-card rounded-[1.25rem] border border-black/10 p-5 text-center">
+			{#each metricCards as card, index (`${card.label}-${card.value}`)}
+				<article
+					class="metric-card rounded-[1.25rem] border border-black/10 p-5 text-center"
+					data-aos="zoom-in"
+					data-aos-anchor-placement="top-bottom"
+					data-aos-delay={String((index % 6) * 45)}
+				>
 					<p class="text-[11px] font-semibold tracking-[0.16em] text-black/48 uppercase">
 						{card.label}
 					</p>
@@ -249,7 +254,7 @@
 			{/each}
 		</section>
 
-		<section class="mt-10">
+		<section class="mt-10" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 			<div>
 				<h2 class="type-item-title-lg text-black">GitHub Contribution Calendar</h2>
 				<p class="mt-1 text-[13px] text-black/58">
@@ -358,7 +363,11 @@
 		</section>
 
 		<section class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-			<article class="detail-card rounded-[1.1rem] border border-black/10 px-4 py-4">
+			<article
+				class="detail-card rounded-[1.1rem] border border-black/10 px-4 py-4"
+				data-aos="fade-right"
+				data-aos-anchor-placement="top-bottom"
+			>
 				<p class="text-[11px] font-semibold tracking-[0.14em] text-black/48 uppercase">
 					GitHub Streak
 				</p>
@@ -378,7 +387,12 @@
 				</a>
 			</article>
 
-			<article class="detail-card rounded-[1.1rem] border border-black/10 px-4 py-4">
+			<article
+				class="detail-card rounded-[1.1rem] border border-black/10 px-4 py-4"
+				data-aos="fade-left"
+				data-aos-anchor-placement="top-bottom"
+				data-aos-delay="80"
+			>
 				<p class="text-[11px] font-semibold tracking-[0.14em] text-black/48 uppercase">
 					Top Languages
 				</p>

@@ -15,7 +15,7 @@
 <div
 	class="mx-auto flex min-h-[calc(100svh-73px)] max-w-7xl items-center px-4 sm:min-h-[calc(100svh-81px)] sm:px-6 md:px-8 xl:px-12"
 >
-	<section class="w-full py-12 sm:py-16">
+	<section class="w-full py-12 sm:py-16" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<div class="mx-auto max-w-3xl text-center">
 			<p class="type-meta-wide text-black/35 uppercase">
 				Error {status}

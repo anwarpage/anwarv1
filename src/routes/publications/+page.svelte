@@ -85,7 +85,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
+	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<div>
 			<h1 class="type-page-title text-black">
 				{publicationsPageCopy.title}
@@ -104,7 +104,7 @@
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12">
+	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		{#if !hasPublications}
 			<EmptyState
 				title={publicationsPageCopy.emptyState.title}
@@ -120,8 +120,13 @@
 			</div>
 		{:else}
 			<div>
-				{#each sortedItems as item (item.slug)}
-					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+				{#each sortedItems as item, index (item.slug)}
+					<article
+						class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
+						data-aos="fade-up"
+						data-aos-anchor-placement="top-bottom"
+						data-aos-delay={String((index % 6) * 45)}
+					>
 						<div class="type-date text-black/55">
 							{item.dateLabel}
 						</div>

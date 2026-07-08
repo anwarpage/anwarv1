@@ -147,7 +147,11 @@
 	<section
 		class="hero-section flex min-h-[calc(100svh-73px)] items-center sm:min-h-[calc(100svh-81px)]"
 	>
-		<div class="hero-copy mx-auto max-w-4xl text-center">
+		<div
+			class="hero-copy mx-auto max-w-4xl text-center"
+			data-aos="fade-up"
+			data-aos-anchor-placement="top-bottom"
+		>
 			<div class="hero-intro">
 				<p class="hero-name">{profile.name}</p>
 				<span class="hero-intro-divider" aria-hidden="true"></span>
@@ -182,13 +186,19 @@
 		</div>
 	</section>
 
-	<section class="py-10 sm:py-12">
+	<section class="py-10 sm:py-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<h2 class="type-section-title text-black">Statistics</h2>
 		<p class="mt-1 text-[13px] text-black/58">A quick snapshot of my work and GitHub activity.</p>
 
 		<div class="stats-grid mt-6" aria-label={homeSectionCopy.statsTitle}>
-			{#each statsCards as stat (stat.key)}
-				<article class="stat-slot" data-stat-key={stat.key}>
+			{#each statsCards as stat, index (stat.key)}
+				<article
+					class="stat-slot"
+					data-stat-key={stat.key}
+					data-aos="zoom-in"
+					data-aos-anchor-placement="top-bottom"
+					data-aos-delay={String(index * 45)}
+				>
 					<p
 						class="stat-value text-[2.2rem] leading-none font-semibold text-black sm:text-[2.45rem]"
 					>
@@ -202,7 +212,7 @@
 		</div>
 
 		{#if githubStats}
-			<div class="github-stats-block mt-9">
+			<div class="github-stats-block mt-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 				<div>
 					<h3 class="text-[15px] font-bold tracking-[-0.02em] text-black">GitHub Activity</h3>
 					<p class="mt-1 text-[13px] text-black/58">
@@ -291,14 +301,19 @@
 		{/if}
 	</section>
 
-	<section class="py-10 sm:py-12">
+	<section class="py-10 sm:py-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<div>
 			<h2 class="type-section-title text-black">{homeSectionCopy.techStackTitle}</h2>
 		</div>
 
 		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
-			{#each homeTechStackItems as item (item.name)}
-				<div class="group flex flex-col items-center text-center">
+			{#each homeTechStackItems as item, index (item.name)}
+				<div
+					class="group flex flex-col items-center text-center"
+					data-aos="zoom-in"
+					data-aos-anchor-placement="top-bottom"
+					data-aos-delay={String((index % 9) * 30)}
+				>
 					<div
 						class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]"
 					>
@@ -326,12 +341,17 @@
 		</div>
 	</section>
 
-	<section class="py-10 sm:py-12">
+	<section class="py-10 sm:py-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<h2 class="type-section-title text-black">{homeSectionCopy.latestProjectsTitle}</h2>
 
 		<div class="latest-projects-grid mt-6">
-			{#each data.latestProjects as project}
-				<article class="latest-project-card">
+			{#each data.latestProjects as project, index}
+				<article
+					class="latest-project-card"
+					data-aos="fade-up"
+					data-aos-anchor-placement="top-bottom"
+					data-aos-delay={String(index * 70)}
+				>
 					<a href={resolve(`/projects/${project.slug}`)} class="latest-project-image-link">
 						<img
 							src={project.imageUrl ?? '/documents/profile.jpg'}
@@ -378,12 +398,17 @@
 		</div>
 	</section>
 
-	<section class="py-10 sm:py-12">
+	<section class="py-10 sm:py-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<h2 class="type-section-title text-black">{homeSectionCopy.latestBlogTitle}</h2>
 
 		<div class="latest-blog-grid mt-6">
 			{#each data.latestPosts as post, index (post.slug)}
-				<article class="latest-blog-card">
+				<article
+					class="latest-blog-card"
+					data-aos="fade-up"
+					data-aos-anchor-placement="top-bottom"
+					data-aos-delay={String(index * 60)}
+				>
 					<div class="latest-blog-meta">
 						<span class="latest-blog-index">{String(index + 1).padStart(2, '0')}</span>
 						<p class="text-[12px] font-medium text-black/46">{post.dateLabel}</p>
@@ -425,7 +450,11 @@
 	</section>
 
 	<section class="py-10 sm:py-12">
-		<div class="hire-panel mx-auto max-w-3xl rounded-[1rem] px-6 py-7 text-center sm:px-8 sm:py-9">
+		<div
+			class="hire-panel mx-auto max-w-3xl rounded-[1rem] px-6 py-7 text-center sm:px-8 sm:py-9"
+			data-aos="zoom-in"
+			data-aos-anchor-placement="center-bottom"
+		>
 			<div class="mx-auto w-fit rounded-full p-1.5">
 				<img
 					src="/documents/profile-closeup.jpg"

@@ -46,16 +46,16 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
+	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<h1 class="type-page-title text-black">{contactPageCopy.title}</h1>
 		<p class="type-body-lg mt-4 max-w-3xl text-black/58">
 			{contactPageCopy.heroDescription}
 		</p>
 	</section>
 
-	<section class="pb-10 sm:pb-12">
+	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
 		<div class="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)] lg:gap-10">
-			<div class="min-w-0">
+			<div class="min-w-0" data-aos="fade-right" data-aos-anchor-placement="top-bottom">
 				<p class="type-meta-wide text-black/50">{contactPageCopy.preferredChannelLabel}</p>
 				<h2 class="type-section-title mt-3 text-black">{contactPageCopy.preferredChannelTitle}</h2>
 				<p class="type-body mt-4 text-black/58">
@@ -81,17 +81,25 @@
 				</div>
 			</div>
 
-			<div class="min-w-0">
+			<div
+				class="min-w-0"
+				data-aos="fade-left"
+				data-aos-anchor-placement="top-bottom"
+				data-aos-delay="100"
+			>
 				<p class="type-meta-wide text-black/50">{contactPageCopy.otherChannelsLabel}</p>
 				<h2 class="type-section-title mt-3 text-black">{contactPageCopy.otherChannelsTitle}</h2>
 
 				<div class="contact-list mt-5 border-y border-black/10">
-					{#each contactChannels as channel (channel.label)}
+					{#each contactChannels as channel, index (channel.label)}
 						<a
 							href={channel.href}
 							target={channel.external ? '_blank' : undefined}
 							rel={channel.external ? 'noreferrer' : undefined}
 							class="contact-row group"
+							data-aos="fade-up"
+							data-aos-anchor-placement="top-bottom"
+							data-aos-delay={String(index * 50)}
 						>
 							<div
 								class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 bg-white"
