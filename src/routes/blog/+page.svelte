@@ -95,7 +95,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="py-8 sm:py-9">
 		<div>
 			<h1 class="type-page-title text-black">
 				{blogPageCopy.title}
@@ -123,7 +123,7 @@
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="pb-10 sm:pb-12">
 		{#if !hasPosts}
 			<EmptyState
 				title={blogPageCopy.emptyState.title}
@@ -142,9 +142,6 @@
 				{#each sortedItems as item, index (item.slug)}
 					<article
 						class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-						data-aos="fade-up"
-						data-aos-anchor-placement="top-bottom"
-						data-aos-delay={String((index % 6) * 45)}
 					>
 						<div
 							class="md:type-date text-[12px] font-semibold tracking-[0.02em] text-black/46 md:text-black/55"

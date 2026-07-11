@@ -18,16 +18,10 @@
 
 	const getPrimaryTag = (item: ProjectItem) => item.tags[0]?.trim() ?? '';
 
-	const getTagFilterCount = (
-		filter: ProjectFilter<string>,
-		typeFilter: ProjectFilter<string>
-	) =>
+	const getTagFilterCount = (filter: ProjectFilter<string>, typeFilter: ProjectFilter<string>) =>
 		getFilteredItems(filter, typeFilter).length;
 
-	const getTypeFilterCount = (
-		filter: ProjectFilter<string>,
-		tagFilter: ProjectFilter<string>
-	) =>
+	const getTypeFilterCount = (filter: ProjectFilter<string>, tagFilter: ProjectFilter<string>) =>
 		getFilteredItems(tagFilter, filter).length;
 
 	const toUniqueSortedList = (values: readonly string[]) =>
@@ -68,7 +62,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="py-8 sm:py-9">
 		<div>
 			<h1 class="type-page-title text-center text-black">
 				{projectsPageCopy.title}
@@ -92,7 +86,9 @@
 									on:click={() => selectTagFilter(filter)}
 								>
 									<span>{getFilterLabel(filter)}</span>
-									<span class="project-category-count">{getTagFilterCount(filter, activeTypeFilter)}</span>
+									<span class="project-category-count"
+										>{getTagFilterCount(filter, activeTypeFilter)}</span
+									>
 								</button>
 							{/each}
 						</div>
@@ -110,7 +106,9 @@
 									on:click={() => selectTypeFilter(filter)}
 								>
 									<span>{getFilterLabel(filter)}</span>
-									<span class="project-category-count">{getTypeFilterCount(filter, activeTagFilter)}</span>
+									<span class="project-category-count"
+										>{getTypeFilterCount(filter, activeTagFilter)}</span
+									>
 								</button>
 							{/each}
 						</div>
@@ -120,7 +118,7 @@
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="pb-10 sm:pb-12">
 		{#if !hasProjects}
 			<EmptyState
 				title={projectsPageCopy.emptyState.title}
@@ -130,9 +128,7 @@
 			/>
 		{:else if hasNoResults}
 			<div class="py-10 text-center">
-				<p class="text-[15px] text-black/55">
-					No projects available for this category yet.
-				</p>
+				<p class="text-[15px] text-black/55">No projects available for this category yet.</p>
 			</div>
 		{:else}
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -142,9 +138,6 @@
 
 					<article
 						class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4"
-						data-aos="fade-up"
-						data-aos-anchor-placement="top-bottom"
-						data-aos-delay={String((index % 6) * 45)}
 					>
 						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
 							<img
@@ -196,7 +189,6 @@
 								</a>
 							{/if}
 						</div>
-
 					</article>
 				{/each}
 			</div>

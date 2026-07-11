@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { resolve } from '$app/paths';
 	import { profile } from '$lib/config/site';
 	import { shortDescription, mySkills, education, experiences } from '$lib/content/resume';
@@ -38,7 +38,7 @@
 
 	const educationPreviewLimit = 2;
 	const experiencePreviewLimit = 3;
-	const skillsText = mySkills.join(' ⋅ ');
+	const skillsText = mySkills.join(' � ');
 
 	let showAllEducation = false;
 	let showAllExperiences = false;
@@ -67,18 +67,16 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="py-8 sm:py-9">
 		<div>
 			<h1 class="type-page-title text-black">My Resume</h1>
 		</div>
 	</section>
 
-	<section class="pb-8 sm:pb-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="pb-8 sm:pb-9">
 		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
 			<div
 				class="mx-auto w-full max-w-[clamp(170px,58vw,220px)] sm:max-w-[240px] lg:mx-0 lg:max-w-[260px]"
-				data-aos="fade-right"
-				data-aos-anchor-placement="top-bottom"
 			>
 				<div
 					class="rounded-[1rem] border border-black/12 bg-white p-2 sm:rounded-[1.2rem] sm:p-2.5"
@@ -111,12 +109,7 @@
 				</div>
 			</div>
 
-			<div
-				class="min-w-0"
-				data-aos="fade-left"
-				data-aos-anchor-placement="top-bottom"
-				data-aos-delay="100"
-			>
+			<div class="min-w-0">
 				<h2
 					class="text-center text-[2.15rem] leading-[0.95] font-extrabold tracking-[-0.06em] text-black sm:text-[2.9rem] md:text-[3.45rem] lg:text-left"
 				>
@@ -165,7 +158,7 @@
 	</section>
 
 	{#if education.length > 0}
-		<section class="py-3 sm:py-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+		<section class="py-3 sm:py-4">
 			<div class="flex items-center justify-between gap-3">
 				<h2 class="type-section-title text-black">Education</h2>
 				<span
@@ -177,12 +170,7 @@
 
 			<div class="mt-1.5">
 				{#each visibleEducation as item, index (`${item.organization}-${item.period}-${index}`)}
-					<article
-						class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-						data-aos="fade-up"
-						data-aos-anchor-placement="top-bottom"
-						data-aos-delay={String((index % 5) * 45)}
-					>
+					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="type-date text-black/55">
 							{item.period}
 						</div>
@@ -258,7 +246,7 @@
 	{/if}
 
 	{#if experiences.length > 0}
-		<section class="py-3 sm:py-4" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+		<section class="py-3 sm:py-4">
 			<div class="flex items-center justify-between gap-3">
 				<h2 class="type-section-title text-black">Experience</h2>
 				<span
@@ -270,12 +258,7 @@
 
 			<div class="mt-1.5">
 				{#each visibleExperiences as item, index (`${item.organization}-${item.period}-${index}`)}
-					<article
-						class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-						data-aos="fade-up"
-						data-aos-anchor-placement="top-bottom"
-						data-aos-delay={String((index % 5) * 45)}
-					>
+					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="type-date text-black/55">
 							{item.period}
 						</div>

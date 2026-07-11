@@ -74,7 +74,7 @@
 			Back to blog
 		</a>
 
-		<header class="mt-5" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+		<header class="mt-5">
 			<h1 class="text-[1.92rem] font-black tracking-[-0.05em] text-black sm:text-[2.45rem]">
 				{data.post.title}
 			</h1>
@@ -89,11 +89,7 @@
 		</header>
 
 		<div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.78fr)] lg:gap-10">
-			<aside
-				class="project-side order-2 lg:sticky lg:top-24 lg:order-1"
-				data-aos="fade-right"
-				data-aos-anchor-placement="top-bottom"
-			>
+			<aside class="project-side order-2 lg:sticky lg:top-24 lg:order-1">
 				<section class="project-side-section">
 					<h3 class="project-side-title">Author</h3>
 					<div class="author-card mt-3">
@@ -138,13 +134,9 @@
 				{/if}
 			</aside>
 
-			<article
-				class="order-1 min-w-0 space-y-8 lg:order-2"
-				data-aos="fade-left"
-				data-aos-anchor-placement="top-bottom"
-			>
+			<article class="order-1 min-w-0 space-y-8 lg:order-2">
 				{#if data.post.coverImageUrl}
-					<figure class="project-hero" data-aos="zoom-in" data-aos-anchor-placement="top-bottom">
+					<figure class="project-hero">
 						<img
 							src={data.post.coverImageUrl}
 							alt={data.post.title}
@@ -153,7 +145,7 @@
 					</figure>
 				{/if}
 
-				<section class="project-section" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+				<section class="project-section">
 					<div class="article-body max-w-none">
 						{@html data.post.contentHtml}
 					</div>

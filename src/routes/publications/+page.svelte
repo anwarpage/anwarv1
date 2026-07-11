@@ -1,4 +1,4 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
@@ -85,7 +85,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="py-8 sm:py-9">
 		<div>
 			<h1 class="type-page-title text-black">
 				{publicationsPageCopy.title}
@@ -104,7 +104,7 @@
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="pb-10 sm:pb-12">
 		{#if !hasPublications}
 			<EmptyState
 				title={publicationsPageCopy.emptyState.title}
@@ -121,12 +121,7 @@
 		{:else}
 			<div>
 				{#each sortedItems as item, index (item.slug)}
-					<article
-						class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-						data-aos="fade-up"
-						data-aos-anchor-placement="top-bottom"
-						data-aos-delay={String((index % 6) * 45)}
-					>
+					<article class="py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
 						<div class="type-date text-black/55">
 							{item.dateLabel}
 						</div>
@@ -148,7 +143,7 @@
 							</h2>
 
 							<p class="mt-2 text-[12px] font-semibold tracking-[0.1em] text-black/48 uppercase">
-								{item.type} Â· {item.journal}
+								{item.type} · {item.journal}
 							</p>
 							<p class="mt-2 text-[14px] text-black/56">{item.author}</p>
 							{#if item.doi}

@@ -139,7 +139,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+	<section class="py-8 sm:py-9">
 		<div class="max-w-2xl">
 			<h1 class="type-page-title text-black">{assistantPageCopy.title}</h1>
 
@@ -150,11 +150,7 @@
 	</section>
 
 	<section class="pb-7 sm:pb-8">
-		<div
-			class="assistant-shell overflow-hidden rounded-[1.15rem] border border-black/10 bg-white"
-			data-aos="zoom-in"
-			data-aos-anchor-placement="top-bottom"
-		>
+		<div class="assistant-shell overflow-hidden rounded-[1.15rem] border border-black/10 bg-white">
 			<div class="border-b border-black/10 px-5 py-3.5 sm:px-6">
 				<div class="flex items-center justify-between gap-4">
 					<div>
@@ -192,7 +188,9 @@
 									>
 										<p class="type-body">{item.content}</p>
 									</div>
-									<p class="bubble-time bubble-time-assistant">{formatMessageTime(item.createdAt)}</p>
+									<p class="bubble-time bubble-time-assistant">
+										{formatMessageTime(item.createdAt)}
+									</p>
 								</div>
 							</div>
 						{:else}

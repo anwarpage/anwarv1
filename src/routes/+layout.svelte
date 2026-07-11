@@ -27,7 +27,6 @@
 	} from '@lucide/svelte';
 
 	type ThemeMode = 'light' | 'dark';
-	type AosPoint = 'top' | 'center' | 'bottom';
 	type UniversalSearchResult = {
 		title: string;
 		href: string;
@@ -50,7 +49,6 @@
 	let searchAbortController: AbortController | null = null;
 	let universalSearchHighlightFrame: number | null = null;
 	let universalSearchSelectionActive = false;
-	let aosFrame: number | null = null;
 	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
 	const iconActionButtonClass =
@@ -403,64 +401,6 @@
 		applyTheme(nextTheme);
 	};
 
-	const getAosPointPosition = (rect: DOMRect, point: AosPoint) => {
-		if (point === 'center') return rect.top + rect.height / 2;
-		if (point === 'bottom') return rect.bottom;
-		return rect.top;
-	};
-	const getViewportPointPosition = (point: AosPoint) => {
-		if (point === 'center') return window.innerHeight / 2;
-		if (point === 'top') return 0;
-		return window.innerHeight;
-	};
-	const parseAosPlacement = (placement: string | null | undefined): [AosPoint, AosPoint] => {
-		const [anchorPoint, viewportPoint] = (placement ?? 'top-bottom').split('-');
-		const normalizePoint = (point: string | undefined): AosPoint => {
-			if (point === 'center' || point === 'bottom') return point;
-			return 'top';
-		};
-		return [normalizePoint(anchorPoint), normalizePoint(viewportPoint)];
-	};
-	const updateAosElements = () => {
-		aosFrame = null;
-		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-aos]'));
-
-		for (const element of elements) {
-			element.classList.add('aos-init');
-			element.style.setProperty('--aos-duration', `${element.dataset.aosDuration ?? '700'}ms`);
-			element.style.setProperty('--aos-delay', `${element.dataset.aosDelay ?? '0'}ms`);
-
-			if (prefersReducedMotion) {
-				element.classList.add('aos-animate');
-				continue;
-			}
-
-			const anchor =
-				element.dataset.aosAnchor && document.querySelector<HTMLElement>(element.dataset.aosAnchor)
-					? document.querySelector<HTMLElement>(element.dataset.aosAnchor)
-					: element;
-			const [anchorPoint, viewportPoint] = parseAosPlacement(element.dataset.aosAnchorPlacement);
-			const anchorPosition = getAosPointPosition((anchor ?? element).getBoundingClientRect(), anchorPoint);
-			const viewportPosition = getViewportPointPosition(viewportPoint);
-
-			if (anchorPosition <= viewportPosition) {
-				element.classList.add('aos-animate');
-			} else if (element.dataset.aosOnce === 'false') {
-				element.classList.remove('aos-animate');
-			}
-		}
-	};
-	const queueAosUpdate = () => {
-		if (aosFrame !== null) return;
-		aosFrame = window.requestAnimationFrame(updateAosElements);
-	};
-	const cancelQueuedAosUpdate = () => {
-		if (aosFrame === null) return;
-		window.cancelAnimationFrame(aosFrame);
-		aosFrame = null;
-	};
-
 	onMount(() => {
 		const initialTheme =
 			readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
@@ -496,26 +436,16 @@
 
 		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		window.addEventListener('pointerdown', handlePointerDown);
-		window.addEventListener('scroll', queueAosUpdate, { passive: true });
-		window.addEventListener('resize', queueAosUpdate);
 		queueUniversalSearchHighlight(
 			new URL(window.location.href).searchParams.get(universalSearchHighlightParam) ?? ''
 		);
-		const unsubscribePage = page.subscribe(() => {
-			setTimeout(queueAosUpdate, 0);
-		});
-		queueAosUpdate();
 		return () => {
 			clearSearchDebounce();
 			abortSearchRequest();
 			cancelQueuedUniversalSearchHighlight();
 			clearUniversalSearchSelection();
-			cancelQueuedAosUpdate();
-			unsubscribePage();
 			mediaQuery.removeEventListener('change', handleSystemThemeChange);
 			window.removeEventListener('pointerdown', handlePointerDown);
-			window.removeEventListener('scroll', queueAosUpdate);
-			window.removeEventListener('resize', queueAosUpdate);
 		};
 	});
 
@@ -877,11 +807,7 @@
 							SvelteKit.
 						</a>
 					</p>
-					<img
-						src={withBase('/logos/btc.png')}
-						alt="Bitcoin"
-						class="h-4 w-4"
-					/>
+					<img src={withBase('/logos/btc.png')} alt="Bitcoin" class="h-4 w-4" />
 				</div>
 			</div>
 		</div>
