@@ -1,8 +1,8 @@
 ---
 title: Telegram Child Fall Detection System with ESP32
 date: 2025-03-01
-tags: AI, Computer Vision, Edge Computing, IoT, Safety Monitoring
-type: Portofolio Projects
+tags: Machine Learning, AI, Computer Vision, Edge Computing, IoT, Safety Monitoring
+type: Personal
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/childfall_detection.png
 project_url: /projects
 github_url: https://github.com/AndriRahmadani12/child-fall-detection-system-iot-deeplearning

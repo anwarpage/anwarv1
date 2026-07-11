@@ -1,94 +1,57 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { page } from '$app/state';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
-	import FilterSelect from '$lib/components/listing/FilterSelect.svelte';
-	import SearchField from '$lib/components/listing/SearchField.svelte';
 	import { projectsPageCopy } from '$lib/content/projects/page';
-	import { getItemTags, sortContentItems } from '$lib/utils/content-list';
-	import { getSearchParamValue, syncQueryStateFromRoute } from '$lib/utils/route-query';
+	import { sortContentItems } from '$lib/utils/content-list';
 	import { ArrowUpRight, Github } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	type ProjectItem = PageData['projects'][number];
-	type FilterValue = 'all' | string;
-
-	const githubProfileUrl = 'https://github.com/mkaspulanwar';
-	const MAX_VISIBLE_TAGS = 2;
-
-	let query = '';
-	let syncedRouteQuery = '';
-	let tagFilter: FilterValue = 'all';
-	let typeFilter: FilterValue = 'all';
+	type ProjectFilter<T extends string> = 'all' | T;
 
 	const items: readonly ProjectItem[] = data.projects;
+	let activeTagFilter: ProjectFilter<string> = 'all';
+	let activeTypeFilter: ProjectFilter<string> = 'all';
 
-	const getVisibleTags = (item: ProjectItem) => item.tags.slice(0, MAX_VISIBLE_TAGS);
-	const getHiddenTagCount = (item: ProjectItem) => Math.max(0, item.tags.length - MAX_VISIBLE_TAGS);
+	const getDetailsHref = (project: ProjectItem) => `/projects/${project.slug}`;
 
-	const buildOptions = (entries: readonly string[], allLabel: string) => [
-		{ value: 'all', label: allLabel },
-		...entries.map((entry) => ({ value: entry, label: entry }))
-	];
+	const getPrimaryTag = (item: ProjectItem) => item.tags[0]?.trim() ?? '';
+
+	const getTagFilterCount = (filter: ProjectFilter<string>) =>
+		filter === 'all' ? items.length : items.filter((item) => getPrimaryTag(item) === filter).length;
+
+	const getTypeFilterCount = (filter: ProjectFilter<string>) =>
+		filter === 'all' ? items.length : items.filter((item) => item.projectType === filter).length;
 
 	const toUniqueSortedList = (values: readonly string[]) =>
 		Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) =>
 			a.localeCompare(b)
 		);
 
-	const getDetailsHref = (project: ProjectItem) => `/projects/${project.slug}`;
+	const getFilterLabel = (filter: ProjectFilter<string>) => (filter === 'all' ? 'All' : filter);
+	const selectTagFilter = (filter: ProjectFilter<string>) => {
+		activeTagFilter = filter;
+	};
+	const selectTypeFilter = (filter: ProjectFilter<string>) => {
+		activeTypeFilter = filter;
+	};
 
-	function selectTag(nextValue: FilterValue) {
-		tagFilter = nextValue;
-	}
+	const getFilteredItems = (
+		tagFilter: ProjectFilter<string>,
+		typeFilter: ProjectFilter<string>
+	): readonly ProjectItem[] => {
+		return items.filter((item) => {
+			const isTagMatch = tagFilter === 'all' || getPrimaryTag(item) === tagFilter;
+			const isTypeMatch = typeFilter === 'all' || item.projectType === typeFilter;
+			return isTagMatch && isTypeMatch;
+		});
+	};
 
-	function selectType(nextValue: FilterValue) {
-		typeFilter = nextValue;
-	}
-
-	$: routeQuery = browser ? getSearchParamValue(page.url) : '';
-	$: ({ query, syncedRouteQuery } = syncQueryStateFromRoute(routeQuery, {
-		query,
-		syncedRouteQuery
-	}));
-
-	$: tagOptions = toUniqueSortedList(items.flatMap((item) => item.tags));
-	$: typeOptions = toUniqueSortedList(items.map((item) => item.projectType));
-	$: tagFilterOptions = buildOptions(tagOptions, projectsPageCopy.tagFilterAllLabel);
-	$: typeFilterOptions = buildOptions(typeOptions, projectsPageCopy.typeFilterAllLabel);
-	$: selectedTagLabel = tagFilter === 'all' ? projectsPageCopy.tagFilterAllLabel : tagFilter;
-	$: selectedTypeLabel = typeFilter === 'all' ? projectsPageCopy.typeFilterAllLabel : typeFilter;
-
-	$: filteredByQuery = items.filter((item) => {
-		const q = query.trim().toLowerCase();
-		if (!q) return true;
-
-		const tags = getItemTags(item).join(' ').toLowerCase();
-		const techStack = item.techStack.join(' ').toLowerCase();
-		const team = item.team.join(' ').toLowerCase();
-
-		return (
-			item.title.toLowerCase().includes(q) ||
-			item.overview.toLowerCase().includes(q) ||
-			item.dateLabel.toLowerCase().includes(q) ||
-			item.projectType.toLowerCase().includes(q) ||
-			item.goal.toLowerCase().includes(q) ||
-			item.solution.toLowerCase().includes(q) ||
-			tags.includes(q) ||
-			team.includes(q) ||
-			techStack.includes(q)
-		);
-	});
-
-	$: filteredItems = filteredByQuery.filter((item) => {
-		const isTagMatch = tagFilter === 'all' || item.tags.includes(tagFilter);
-		const isTypeMatch = typeFilter === 'all' || item.projectType === typeFilter;
-		return isTagMatch && isTypeMatch;
-	});
-
-	$: sortedItems = sortContentItems(filteredItems, 'newest');
+	$: tagFilterOptions = ['all', ...toUniqueSortedList(items.map((item) => getPrimaryTag(item)))];
+	$: typeFilterOptions = ['all', ...toUniqueSortedList(items.map((item) => item.projectType))];
+	$: filteredItems = getFilteredItems(activeTagFilter, activeTypeFilter);
+	$: sortedItems = sortContentItems([...filteredItems], 'newest');
 	$: hasProjects = items.length > 0;
 	$: hasNoResults = hasProjects && sortedItems.length === 0;
 </script>
@@ -100,40 +63,54 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-		<div class="flex flex-wrap items-center justify-between gap-3">
-			<h1 class="type-page-title text-black">
+		<div>
+			<h1 class="type-page-title text-center text-black">
 				{projectsPageCopy.title}
 			</h1>
 
-			<a
-				href={githubProfileUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="project-header-github inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white"
-			>
-				{projectsPageCopy.githubButtonLabel}
-				<Github size={18} strokeWidth={2} />
-			</a>
-		</div>
+			<p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-7 text-black/56">
+				{projectsPageCopy.subtitle}
+			</p>
 
-		<div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
-			<SearchField bind:value={query} placeholder={projectsPageCopy.searchPlaceholder} />
-			<FilterSelect
-				selectedLabel={selectedTagLabel}
-				selectedValue={tagFilter}
-				options={tagFilterOptions}
-				ariaLabel={projectsPageCopy.tagFilterAriaLabel}
-				maxVisibleOptions={6}
-				on:select={(event) => selectTag(event.detail as FilterValue)}
-			/>
-			<FilterSelect
-				selectedLabel={selectedTypeLabel}
-				selectedValue={typeFilter}
-				options={typeFilterOptions}
-				ariaLabel={projectsPageCopy.typeFilterAriaLabel}
-				maxVisibleOptions={6}
-				on:select={(event) => selectType(event.detail as FilterValue)}
-			/>
+			{#if hasProjects}
+				<div class="project-filter-stack mt-5">
+					<div class="project-filter-row" aria-label="Filter projects by tag">
+						<span class="project-filter-label">Tags</span>
+						<div class="project-filter-badges">
+							{#each tagFilterOptions as filter}
+								<button
+									type="button"
+									class:project-category-badge-active={activeTagFilter === filter}
+									class="project-category-badge"
+									aria-pressed={activeTagFilter === filter}
+									on:click={() => selectTagFilter(filter)}
+								>
+									<span>{getFilterLabel(filter)}</span>
+									<span class="project-category-count">{getTagFilterCount(filter)}</span>
+								</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="project-filter-row" aria-label="Filter projects by type">
+						<span class="project-filter-label">Types</span>
+						<div class="project-filter-badges">
+							{#each typeFilterOptions as filter}
+								<button
+									type="button"
+									class:project-category-badge-active={activeTypeFilter === filter}
+									class="project-category-badge"
+									aria-pressed={activeTypeFilter === filter}
+									on:click={() => selectTypeFilter(filter)}
+								>
+									<span>{getFilterLabel(filter)}</span>
+									<span class="project-category-count">{getTypeFilterCount(filter)}</span>
+								</button>
+							{/each}
+						</div>
+					</div>
+				</div>
+			{/if}
 		</div>
 	</section>
 
@@ -148,13 +125,14 @@
 		{:else if hasNoResults}
 			<div class="py-10 text-center">
 				<p class="text-[15px] text-black/55">
-					{projectsPageCopy.noResultsMessage}
+					No projects available for this category yet.
 				</p>
 			</div>
 		{:else}
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
 				{#each sortedItems as item, index}
 					{@const detailsHref = getDetailsHref(item)}
+					{@const primaryTag = getPrimaryTag(item)}
 
 					<article
 						class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4"
@@ -171,7 +149,17 @@
 							/>
 						</div>
 
-						<p class="mt-2.5 text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+						<div class="project-card-meta mt-3">
+							<p class="text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+
+							<div class="project-card-tags">
+								{#if primaryTag}
+									<span class="project-card-category-badge">
+										{primaryTag}
+									</span>
+								{/if}
+							</div>
+						</div>
 
 						<h2 class="type-item-title-md mt-2 text-black">
 							<a href={detailsHref} class="project-title-link">{item.title}</a>
@@ -203,22 +191,6 @@
 							{/if}
 						</div>
 
-						<div class="mt-2.5 flex flex-wrap gap-2">
-							{#each getVisibleTags(item) as tag}
-								<span
-									class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/55 uppercase"
-								>
-									{tag}
-								</span>
-							{/each}
-							{#if getHiddenTagCount(item) > 0}
-								<span
-									class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/50 uppercase"
-								>
-									+{getHiddenTagCount(item)}
-								</span>
-							{/if}
-						</div>
 					</article>
 				{/each}
 			</div>
@@ -249,24 +221,106 @@
 		overflow: hidden;
 	}
 
-	.project-header-github {
+	.project-filter-stack {
+		display: grid;
+		gap: 0.7rem;
+	}
+
+	.project-filter-row {
+		display: grid;
+		grid-template-columns: 3.6rem minmax(0, 1fr);
+		align-items: start;
+		gap: 0.72rem;
+	}
+
+	.project-filter-label {
+		padding-top: 0.34rem;
+		color: rgb(var(--text-rgb) / 0.68);
+		font-size: 0.78rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.project-filter-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.project-category-badge,
+	.project-card-category-badge {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.52rem;
-		padding: 0.7rem 1.05rem;
 		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		border-radius: 0.82rem;
-		background-color: var(--surface);
-		color: rgb(var(--text-rgb) / 0.74);
-		font-size: 0.9rem;
-		font-weight: 600;
+		background-color: #fff;
+		color: rgb(var(--text-rgb) / 0.68);
+		font-weight: 700;
 		line-height: 1;
-		text-decoration: none;
+	}
+
+	.project-category-badge {
+		gap: 0.38rem;
+		border-radius: 999px;
+		padding: 0.38rem 0.62rem;
+		font-size: 0.66rem;
+		cursor: pointer;
 		transition:
-			color 140ms ease,
 			border-color 140ms ease,
 			background-color 140ms ease;
+	}
+
+	.project-category-badge:hover {
+		border-color: rgb(var(--accent-rgb) / 0.28);
+		color: rgb(var(--accent-rgb) / 1);
+	}
+
+	.project-category-badge-active {
+		border-color: rgb(var(--accent-rgb) / 1);
+		background-color: rgb(var(--accent-rgb) / 1);
+		color: #fff;
+	}
+
+	.project-category-badge-active:hover {
+		color: #fff;
+	}
+
+	.project-category-count {
+		display: inline-flex;
+		min-width: 1.15rem;
+		height: 1.15rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		background-color: rgb(var(--text-rgb) / 0.08);
+		color: rgb(var(--text-rgb) / 0.68);
+		font-size: 0.62rem;
+	}
+
+	.project-category-badge-active .project-category-count {
+		background-color: rgb(255 255 255 / 0.2);
+		color: #fff;
+	}
+
+	.project-card-meta {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+		gap: 0.7rem;
+	}
+
+	.project-card-tags {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+
+	.project-card-category-badge {
+		border-radius: 0.55rem;
+		padding: 0.32rem 0.48rem;
+		font-size: 0.6rem;
 	}
 
 	.project-action-btn {
@@ -289,7 +343,6 @@
 			background-color 140ms ease;
 	}
 
-	.project-header-github:hover,
 	.project-action-btn:hover {
 		color: rgb(var(--accent-rgb) / 0.95);
 		border-color: rgb(var(--accent-rgb) / 0.32);
@@ -300,5 +353,16 @@
 		border-color: rgb(var(--accent-rgb) / 0.3);
 		background-color: rgb(var(--accent-rgb) / 0.1);
 		color: rgb(var(--accent-rgb) / 0.95);
+	}
+
+	@media (max-width: 480px) {
+		.project-filter-row {
+			grid-template-columns: 1fr;
+			gap: 0.45rem;
+		}
+
+		.project-filter-label {
+			padding-top: 0;
+		}
 	}
 </style>

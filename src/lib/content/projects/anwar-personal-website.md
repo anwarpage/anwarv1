@@ -1,8 +1,8 @@
 ---
 title: Anwarz.dev - Personal Portfolio Website & AI Assistant
 date: 2026-01-20
-tags: AI Engineering, Svelte, Next.js, Tailwind, FastAPI, Portfolio
-type: Portofolio Projects
+tags: Website, AI Engineering, Svelte, Next.js, Tailwind, FastAPI, Portfolio
+type: Personal
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/anwarz_dev.png
 project_url: https://anwarz.dev
 github_url: https://github.com/mkaspulanwar/anwarz.dev

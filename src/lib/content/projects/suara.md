@@ -1,8 +1,8 @@
 ---
 title: Suara - Public Aspiration & Policy Voting Platform
 date: 2025-12-12
-tags: Android, Kotlin, Jetpack Compose, E-Government, Civic Tech
-type: Academic Projects
+tags: Mobile, Android, Kotlin, Jetpack Compose, E-Government, Civic Tech
+type: Personal
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/suara_app.png
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/SUARA-230104040212-TUGASAKHIR
