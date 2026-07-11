@@ -9,7 +9,7 @@
 
 export const profile = {
 	name: 'M. Kaspul Anwar',
-	role: 'AI Engineer & Full Stack Developer',
+	role: 'Machine Learning & Data Enthusiast',
 	email: 'mkaspulanwar2002@gmail.com',
 	resume: '/resume',
 	contact: '/contact',

@@ -70,22 +70,6 @@ export const education: readonly ResumeTimelineItem[] = [
 		location: 'Banjarmasin, Indonesia',
 		description:
 			'Focused on artificial intelligence, software development, and data-related work through coursework, academic projects, and independent exploration.'
-	},
-	{
-		organization: 'SMA AL Mazaya Islamic Senior High School',
-		title: 'Science & Mathematics Major',
-		period: formatResumePeriod('2018-07', '2021-05'),
-		logo: '/logos/amz.png',
-		location: 'Banjarmasin, Indonesia',
-		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
-	},
-	{
-		organization: 'SMA AL Mazaya Islamic Senior High School',
-		title: 'Science & Mathematics Major',
-		period: formatResumePeriod('2018-07', '2021-05'),
-		logo: '/logos/amz.png',
-		location: 'Banjarmasin, Indonesia',
-		description: 'Built a strong foundation in mathematics, science, and analytical thinking.'
 	}
 ];
 

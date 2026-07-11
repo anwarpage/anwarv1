@@ -21,7 +21,7 @@ export type HomeTechItem = {
 };
 
 export const homeSeo = {
-	titleSuffix: 'AI Engineer & Full Stack Developer',
+	titleSuffix: 'Machine Learning & Data Enthusiast',
 	description:
 		'Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation.'
 } as const;
