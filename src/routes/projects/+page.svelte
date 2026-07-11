@@ -18,11 +18,17 @@
 
 	const getPrimaryTag = (item: ProjectItem) => item.tags[0]?.trim() ?? '';
 
-	const getTagFilterCount = (filter: ProjectFilter<string>) =>
-		filter === 'all' ? items.length : items.filter((item) => getPrimaryTag(item) === filter).length;
+	const getTagFilterCount = (
+		filter: ProjectFilter<string>,
+		typeFilter: ProjectFilter<string>
+	) =>
+		getFilteredItems(filter, typeFilter).length;
 
-	const getTypeFilterCount = (filter: ProjectFilter<string>) =>
-		filter === 'all' ? items.length : items.filter((item) => item.projectType === filter).length;
+	const getTypeFilterCount = (
+		filter: ProjectFilter<string>,
+		tagFilter: ProjectFilter<string>
+	) =>
+		getFilteredItems(tagFilter, filter).length;
 
 	const toUniqueSortedList = (values: readonly string[]) =>
 		Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) =>
@@ -86,7 +92,7 @@
 									on:click={() => selectTagFilter(filter)}
 								>
 									<span>{getFilterLabel(filter)}</span>
-									<span class="project-category-count">{getTagFilterCount(filter)}</span>
+									<span class="project-category-count">{getTagFilterCount(filter, activeTypeFilter)}</span>
 								</button>
 							{/each}
 						</div>
@@ -104,7 +110,7 @@
 									on:click={() => selectTypeFilter(filter)}
 								>
 									<span>{getFilterLabel(filter)}</span>
-									<span class="project-category-count">{getTypeFilterCount(filter)}</span>
+									<span class="project-category-count">{getTypeFilterCount(filter, activeTagFilter)}</span>
 								</button>
 							{/each}
 						</div>
