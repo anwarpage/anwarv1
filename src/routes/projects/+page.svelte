@@ -253,7 +253,7 @@
 		align-items: center;
 		justify-content: center;
 		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		background-color: #fff;
+		background-color: var(--surface);
 		color: rgb(var(--text-rgb) / 0.68);
 		font-weight: 700;
 		line-height: 1;
@@ -262,6 +262,7 @@
 	.project-category-badge {
 		gap: 0.38rem;
 		border-radius: 999px;
+		background-color: transparent;
 		padding: 0.38rem 0.62rem;
 		font-size: 0.66rem;
 		cursor: pointer;
@@ -272,6 +273,7 @@
 
 	.project-category-badge:hover {
 		border-color: rgb(var(--accent-rgb) / 0.28);
+		background-color: transparent;
 		color: rgb(var(--accent-rgb) / 1);
 	}
 
@@ -282,6 +284,7 @@
 	}
 
 	.project-category-badge-active:hover {
+		background-color: rgb(var(--accent-rgb) / 1);
 		color: #fff;
 	}
 
@@ -298,6 +301,45 @@
 	}
 
 	.project-category-badge-active .project-category-count {
+		background-color: rgb(255 255 255 / 0.2);
+		color: #fff;
+	}
+
+	:root.dark .project-category-badge {
+		border-color: rgb(var(--text-rgb) / 0.14);
+		background-color: transparent;
+		color: rgb(var(--text-rgb) / 0.72);
+	}
+
+	:root.dark .project-card-category-badge {
+		border-color: rgb(var(--text-rgb) / 0.14);
+		background-color: rgb(var(--surface-rgb) / 0.82);
+		color: rgb(var(--text-rgb) / 0.72);
+	}
+
+	:root.dark .project-category-badge:hover {
+		border-color: rgb(var(--accent-rgb) / 0.42);
+		background-color: transparent;
+		color: rgb(var(--accent-rgb) / 1);
+	}
+
+	:root.dark .project-category-badge-active {
+		border-color: rgb(var(--accent-rgb) / 1);
+		background-color: rgb(var(--accent-rgb) / 1);
+		color: #fff;
+	}
+
+	:root.dark .project-category-badge-active:hover {
+		background-color: rgb(var(--accent-rgb) / 1);
+		color: #fff;
+	}
+
+	:root.dark .project-category-count {
+		background-color: rgb(var(--text-rgb) / 0.1);
+		color: rgb(var(--text-rgb) / 0.72);
+	}
+
+	:root.dark .project-category-badge-active .project-category-count {
 		background-color: rgb(255 255 255 / 0.2);
 		color: #fff;
 	}
