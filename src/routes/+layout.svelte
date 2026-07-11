@@ -1016,16 +1016,6 @@
 		padding-bottom: 0.45rem;
 	}
 
-	.mobile-navbar-panel-inner::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		right: 1.5rem;
-		left: 1.5rem;
-		height: 1px;
-		background-color: rgb(var(--text-rgb) / 0.09);
-	}
-
 	.mobile-dropdown-link {
 		display: flex;
 		align-items: center;
