@@ -140,10 +140,10 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
-		<div class="max-w-2xl">
+		<div class="mx-auto max-w-2xl text-center">
 			<h1 class="type-page-title text-black">{assistantPageCopy.title}</h1>
 
-			<p class="type-body mt-2 max-w-xl text-black/56">
+			<p class="type-body mx-auto mt-2 max-w-xl text-black/56">
 				{assistantPageCopy.subtitle}
 			</p>
 		</div>

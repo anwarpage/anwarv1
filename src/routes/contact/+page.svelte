@@ -46,9 +46,9 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
+	<section class="py-8 text-center sm:py-9">
 		<h1 class="type-page-title text-black">{contactPageCopy.title}</h1>
-		<p class="type-body-lg mt-4 max-w-3xl text-black/58">
+		<p class="type-body-lg mx-auto mt-4 max-w-3xl text-black/58">
 			{contactPageCopy.heroDescription}
 		</p>
 	</section>
