@@ -38,7 +38,7 @@
 
 	const educationPreviewLimit = 2;
 	const experiencePreviewLimit = 3;
-	const skillsText = mySkills.join(' � ');
+	const skillsText = mySkills.join(' • ');
 
 	let showAllEducation = false;
 	let showAllExperiences = false;
