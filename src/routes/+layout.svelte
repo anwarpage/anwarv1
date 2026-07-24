@@ -491,7 +491,7 @@
 				class="navbar-inner flex items-center justify-between gap-4 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
 			>
 				<a href={resolve('/')} class="flex min-w-0 items-center lg:justify-self-start">
-					<img src="/logos/logo.png" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
+					<img src="/logos/logo.webp" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
 				</a>
 
 				<nav class="hidden h-full items-center justify-center gap-6 lg:flex xl:gap-8">
