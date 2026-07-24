@@ -1,14 +1,16 @@
 import { assistantPageCopy, assistantSearchKeywords } from '$lib/content/assistant';
 import { blogPageCopy } from '$lib/content/blog/page';
-import {
-	contactChannels,
-	contactPageCopy,
-	contactSearchKeywords
-} from '$lib/content/contact';
+import { contactChannels, contactPageCopy, contactSearchKeywords } from '$lib/content/contact';
 import { homeAssistantPrompts, homeSectionCopy } from '$lib/content/home';
 import { projectsPageCopy } from '$lib/content/projects/page';
 import { publicationsPageCopy } from '$lib/content/publications/page';
-import { certifications, education, experiences, mySkills, shortDescription } from '$lib/content/resume';
+import {
+	certifications,
+	education,
+	experiences,
+	mySkills,
+	shortDescription
+} from '$lib/content/resume';
 import { navItems, profile } from '$lib/config/site';
 
 export type SearchPageProfile = {

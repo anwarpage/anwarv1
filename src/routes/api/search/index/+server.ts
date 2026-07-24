@@ -8,7 +8,13 @@ import {
 } from '$lib/server/search-index';
 import type { RequestHandler } from './$types';
 
-const allowedTypes = new Set<SearchResultType>(['Page', 'Resume', 'Project', 'Blog', 'Publication']);
+const allowedTypes = new Set<SearchResultType>([
+	'Page',
+	'Resume',
+	'Project',
+	'Blog',
+	'Publication'
+]);
 
 export const GET: RequestHandler = async ({ url }) => {
 	if (!dev) {

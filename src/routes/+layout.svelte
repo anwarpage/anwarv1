@@ -807,7 +807,6 @@
 							SvelteKit.
 						</a>
 					</p>
-					<img src={withBase('/logos/btc.png')} alt="Bitcoin" class="h-4 w-4" />
 				</div>
 			</div>
 		</div>

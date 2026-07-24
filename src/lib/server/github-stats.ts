@@ -157,7 +157,8 @@ function normalizeGitHubStatistics(value: unknown): GitHubStatistics | null {
 		username,
 		displayName: normalizeString(source.displayName) || username,
 		profileUrl:
-			normalizeString(source.profileUrl) || `${GITHUB_WEB_BASE_URL}/${encodeURIComponent(username)}`,
+			normalizeString(source.profileUrl) ||
+			`${GITHUB_WEB_BASE_URL}/${encodeURIComponent(username)}`,
 		avatarUrl: normalizeString(source.avatarUrl),
 		bio: normalizeString(source.bio),
 		accountCreatedAt: normalizeString(source.accountCreatedAt) || new Date().toISOString(),

@@ -51,9 +51,7 @@
 	});
 
 	$: panelMaxHeight =
-		maxVisibleOptions > 0
-			? `min(calc(${maxVisibleOptions} * 2.25rem + 0.7rem), 55vh)`
-			: '';
+		maxVisibleOptions > 0 ? `min(calc(${maxVisibleOptions} * 2.25rem + 0.7rem), 55vh)` : '';
 </script>
 
 <details

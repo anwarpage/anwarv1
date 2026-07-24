@@ -137,57 +137,61 @@
 					{@const primaryTag = getPrimaryTag(item)}
 
 					<article
-						class="project-card rounded-[1.35rem] border border-black/10 bg-white p-3.5 sm:p-4"
+						class="project-card overflow-hidden rounded-[1.35rem] border border-black/10 bg-white"
 					>
-						<div class="overflow-hidden rounded-2xl border border-black/10 bg-black/[0.02]">
+						<a href={detailsHref} class="project-image-link">
 							<img
 								src={item.imageUrl ?? '/documents/profile.jpg'}
 								alt={`${item.title} preview`}
 								class="project-image w-full object-cover"
 								loading="lazy"
 							/>
-						</div>
+						</a>
 
-						<div class="project-card-meta mt-3">
-							<p class="text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+						<div class="project-card-divider"></div>
 
-							<div class="project-card-tags">
-								{#if primaryTag}
-									<span class="project-card-category-badge">
-										{primaryTag}
-									</span>
+						<div class="flex flex-1 flex-col p-3.5 pt-3 sm:p-4 sm:pt-3.5">
+							<div class="project-card-meta">
+								<p class="text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+
+								<div class="project-card-tags">
+									{#if primaryTag}
+										<span class="project-card-category-badge">
+											{primaryTag}
+										</span>
+									{/if}
+								</div>
+							</div>
+
+							<h2 class="type-item-title-md mt-2 text-black">
+								<a href={detailsHref} class="project-title-link">{item.title}</a>
+							</h2>
+
+							<p class="project-description type-body-compact mt-2 text-black/56">
+								{item.overview}
+							</p>
+
+							<div class="mt-auto grid grid-cols-2 gap-2 pt-3">
+								<a
+									href={detailsHref}
+									class={`project-action-btn project-action-btn-primary ${item.githubUrl ? '' : 'col-span-2'}`}
+								>
+									{projectsPageCopy.detailButtonLabel}
+									<ArrowUpRight size={15} strokeWidth={2} />
+								</a>
+
+								{#if item.githubUrl}
+									<a
+										href={item.githubUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="project-action-btn"
+									>
+										View {projectsPageCopy.githubButtonLabel}
+										<Github size={15} strokeWidth={2} />
+									</a>
 								{/if}
 							</div>
-						</div>
-
-						<h2 class="type-item-title-md mt-2 text-black">
-							<a href={detailsHref} class="project-title-link">{item.title}</a>
-						</h2>
-
-						<p class="project-description type-body-compact mt-2 text-black/56">
-							{item.overview}
-						</p>
-
-						<div class="mt-3 grid grid-cols-2 gap-2">
-							<a
-								href={detailsHref}
-								class={`project-action-btn project-action-btn-primary ${item.githubUrl ? '' : 'col-span-2'}`}
-							>
-								{projectsPageCopy.detailButtonLabel}
-								<ArrowUpRight size={15} strokeWidth={2} />
-							</a>
-
-							{#if item.githubUrl}
-								<a
-									href={item.githubUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="project-action-btn"
-								>
-									View {projectsPageCopy.githubButtonLabel}
-									<Github size={15} strokeWidth={2} />
-								</a>
-							{/if}
 						</div>
 					</article>
 				{/each}
@@ -197,8 +201,38 @@
 </div>
 
 <style>
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		box-shadow:
+			0 4px 20px -2px rgb(0 0 0 / 0.05),
+			0 2px 6px -1px rgb(0 0 0 / 0.03);
+	}
+
+	:root.dark .project-card {
+		box-shadow:
+			0 4px 20px -2px rgb(0 0 0 / 0.25),
+			0 2px 6px -1px rgb(0 0 0 / 0.15);
+	}
+
+	.project-image-link {
+		display: block;
+		overflow: hidden;
+		width: 100%;
+	}
+
 	.project-image {
 		aspect-ratio: 16 / 8.3;
+		transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.project-image-link:hover .project-image {
+		transform: scale(1.035);
+	}
+
+	.project-card-divider {
+		height: 1px;
+		background-color: rgb(var(--text-rgb) / 0.1);
 	}
 
 	.project-title-link {

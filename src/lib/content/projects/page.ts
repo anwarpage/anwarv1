@@ -1,7 +1,6 @@
 export const projectsPageCopy = {
 	title: 'All Projects',
-	subtitle:
-		'A collection of projects I’ve built, explored, and contributed to.',
+	subtitle: 'A collection of projects I’ve built, explored, and contributed to.',
 	seoTitle: 'Projects - M. Kaspul Anwar',
 	seoDescription:
 		'Selected projects by M. Kaspul Anwar across AI, data, and modern web development.',
