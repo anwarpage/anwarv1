@@ -149,7 +149,10 @@
 						My Skills
 					</h2>
 
-					<p class="type-body mt-3 text-black/56" aria-label={`Skills: ${mySkills.join(', ')}`}>
+					<p
+						class="type-data type-body mt-3 text-black/56"
+						aria-label={`Skills: ${mySkills.join(', ')}`}
+					>
 						{skillsText}
 					</p>
 				</div>

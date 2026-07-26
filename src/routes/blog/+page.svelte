@@ -144,7 +144,7 @@
 						class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
 					>
 						<div
-							class="md:type-date text-[12px] font-semibold tracking-[0.02em] text-black/46 md:text-black/55"
+							class="type-data md:type-date text-[12px] font-semibold tracking-[0.02em] text-black/46 md:text-black/55"
 						>
 							{item.dateLabel}
 						</div>

@@ -34,9 +34,9 @@
 	>
 		<div class="hero-copy mx-auto max-w-4xl text-center">
 			<div class="hero-intro">
-				<p class="hero-name">{profile.name}</p>
+				<p class="hero-name nav-font">{profile.name}</p>
 				<span class="hero-intro-divider" aria-hidden="true"></span>
-				<p class="hero-role">{profile.role}</p>
+				<p class="hero-role type-data">{profile.role}</p>
 			</div>
 
 			<h1 class="hero-title font-extrabold text-black">
@@ -93,7 +93,7 @@
 					</div>
 
 					<p
-						class="mt-2 text-[11px] leading-[1.25] font-semibold tracking-[0.03em] text-black/50 sm:text-[12px]"
+						class="type-data mt-2 text-[11px] leading-[1.25] font-semibold tracking-[0.03em] text-black/50 sm:text-[12px]"
 					>
 						{item.name}
 					</p>
@@ -118,7 +118,7 @@
 					</a>
 
 					<div class="pt-4">
-						<p class="text-[12px] font-medium text-black/46">{project.dateLabel}</p>
+						<p class="type-data text-[12px] font-medium text-black/46">{project.dateLabel}</p>
 
 						<h3 class="latest-project-title mt-2 text-black">
 							<a href={resolve(`/projects/${project.slug}`)}>{project.title}</a>
@@ -162,7 +162,7 @@
 				<article class="latest-blog-card">
 					<div class="latest-blog-meta">
 						<span class="latest-blog-index">{String(index + 1).padStart(2, '0')}</span>
-						<p class="text-[12px] font-medium text-black/46">{post.dateLabel}</p>
+						<p class="type-data text-[12px] font-medium text-black/46">{post.dateLabel}</p>
 					</div>
 
 					<div class="latest-blog-content">
@@ -348,7 +348,7 @@
 	}
 
 	.latest-project-title {
-		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-family: var(--font-heading);
 		font-size: 1.08rem;
 		line-height: 1.25;
 		font-weight: 800;
@@ -444,7 +444,7 @@
 	}
 
 	.latest-blog-index {
-		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-family: var(--font-mono);
 		color: rgb(var(--accent-rgb) / 0.88);
 		font-size: 0.72rem;
 		font-weight: 800;
@@ -452,7 +452,7 @@
 	}
 
 	.latest-blog-title {
-		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-family: var(--font-heading);
 		font-size: 1.08rem;
 		line-height: 1.35;
 		font-weight: 800;
@@ -668,7 +668,7 @@
 	}
 
 	.tech-fallback {
-		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+		font-family: var(--font-mono);
 		font-size: 0.74rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;

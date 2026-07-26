@@ -5,10 +5,11 @@
 	import { goto } from '$app/navigation';
 	import { navItems, profile } from '$lib/config/site';
 	import favicon from '$lib/assets/favicon.svg';
-	import interRegularFont from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-	import interBoldFont from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
-	import manropeMediumFont from '@fontsource/manrope/files/manrope-latin-500-normal.woff2?url';
-	import manropeExtraBoldFont from '@fontsource/manrope/files/manrope-latin-800-normal.woff2?url';
+	import plexSansRegularFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+	import plexSansBoldFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
+	import spaceGroteskMediumFont from '@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url';
+	import spaceGroteskBoldFont from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
+	import plexMonoRegularFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 	import { page } from '$app/stores';
 	import { base, resolve } from '$app/paths';
 	import {
@@ -456,18 +457,31 @@
 
 <svelte:head>
 	<link rel="icon" type="image/svg+xml" href={favicon} />
-	<link rel="preload" href={interRegularFont} as="font" type="font/woff2" crossorigin="anonymous" />
-	<link rel="preload" href={interBoldFont} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link
 		rel="preload"
-		href={manropeMediumFont}
+		href={plexSansRegularFont}
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
+	<link rel="preload" href={plexSansBoldFont} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link
+		rel="preload"
+		href={spaceGroteskMediumFont}
 		as="font"
 		type="font/woff2"
 		crossorigin="anonymous"
 	/>
 	<link
 		rel="preload"
-		href={manropeExtraBoldFont}
+		href={spaceGroteskBoldFont}
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
+	<link
+		rel="preload"
+		href={plexMonoRegularFont}
 		as="font"
 		type="font/woff2"
 		crossorigin="anonymous"

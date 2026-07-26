@@ -152,7 +152,7 @@
 
 						<div class="flex flex-1 flex-col p-3.5 pt-3 sm:p-4 sm:pt-3.5">
 							<div class="project-card-meta">
-								<p class="text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+								<p class="type-data text-[12px] font-medium text-black/46">{item.dateLabel}</p>
 
 								<div class="project-card-tags">
 									{#if primaryTag}
