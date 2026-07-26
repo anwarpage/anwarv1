@@ -23,7 +23,6 @@ Kontribusi yang diterima:
 - Perbaikan aksesibilitas dan responsivitas.
 - Peningkatan performa frontend.
 - Peningkatan struktur data konten (`src/lib/content/home.ts`, `src/lib/content/resume.ts`, dll).
-- Peningkatan endpoint assistant (`src/routes/api/assistant/+server.ts`).
 - Integrasi backend Supabase (server/client) yang aman.
 - Perbaikan dokumentasi (`README.md`, `CONTRIBUTING.md`, dll).
 
@@ -54,16 +53,6 @@ PowerShell:
 Copy-Item .env.example .env
 ```
 
-Isi minimal:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-
-# Optional (recommended for production distributed rate limit)
-KV_REST_API_URL=your_kv_rest_api_url
-KV_REST_API_TOKEN=your_kv_rest_api_token
-```
-
 Jika mengerjakan fitur Supabase, isi juga variable Supabase pada `.env`.
 
 ### 4) Jalankan project
@@ -79,7 +68,7 @@ Jangan commit langsung ke branch utama.
 Gunakan branch deskriptif:
 
 - `feat/add-supabase-server-client`
-- `fix/assistant-error-handling`
+- `fix/mobile-navigation`
 - `docs/improve-readme-contributing`
 - `refactor/simplify-blog-filter`
 
@@ -97,7 +86,7 @@ Gunakan branch deskriptif:
 Disarankan format Conventional Commits:
 
 - `feat: add supabase server helper`
-- `fix: handle empty assistant response`
+- `fix: improve mobile navigation`
 - `docs: improve setup section in readme`
 - `refactor: simplify search filtering logic`
 
@@ -135,7 +124,7 @@ Jika ada perubahan UI signifikan, sertakan screenshot sebelum/sesudah di PR.
 - Jangan pernah commit `.env`.
 - Jangan expose `SUPABASE_SERVICE_ROLE_KEY` ke client.
 - Gunakan key public (`PUBLIC_*`) hanya untuk konteks yang aman.
-- Jika key terlanjur terekspos, segera rotate key di provider (Groq/Supabase).
+- Jika key terlanjur terekspos, segera rotate key di provider terkait.
 
 ## Good First Contributions
 
@@ -144,7 +133,7 @@ Contoh kontribusi yang cocok untuk first-time contributors:
 - Perbaikan typo atau copy di halaman website.
 - Perbaikan responsive spacing/layout.
 - Menambah empty state yang lebih baik.
-- Menambah validasi input dan error states di halaman assistant.
+- Meningkatkan aksesibilitas navigasi mobile.
 - Menambah dokumentasi untuk setup/deployment.
 
 Terima kasih sudah berkontribusi.

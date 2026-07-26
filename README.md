@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">anwarz.dev</h1>
 <p align="center">
-  Personal website + AI assistant for M. Kaspul Anwar, built with SvelteKit, Groq, and Supabase-ready backend architecture.
+  Personal website for M. Kaspul Anwar, built with SvelteKit and a Supabase-ready backend architecture.
 </p>
 
 <p align="center">
@@ -24,7 +24,6 @@
 - [Quick Start](#quick-start)
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
-- [Assistant API (Groq)](#assistant-api-groq)
 - [Supabase Backend Notes](#supabase-backend-notes)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Contributing](#contributing)
@@ -38,9 +37,8 @@
 
 - personal branding dan portfolio profesional,
 - dokumentasi karya (projects, blog, publications),
-- halaman assistant interaktif berbasis LLM.
 
-Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framework dengan endpoint server untuk request ke Groq API.
+Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framework.
 
 ## Core Features
 
@@ -49,8 +47,7 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 - Projects page dengan fitur search + sort.
 - Blog page dengan fitur search + sort.
 - Publications page dengan fitur search + sort.
-- Assistant page (`/assistant`) dengan chat UI.
-- Server API route (`/api/assistant`) untuk integrasi Groq.
+- Contact page untuk komunikasi profesional.
 - Analytics terpasang via Vercel Analytics.
 
 ## Tech Stack
@@ -63,7 +60,6 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 | Styling         | Tailwind CSS 4                       |
 | Icons           | Lucide Svelte                        |
 | Fonts           | Fontsource (Inter, Manrope)          |
-| AI Provider     | Groq Chat Completions API            |
 | Backend Service | Supabase (PostgreSQL)                |
 | Deployment      | Vercel + `@sveltejs/adapter-vercel`  |
 | Tooling         | Vite, ESLint, Prettier, svelte-check |
@@ -73,12 +69,9 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 ```mermaid
 flowchart LR
   U["User Browser"] --> W["SvelteKit Pages"]
-  U --> A["POST /api/assistant"]
-  A --> G["Groq API"]
   W -. "page content" .-> D["src/lib/content/home.ts"]
   W -. "global site config" .-> C["src/lib/config/site.ts"]
   W -. "backend data layer (planned/active by env)" .-> S["Supabase"]
-  A -. "server-side data enrichment (optional)" .-> S
 ```
 
 ## Project Structure
@@ -95,13 +88,11 @@ anwar.dev/
 |  |  |- config/site.ts
 |  |  |- config/sort-options.ts
 |  |  |- components/listing/
-|  |  |- server/assistant-context.ts
 |  |- routes/
 |  |  |- +layout.svelte
 |  |  |- +page.svelte
-|  |  |- assistant/+page.svelte
-|  |  |- api/assistant/+server.ts
 |  |  |- blog/+page.svelte
+|  |  |- contact/+page.svelte
 |  |  |- projects/+page.svelte
 |  |  |- publications/+page.svelte
 |  |  |- resume/+page.svelte
@@ -159,34 +150,24 @@ Open: `http://localhost:5173`
 
 Gunakan template dari [`.env.example`](./.env.example).
 
-| Variable                    | Required       | Scope         | Description                                                    |
-| --------------------------- | -------------- | ------------- | -------------------------------------------------------------- |
-| `GROQ_API_KEY`              | Yes            | Server        | API key untuk request Groq di `/api/assistant`.                |
-| `PUBLIC_SUPABASE_URL`       | Yes\*          | Client/Server | URL project Supabase.                                          |
-| `PUBLIC_SUPABASE_ANON_KEY`  | Yes\*          | Client/Server | Anon key Supabase untuk akses dengan RLS.                      |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional\*\*   | Server        | Key privileged untuk operasi server-only.                      |
-| `SUPABASE_DB_URL`           | Optional       | Server/Tools  | PostgreSQL connection string (migrasi/ops tooling).            |
-| `KV_REST_API_URL`           | Optional\*\*\* | Server        | URL REST endpoint untuk shared rate limit (Vercel KV/Upstash). |
-| `KV_REST_API_TOKEN`         | Optional\*\*\* | Server        | Token REST untuk shared rate limit.                            |
+| Variable                    | Required     | Scope         | Description                                         |
+| --------------------------- | ------------ | ------------- | --------------------------------------------------- |
+| `PUBLIC_SUPABASE_URL`       | Yes\*        | Client/Server | URL project Supabase.                               |
+| `PUBLIC_SUPABASE_ANON_KEY`  | Yes\*        | Client/Server | Anon key Supabase untuk akses dengan RLS.           |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional\*\* | Server        | Key privileged untuk operasi server-only.           |
+| `SUPABASE_DB_URL`           | Optional     | Server/Tools  | PostgreSQL connection string (migrasi/ops tooling). |
 
 `*` Wajib saat fitur Supabase diaktifkan di source.
 
 `**` Jangan pernah expose ke client.
 
-`***` Direkomendasikan untuk production agar rate limit konsisten di multi-instance serverless.
-
 Contoh:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
-
 PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 SUPABASE_DB_URL=postgresql://postgres:password@db.your-project-id.supabase.co:5432/postgres
-
-KV_REST_API_URL=your_kv_rest_api_url
-KV_REST_API_TOKEN=your_kv_rest_api_token
 ```
 
 ## Available Scripts
@@ -200,23 +181,6 @@ KV_REST_API_TOKEN=your_kv_rest_api_token
 | `npm run check:watch` | Type check mode watch.                |
 | `npm run lint`        | Jalankan Prettier check + ESLint.     |
 | `npm run format`      | Format code dengan Prettier.          |
-
-## Assistant API (Groq)
-
-Implementasi saat ini:
-
-- Endpoint: `POST /api/assistant`
-- File: `src/routes/api/assistant/+server.ts`
-- Model: `llama-3.3-70b-versatile`
-- System context: `src/lib/server/assistant-context.ts`
-
-Alur request:
-
-1. Frontend `/assistant` kirim array `messages`.
-2. Server route membaca `GROQ_API_KEY`.
-3. Server route menambahkan system message (`assistantContext`).
-4. Server route request ke `https://api.groq.com/openai/v1/chat/completions`.
-5. Response `reply` dikirim balik ke UI.
 
 ## Supabase Backend Notes
 
@@ -264,22 +228,10 @@ Untuk update konten website:
   `src/lib/content/publications/page.ts`
 - Global nav/profile config:
   `src/lib/config/site.ts`
-- Persona/rules assistant:
-  `src/lib/server/assistant-context.ts`
 - Global layout:
   `src/routes/+layout.svelte`
 
 ## Troubleshooting
-
-`Missing GROQ_API_KEY`
-
-- Pastikan `.env` terisi `GROQ_API_KEY`.
-- Restart dev server setelah ubah env.
-
-Assistant error response dari Groq
-
-- Cek API key masih aktif.
-- Cek quota atau rate limit Groq account.
 
 Static asset tidak muncul
 

@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { contactChannels as contactChannelsData, contactPageCopy } from '$lib/content/contact';
 	import { profile } from '$lib/config/site';
-	import { ArrowUpRight, Github, Instagram, Linkedin, MessageCircle } from '@lucide/svelte';
+	import { ArrowUpRight, Github, Instagram, Linkedin } from '@lucide/svelte';
 
 	type ContactChannel = {
 		label: string;
@@ -26,14 +26,9 @@
 
 	const quickLinks = [
 		{
-			label: contactPageCopy.quickLinks[0],
+			label: contactPageCopy.resumeLinkLabel,
 			href: resolve(profile.resume),
 			icon: ArrowUpRight
-		},
-		{
-			label: contactPageCopy.quickLinks[1],
-			href: resolve(profile.assistant),
-			icon: MessageCircle
 		}
 	] as const;
 
@@ -86,7 +81,7 @@
 				<h2 class="type-section-title mt-3 text-black">{contactPageCopy.otherChannelsTitle}</h2>
 
 				<div class="contact-list mt-5 border-y border-black/10">
-					{#each contactChannels as channel, index (channel.label)}
+					{#each contactChannels as channel (channel.label)}
 						<a
 							href={channel.href}
 							target={channel.external ? '_blank' : undefined}

@@ -20,7 +20,6 @@
 		Instagram,
 		Moon,
 		Sun,
-		MessageCircle,
 		ArrowUpRight,
 		Heart
 	} from '@lucide/svelte';
@@ -65,13 +64,13 @@
 	let currentPath = '/';
 	let currentHash = '';
 	let activeHrefSet = new Set<string>();
-	const primaryNavOrder = ['/resume', '/projects', '/blog', '/assistant', '/contact'] as const;
+	const primaryNavOrder = ['/resume', '/projects', '/blog', '/contact'] as const;
 	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
 	const primaryNavbarItems = primaryNavOrder
 		.map((href) => navItemByHref.get(href))
 		.filter((item): item is (typeof navItems)[number] => Boolean(item));
 	const mobilePrimaryNavbarItems = primaryNavbarItems.filter(
-		(item) => item.href !== profile.assistant
+		(item) => item.href !== profile.contact
 	);
 	const isNavItemActive = (href: string | undefined, path: string, hash: string) =>
 		typeof href === 'string' && matchesActivePath(path, hash, href);
@@ -306,7 +305,7 @@
 						{/each}
 
 						<a
-							href={resolve(profile.assistant)}
+							href={resolve(profile.contact)}
 							tabindex={mobileOpen ? 0 : -1}
 							class="mobile-dropdown-cta mt-1 flex items-center justify-between rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
 							on:click={() => {
@@ -314,8 +313,8 @@
 							}}
 						>
 							<span class="flex items-center gap-2.5">
-								<MessageCircle size={17} strokeWidth={2} />
-								Ask My Assistant
+								<Mail size={17} strokeWidth={2} />
+								Contact
 							</span>
 							<ArrowUpRight size={15} strokeWidth={2} />
 						</a>
