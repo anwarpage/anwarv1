@@ -63,7 +63,7 @@
 
 <svelte:head>
 	<title>Resume - {profile.name}</title>
-	<meta name="description" content={`Resume of ${profile.name}.`} />
+	<meta name="description" content={shortDescription.replace(/\s+/g, ' ').trim()} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">

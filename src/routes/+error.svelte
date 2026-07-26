@@ -10,6 +10,7 @@
 <svelte:head>
 	<title>404 - Page Not Found</title>
 	<meta name="description" content="The page you are trying to access could not be found." />
+	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <div

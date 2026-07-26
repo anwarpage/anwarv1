@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { homeSectionCopy, homeSeo, homeTechStackItems } from '$lib/content/home';
+	import { homeSectionCopy, homeTechStackItems } from '$lib/content/home';
 	import { profile } from '$lib/config/site';
+	import { siteSeo, toAbsoluteUrl } from '$lib/config/seo';
 	import { ArrowRight, ArrowUpRight, FileText, FolderOpen } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
@@ -24,8 +25,16 @@
 </script>
 
 <svelte:head>
-	<title>{profile.name} - {homeSeo.titleSuffix}</title>
-	<meta name="description" content={homeSeo.description} />
+	<title>{siteSeo.defaultTitle}</title>
+	<meta name="description" content={siteSeo.description} />
+	<meta property="og:type" content="profile" />
+	<meta property="og:title" content={siteSeo.defaultTitle} />
+	<meta property="og:description" content={siteSeo.description} />
+	<meta property="profile:first_name" content="Kaspul" />
+	<meta property="profile:last_name" content="Anwar" />
+	<meta name="twitter:title" content={siteSeo.defaultTitle} />
+	<meta name="twitter:description" content={siteSeo.description} />
+	<meta name="twitter:url" content={toAbsoluteUrl('/')} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">

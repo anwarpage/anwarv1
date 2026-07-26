@@ -3,7 +3,7 @@
 	import '../app.css';
 	import { onMount } from 'svelte';
 	import { navItems, profile } from '$lib/config/site';
-	import favicon from '$lib/assets/favicon.svg';
+	import { siteSeo, toAbsoluteUrl } from '$lib/config/seo';
 	import plexSansRegularFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 	import plexSansBoldFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
 	import spaceGroteskMediumFont from '@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url';
@@ -63,6 +63,7 @@
 	};
 	let currentPath = '/';
 	let currentHash = '';
+	let canonicalUrl: string = siteSeo.siteUrl;
 	let activeHrefSet = new Set<string>();
 	const primaryNavOrder = ['/resume', '/projects', '/blog', '/contact'] as const;
 	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
@@ -76,6 +77,7 @@
 		typeof href === 'string' && matchesActivePath(path, hash, href);
 	$: currentPath = normalizePath($page.url.pathname);
 	$: currentHash = $page.url.hash;
+	$: canonicalUrl = toAbsoluteUrl($page.url.pathname);
 	$: {
 		activeHrefSet = new Set(
 			navItems
@@ -148,10 +150,63 @@
 			window.removeEventListener('pointerdown', handlePointerDown);
 		};
 	});
+
+	const structuredData = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'Person',
+				'@id': `${siteSeo.siteUrl}/#person`,
+				name: profile.name,
+				givenName: 'Kaspul',
+				familyName: 'Anwar',
+				alternateName: siteSeo.aliases,
+				url: siteSeo.siteUrl,
+				image: toAbsoluteUrl(siteSeo.image),
+				jobTitle: profile.role,
+				email: `mailto:${profile.email}`,
+				sameAs: siteSeo.sameAs,
+				knowsAbout: [
+					'Machine Learning',
+					'Data Analytics',
+					'Artificial Intelligence',
+					'Data Science',
+					'Python',
+					'TensorFlow'
+				]
+			},
+			{
+				'@type': 'WebSite',
+				'@id': `${siteSeo.siteUrl}/#website`,
+				url: siteSeo.siteUrl,
+				name: profile.name,
+				alternateName: 'anwarz.dev',
+				inLanguage: 'en',
+				publisher: {
+					'@id': `${siteSeo.siteUrl}/#person`
+				}
+			}
+		]
+	}).replace(/</g, '\\u003c');
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/svg+xml" href={favicon} />
+	<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<link rel="canonical" href={canonicalUrl} />
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+	<meta property="og:site_name" content={profile.name} />
+	<meta property="og:locale" content={siteSeo.locale} />
+	<meta property="og:url" content={canonicalUrl} />
+	<meta property="og:image" content={toAbsoluteUrl(siteSeo.image)} />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta property="og:image:width" content={siteSeo.imageWidth.toString()} />
+	<meta property="og:image:height" content={siteSeo.imageHeight.toString()} />
+	<meta property="og:image:alt" content={`Portrait of ${profile.name}`} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={toAbsoluteUrl(siteSeo.image)} />
+	<meta name="twitter:image:alt" content={`Portrait of ${profile.name}`} />
+	{@html `<script type="application/ld+json">${structuredData}<${'/'}script>`}
 	<link
 		rel="preload"
 		href={plexSansRegularFont}
@@ -180,11 +235,6 @@
 		as="font"
 		type="font/woff2"
 		crossorigin="anonymous"
-	/>
-	<title>anwar.dev</title>
-	<meta
-		name="description"
-		content="Personal website of M. Kaspul Anwar, focused on AI engineering and data science."
 	/>
 </svelte:head>
 
