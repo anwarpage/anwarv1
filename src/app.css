@@ -269,9 +269,7 @@ samp {
 .project-card-meta,
 .suggested-article-date,
 .filter-summary,
-.filter-item,
-.search-result-type,
-.search-hotkey-kbd {
+.filter-item {
 	font-family: var(--font-mono);
 }
 
