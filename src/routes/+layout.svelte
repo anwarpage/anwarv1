@@ -32,7 +32,7 @@
 	let navbarShellEl: HTMLDivElement | null = null;
 
 	const navbarAccentActionButtonClass =
-		'navbar-action-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
+		'navbar-action-button inline-flex h-10 w-10 items-center justify-center rounded-xl border';
 	const navbarMenuButtonClass =
 		'navbar-menu-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
 	const normalizePath = (path: string) => {
@@ -285,11 +285,13 @@
 						class={navbarAccentActionButtonClass}
 						on:click={toggleTheme}
 					>
-						{#if theme === 'dark'}
-							<Sun size={17} strokeWidth={2} />
-						{:else}
-							<Moon size={17} strokeWidth={2} />
-						{/if}
+						<span class="navbar-theme-icon" aria-hidden="true">
+							{#if theme === 'dark'}
+								<Sun size={17} strokeWidth={2} />
+							{:else}
+								<Moon size={17} strokeWidth={2} />
+							{/if}
+						</span>
 					</button>
 				</div>
 
@@ -302,11 +304,13 @@
 						class={navbarAccentActionButtonClass}
 						on:click={toggleTheme}
 					>
-						{#if theme === 'dark'}
-							<Sun size={17} strokeWidth={2} />
-						{:else}
-							<Moon size={17} strokeWidth={2} />
-						{/if}
+						<span class="navbar-theme-icon" aria-hidden="true">
+							{#if theme === 'dark'}
+								<Sun size={17} strokeWidth={2} />
+							{:else}
+								<Moon size={17} strokeWidth={2} />
+							{/if}
+						</span>
 					</button>
 
 					<button
@@ -476,7 +480,7 @@
 
 <style>
 	.site-header {
-		--navbar-radius: 24px;
+		--navbar-radius: 20px;
 		--navbar-content-height: 3.75rem;
 		--navbar-bar-height: calc(var(--navbar-content-height) + 2px);
 		top: 0.75rem;
@@ -493,47 +497,116 @@
 	}
 
 	.navbar-shell {
-		--navbar-bg: rgb(62 134 255 / 0.78);
+		--navbar-bg-rgb: 62 134 255;
+		--navbar-bg-alpha: 0.82;
+		--navbar-border-alpha: 0.58;
+		--navbar-glass-saturation: 1.618;
 		position: relative;
 		isolation: isolate;
-		width: calc(100% - 2rem);
+		width: calc(100% - 3.5rem);
 		max-width: 58rem;
-		border: 1px solid rgb(255 255 255 / 0.32);
+		border: 1px solid rgb(255 255 255 / var(--navbar-border-alpha));
 		border-radius: var(--navbar-radius);
-		background-color: var(--navbar-bg);
+		background-color: rgb(var(--navbar-bg-rgb) / var(--navbar-bg-alpha));
+		box-shadow:
+			0 13px 34px -21px rgb(17 67 151 / 0.62),
+			0 0 0 1px rgb(255 255 255 / 0.15) inset,
+			0 1px 0 rgb(255 255 255 / 0.34) inset,
+			0 -1px 0 rgb(15 72 171 / 0.2) inset;
 		transform: translate3d(0, 0, 0);
 		overflow: visible;
-		backdrop-filter: blur(18px) saturate(1.35);
-		-webkit-backdrop-filter: blur(18px) saturate(1.35);
-	}
-
-	.navbar-shell::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: inherit;
-		box-shadow:
-			0 16px 38px -22px rgb(21 74 163 / 0.58),
-			0 0 0 1px rgb(255 255 255 / 0.2) inset,
-			0 1px 0 rgb(255 255 255 / 0.22) inset;
-		opacity: 1;
+		backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.08);
+		-webkit-backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.08);
 	}
 
 	.navbar-shell img {
-		height: 1.39rem;
+		height: 1.25rem;
+		width: auto;
 	}
 
 	.navbar-action-button {
-		border-color: rgb(255 255 255 / 0.48);
-		background-color: rgb(255 255 255 / 0.12);
-		color: white;
+		border-color: rgb(255 255 255 / 0.38);
+		background-color: rgb(25 78 168 / 0.2);
+		box-shadow:
+			0 1px 0 rgb(255 255 255 / 0.18) inset,
+			0 6px 16px -12px rgb(10 46 109 / 0.72);
+		color: rgb(255 255 255 / 0.96);
+		touch-action: manipulation;
+		transition:
+			transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 160ms ease,
+			background-color 160ms ease,
+			box-shadow 160ms ease,
+			color 160ms ease;
 	}
 
-	.navbar-action-button:hover {
-		border-color: white;
-		background-color: white;
-		color: #3e86ff;
+	.navbar-theme-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transform: rotate(-8deg);
+		transition:
+			transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+			color 160ms ease;
+	}
+
+	.navbar-action-button:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+
+	.navbar-action-button:active {
+		transform: scale(0.94);
+		background-color: rgb(19 68 151 / 0.32);
+		box-shadow:
+			0 1px 0 rgb(255 255 255 / 0.12) inset,
+			0 2px 8px -6px rgb(10 46 109 / 0.7);
+	}
+
+	:root.dark .navbar-action-button {
+		border-color: rgb(255 255 255 / 0.3);
+		background-color: rgb(6 24 55 / 0.24);
+		box-shadow:
+			0 1px 0 rgb(255 255 255 / 0.14) inset,
+			0 7px 18px -12px rgb(0 0 0 / 0.82);
+		color: rgb(255 246 199 / 0.96);
+	}
+
+	:root.dark .navbar-theme-icon {
+		transform: rotate(0deg);
+	}
+
+	:root.dark .navbar-action-button:active {
+		background-color: rgb(255 255 255 / 0.16);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.navbar-action-button:hover {
+			border-color: rgb(255 255 255 / 0.62);
+			background-color: rgb(255 255 255 / 0.18);
+			box-shadow:
+				0 1px 0 rgb(255 255 255 / 0.26) inset,
+				0 10px 21px -14px rgb(10 46 109 / 0.8);
+			color: white;
+			transform: translateY(-1px);
+		}
+
+		.navbar-action-button:hover .navbar-theme-icon {
+			transform: rotate(-18deg) scale(1.08);
+		}
+
+		:root.dark .navbar-action-button:hover {
+			border-color: rgb(255 255 255 / 0.5);
+			background-color: rgb(255 255 255 / 0.16);
+			box-shadow:
+				0 1px 0 rgb(255 255 255 / 0.2) inset,
+				0 10px 21px -14px rgb(0 0 0 / 0.88);
+			color: rgb(255 248 211);
+		}
+
+		:root.dark .navbar-action-button:hover .navbar-theme-icon {
+			transform: rotate(18deg) scale(1.08);
+		}
 	}
 
 	.navbar-menu-button {
@@ -549,14 +622,41 @@
 	}
 
 	:root.dark .navbar-shell {
-		--navbar-bg: rgb(62 134 255 / 0.72);
+		--navbar-bg-alpha: 0.72;
+		--navbar-border-alpha: 0.36;
+		box-shadow:
+			0 13px 34px -20px rgb(0 0 0 / 0.78),
+			0 0 0 1px rgb(255 255 255 / 0.1) inset,
+			0 1px 0 rgb(255 255 255 / 0.2) inset,
+			0 -1px 0 rgb(0 0 0 / 0.28) inset;
+		backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.1)
+			brightness(0.9);
+		-webkit-backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.1)
+			brightness(0.9);
 	}
 
-	:root.dark .navbar-shell::before {
-		box-shadow:
-			0 16px 38px -20px rgb(0 0 0 / 0.78),
-			0 0 0 1px rgb(255 255 255 / 0.18) inset,
-			0 1px 0 rgb(255 255 255 / 0.2) inset;
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.navbar-shell {
+			--navbar-bg-alpha: 0.96;
+		}
+
+		:root.dark .navbar-shell {
+			--navbar-bg-alpha: 0.92;
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.navbar-shell {
+			--navbar-bg-alpha: 0.96;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:root.dark .navbar-shell {
+			--navbar-bg-alpha: 0.92;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
 	}
 
 	@media (min-width: 640px) {
@@ -566,12 +666,12 @@
 		}
 
 		.navbar-shell {
-			width: calc(100% - 2.5rem);
+			width: calc(100% - 3.5rem);
 			padding-inline: 1.75rem;
 		}
 
 		.navbar-shell img {
-			height: 1.55rem;
+			height: 1.39rem;
 		}
 
 		.navbar-inner {
@@ -581,7 +681,14 @@
 
 	@media (min-width: 1024px) {
 		.navbar-shell {
+			width: calc(100% - 5rem);
 			max-width: 46rem;
+		}
+	}
+
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.navbar-shell {
+			width: calc(100% - 4.5rem);
 		}
 	}
 
@@ -667,6 +774,11 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.navbar-action-button,
+		.navbar-theme-icon {
+			transition: none;
+		}
+
 		.mobile-navbar-panel {
 			transition: none;
 		}
