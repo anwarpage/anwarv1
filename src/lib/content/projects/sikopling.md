@@ -2,7 +2,7 @@
 title: SIKOPLING - Saluran Interaktif Persetujuan Lingkungan
 date: 2026-04-01
 type: Freelance
-tags: Website, Svelte, Civic Tech, E-Government, Environmental Platform, Public Service
+tags: Website
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/sikopling.png
 project_url: https://sikopling.vercel.app/
 github_url: https://github.com/mkaspulanwar/sikopling

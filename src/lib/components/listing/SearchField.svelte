@@ -3,6 +3,7 @@
 
 	export let value = '';
 	export let placeholder = 'Search';
+	export let transparent = false;
 </script>
 
 <div class="relative">
@@ -14,6 +15,8 @@
 		bind:value
 		type="text"
 		{placeholder}
-		class="h-12 w-full rounded-2xl border border-black/10 bg-white pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
+		class="h-12 w-full rounded-2xl border border-black/10 pr-4 pl-11 text-[15px] text-black transition outline-none placeholder:text-black/35 focus:border-black/20"
+		class:bg-transparent={transparent}
+		class:bg-white={!transparent}
 	/>
 </div>
