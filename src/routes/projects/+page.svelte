@@ -63,6 +63,13 @@
 	});
 
 	$: tagFilterOptions = [
+		{
+			value: 'all',
+			label: projectsPageCopy.tagFilterAllLabel,
+			count: filteredByQuery.filter(
+				(item) => typeFilter === 'all' || item.projectType === typeFilter
+			).length
+		},
 		...tagOptions.map((tag) => ({
 			value: tag,
 			label: tag,
@@ -74,6 +81,12 @@
 	];
 
 	$: typeFilterOptions = [
+		{
+			value: 'all',
+			label: projectsPageCopy.typeFilterAllLabel,
+			count: filteredByQuery.filter((item) => tagFilter === 'all' || item.tags.includes(tagFilter))
+				.length
+		},
 		...typeOptions.map((projectType) => ({
 			value: projectType,
 			label: projectType,
@@ -127,8 +140,6 @@
 						options={tagFilterOptions}
 						ariaLabel={projectsPageCopy.tagFilterAriaLabel}
 						maxVisibleOptions={6}
-						clearable={true}
-						clearAriaLabel="Clear tag filter"
 						transparent={true}
 						on:select={(event) => selectTag(event.detail as FilterValue)}
 					/>
@@ -139,8 +150,6 @@
 						options={typeFilterOptions}
 						ariaLabel={projectsPageCopy.typeFilterAriaLabel}
 						maxVisibleOptions={6}
-						clearable={true}
-						clearAriaLabel="Clear type filter"
 						transparent={true}
 						on:select={(event) => selectType(event.detail as FilterValue)}
 					/>

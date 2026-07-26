@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { createEventDispatcher } from 'svelte';
-	import { ChevronDown, X } from '@lucide/svelte';
+	import { ChevronDown } from '@lucide/svelte';
 
 	type FilterOption = {
 		value: string;
@@ -16,8 +16,6 @@
 	export let ariaLabel = 'Select option';
 	export let animatedIcon = false;
 	export let maxVisibleOptions = 0;
-	export let clearable = false;
-	export let clearAriaLabel = 'Clear selection';
 	export let transparent = false;
 
 	const dispatch = createEventDispatcher<{ select: string }>();
@@ -25,13 +23,6 @@
 
 	function selectValue(value: string) {
 		dispatch('select', value);
-		if (detailsEl) {
-			detailsEl.open = false;
-		}
-	}
-
-	function clearSelection() {
-		dispatch('select', 'all');
 		if (detailsEl) {
 			detailsEl.open = false;
 		}
@@ -86,18 +77,6 @@
 			/>
 		</span>
 	</summary>
-
-	{#if clearable && selectedValue !== 'all'}
-		<button
-			type="button"
-			class="filter-clear"
-			aria-label={clearAriaLabel}
-			title={clearAriaLabel}
-			on:click={clearSelection}
-		>
-			<X size={14} strokeWidth={2.2} />
-		</button>
-	{/if}
 
 	<div class="filter-panel" role="listbox" aria-label={ariaLabel}>
 		{#each options as option (option.value)}
@@ -177,38 +156,6 @@
 		align-items: center;
 		justify-content: center;
 		transition: transform 150ms ease;
-	}
-
-	.filter-clear {
-		position: absolute;
-		top: 1.5rem;
-		right: 2.65rem;
-		z-index: 2;
-		display: inline-flex;
-		width: 1.65rem;
-		height: 1.65rem;
-		align-items: center;
-		justify-content: center;
-		padding: 0;
-		border: 0;
-		border-radius: 50%;
-		background: transparent;
-		color: rgb(var(--text-rgb) / 0.48);
-		cursor: pointer;
-		transform: translateY(-50%);
-		transition:
-			background-color 140ms ease,
-			color 140ms ease;
-	}
-
-	.filter-clear:hover {
-		background-color: rgb(var(--text-rgb) / 0.06);
-		color: rgb(var(--text-rgb) / 0.82);
-	}
-
-	.filter-clear:focus-visible {
-		outline: 2px solid rgb(var(--accent-rgb) / 0.42);
-		outline-offset: 1px;
 	}
 
 	.filter-details[open] .filter-icon {

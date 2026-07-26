@@ -9,9 +9,9 @@ export const projectsPageCopy = {
 	githubButtonLabel: 'GitHub',
 	searchPlaceholder: 'Search project title, tags, or type',
 	tagFilterAriaLabel: 'Filter by tag',
-	tagFilterAllLabel: 'All tags',
+	tagFilterAllLabel: 'All Tags',
 	typeFilterAriaLabel: 'Filter by type',
-	typeFilterAllLabel: 'All types',
+	typeFilterAllLabel: 'All Types',
 	noResultsMessage: 'No projects match your filters. Try another keyword or reset tags/type.',
 	emptyState: {
 		title: 'No projects published yet.',
