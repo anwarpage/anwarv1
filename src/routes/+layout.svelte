@@ -527,16 +527,11 @@
 	.navbar-action-button {
 		border-color: rgb(255 255 255 / 0.38);
 		background-color: rgb(25 78 168 / 0.2);
-		box-shadow:
-			0 1px 0 rgb(255 255 255 / 0.18) inset,
-			0 6px 16px -12px rgb(10 46 109 / 0.72);
 		color: rgb(255 255 255 / 0.96);
 		touch-action: manipulation;
 		transition:
-			transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
 			border-color 160ms ease,
 			background-color 160ms ease,
-			box-shadow 160ms ease,
 			color 160ms ease;
 	}
 
@@ -544,10 +539,6 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		transform: rotate(-8deg);
-		transition:
-			transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-			color 160ms ease;
 	}
 
 	.navbar-action-button:focus-visible {
@@ -556,57 +547,17 @@
 	}
 
 	.navbar-action-button:active {
-		transform: scale(0.94);
 		background-color: rgb(19 68 151 / 0.32);
-		box-shadow:
-			0 1px 0 rgb(255 255 255 / 0.12) inset,
-			0 2px 8px -6px rgb(10 46 109 / 0.7);
 	}
 
 	:root.dark .navbar-action-button {
 		border-color: rgb(255 255 255 / 0.3);
 		background-color: rgb(6 24 55 / 0.24);
-		box-shadow:
-			0 1px 0 rgb(255 255 255 / 0.14) inset,
-			0 7px 18px -12px rgb(0 0 0 / 0.82);
 		color: rgb(255 246 199 / 0.96);
-	}
-
-	:root.dark .navbar-theme-icon {
-		transform: rotate(0deg);
 	}
 
 	:root.dark .navbar-action-button:active {
 		background-color: rgb(255 255 255 / 0.16);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.navbar-action-button:hover {
-			border-color: rgb(255 255 255 / 0.62);
-			background-color: rgb(255 255 255 / 0.18);
-			box-shadow:
-				0 1px 0 rgb(255 255 255 / 0.26) inset,
-				0 10px 21px -14px rgb(10 46 109 / 0.8);
-			color: white;
-			transform: translateY(-1px);
-		}
-
-		.navbar-action-button:hover .navbar-theme-icon {
-			transform: rotate(-18deg) scale(1.08);
-		}
-
-		:root.dark .navbar-action-button:hover {
-			border-color: rgb(255 255 255 / 0.5);
-			background-color: rgb(255 255 255 / 0.16);
-			box-shadow:
-				0 1px 0 rgb(255 255 255 / 0.2) inset,
-				0 10px 21px -14px rgb(0 0 0 / 0.88);
-			color: rgb(255 248 211);
-		}
-
-		:root.dark .navbar-action-button:hover .navbar-theme-icon {
-			transform: rotate(18deg) scale(1.08);
-		}
 	}
 
 	.navbar-menu-button {
