@@ -55,7 +55,7 @@
 
 		return (
 			item.title.toLowerCase().includes(q) ||
-			item.overview.toLowerCase().includes(q) ||
+			item.description.toLowerCase().includes(q) ||
 			item.tags.join(' ').toLowerCase().includes(q) ||
 			item.projectType.toLowerCase().includes(q) ||
 			item.dateLabel.toLowerCase().includes(q)
@@ -199,7 +199,7 @@
 							</h2>
 
 							<p class="project-description type-body-compact mt-2 text-black/56">
-								{item.overview}
+								{item.description}
 							</p>
 
 							<div class="project-action-row mt-auto pt-3">

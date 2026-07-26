@@ -134,7 +134,7 @@
 						</h3>
 
 						<p class="latest-project-description type-body-compact mt-2 text-black/56">
-							{project.overview}
+							{project.description}
 						</p>
 
 						<div class="mt-3 flex flex-wrap gap-2">

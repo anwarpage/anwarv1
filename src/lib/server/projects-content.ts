@@ -1,3 +1,5 @@
+import { renderMarkdownToHtml } from '$lib/server/markdown';
+
 const projectModules = import.meta.glob('/src/lib/content/projects/*.md', {
 	query: '?raw',
 	import: 'default',
@@ -6,21 +8,14 @@ const projectModules = import.meta.glob('/src/lib/content/projects/*.md', {
 
 type ProjectFrontmatter = {
 	title?: string;
-	slug?: string;
 	date?: string;
 	tags?: string[];
-	category?: string;
 	projectType?: string;
 	team?: string[];
 	image?: string;
 	projectUrl?: string;
 	githubUrl?: string;
-	overview?: string;
-	goal?: string;
-	solution?: string;
 	techStack?: string[];
-	impact?: string;
-	published?: boolean;
 };
 
 export type ProjectListItem = {
@@ -29,18 +24,20 @@ export type ProjectListItem = {
 	date: string;
 	dateLabel: string;
 	tags: string[];
-	category: string;
 	projectType: string;
 	team: string[];
 	imageUrl: string | null;
 	projectUrl: string | null;
 	githubUrl: string | null;
-	overview: string;
-	goal: string;
-	solution: string;
 	techStack: string[];
-	impact: string | null;
+	description: string;
 };
+
+export type ProjectDetail = ProjectListItem & {
+	contentHtml: string;
+};
+
+type InternalProject = ProjectDetail;
 
 const PROJECT_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
 	month: 'short',
@@ -67,8 +64,9 @@ function stripQuotes(value: string) {
 
 function parseList(value: string) {
 	const normalized = value
+		.replace(/^\[(.*)]$/, '$1')
 		.split(',')
-		.map((item) => item.trim())
+		.map((item) => stripQuotes(item.trim()))
 		.filter(Boolean);
 
 	const seen = new Set<string>();
@@ -111,11 +109,13 @@ function parseFrontmatter(rawMarkdown: string) {
 
 	if (!frontmatterMatch) {
 		return {
-			frontmatter: {} as ProjectFrontmatter
+			frontmatter: {} as ProjectFrontmatter,
+			content: normalizedRawMarkdown
 		};
 	}
 
 	const frontmatterBlock = frontmatterMatch[1];
+	const content = normalizedRawMarkdown.slice(frontmatterMatch[0].length);
 	const frontmatter: ProjectFrontmatter = {};
 
 	for (const line of frontmatterBlock.split(/\r?\n/)) {
@@ -144,28 +144,13 @@ function parseFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
-		if (key === 'published') {
-			frontmatter.published = !['false', '0', 'no'].includes(value.toLowerCase());
-			continue;
-		}
-
 		if (key === 'title') {
 			frontmatter.title = value;
 			continue;
 		}
 
-		if (key === 'slug') {
-			frontmatter.slug = value;
-			continue;
-		}
-
 		if (key === 'date') {
 			frontmatter.date = value;
-			continue;
-		}
-
-		if (key === 'category' || key === 'project_category' || key === 'projectCategory') {
-			frontmatter.category = value;
 			continue;
 		}
 
@@ -186,85 +171,90 @@ function parseFrontmatter(rawMarkdown: string) {
 
 		if (key === 'github_url' || key === 'githubUrl') {
 			frontmatter.githubUrl = value;
-			continue;
-		}
-
-		if (key === 'overview') {
-			frontmatter.overview = value;
-			continue;
-		}
-
-		if (key === 'goal') {
-			frontmatter.goal = value;
-			continue;
-		}
-
-		if (key === 'solution') {
-			frontmatter.solution = value;
-			continue;
-		}
-
-		if (key === 'impact') {
-			frontmatter.impact = value;
 		}
 	}
 
-	return { frontmatter };
+	return { frontmatter, content };
 }
 
-const allPublishedProjects: ProjectListItem[] = Object.entries(projectModules)
-	.map(([filePath, rawMarkdown]) => {
-		const fallbackFileStem = fileStemFromFilename(filePath);
-		const fallbackSlug = normalizeSlug(fallbackFileStem) || 'untitled-project';
-		const { frontmatter } = parseFrontmatter(rawMarkdown);
-		const published = frontmatter.published ?? true;
+function extractDescription(markdownContent: string) {
+	const withoutCodeBlocks = markdownContent.replace(/```[\s\S]*?```/g, '');
+	const paragraphs = withoutCodeBlocks
+		.split(/\r?\n\s*\r?\n/)
+		.map((paragraph) => paragraph.trim())
+		.filter(
+			(paragraph) =>
+				paragraph &&
+				!paragraph.startsWith('#') &&
+				!paragraph.startsWith('>') &&
+				!paragraph.startsWith('<')
+		);
 
-		const slug = normalizeSlug(frontmatter.slug?.trim() || fallbackFileStem) || fallbackSlug;
-		const title = frontmatter.title?.trim() || titleFromFileStem(fallbackFileStem);
-		const date = frontmatter.date?.trim() || new Date().toISOString().slice(0, 10);
-		const overview =
-			frontmatter.overview?.trim() ||
-			'This project focuses on practical implementation, usability, and measurable outcomes.';
+	const firstParagraph = paragraphs[0];
+	if (!firstParagraph) {
+		return 'Project details are available on this page.';
+	}
+
+	return firstParagraph
+		.replace(/!\[([^\]]*)]\([^)]+\)/g, '$1')
+		.replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
+		.replace(/[*_~`]/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+const allProjects: InternalProject[] = Object.entries(projectModules)
+	.map(([filePath, rawMarkdown]) => {
+		const fileStem = fileStemFromFilename(filePath);
+		const slug = normalizeSlug(fileStem) || 'untitled-project';
+		const { frontmatter, content } = parseFrontmatter(rawMarkdown);
+		const title = frontmatter.title?.trim() || titleFromFileStem(fileStem);
+		const date = frontmatter.date?.trim() || '1970-01-01';
 
 		return {
-			published,
-			project: {
-				slug,
-				title,
-				date,
-				dateLabel: formatDateLabel(date),
-				tags: frontmatter.tags ?? [],
-				category: frontmatter.category?.trim() || 'Personal Projects',
-				projectType: frontmatter.projectType?.trim() || 'General Software',
-				team: frontmatter.team ?? [],
-				imageUrl: frontmatter.image?.trim() || null,
-				projectUrl: frontmatter.projectUrl?.trim() || null,
-				githubUrl: frontmatter.githubUrl?.trim() || null,
-				overview,
-				goal:
-					frontmatter.goal?.trim() ||
-					'Build a reliable solution for real user and product needs with clear success criteria.',
-				solution:
-					frontmatter.solution?.trim() ||
-					'Iterative delivery from architecture to implementation with a maintainable system design.',
-				techStack: frontmatter.techStack ?? [],
-				impact: frontmatter.impact?.trim() || null
-			}
+			slug,
+			title,
+			date,
+			dateLabel: formatDateLabel(date),
+			tags: frontmatter.tags ?? [],
+			projectType: frontmatter.projectType?.trim() || 'General Software',
+			team: frontmatter.team ?? [],
+			imageUrl: frontmatter.image?.trim() || null,
+			projectUrl: frontmatter.projectUrl?.trim() || null,
+			githubUrl: frontmatter.githubUrl?.trim() || null,
+			techStack: frontmatter.techStack ?? [],
+			description: extractDescription(content),
+			contentHtml: renderMarkdownToHtml(content)
 		};
 	})
-	.filter((entry) => entry.published)
-	.map((entry) => entry.project)
 	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
-export function getPublishedProjects() {
-	return allPublishedProjects;
+function toListItem(project: InternalProject): ProjectListItem {
+	return {
+		slug: project.slug,
+		title: project.title,
+		date: project.date,
+		dateLabel: project.dateLabel,
+		tags: project.tags,
+		projectType: project.projectType,
+		team: project.team,
+		imageUrl: project.imageUrl,
+		projectUrl: project.projectUrl,
+		githubUrl: project.githubUrl,
+		techStack: project.techStack,
+		description: project.description
+	};
 }
 
-export function getPublishedProjectBySlug(slug: string) {
+export function getPublishedProjects(): ProjectListItem[] {
+	return allProjects.map(toListItem);
+}
+
+export function getPublishedProjectBySlug(slug: string): ProjectDetail | null {
 	const normalized = normalizeSlug(slug);
-	return allPublishedProjects.find((project) => project.slug === normalized) ?? null;
+	return allProjects.find((project) => project.slug === normalized) ?? null;
 }
 
 export function getPublishedProjectEntries() {
-	return allPublishedProjects.map((project) => ({ slug: project.slug }));
+	return allProjects.map((project) => ({ slug: project.slug }));
 }

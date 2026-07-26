@@ -1,14 +1,14 @@
 <script lang="ts">
+	import MarkdownContent from '$lib/components/content/MarkdownContent.svelte';
 	import { ArrowLeft, ArrowUpRight, CalendarDays, Github } from '@lucide/svelte';
+	import 'highlight.js/styles/github-dark.css';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	$: project = data.project;
 	$: projectHref =
-		project.projectUrl && project.projectUrl !== '/projects'
-			? project.projectUrl
-			: `/projects/${project.slug}`;
+		project.projectUrl && project.projectUrl !== '/projects' ? project.projectUrl : null;
 	$: projectExternal = projectHref
 		? projectHref.startsWith('http://') || projectHref.startsWith('https://')
 		: false;
@@ -16,7 +16,7 @@
 
 <svelte:head>
 	<title>{project.title} - Projects - M. Kaspul Anwar</title>
-	<meta name="description" content={project.overview} />
+	<meta name="description" content={project.description} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 pb-16 sm:px-7 md:px-9 lg:px-10">
@@ -106,7 +106,7 @@
 				{/if}
 			</aside>
 
-			<div class="order-1 space-y-8 lg:order-2">
+			<article class="order-1 min-w-0 space-y-8 lg:order-2">
 				{#if project.imageUrl}
 					<figure class="project-hero">
 						<img
@@ -117,30 +117,10 @@
 					</figure>
 				{/if}
 
-				<article class="space-y-8">
-					<section class="project-section">
-						<h2 class="project-section-title">Overview</h2>
-						<p class="project-section-copy">{project.overview}</p>
-					</section>
-
-					<section class="project-section">
-						<h2 class="project-section-title">Problem to Solve</h2>
-						<p class="project-section-copy">{project.goal}</p>
-					</section>
-
-					<section class="project-section">
-						<h2 class="project-section-title">Solution Approach</h2>
-						<p class="project-section-copy">{project.solution}</p>
-					</section>
-
-					{#if project.impact}
-						<section class="project-section">
-							<h2 class="project-section-title">Impact</h2>
-							<p class="project-section-copy">{project.impact}</p>
-						</section>
-					{/if}
-				</article>
-			</div>
+				<section class="project-section">
+					<MarkdownContent html={project.contentHtml} />
+				</section>
+			</article>
 		</div>
 	</div>
 </div>
@@ -198,15 +178,6 @@
 		padding-top: 0;
 	}
 
-	.project-section-title {
-		margin: 0;
-		font-size: clamp(1.18rem, 1.55vw, 1.42rem);
-		font-weight: 800;
-		letter-spacing: -0.018em;
-		line-height: 1.28;
-		color: rgb(var(--text-rgb) / 0.95);
-	}
-
 	.project-side-title {
 		font-size: 0.8rem;
 		font-weight: 800;
@@ -215,7 +186,6 @@
 		color: rgb(var(--accent-rgb) / 0.95);
 	}
 
-	.project-section-copy,
 	.fact-team {
 		margin-top: 0.76rem;
 		font-size: 0.99rem;
@@ -300,7 +270,6 @@
 			aspect-ratio: 16 / 9.9;
 		}
 
-		.project-section-copy,
 		.fact-team {
 			font-size: 0.95rem;
 			line-height: 1.82;
