@@ -200,7 +200,11 @@
 				class="navbar-inner flex items-center justify-between gap-4 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
 			>
 				<a href={resolve('/')} class="flex min-w-0 items-center lg:justify-self-start">
-					<img src="/logos/logo.webp" alt="Anwar" class="h-10 w-auto object-contain sm:h-11" />
+					<img
+						src="/logos/logo_white.webp"
+						alt="Anwar"
+						class="h-10 w-auto object-contain sm:h-11"
+					/>
 				</a>
 
 				<nav class="hidden h-full items-center justify-center gap-6 lg:flex xl:gap-8">
@@ -209,8 +213,8 @@
 							href={resolve(item.href)}
 							class={`nav-font border-b py-1 text-[15px] font-medium transition ${
 								activeHrefSet.has(item.href)
-									? 'nav-link-active border-black text-black'
-									: 'nav-link-hover-accent border-transparent text-black'
+									? 'navbar-nav-link-active border-white text-white'
+									: 'navbar-nav-link border-transparent text-white/80'
 							}`}
 						>
 							{item.label}
@@ -435,18 +439,18 @@
 	}
 
 	.navbar-shell {
-		--navbar-bg: rgb(var(--surface-rgb) / 0.88);
+		--navbar-bg: rgb(62 134 255 / 0.78);
 		position: relative;
 		isolation: isolate;
 		width: calc(100% - 2rem);
 		max-width: 58rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border: 1px solid rgb(255 255 255 / 0.32);
 		border-radius: var(--navbar-radius);
 		background-color: var(--navbar-bg);
 		transform: translate3d(0, 0, 0);
 		overflow: visible;
-		backdrop-filter: blur(8px) saturate(1.04);
-		-webkit-backdrop-filter: blur(8px) saturate(1.04);
+		backdrop-filter: blur(18px) saturate(1.35);
+		-webkit-backdrop-filter: blur(18px) saturate(1.35);
 	}
 
 	.navbar-shell::before {
@@ -456,47 +460,49 @@
 		z-index: -1;
 		border-radius: inherit;
 		box-shadow:
-			0 12px 34px -24px rgb(var(--text-rgb) / 0.32),
-			0 0 0 1px rgb(var(--surface-rgb) / 0.42) inset;
+			0 16px 38px -22px rgb(21 74 163 / 0.58),
+			0 0 0 1px rgb(255 255 255 / 0.2) inset,
+			0 1px 0 rgb(255 255 255 / 0.22) inset;
 		opacity: 1;
 	}
 
 	.navbar-shell img {
-		height: 2.25rem;
+		height: 1.39rem;
 	}
 
 	.navbar-action-button {
-		border-color: rgb(var(--accent-rgb) / 0.26);
-		background-color: transparent;
-		color: rgb(var(--accent-rgb));
+		border-color: rgb(255 255 255 / 0.48);
+		background-color: rgb(255 255 255 / 0.12);
+		color: white;
 	}
 
 	.navbar-action-button:hover {
-		border-color: rgb(var(--accent-rgb) / 0.48);
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb));
+		border-color: white;
+		background-color: white;
+		color: #3e86ff;
 	}
 
 	.navbar-menu-button {
-		border-color: rgb(var(--accent-rgb));
-		background-color: rgb(var(--accent-rgb));
-		color: rgb(var(--surface-rgb));
+		border-color: white;
+		background-color: white;
+		color: #3e86ff;
 	}
 
 	.navbar-menu-button:hover {
-		border-color: rgb(var(--accent-rgb) / 0.88);
-		background-color: rgb(var(--accent-rgb) / 0.88);
-		color: rgb(var(--surface-rgb));
+		border-color: rgb(255 255 255 / 0.9);
+		background-color: rgb(255 255 255 / 0.9);
+		color: #286edc;
 	}
 
 	:root.dark .navbar-shell {
-		--navbar-bg: rgb(var(--surface-rgb) / 0.8);
+		--navbar-bg: rgb(62 134 255 / 0.72);
 	}
 
 	:root.dark .navbar-shell::before {
 		box-shadow:
-			0 12px 34px -24px rgba(0, 0, 0, 0.7),
-			0 0 0 1px rgb(var(--surface-rgb) / 0.38) inset;
+			0 16px 38px -20px rgb(0 0 0 / 0.78),
+			0 0 0 1px rgb(255 255 255 / 0.18) inset,
+			0 1px 0 rgb(255 255 255 / 0.2) inset;
 	}
 
 	@media (min-width: 640px) {
@@ -511,7 +517,7 @@
 		}
 
 		.navbar-shell img {
-			height: 2.5rem;
+			height: 1.55rem;
 		}
 
 		.navbar-inner {
@@ -520,17 +526,20 @@
 	}
 
 	@media (min-width: 1024px) {
-		.navbar-action-button {
-			border-color: rgb(var(--accent-rgb));
-			background-color: rgb(var(--accent-rgb));
-			color: rgb(var(--surface-rgb));
+		.navbar-shell {
+			max-width: 46rem;
 		}
+	}
 
-		.navbar-action-button:hover {
-			border-color: rgb(var(--accent-rgb) / 0.88);
-			background-color: rgb(var(--accent-rgb) / 0.88);
-			color: rgb(var(--surface-rgb));
-		}
+	.navbar-nav-link,
+	.navbar-nav-link-active {
+		color: rgb(255 255 255 / 0.82);
+	}
+
+	.navbar-nav-link:hover,
+	.navbar-nav-link-active {
+		border-color: white;
+		color: white;
 	}
 
 	.mobile-menu-scroll {
@@ -578,7 +587,7 @@
 		min-height: 3rem;
 		border-radius: 0.95rem;
 		padding: 0.76rem 0.9rem;
-		color: rgb(var(--text-rgb) / 0.76);
+		color: rgb(255 255 255 / 0.84);
 		font-size: 0.95rem;
 		font-weight: 700;
 		letter-spacing: 0;
@@ -588,19 +597,19 @@
 	}
 
 	.mobile-dropdown-link:hover {
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb));
+		background-color: rgb(255 255 255 / 0.13);
+		color: white;
 	}
 
 	.mobile-dropdown-cta {
-		border: 1px solid rgb(var(--accent-rgb) / 0.28);
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb));
+		border: 1px solid white;
+		background-color: white;
+		color: #3e86ff;
 	}
 
 	.mobile-dropdown-cta:hover {
-		border-color: rgb(var(--accent-rgb) / 0.48);
-		background-color: rgb(var(--accent-rgb) / 0.16);
+		border-color: rgb(255 255 255 / 0.9);
+		background-color: rgb(255 255 255 / 0.9);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
