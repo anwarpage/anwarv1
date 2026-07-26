@@ -1,10 +1,10 @@
-import { shortDescription } from '$lib/content/resume';
 import { profile } from '$lib/config/site';
 
 export const siteSeo = {
 	siteUrl: 'https://www.anwarz.dev',
 	defaultTitle: `${profile.name} - ${profile.role}`,
-	description: shortDescription.replace(/\s+/g, ' ').trim(),
+	description:
+		'Personal website of M. Kaspul Anwar featuring machine learning projects, AI applications, technical writing, and professional experience.',
 	locale: 'en_US',
 	image: '/documents/profile-closeup.jpg',
 	imageWidth: 671,

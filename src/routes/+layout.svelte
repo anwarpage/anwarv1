@@ -191,8 +191,12 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+	<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+	<link rel="shortcut icon" href="/favicon/favicon.ico" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+	<meta name="apple-mobile-web-app-title" content="anwarz.dev" />
+	<link rel="manifest" href="/favicon/site.webmanifest" />
 	<link rel="canonical" href={canonicalUrl} />
 	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 	<meta property="og:site_name" content={profile.name} />
