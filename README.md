@@ -36,7 +36,7 @@
 `anwarz.dev` adalah project website pribadi dengan fokus pada:
 
 - personal branding dan portfolio profesional,
-- dokumentasi karya (projects, blog, publications),
+- dokumentasi karya (projects dan blog),
 
 Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framework.
 
@@ -46,7 +46,6 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 - Resume page dengan informasi personal, skill, education, dan links.
 - Projects page dengan fitur search + sort.
 - Blog page dengan fitur search + sort.
-- Publications page dengan fitur search + sort.
 - Contact page untuk komunikasi profesional.
 - Analytics terpasang via Vercel Analytics.
 
@@ -84,7 +83,6 @@ anwar.dev/
 |  |  |- content/resume.ts
 |  |  |- content/blog/page.ts
 |  |  |- content/projects/page.ts
-|  |  |- content/publications/page.ts
 |  |  |- config/site.ts
 |  |  |- config/sort-options.ts
 |  |  |- components/listing/
@@ -94,7 +92,6 @@ anwar.dev/
 |  |  |- blog/+page.svelte
 |  |  |- contact/+page.svelte
 |  |  |- projects/+page.svelte
-|  |  |- publications/+page.svelte
 |  |  |- resume/+page.svelte
 |- static/
 |  |- favicon.svg
@@ -224,8 +221,6 @@ Untuk update konten website:
   `src/lib/content/blog/page.ts`
 - Projects page copy:
   `src/lib/content/projects/page.ts`
-- Publications page copy:
-  `src/lib/content/publications/page.ts`
 - Global nav/profile config:
   `src/lib/config/site.ts`
 - Global layout:

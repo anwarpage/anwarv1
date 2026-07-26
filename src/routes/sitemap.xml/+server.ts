@@ -5,7 +5,7 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const staticPaths = ['/', '/resume', '/projects', '/blog', '/publications', '/contact'] as const;
+const staticPaths = ['/', '/resume', '/projects', '/blog', '/contact'] as const;
 
 function escapeXml(value: string) {
 	return value

@@ -2,8 +2,7 @@
 	{ label: 'Resume', href: '/resume' },
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
-	{ label: 'Contact', href: '/contact' },
-	{ label: 'Publications', href: '/publications' }
+	{ label: 'Contact', href: '/contact' }
 ] as const;
 
 export const profile = {
