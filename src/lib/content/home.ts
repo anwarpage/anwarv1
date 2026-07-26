@@ -1,13 +1,3 @@
-export type HomeStatKey = 'projects' | 'certificates' | 'blogAndPublications';
-
-export type HomeStatDataField = 'projectsCount' | 'certificatesCount' | 'blogPublicationsCount';
-
-export type HomeStatDefinition = {
-	key: HomeStatKey;
-	label: string;
-	dataField: HomeStatDataField;
-};
-
 export type HomeTechItem = {
 	name: string;
 	icon: string;
@@ -31,16 +21,9 @@ export const homeAssistantPrompts = [
 	'What projects have I built?'
 ] as const;
 
-export const homeStatDefinitions: readonly HomeStatDefinition[] = [
-	{ key: 'projects', label: 'Featured Projects', dataField: 'projectsCount' },
-	{ key: 'certificates', label: 'Certificates', dataField: 'certificatesCount' },
-	{ key: 'blogAndPublications', label: 'Writing', dataField: 'blogPublicationsCount' }
-] as const;
-
 export const homeSectionCopy = {
 	assistantPromptLabel: 'Try asking:',
 	assistantCtaLabel: 'Ask My Assistant',
-	statsTitle: 'Statistics',
 	latestProjectsTitle: 'Latest Projects',
 	viewAllProjectsLabel: 'View All Projects',
 	viewProjectLabel: 'Explore Project',

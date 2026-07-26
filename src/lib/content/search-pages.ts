@@ -49,7 +49,6 @@ const staticProfileByHref: Record<string, SearchPageProfile> = {
 			...homeAssistantPrompts,
 			homeSectionCopy.assistantPromptLabel,
 			homeSectionCopy.assistantCtaLabel,
-			homeSectionCopy.statsTitle,
 			homeSectionCopy.techStackTitle,
 			homeSectionCopy.availabilityTitle,
 			homeSectionCopy.availabilityDescription

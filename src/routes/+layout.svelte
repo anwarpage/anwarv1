@@ -51,10 +51,10 @@
 	let universalSearchSelectionActive = false;
 	const searchResultCache = new Map<string, UniversalSearchResult[]>();
 
-	const iconActionButtonClass =
-		'inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-black/70 transition hover:border-black/22 hover:bg-black/[0.04] hover:text-black';
 	const navbarAccentActionButtonClass =
 		'navbar-action-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
+	const navbarMenuButtonClass =
+		'navbar-menu-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
 	const normalizePath = (path: string) => {
 		const pathOnly = path.split(/[?#]/)[0] || '/';
 		if (pathOnly === '/') return '/';
@@ -563,7 +563,7 @@
 
 					<button
 						type="button"
-						class={iconActionButtonClass}
+						class={navbarMenuButtonClass}
 						aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
 						aria-expanded={mobileOpen}
 						aria-controls="mobile-navbar-menu"
@@ -864,14 +864,26 @@
 
 	.navbar-action-button {
 		border-color: rgb(var(--accent-rgb) / 0.26);
-		background-color: rgb(var(--accent-rgb) / 0.08);
+		background-color: transparent;
 		color: rgb(var(--accent-rgb));
 	}
 
 	.navbar-action-button:hover {
 		border-color: rgb(var(--accent-rgb) / 0.48);
-		background-color: rgb(var(--accent-rgb) / 0.15);
+		background-color: rgb(var(--accent-rgb) / 0.1);
 		color: rgb(var(--accent-rgb));
+	}
+
+	.navbar-menu-button {
+		border-color: rgb(var(--accent-rgb));
+		background-color: rgb(var(--accent-rgb));
+		color: rgb(var(--surface-rgb));
+	}
+
+	.navbar-menu-button:hover {
+		border-color: rgb(var(--accent-rgb) / 0.88);
+		background-color: rgb(var(--accent-rgb) / 0.88);
+		color: rgb(var(--surface-rgb));
 	}
 
 	:root.dark .navbar-shell {
@@ -901,6 +913,20 @@
 
 		.navbar-inner {
 			height: var(--navbar-content-height);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.navbar-action-button {
+			border-color: rgb(var(--accent-rgb));
+			background-color: rgb(var(--accent-rgb));
+			color: rgb(var(--surface-rgb));
+		}
+
+		.navbar-action-button:hover {
+			border-color: rgb(var(--accent-rgb) / 0.88);
+			background-color: rgb(var(--accent-rgb) / 0.88);
+			color: rgb(var(--surface-rgb));
 		}
 	}
 
