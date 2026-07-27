@@ -17,6 +17,7 @@
 		Github,
 		Linkedin,
 		Mail,
+		MessageCircle,
 		Instagram,
 		Moon,
 		Sun,
@@ -286,11 +287,12 @@
 						on:click={toggleTheme}
 					>
 						<span class="navbar-theme-icon" aria-hidden="true">
-							{#if theme === 'dark'}
+							<span class="navbar-theme-icon-sun">
 								<Sun size={17} strokeWidth={2} />
-							{:else}
+							</span>
+							<span class="navbar-theme-icon-moon">
 								<Moon size={17} strokeWidth={2} />
-							{/if}
+							</span>
 						</span>
 					</button>
 				</div>
@@ -305,11 +307,12 @@
 						on:click={toggleTheme}
 					>
 						<span class="navbar-theme-icon" aria-hidden="true">
-							{#if theme === 'dark'}
+							<span class="navbar-theme-icon-sun">
 								<Sun size={17} strokeWidth={2} />
-							{:else}
+							</span>
+							<span class="navbar-theme-icon-moon">
 								<Moon size={17} strokeWidth={2} />
-							{/if}
+							</span>
 						</span>
 					</button>
 
@@ -369,16 +372,15 @@
 						<a
 							href={resolve(profile.contact)}
 							tabindex={mobileOpen ? 0 : -1}
-							class="mobile-dropdown-cta mt-1 flex items-center justify-between rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
+							class="mobile-dropdown-cta mt-1 flex items-center justify-center rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
 							on:click={() => {
 								mobileOpen = false;
 							}}
 						>
 							<span class="flex items-center gap-2.5">
-								<Mail size={17} strokeWidth={2} />
+								<MessageCircle size={17} strokeWidth={2} />
 								Contact
 							</span>
-							<ArrowUpRight size={15} strokeWidth={2} />
 						</a>
 					</nav>
 				</div>
@@ -536,18 +538,41 @@
 	}
 
 	.navbar-theme-icon {
-		display: inline-flex;
+		position: relative;
+		display: inline-block;
+		width: 17px;
+		height: 17px;
+		flex: none;
+	}
+
+	.navbar-theme-icon-sun,
+	.navbar-theme-icon-moon {
+		position: absolute;
+		inset: 0;
+		display: flex;
 		align-items: center;
 		justify-content: center;
+		transition: opacity 100ms ease;
 	}
 
-	.navbar-action-button:focus-visible {
-		outline: 2px solid white;
-		outline-offset: 2px;
+	.navbar-theme-icon-sun {
+		opacity: 0;
+		transition-delay: 0ms;
 	}
 
-	.navbar-action-button:active {
-		background-color: rgb(19 68 151 / 0.32);
+	.navbar-theme-icon-moon {
+		opacity: 1;
+		transition-delay: 110ms;
+	}
+
+	:root.dark .navbar-theme-icon-sun {
+		opacity: 1;
+		transition-delay: 110ms;
+	}
+
+	:root.dark .navbar-theme-icon-moon {
+		opacity: 0;
+		transition-delay: 0ms;
 	}
 
 	:root.dark .navbar-action-button {
@@ -556,8 +581,35 @@
 		color: rgb(255 246 199 / 0.96);
 	}
 
+	@media (hover: hover) {
+		.navbar-action-button:hover {
+			border-color: rgb(114 165 255 / 0.82);
+			background-color: #173f7a;
+			color: white;
+		}
+
+		:root.dark .navbar-action-button:hover {
+			border-color: rgb(255 233 143 / 0.9);
+			background-color: #ffd866;
+			color: #173f7a;
+		}
+	}
+
+	.navbar-action-button:active {
+		border-color: rgb(89 148 255 / 0.9);
+		background-color: #102c59;
+		color: white;
+	}
+
 	:root.dark .navbar-action-button:active {
-		background-color: rgb(255 255 255 / 0.16);
+		border-color: #ffe998;
+		background-color: #f4c84f;
+		color: #102c59;
+	}
+
+	.navbar-action-button:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
 	}
 
 	.navbar-menu-button {
@@ -726,7 +778,8 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.navbar-action-button,
-		.navbar-theme-icon {
+		.navbar-theme-icon-sun,
+		.navbar-theme-icon-moon {
 			transition: none;
 		}
 
