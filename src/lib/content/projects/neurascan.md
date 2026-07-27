@@ -29,3 +29,4 @@ The work covered the complete product pipeline:
 ## Impact
 
 Delivered an end-to-end system from data preparation to deployment with accurate and responsive segmentation output, reducing the gap between deep learning research and clinically usable tooling.
+

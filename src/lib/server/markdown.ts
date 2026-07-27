@@ -30,7 +30,8 @@ const allowedTags = Array.from(
 		'td',
 		'input',
 		'details',
-		'summary'
+		'summary',
+		'iframe'
 	])
 );
 
@@ -46,7 +47,18 @@ const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 	th: ['align'],
 	td: ['align'],
 	code: ['class'],
-	span: ['class']
+	span: ['class'],
+	iframe: [
+		'src',
+		'title',
+		'width',
+		'height',
+		'frameborder',
+		'allow',
+		'allowfullscreen',
+		'referrerpolicy',
+		'loading'
+	]
 };
 
 const allowedClasses: sanitizeHtml.IOptions['allowedClasses'] = {
@@ -64,12 +76,17 @@ export function renderMarkdownToHtml(content: string) {
 		allowedTags,
 		allowedAttributes,
 		allowedClasses,
+		allowedIframeHostnames: ['www.youtube.com', 'www.youtube-nocookie.com'],
+		exclusiveFilter: (frame) => frame.tag === 'iframe' && !frame.attribs.src,
 		transformTags: {
 			a: sanitizeHtml.simpleTransform('a', {
 				target: '_blank',
 				rel: 'noopener noreferrer'
 			}),
 			img: sanitizeHtml.simpleTransform('img', {
+				loading: 'lazy'
+			}),
+			iframe: sanitizeHtml.simpleTransform('iframe', {
 				loading: 'lazy'
 			}),
 			input: (_tagName, attribs) => ({

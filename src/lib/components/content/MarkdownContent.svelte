@@ -168,6 +168,16 @@
 		width: min(100%, 43rem);
 	}
 
+	:global(.markdown-content iframe) {
+		aspect-ratio: 16 / 9;
+		border: 0;
+		border-radius: 0.5rem;
+		display: block;
+		height: auto;
+		margin: 1.25rem 0 1.7rem;
+		width: 100%;
+	}
+
 	:global(.markdown-content p[align='center']) {
 		margin: 0.35rem auto 1.7rem;
 		max-width: min(100%, 43rem);
