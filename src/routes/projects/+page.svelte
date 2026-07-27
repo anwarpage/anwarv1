@@ -115,14 +115,14 @@
 	<meta name="description" content={projectsPageCopy.seoDescription} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
+<div class="project-page mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-8 sm:py-9">
 		<div>
 			<h1 class="type-page-title text-center text-black">
 				{projectsPageCopy.title}
 			</h1>
 
-			<p class="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-7 text-black/56">
+			<p class="project-muted mx-auto mt-3 max-w-2xl text-center text-[15px] leading-7">
 				{projectsPageCopy.subtitle}
 			</p>
 
@@ -170,16 +170,14 @@
 			/>
 		{:else if hasNoResults}
 			<div class="py-10 text-center">
-				<p class="text-[15px] text-black/55">{projectsPageCopy.noResultsMessage}</p>
+				<p class="project-muted text-[15px]">{projectsPageCopy.noResultsMessage}</p>
 			</div>
 		{:else}
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
 				{#each sortedItems as item}
 					{@const detailsHref = getDetailsHref(item)}
 
-					<article
-						class="project-card overflow-hidden rounded-[1.35rem] border border-black/10 bg-white"
-					>
+					<article class="project-card overflow-hidden rounded-[1.35rem] border bg-white">
 						<div class="project-image-wrap">
 							<a href={detailsHref} class="project-image-link">
 								<img
@@ -201,14 +199,14 @@
 
 						<div class="flex flex-1 flex-col p-3.5 pt-3 sm:p-4 sm:pt-3.5">
 							<div class="project-card-meta">
-								<p class="type-data text-[12px] font-medium text-black/46">{item.dateLabel}</p>
+								<p class="project-muted type-data text-[12px] font-medium">{item.dateLabel}</p>
 							</div>
 
 							<h2 class="type-item-title-md mt-2 text-black">
 								<a href={detailsHref} class="project-title-link">{item.title}</a>
 							</h2>
 
-							<p class="project-description type-body-compact mt-2 text-black/56">
+							<p class="project-description project-muted type-body-compact mt-2">
 								{item.description}
 							</p>
 
@@ -240,12 +238,38 @@
 </div>
 
 <style>
+	.project-page {
+		--project-muted-color: #626873;
+		--project-border-color: rgb(var(--text-rgb) / 0.24);
+		--project-border-hover-color: #3e86ff;
+		--project-border-focus-color: #3e86ff;
+		--project-focus-ring-color: rgb(62 134 255 / 0.14);
+		--listing-muted-color: var(--project-muted-color);
+		--listing-border-color: var(--project-border-color);
+		--listing-border-hover-color: var(--project-border-hover-color);
+		--listing-border-focus-color: var(--project-border-focus-color);
+		--listing-focus-ring-color: var(--project-focus-ring-color);
+	}
+
+	:global(:root.dark) .project-page {
+		--project-muted-color: #aeb4bf;
+		--project-border-color: rgb(var(--text-rgb) / 0.28);
+		--project-border-hover-color: #3e86ff;
+		--project-border-focus-color: #72a7ff;
+		--project-focus-ring-color: rgb(114 167 255 / 0.18);
+	}
+
+	.project-muted {
+		color: var(--project-muted-color);
+	}
+
 	.project-card {
 		display: flex;
 		flex-direction: column;
+		border-color: var(--project-border-color);
 		box-shadow:
-			0 4px 20px -2px rgb(0 0 0 / 0.05),
-			0 2px 6px -1px rgb(0 0 0 / 0.03);
+			0 5px 22px -4px rgb(18 24 35 / 0.1),
+			0 2px 7px -2px rgb(18 24 35 / 0.08);
 	}
 
 	:root.dark .project-card {
@@ -275,7 +299,7 @@
 
 	.project-card-divider {
 		height: 1px;
-		background-color: rgb(var(--text-rgb) / 0.1);
+		background-color: var(--project-border-color);
 	}
 
 	.project-title-link {
@@ -341,10 +365,10 @@
 		justify-content: center;
 		gap: 0.48rem;
 		padding: 0.58rem 0.84rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border: 1px solid var(--project-border-color);
 		border-radius: 0.7rem;
 		background-color: var(--surface);
-		color: rgb(var(--text-rgb) / 0.74);
+		color: var(--project-muted-color);
 		font-size: 0.83rem;
 		font-weight: 600;
 		line-height: 1;
@@ -357,15 +381,21 @@
 
 	.project-action-btn:hover {
 		color: rgb(var(--accent-rgb) / 0.95);
-		border-color: rgb(var(--accent-rgb) / 0.32);
+		border-color: var(--project-border-color);
 		background-color: rgb(var(--accent-rgb) / 0.08);
 	}
 
 	.project-action-btn-primary {
 		flex: 1 1 auto;
-		border-color: rgb(var(--accent-rgb) / 0.3);
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb) / 0.95);
+		border-color: var(--project-border-color);
+		background-color: rgb(62 134 255 / 0.14);
+		color: #3e86ff;
+	}
+
+	.project-action-btn-primary:hover {
+		border-color: var(--project-border-color);
+		background-color: rgb(62 134 255 / 0.24);
+		color: #2f73e6;
 	}
 
 	.project-action-btn-icon {

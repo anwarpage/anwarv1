@@ -106,7 +106,7 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: 0 2.75rem 0 1rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border: 1px solid var(--listing-border-color, rgb(var(--text-rgb) / 0.14));
 		border-radius: 1rem;
 		background-color: var(--surface);
 		color: rgb(var(--text-rgb));
@@ -131,7 +131,7 @@
 	}
 
 	.filter-summary:hover {
-		border-color: rgb(var(--text-rgb) / 0.22);
+		border-color: var(--listing-border-hover-color, rgb(var(--text-rgb) / 0.22));
 		background-color: rgb(var(--text-rgb) / 0.015);
 	}
 
@@ -141,11 +141,12 @@
 	}
 
 	.filter-details[open] .filter-summary {
-		border-color: rgb(var(--accent-rgb) / 0.55);
+		border-color: var(--listing-border-focus-color, rgb(var(--accent-rgb) / 0.55));
+		box-shadow: 0 0 0 3px var(--listing-focus-ring-color, rgb(var(--accent-rgb) / 0.1));
 	}
 
 	.filter-icon {
-		color: rgb(var(--text-rgb) / 0.62);
+		color: var(--listing-muted-color, rgb(var(--text-rgb) / 0.62));
 		transition: color 150ms ease;
 	}
 
@@ -195,7 +196,7 @@
 		left: 0;
 		z-index: 20;
 		padding: 0.35rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border: 1px solid var(--listing-border-color, rgb(var(--text-rgb) / 0.14));
 		border-radius: 0.9rem;
 		background-color: var(--surface);
 		max-height: var(--filter-panel-max-height, none);
@@ -243,7 +244,7 @@
 		padding: 0 0.32rem;
 		border-radius: 999px;
 		background-color: rgb(var(--text-rgb) / 0.07);
-		color: rgb(var(--text-rgb) / 0.58);
+		color: var(--listing-muted-color, rgb(var(--text-rgb) / 0.58));
 		font-size: 0.68rem;
 		font-weight: 600;
 		line-height: 1;
@@ -251,12 +252,12 @@
 
 	.filter-summary-count {
 		flex: 0 0 auto;
-		background-color: rgb(var(--accent-rgb) / 0.12);
-		color: rgb(var(--accent-rgb) / 0.92);
+		background-color: rgb(var(--text-rgb) / 0.07);
+		color: var(--listing-muted-color, rgb(var(--text-rgb) / 0.58));
 	}
 
 	.filter-item-active .filter-item-count {
-		background-color: rgb(var(--accent-rgb) / 0.16);
-		color: rgb(var(--accent-rgb) / 0.92);
+		background-color: rgb(var(--text-rgb) / 0.07);
+		color: var(--listing-muted-color, rgb(var(--text-rgb) / 0.58));
 	}
 </style>
