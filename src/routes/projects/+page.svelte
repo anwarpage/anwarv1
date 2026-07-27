@@ -18,20 +18,18 @@
 	const items: readonly ProjectItem[] = data.projects;
 	let query = '';
 	let syncedRouteQuery = '';
-	let tagFilter: FilterValue = 'all';
+	let categoryFilter: FilterValue = 'all';
 	let typeFilter: FilterValue = 'all';
 
 	const getDetailsHref = (project: ProjectItem) => `/projects/${project.slug}`;
-
-	const getPrimaryTag = (item: ProjectItem) => item.tags[0]?.trim() ?? '';
 
 	const toUniqueSortedList = (values: readonly string[]) =>
 		Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) =>
 			a.localeCompare(b)
 		);
 
-	function selectTag(nextValue: FilterValue) {
-		tagFilter = nextValue;
+	function selectCategory(nextValue: FilterValue) {
+		categoryFilter = nextValue;
 	}
 
 	function selectType(nextValue: FilterValue) {
@@ -44,9 +42,10 @@
 		syncedRouteQuery
 	}));
 
-	$: tagOptions = toUniqueSortedList(items.flatMap((item) => item.tags));
+	$: categoryOptions = toUniqueSortedList(items.map((item) => item.category));
 	$: typeOptions = toUniqueSortedList(items.map((item) => item.projectType));
-	$: selectedTagLabel = tagFilter === 'all' ? projectsPageCopy.tagFilterAllLabel : tagFilter;
+	$: selectedCategoryLabel =
+		categoryFilter === 'all' ? projectsPageCopy.categoryFilterAllLabel : categoryFilter;
 	$: selectedTypeLabel = typeFilter === 'all' ? projectsPageCopy.typeFilterAllLabel : typeFilter;
 
 	$: filteredByQuery = items.filter((item) => {
@@ -56,26 +55,27 @@
 		return (
 			item.title.toLowerCase().includes(q) ||
 			item.description.toLowerCase().includes(q) ||
+			item.category.toLowerCase().includes(q) ||
 			item.tags.join(' ').toLowerCase().includes(q) ||
 			item.projectType.toLowerCase().includes(q) ||
 			item.dateLabel.toLowerCase().includes(q)
 		);
 	});
 
-	$: tagFilterOptions = [
+	$: categoryFilterOptions = [
 		{
 			value: 'all',
-			label: projectsPageCopy.tagFilterAllLabel,
+			label: projectsPageCopy.categoryFilterAllLabel,
 			count: filteredByQuery.filter(
 				(item) => typeFilter === 'all' || item.projectType === typeFilter
 			).length
 		},
-		...tagOptions.map((tag) => ({
-			value: tag,
-			label: tag,
+		...categoryOptions.map((category) => ({
+			value: category,
+			label: category,
 			count: filteredByQuery.filter(
 				(item) =>
-					item.tags.includes(tag) && (typeFilter === 'all' || item.projectType === typeFilter)
+					item.category === category && (typeFilter === 'all' || item.projectType === typeFilter)
 			).length
 		}))
 	];
@@ -84,23 +84,25 @@
 		{
 			value: 'all',
 			label: projectsPageCopy.typeFilterAllLabel,
-			count: filteredByQuery.filter((item) => tagFilter === 'all' || item.tags.includes(tagFilter))
-				.length
+			count: filteredByQuery.filter(
+				(item) => categoryFilter === 'all' || item.category === categoryFilter
+			).length
 		},
 		...typeOptions.map((projectType) => ({
 			value: projectType,
 			label: projectType,
 			count: filteredByQuery.filter(
 				(item) =>
-					item.projectType === projectType && (tagFilter === 'all' || item.tags.includes(tagFilter))
+					item.projectType === projectType &&
+					(categoryFilter === 'all' || item.category === categoryFilter)
 			).length
 		}))
 	];
 
 	$: filteredItems = filteredByQuery.filter((item) => {
-		const matchesTag = tagFilter === 'all' || item.tags.includes(tagFilter);
+		const matchesCategory = categoryFilter === 'all' || item.category === categoryFilter;
 		const matchesType = typeFilter === 'all' || item.projectType === typeFilter;
-		return matchesTag && matchesType;
+		return matchesCategory && matchesType;
 	});
 
 	$: sortedItems = sortContentItems([...filteredItems], 'newest');
@@ -134,14 +136,14 @@
 						transparent={true}
 					/>
 					<FilterSelect
-						selectedLabel={selectedTagLabel}
-						selectedValue={tagFilter}
+						selectedLabel={selectedCategoryLabel}
+						selectedValue={categoryFilter}
 						selectedCount={filteredItems.length}
-						options={tagFilterOptions}
-						ariaLabel={projectsPageCopy.tagFilterAriaLabel}
+						options={categoryFilterOptions}
+						ariaLabel={projectsPageCopy.categoryFilterAriaLabel}
 						maxVisibleOptions={6}
 						transparent={true}
-						on:select={(event) => selectTag(event.detail as FilterValue)}
+						on:select={(event) => selectCategory(event.detail as FilterValue)}
 					/>
 					<FilterSelect
 						selectedLabel={selectedTypeLabel}
@@ -174,7 +176,6 @@
 			<div class="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
 				{#each sortedItems as item}
 					{@const detailsHref = getDetailsHref(item)}
-					{@const primaryTag = getPrimaryTag(item)}
 
 					<article
 						class="project-card overflow-hidden rounded-[1.35rem] border border-black/10 bg-white"
@@ -189,9 +190,9 @@
 								/>
 							</a>
 
-							{#if primaryTag}
+							{#if item.category}
 								<span class="project-card-category-badge">
-									{primaryTag}
+									{item.category}
 								</span>
 							{/if}
 						</div>

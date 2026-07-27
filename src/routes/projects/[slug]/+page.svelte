@@ -39,7 +39,10 @@
 					<CalendarDays size={14} strokeWidth={2} />
 					{project.dateLabel}
 				</span>
-				<span class="project-meta-pill">{project.projectType}</span>
+				<span class="project-meta-pill project-meta-category" title="Project category">
+					{project.category}
+				</span>
+				<span class="project-meta-pill" title="Project type">{project.projectType}</span>
 			</div>
 		</header>
 
@@ -158,6 +161,12 @@
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.project-meta-category {
+		border-color: rgb(var(--accent-rgb) / 0.28);
+		background-color: rgb(var(--accent-rgb) / 0.08);
+		color: rgb(var(--accent-rgb) / 0.92);
 	}
 
 	.project-hero {

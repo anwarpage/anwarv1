@@ -9,6 +9,7 @@ const projectModules = import.meta.glob('/src/lib/content/projects/*.md', {
 type ProjectFrontmatter = {
 	title?: string;
 	date?: string;
+	category?: string;
 	tags?: string[];
 	projectType?: string;
 	team?: string[];
@@ -23,6 +24,7 @@ export type ProjectListItem = {
 	title: string;
 	date: string;
 	dateLabel: string;
+	category: string;
 	tags: string[];
 	projectType: string;
 	team: string[];
@@ -134,6 +136,11 @@ function parseFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
+		if (key === 'category' || key === 'project_category' || key === 'projectCategory') {
+			frontmatter.category = value;
+			continue;
+		}
+
 		if (key === 'tech_stack' || key === 'techStack') {
 			frontmatter.techStack = parseList(value);
 			continue;
@@ -216,6 +223,7 @@ const allProjects: InternalProject[] = Object.entries(projectModules)
 			title,
 			date,
 			dateLabel: formatDateLabel(date),
+			category: frontmatter.category?.trim() || 'General',
 			tags: frontmatter.tags ?? [],
 			projectType: frontmatter.projectType?.trim() || 'General Software',
 			team: frontmatter.team ?? [],
@@ -235,6 +243,7 @@ function toListItem(project: InternalProject): ProjectListItem {
 		title: project.title,
 		date: project.date,
 		dateLabel: project.dateLabel,
+		category: project.category,
 		tags: project.tags,
 		projectType: project.projectType,
 		team: project.team,

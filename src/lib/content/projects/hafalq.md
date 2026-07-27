@@ -1,7 +1,8 @@
 ---
 title: HafalQ - Al Qur’an App with the Tasmi’ Method
 date: 2025-06-22
-tags: Mobile
+category: Mobile
+tags: Quran, Education, Memorization
 type: Freelance
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/hafalq_app.png
 project_url: /projects

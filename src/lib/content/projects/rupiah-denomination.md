@@ -1,7 +1,8 @@
 ---
 title: Rupiah Currency Denomination & Sum Detection
 date: 2024-05-01
-tags: Machine Learning
+category: Machine Learning
+tags: Computer Vision, Object Detection, Accessibility
 type: Competition
 image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/rupiah_denomination.png
 project_url: /projects
