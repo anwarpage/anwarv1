@@ -393,7 +393,7 @@
 	</main>
 
 	<footer>
-		<div class="mx-auto max-w-6xl px-7 py-10 sm:px-7 sm:py-12 md:px-9 lg:px-10">
+		<div class="mx-auto max-w-6xl px-7 pt-6 pb-10 sm:px-7 sm:pt-8 sm:pb-12 md:px-9 lg:px-10">
 			<div class="footer-shell">
 				<div class="footer-card-body flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
 					<div class="max-w-xl">
