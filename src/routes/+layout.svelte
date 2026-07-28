@@ -395,7 +395,7 @@
 	<footer>
 		<div class="mx-auto max-w-6xl px-7 py-10 sm:px-7 sm:py-12 md:px-9 lg:px-10">
 			<div class="footer-shell">
-				<div class="footer-card-body flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+				<div class="footer-card-body flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
 					<div class="max-w-xl">
 						<span class="footer-status-badge">Open For Opportunity</span>
 						<p class="footer-description">
@@ -407,7 +407,7 @@
 						<a
 							href="https://github.com/mkaspulanwar"
 							target="_blank"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							class="footer-social-cta"
 							aria-label="GitHub"
 						>
@@ -417,7 +417,7 @@
 						<a
 							href="https://linkedin.com/in/mkaspulanwar"
 							target="_blank"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							class="footer-social-cta"
 							aria-label="LinkedIn"
 						>
@@ -427,7 +427,7 @@
 						<a
 							href="https://instagram.com/mkaspulanwar"
 							target="_blank"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							class="footer-social-cta"
 							aria-label="Instagram"
 						>
@@ -440,7 +440,7 @@
 							aria-label="Email"
 						>
 							<Mail size={18} strokeWidth={2} />
-							</a>
+						</a>
 					</div>
 				</div>
 
@@ -451,7 +451,7 @@
 
 			<div class="footer-bottom-meta">
 				<p class="footer-copyright">
-					(c) 2026 {profile.name}. All rights reserved.
+					&copy; 2026 {profile.name}. All rights reserved.
 				</p>
 				<p class="footer-made-with inline-flex flex-wrap items-center gap-1.5">
 					<span>Made with</span>
@@ -471,7 +471,7 @@
 					<a
 						href="https://svelte.dev/"
 						target="_blank"
-						rel="noreferrer"
+						rel="noopener noreferrer"
 						class="footer-made-with-link"
 					>
 						SvelteKit.
@@ -807,12 +807,11 @@
 		--footer-bg-alpha: 0.82;
 		--footer-border-alpha: 0.58;
 		--footer-glass-saturation: 1.618;
-		display: grid;
-		grid-template-rows: 1fr auto;
+		--footer-brand-size: clamp(6rem, 18vw, 16rem); /* min × φ² ≈ 6 × 2.618 → max */
 		position: relative;
 		isolation: isolate;
 		width: 100%;
-		padding: 2rem 1.75rem;
+		padding: 0;
 		border: 1px solid rgb(255 255 255 / var(--footer-border-alpha));
 		border-radius: 20px;
 		background-color: rgb(var(--footer-bg-rgb) / var(--footer-bg-alpha));
@@ -827,6 +826,10 @@
 		color: rgb(255 255 255 / 0.92);
 		transition: background-color 180ms ease, color 180ms ease;
 		overflow: hidden;
+	}
+
+	.footer-card-body {
+		padding: 2rem 1.5rem;
 	}
 
 	.footer-status-badge {
@@ -852,6 +855,7 @@
 		line-height: 1.75;
 		color: rgb(255 255 255 / 0.75);
 		max-width: 32rem;
+		overflow-wrap: break-word;
 	}
 
 	.footer-social-cta {
@@ -890,18 +894,19 @@
 	}
 
 	.footer-brand-wrapper {
-		/* grid row 2 — brand watermark */
-		margin-bottom: calc(-4.5rem);
+		/* anchored below content — top 50% visible, bottom 50% cropped by card overflow */
+		height: calc(var(--footer-brand-size) * 0.425);
 		line-height: 0;
 	}
 	.footer-brand {
 		display: block;
 		width: 100%;
+		margin: 0;
 		font-family: var(--font-heading);
-		font-size: clamp(5rem, 24vw, 16rem);
+		font-size: var(--footer-brand-size);
 		white-space: nowrap;
 		font-weight: 800;
-		letter-spacing: 0.006em;
+		letter-spacing: 0.01em;
 		line-height: 0.85;
 		color: white;
 		user-select: none;
@@ -919,14 +924,7 @@
 		padding-top: 1.25rem;
 	}
 
-	.footer-copyright {
-		font-family: var(--font-mono);
-		font-size: 12px;
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		color: rgb(var(--text-rgb) / 0.45);
-	}
-
+	.footer-copyright,
 	.footer-made-with {
 		font-family: var(--font-mono);
 		font-size: 12px;
@@ -1001,51 +999,24 @@
 	/* ── Responsive ── */
 
 	@media (min-width: 640px) {
-		.footer-shell {
-			padding: 2.5rem 2.25rem;
-		}
-
 		.footer-social-cta {
 			padding: 0.625rem;
 		}
-
-		.footer-brand-wrapper {
-			margin-bottom: calc(-6.5rem);
-		}
-
-		.footer-brand {
-			font-size: clamp(6rem, 22vw, 18rem);
-			letter-spacing: 0.008em;
-		}
 	}
 
-	@media (min-width: 768px) {
-		.footer-shell {
-			padding: 2.75rem 2.75rem;
+	/* ── Mobile ── */
+
+	@media (max-width: 639px) {
+		.footer-bottom-meta {
+			justify-content: center;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.35rem;
 		}
 
-		.footer-brand-wrapper {
-			margin-bottom: calc(-7.5rem);
-		}
-
-		.footer-brand {
-			font-size: clamp(7rem, 20vw, 21rem);
-			letter-spacing: 0.01em;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.footer-shell {
-			padding: 3rem 3.25rem 2.5rem;
-		}
-
-		.footer-brand-wrapper {
-			margin-bottom: calc(-9rem);
-		}
-
-		.footer-brand {
-			font-size: clamp(7.25rem, 17vw, 23rem);
-			letter-spacing: 0.012em;
+		.footer-copyright,
+		.footer-made-with {
+			text-align: center;
 		}
 	}
 
