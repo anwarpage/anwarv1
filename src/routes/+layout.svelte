@@ -396,52 +396,55 @@
 		<div class="mx-auto max-w-6xl px-7 pt-6 pb-10 sm:px-7 sm:pt-8 sm:pb-12 md:px-9 lg:px-10">
 			<div class="footer-shell">
 				<div class="footer-card-body flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-					<div class="max-w-xl">
+					<div class="max-w-xl text-center md:text-left">
 						<span class="footer-status-badge">Open For Opportunity</span>
 						<p class="footer-description">
-							Open to internship, part-time, remote, and full-time opportunities. Always excited to learn, collaborate, and build impactful solutions.
+							Always excited to learn, collaborate, and create impactful AI and data-driven solutions. Let's build something together.
 						</p>
 					</div>
 
-					<div class="flex shrink-0 flex-wrap items-start gap-2.5">
-						<a
-							href="https://github.com/mkaspulanwar"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="footer-social-cta"
-							aria-label="GitHub"
-						>
-							<Github size={18} strokeWidth={2} />
-						</a>
+					<div class="flex shrink-0 flex-col items-center gap-2 md:items-start">
+							<h3 class="footer-social-heading">Let's Connect</h3>
+							<div class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start">
+								<a
+									href="https://github.com/mkaspulanwar"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="footer-social-cta"
+									aria-label="GitHub"
+								>
+									<Github size={18} strokeWidth={2} />
+								</a>
 
-						<a
-							href="https://linkedin.com/in/mkaspulanwar"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="footer-social-cta"
-							aria-label="LinkedIn"
-						>
-							<Linkedin size={18} strokeWidth={2} />
-						</a>
+								<a
+									href="https://linkedin.com/in/mkaspulanwar"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="footer-social-cta"
+									aria-label="LinkedIn"
+								>
+									<Linkedin size={18} strokeWidth={2} />
+								</a>
 
-						<a
-							href="https://instagram.com/mkaspulanwar"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="footer-social-cta"
-							aria-label="Instagram"
-						>
-							<Instagram size={18} strokeWidth={2} />
-						</a>
+								<a
+									href="https://instagram.com/mkaspulanwar"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="footer-social-cta"
+									aria-label="Instagram"
+								>
+									<Instagram size={18} strokeWidth={2} />
+								</a>
 
-						<a
-							href={`mailto:${profile.email}`}
-							class="footer-social-cta"
-							aria-label="Email"
-						>
-							<Mail size={18} strokeWidth={2} />
-						</a>
-					</div>
+								<a
+									href={`mailto:${profile.email}`}
+									class="footer-social-cta"
+									aria-label="Email"
+								>
+									<Mail size={18} strokeWidth={2} />
+								</a>
+							</div>
+						</div>
 				</div>
 
 				<div class="footer-brand-wrapper">
@@ -856,6 +859,13 @@
 		color: rgb(255 255 255 / 0.75);
 		max-width: 32rem;
 		overflow-wrap: break-word;
+	}
+	.footer-social-heading {
+		font-family: var(--font-heading);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		color: rgb(255 255 255 / 0.62);
 	}
 
 	.footer-social-cta {
