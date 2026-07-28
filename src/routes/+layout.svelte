@@ -187,7 +187,7 @@
 				'@id': `${siteSeo.siteUrl}/#website`,
 				url: siteSeo.siteUrl,
 				name: profile.name,
-				alternateName: 'anwarz.dev',
+				alternateName: 'anwar.page',
 				inLanguage: 'en',
 				publisher: {
 					'@id': `${siteSeo.siteUrl}/#person`
@@ -202,11 +202,13 @@
 	<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
 	<link rel="shortcut icon" href="/favicon/favicon.ico" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
-	<meta name="apple-mobile-web-app-title" content="anwarz.dev" />
+	<meta name="apple-mobile-web-app-title" content="Anwar" />
+	<meta name="theme-color" content="#3e86ff" />
 	<link rel="manifest" href="/favicon/site.webmanifest" />
 	<link rel="canonical" href={canonicalUrl} />
 	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 	<meta property="og:site_name" content={profile.name} />
+	<meta property="og:type" content="website" />
 	<meta property="og:locale" content={siteSeo.locale} />
 	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:image" content={toAbsoluteUrl(siteSeo.image)} />

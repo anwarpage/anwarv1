@@ -1,6 +1,6 @@
 # Contributing Guide
 
-Terima kasih sudah ingin berkontribusi ke `anwarz.dev`.
+Terima kasih sudah ingin berkontribusi ke `anwar.page`.
 Dokumen ini menjelaskan cara setup, standar kontribusi, dan alur pull request.
 
 ## Table of Contents

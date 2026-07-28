@@ -1,7 +1,7 @@
 <p align="center">
   <img src="./static/logos/logo.png" alt="Anwar" width="420" />
 </p>
-<h1 align="center">anwarz.dev</h1>
+<h1 align="center">anwar.page</h1>
 <p align="center">
   Personal website for M. Kaspul Anwar, built with SvelteKit and a Supabase-ready backend architecture.
 </p>
@@ -33,7 +33,7 @@
 
 ## Overview
 
-`anwarz.dev` adalah project website pribadi dengan fokus pada:
+`anwar.page` adalah project website pribadi dengan fokus pada:
 
 - personal branding dan portfolio profesional,
 - dokumentasi karya (projects dan blog),
