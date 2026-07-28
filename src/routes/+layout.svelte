@@ -999,8 +999,18 @@
 	/* ── Responsive ── */
 
 	@media (min-width: 640px) {
+		.footer-card-body {
+			padding: 2.5rem 2rem;
+		}
+
 		.footer-social-cta {
 			padding: 0.625rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.footer-card-body {
+			padding: 3rem 2.5rem;
 		}
 	}
 
