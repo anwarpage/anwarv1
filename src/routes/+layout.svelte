@@ -392,89 +392,91 @@
 		<slot />
 	</main>
 
-	<footer class="border-t border-black/10">
-		<div class="mx-auto max-w-6xl px-7 py-10 sm:px-7 md:px-9 lg:px-10">
-			<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-				<div class="max-w-xl">
-					<h2 class="text-2xl font-extrabold tracking-[-0.05em] md:text-3xl">
-						Build things for mankind
-					</h2>
-					<p class="mt-3 text-[15px] leading-7 text-black/58">
-						A small corner of the internet to see what I'm building and what I'm working on.
-					</p>
+	<footer>
+		<div class="mx-auto max-w-6xl px-7 py-10 sm:px-7 sm:py-12 md:px-9 lg:px-10">
+			<div class="footer-shell">
+				<div class="footer-card-body flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+					<div class="max-w-xl">
+						<span class="footer-status-badge">Open For Opportunity</span>
+						<p class="footer-description">
+							Open to internship, part-time, remote, and full-time opportunities. Always excited to learn, collaborate, and build impactful solutions.
+						</p>
+					</div>
+
+					<div class="flex shrink-0 flex-wrap items-start gap-2.5">
+						<a
+							href="https://github.com/mkaspulanwar"
+							target="_blank"
+							rel="noreferrer"
+							class="footer-social-cta"
+							aria-label="GitHub"
+						>
+							<Github size={18} strokeWidth={2} />
+						</a>
+
+						<a
+							href="https://linkedin.com/in/mkaspulanwar"
+							target="_blank"
+							rel="noreferrer"
+							class="footer-social-cta"
+							aria-label="LinkedIn"
+						>
+							<Linkedin size={18} strokeWidth={2} />
+						</a>
+
+						<a
+							href="https://instagram.com/mkaspulanwar"
+							target="_blank"
+							rel="noreferrer"
+							class="footer-social-cta"
+							aria-label="Instagram"
+						>
+							<Instagram size={18} strokeWidth={2} />
+						</a>
+
+						<a
+							href={`mailto:${profile.email}`}
+							class="footer-social-cta"
+							aria-label="Email"
+						>
+							<Mail size={18} strokeWidth={2} />
+							</a>
+					</div>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-3">
-					<a
-						href="https://github.com/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="GitHub"
-					>
-						<Github size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href="https://linkedin.com/in/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="LinkedIn"
-					>
-						<Linkedin size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href="https://instagram.com/mkaspulanwar"
-						target="_blank"
-						rel="noreferrer"
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="Instagram"
-					>
-						<Instagram size={18} strokeWidth={2} />
-					</a>
-
-					<a
-						href={`mailto:${profile.email}`}
-						class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-black/70 transition hover:border-black/20 hover:text-black"
-						aria-label="Email"
-					>
-						<Mail size={18} strokeWidth={2} />
-					</a>
+				<div class="footer-brand-wrapper">
+					<p class="footer-brand">ANWAR</p>
 				</div>
 			</div>
 
-			<div
-				class="mt-8 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/45 md:flex-row md:items-center md:justify-between"
-			>
-				<p>(c) 2026 {profile.name}. All rights reserved.</p>
-				<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-					<p class="inline-flex flex-wrap items-center gap-1.5">
-						<span>Made with</span>
-						<Heart
-							size={14}
-							strokeWidth={2.4}
-							fill="currentColor"
-							class="text-red-500"
-							aria-label="love"
-						/>
-						<span>using</span>
-						<img
-							src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"
-							alt=""
-							class="h-3.5 w-3.5"
-						/>
-						<a
-							href="https://svelte.dev/"
-							target="_blank"
-							rel="noreferrer"
-							class="font-medium text-black/60 transition hover:text-black"
-						>
-							SvelteKit.
-						</a>
-					</p>
-				</div>
+			<div class="footer-bottom-meta">
+				<p class="footer-copyright">
+					(c) 2026 {profile.name}. All rights reserved.
+				</p>
+				<p class="footer-made-with inline-flex flex-wrap items-center gap-1.5">
+					<span>Made with</span>
+					<Heart
+						size={14}
+						strokeWidth={2.4}
+						fill="currentColor"
+						class="text-red-400"
+						aria-label="love"
+					/>
+					<span>using</span>
+					<img
+						src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"
+						alt=""
+						class="h-3.5 w-3.5"
+					/>
+					<a
+						href="https://svelte.dev/"
+						target="_blank"
+						rel="noreferrer"
+						class="footer-made-with-link"
+					>
+						SvelteKit.
+					</a>
+				</p>
 			</div>
 		</div>
 	</footer>
@@ -795,6 +797,289 @@
 
 		.mobile-navbar-panel {
 			display: none;
+		}
+	}
+
+	/* ───────────────────── Footer ───────────────────── */
+
+	.footer-shell {
+		--footer-bg-rgb: 62 134 255;
+		--footer-bg-alpha: 0.82;
+		--footer-border-alpha: 0.58;
+		--footer-glass-saturation: 1.618;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		position: relative;
+		isolation: isolate;
+		width: 100%;
+		padding: 2rem 1.75rem;
+		border: 1px solid rgb(255 255 255 / var(--footer-border-alpha));
+		border-radius: 20px;
+		background-color: rgb(var(--footer-bg-rgb) / var(--footer-bg-alpha));
+		box-shadow:
+			0 13px 34px -21px rgb(17 67 151 / 0.62),
+			0 0 0 1px rgb(255 255 255 / 0.15) inset,
+			0 1px 0 rgb(255 255 255 / 0.34) inset,
+			0 -1px 0 rgb(15 72 171 / 0.2) inset;
+		transform: translate3d(0, 0, 0);
+		backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.08);
+		-webkit-backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.08);
+		color: rgb(255 255 255 / 0.92);
+		transition: background-color 180ms ease, color 180ms ease;
+		overflow: hidden;
+	}
+
+	.footer-status-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		padding: 0.35rem 0.875rem;
+		border-radius: 9999px;
+		border: 1px solid rgb(255 255 255 / 0.3);
+		background-color: rgb(255 255 255 / 0.1);
+		color: rgb(255 255 255 / 0.95);
+		backdrop-filter: blur(4px);
+	}
+
+	.footer-description {
+		margin-top: 0.75rem;
+		font-size: 15px;
+		line-height: 1.75;
+		color: rgb(255 255 255 / 0.75);
+		max-width: 32rem;
+	}
+
+	.footer-social-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.55rem;
+		border-radius: 0.75rem;
+		border: 1px solid rgb(255 255 255 / 0.38);
+		background-color: rgb(25 78 168 / 0.2);
+		color: rgb(255 255 255 / 0.96);
+		touch-action: manipulation;
+		transition:
+			border-color 160ms ease,
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+
+	@media (hover: hover) {
+		.footer-social-cta:hover {
+			border-color: rgb(114 165 255 / 0.82);
+			background-color: #173f7a;
+			color: white;
+		}
+	}
+
+	.footer-social-cta:active {
+		border-color: rgb(89 148 255 / 0.9);
+		background-color: #102c59;
+		color: white;
+	}
+
+	.footer-social-cta:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+
+	.footer-brand-wrapper {
+		/* grid row 2 — brand watermark */
+		margin-bottom: calc(-4.5rem);
+		line-height: 0;
+	}
+	.footer-brand {
+		display: block;
+		width: 100%;
+		font-family: var(--font-heading);
+		font-size: clamp(5rem, 24vw, 16rem);
+		white-space: nowrap;
+		font-weight: 800;
+		letter-spacing: 0.006em;
+		line-height: 0.85;
+		color: white;
+		user-select: none;
+		text-align: center;
+	}
+
+	/* ── Below the card ── */
+
+	.footer-bottom-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-top: 1.25rem;
+	}
+
+	.footer-copyright {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		color: rgb(var(--text-rgb) / 0.45);
+	}
+
+	.footer-made-with {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		color: rgb(var(--text-rgb) / 0.45);
+	}
+
+	.footer-made-with-link {
+		color: rgb(var(--text-rgb) / 0.6);
+		transition: color 160ms ease;
+		font-weight: 600;
+	}
+
+	.footer-made-with-link:hover {
+		color: rgb(var(--accent-rgb));
+	}
+
+	/* ── Dark mode ── */
+
+	:root.dark .footer-shell {
+		--footer-bg-alpha: 0.72;
+		--footer-border-alpha: 0.36;
+		box-shadow:
+			0 13px 34px -20px rgb(0 0 0 / 0.78),
+			0 0 0 1px rgb(255 255 255 / 0.1) inset,
+			0 1px 0 rgb(255 255 255 / 0.2) inset,
+			0 -1px 0 rgb(0 0 0 / 0.28) inset;
+		backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.1)
+			brightness(0.9);
+		-webkit-backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.1)
+			brightness(0.9);
+	}
+
+	:root.dark .footer-social-cta {
+		border-color: rgb(255 255 255 / 0.3);
+		background-color: rgb(6 24 55 / 0.24);
+		color: rgb(255 246 199 / 0.96);
+	}
+
+	:root.dark .footer-social-cta:hover {
+		border-color: rgb(255 233 143 / 0.9);
+		background-color: #ffd866;
+		color: #173f7a;
+	}
+
+	:root.dark .footer-social-cta:active {
+		border-color: #ffe998;
+		background-color: #f4c84f;
+		color: #102c59;
+	}
+
+	:root.dark .footer-status-badge {
+		border-color: rgb(255 255 255 / 0.2);
+		background-color: rgb(255 255 255 / 0.06);
+		color: rgb(255 246 199 / 0.95);
+	}
+
+	:root.dark .footer-copyright,
+	:root.dark .footer-made-with {
+		color: rgb(var(--text-rgb) / 0.35);
+	}
+
+	:root.dark .footer-made-with-link {
+		color: rgb(var(--text-rgb) / 0.5);
+	}
+
+	:root.dark .footer-made-with-link:hover {
+		color: rgb(var(--accent-rgb) / 0.9);
+	}
+
+	/* ── Responsive ── */
+
+	@media (min-width: 640px) {
+		.footer-shell {
+			padding: 2.5rem 2.25rem;
+		}
+
+		.footer-social-cta {
+			padding: 0.625rem;
+		}
+
+		.footer-brand-wrapper {
+			margin-bottom: calc(-6.5rem);
+		}
+
+		.footer-brand {
+			font-size: clamp(6rem, 22vw, 18rem);
+			letter-spacing: 0.008em;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.footer-shell {
+			padding: 2.75rem 2.75rem;
+		}
+
+		.footer-brand-wrapper {
+			margin-bottom: calc(-7.5rem);
+		}
+
+		.footer-brand {
+			font-size: clamp(7rem, 20vw, 21rem);
+			letter-spacing: 0.01em;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.footer-shell {
+			padding: 3rem 3.25rem 2.5rem;
+		}
+
+		.footer-brand-wrapper {
+			margin-bottom: calc(-9rem);
+		}
+
+		.footer-brand {
+			font-size: clamp(7.25rem, 17vw, 23rem);
+			letter-spacing: 0.012em;
+		}
+	}
+
+	/* ── Accessibility fallbacks ── */
+
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.footer-shell {
+			--footer-bg-alpha: 0.96;
+		}
+
+		:root.dark .footer-shell {
+			--footer-bg-alpha: 0.92;
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.footer-shell {
+			--footer-bg-alpha: 0.96;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		:root.dark .footer-shell {
+			--footer-bg-alpha: 0.92;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer-social-cta,
+		.footer-made-with-link,
+		.footer-shell {
+			transition: none;
 		}
 	}
 </style>

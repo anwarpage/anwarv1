@@ -209,41 +209,6 @@
 		</div>
 	</section>
 
-	<section class="py-10 sm:py-12">
-		<div class="hire-panel mx-auto max-w-3xl rounded-[1rem] px-6 py-7 text-center sm:px-8 sm:py-9">
-			<div class="mx-auto w-fit rounded-full p-1.5">
-				<img
-					src="/documents/profile-closeup.jpg"
-					alt={`Portrait of ${profile.name}`}
-					class="hire-avatar h-[4.5rem] w-[4.5rem] rounded-full object-cover sm:h-[5rem] sm:w-[5rem]"
-				/>
-			</div>
-
-			<h2 class="type-section-title mt-4 leading-[1] text-black">
-				{homeSectionCopy.availabilityTitle}
-			</h2>
-			<p class="type-body-lg mx-auto mt-4 max-w-2xl text-black/58">
-				{homeSectionCopy.availabilityDescription}
-			</p>
-
-			<div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-				<a
-					href={resolve(profile.contact)}
-					class="hire-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-				>
-					{homeSectionCopy.getInTouchLabel}
-					<ArrowUpRight size={15} strokeWidth={2.1} />
-				</a>
-
-				<a
-					href={resolve(profile.resume)}
-					class="hire-btn-secondary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-				>
-					{homeSectionCopy.viewResumeLabel}
-				</a>
-			</div>
-		</div>
-	</section>
 </div>
 
 <style>
@@ -599,42 +564,6 @@
 		}
 	}
 
-	.hire-panel {
-		border: 1px solid rgb(var(--accent-rgb) / 0.52);
-		background-color: rgb(var(--accent-rgb) / 0.09);
-	}
-
-	:root.dark .hire-panel {
-		background-color: rgb(var(--accent-rgb) / 0.14);
-	}
-
-	.hire-avatar {
-		border: 1px solid rgb(var(--accent-rgb) / 0.35);
-	}
-
-	.hire-btn-primary {
-		border-color: rgb(var(--accent-rgb) / 0.55);
-		background-color: rgb(var(--accent-rgb) / 0.15);
-		color: rgb(var(--accent-rgb));
-	}
-
-	.hire-btn-primary:hover {
-		border-color: rgb(var(--accent-rgb) / 0.72);
-		background-color: rgb(var(--accent-rgb) / 0.24);
-		color: rgb(var(--accent-rgb));
-	}
-
-	.hire-btn-secondary {
-		border-color: rgb(var(--text-rgb) / 0.16);
-		background-color: rgb(var(--surface-rgb) / 0.88);
-		color: rgb(var(--text-rgb) / 0.74);
-	}
-
-	.hire-btn-secondary:hover {
-		border-color: rgb(var(--accent-rgb) / 0.5);
-		color: rgb(var(--accent-rgb));
-		background-color: rgb(var(--accent-rgb) / 0.08);
-	}
 
 	.tech-icon-shell {
 		border: 1px solid rgb(var(--text-rgb) / 0.14);
