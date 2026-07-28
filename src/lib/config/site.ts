@@ -15,3 +15,16 @@ export const profile = {
 	homeDescription:
 		'I combine machine learning, data, and full-stack development to create practical AI applications'
 } as const;
+
+export interface SocialLink {
+	label: string;
+	url: string;
+	icon: 'github' | 'linkedin' | 'instagram' | 'mail';
+}
+
+export const socialLinks: SocialLink[] = [
+	{ label: 'GitHub', url: 'https://github.com/mkaspulanwar', icon: 'github' },
+	{ label: 'LinkedIn', url: 'https://linkedin.com/in/mkaspulanwar', icon: 'linkedin' },
+	{ label: 'Instagram', url: 'https://instagram.com/mkaspulanwar', icon: 'instagram' },
+	{ label: 'Email', url: 'mailto:mkaspulanwar2002@gmail.com', icon: 'mail' }
+] as const;

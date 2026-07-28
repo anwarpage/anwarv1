@@ -1,8 +1,8 @@
-﻿<!-- eslint-disable svelte/no-navigation-without-resolve -->
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
-	import { navItems, profile } from '$lib/config/site';
+	import { navItems, profile, socialLinks } from '$lib/config/site';
 	import { siteSeo, toAbsoluteUrl } from '$lib/config/seo';
 	import plexSansRegularFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 	import plexSansBoldFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
@@ -76,6 +76,12 @@
 	);
 	const isNavItemActive = (href: string | undefined, path: string, hash: string) =>
 		typeof href === 'string' && matchesActivePath(path, hash, href);
+	const socialIconMap = {
+		github: Github,
+		linkedin: Linkedin,
+		instagram: Instagram,
+		mail: Mail
+	} as const;
 	$: currentPath = normalizePath($page.url.pathname);
 	$: currentHash = $page.url.hash;
 	$: canonicalUrl = toAbsoluteUrl($page.url.pathname);
@@ -404,51 +410,26 @@
 					</div>
 
 					<div class="flex shrink-0 flex-col items-center gap-2 md:items-start">
-							<h3 class="footer-social-heading">Let's Connect</h3>
-							<div class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start">
+						<h3 class="footer-social-heading">Let's Connect</h3>
+						<nav aria-label="Social links" class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start">
+							{#each socialLinks as link}
+								{@const IconComponent = socialIconMap[link.icon]}
 								<a
-									href="https://github.com/mkaspulanwar"
-									target="_blank"
-									rel="noopener noreferrer"
+									href={link.url}
+									target={link.icon === 'mail' ? undefined : '_blank'}
+									rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
 									class="footer-social-cta"
-									aria-label="GitHub"
+									aria-label={link.label}
 								>
-									<Github size={18} strokeWidth={2} />
+									<IconComponent size={18} strokeWidth={2} />
 								</a>
-
-								<a
-									href="https://linkedin.com/in/mkaspulanwar"
-									target="_blank"
-									rel="noopener noreferrer"
-									class="footer-social-cta"
-									aria-label="LinkedIn"
-								>
-									<Linkedin size={18} strokeWidth={2} />
-								</a>
-
-								<a
-									href="https://instagram.com/mkaspulanwar"
-									target="_blank"
-									rel="noopener noreferrer"
-									class="footer-social-cta"
-									aria-label="Instagram"
-								>
-									<Instagram size={18} strokeWidth={2} />
-								</a>
-
-								<a
-									href={`mailto:${profile.email}`}
-									class="footer-social-cta"
-									aria-label="Email"
-								>
-									<Mail size={18} strokeWidth={2} />
-								</a>
-							</div>
-						</div>
+							{/each}
+						</nav>
+					</div>
 				</div>
 
 				<div class="footer-brand-wrapper">
-					<p class="footer-brand">ANWAR</p>
+					<p class="footer-brand" aria-hidden="true">ANWAR</p>
 				</div>
 			</div>
 
@@ -469,6 +450,7 @@
 					<img
 						src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg"
 						alt=""
+						loading="lazy"
 						class="h-3.5 w-3.5"
 					/>
 					<a
@@ -805,30 +787,45 @@
 
 	/* ───────────────────── Footer ───────────────────── */
 
+	/*
+	 * The glass background lives on ::before so the browser can composite it
+	 * independently — this eliminates the blue flash that occurred when
+	 * backdrop-filter and background-color shared the same element during
+	 * fast-scroll viewport entry.
+	 */
 	.footer-shell {
 		--footer-bg-rgb: 62 134 255;
 		--footer-bg-alpha: 0.82;
 		--footer-border-alpha: 0.58;
 		--footer-glass-saturation: 1.618;
-		--footer-brand-size: clamp(6rem, 18vw, 16rem); /* min × φ² ≈ 6 × 2.618 → max */
+		--footer-brand-size: clamp(6rem, 18vw, 16rem);
+		--footer-brand-visible-ratio: 0.425;
 		position: relative;
 		isolation: isolate;
 		width: 100%;
 		padding: 0;
-		border: 1px solid rgb(255 255 255 / var(--footer-border-alpha));
 		border-radius: 20px;
+		color: rgb(255 255 255 / 0.92);
+		transition: color 180ms ease;
+		overflow: hidden;
+	}
+
+	.footer-shell::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
 		background-color: rgb(var(--footer-bg-rgb) / var(--footer-bg-alpha));
+		border: 1px solid rgb(255 255 255 / var(--footer-border-alpha));
 		box-shadow:
 			0 13px 34px -21px rgb(17 67 151 / 0.62),
 			0 0 0 1px rgb(255 255 255 / 0.15) inset,
 			0 1px 0 rgb(255 255 255 / 0.34) inset,
 			0 -1px 0 rgb(15 72 171 / 0.2) inset;
-		transform: translate3d(0, 0, 0);
 		backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.08);
 		-webkit-backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.08);
-		color: rgb(255 255 255 / 0.92);
-		transition: background-color 180ms ease, color 180ms ease;
-		overflow: hidden;
+		transition: background-color 180ms ease;
 	}
 
 	.footer-card-body {
@@ -860,6 +857,7 @@
 		max-width: 32rem;
 		overflow-wrap: break-word;
 	}
+
 	.footer-social-heading {
 		font-family: var(--font-heading);
 		font-size: 0.8125rem;
@@ -904,14 +902,13 @@
 	}
 
 	.footer-brand-wrapper {
-		/* anchored below content — top 50% visible, bottom 50% cropped by card overflow */
-		height: calc(var(--footer-brand-size) * 0.425);
+		height: calc(var(--footer-brand-size) * var(--footer-brand-visible-ratio));
 		line-height: 0;
 	}
+
 	.footer-brand {
 		display: block;
 		width: 100%;
-		margin: 0;
 		font-family: var(--font-heading);
 		font-size: var(--footer-brand-size);
 		white-space: nowrap;
@@ -955,7 +952,7 @@
 
 	/* ── Dark mode ── */
 
-	:root.dark .footer-shell {
+	:root.dark .footer-shell::before {
 		--footer-bg-alpha: 0.72;
 		--footer-border-alpha: 0.36;
 		box-shadow:
@@ -1043,23 +1040,23 @@
 	/* ── Accessibility fallbacks ── */
 
 	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-		.footer-shell {
+		.footer-shell::before {
 			--footer-bg-alpha: 0.96;
 		}
 
-		:root.dark .footer-shell {
+		:root.dark .footer-shell::before {
 			--footer-bg-alpha: 0.92;
 		}
 	}
 
 	@media (prefers-reduced-transparency: reduce) {
-		.footer-shell {
+		.footer-shell::before {
 			--footer-bg-alpha: 0.96;
 			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
 		}
 
-		:root.dark .footer-shell {
+		:root.dark .footer-shell::before {
 			--footer-bg-alpha: 0.92;
 			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
@@ -1069,7 +1066,8 @@
 	@media (prefers-reduced-motion: reduce) {
 		.footer-social-cta,
 		.footer-made-with-link,
-		.footer-shell {
+		.footer-shell,
+		.footer-shell::before {
 			transition: none;
 		}
 	}
