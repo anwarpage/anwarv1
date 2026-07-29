@@ -170,7 +170,7 @@
 				<p class="blog-empty-tab-text">{blogPageCopy.noResultsMessage}</p>
 			</div>
 		{:else}
-			<div class="blog-grid">
+			<div class="blog-list">
 				{#each sortedItems as post (post.slug)}
 					<BlogPostCard {post} />
 				{/each}
@@ -449,23 +449,9 @@
 
 	/* ── Grid ── */
 
-	.blog-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.25rem;
-	}
-
-	@media (min-width: 640px) {
-		.blog-grid {
-			gap: 1.5rem;
-		}
-	}
-
-	@media (min-width: 768px) {
-		.blog-grid {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 1.75rem;
-		}
+	.blog-list {
+		display: flex;
+		flex-direction: column;
 	}
 
 	/* ── Empty / No Results ── */
