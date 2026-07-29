@@ -458,10 +458,6 @@
 			box-shadow 160ms ease;
 	}
 
-	.blog-tab:hover {
-		color: rgb(var(--text-rgb) / 0.8);
-	}
-
 	.blog-tab-active {
 		background-color: #3e86ff;
 		color: #fff;
