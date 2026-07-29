@@ -15,11 +15,9 @@
 
 	type WritingItem = PageData['posts'][number];
 
-	const MAX_VISIBLE_TAGS = 3;
-
 	let query = '';
 	let syncedRouteQuery = '';
-	let activeTab: ContentType = 'blog';
+	let activeTab: ContentType | null = null;
 
 	const items: readonly WritingItem[] = data.posts;
 	const featuredPost = data.featuredPost;
@@ -32,7 +30,7 @@
 
 	$: hasPosts = items.length > 0;
 
-	$: tabbedItems = items.filter((item) => item.type === activeTab);
+	$: tabbedItems = activeTab === null ? items : items.filter((item) => item.type === activeTab);
 
 	$: filteredItems = tabbedItems.filter((item) => {
 		const q = query.trim().toLowerCase();
@@ -52,7 +50,7 @@
 	$: isTabEmpty = tabbedItems.length === 0;
 
 	function switchTab(tab: ContentType) {
-		activeTab = tab;
+		activeTab = activeTab === tab ? null : tab;
 	}
 </script>
 
@@ -104,18 +102,7 @@
 						</a>
 					</h2>
 
-					{#if featuredPost.tags.length > 0}
-						<div class="blog-featured-tags">
-							{#each featuredPost.tags.slice(0, MAX_VISIBLE_TAGS) as tag}
-								<span class="blog-featured-tag">{tag}</span>
-							{/each}
-							{#if featuredPost.tags.length > MAX_VISIBLE_TAGS}
-								<span class="blog-featured-tag blog-featured-tag-overflow">
-									+{featuredPost.tags.length - MAX_VISIBLE_TAGS}
-								</span>
-							{/if}
-						</div>
-					{/if}
+					<span class="blog-featured-category">{featuredPost.category}</span>
 
 					<p class="blog-featured-excerpt">
 						{featuredPost.description}
@@ -298,31 +285,20 @@
 		border-radius: 0.22rem;
 	}
 
-	.blog-featured-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-bottom: 0.65rem;
-	}
-
-	.blog-featured-tag {
+	.blog-featured-category {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.22rem 0.55rem;
+		align-self: flex-start;
+		padding: 0.22rem 0.6rem;
 		border-radius: 0.45rem;
-		background-color: rgb(var(--text-rgb) / 0.045);
+		background-color: rgb(var(--accent-rgb) / 0.1);
 		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
+		font-size: 0.66rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.52);
-	}
-
-	.blog-featured-tag-overflow {
-		background-color: transparent;
-		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		color: rgb(var(--text-rgb) / 0.48);
+		color: rgb(var(--accent-rgb) / 0.82);
+		margin-bottom: 0.5rem;
 	}
 
 	.blog-featured-excerpt {

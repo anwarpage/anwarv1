@@ -5,12 +5,6 @@
 	export let post: BlogPostListItem;
 	export let showBanner = true;
 	export let variant: 'default' | 'featured' = 'default';
-
-	const MAX_VISIBLE_TAGS = 2;
-
-	const getVisibleTags = (item: BlogPostListItem) => item.tags.slice(0, MAX_VISIBLE_TAGS);
-	const getHiddenTagCount = (item: BlogPostListItem) =>
-		Math.max(0, item.tags.length - MAX_VISIBLE_TAGS);
 </script>
 
 <article
@@ -37,18 +31,7 @@
 			</a>
 		</h2>
 
-		{#if post.tags.length > 0}
-			<div class="blog-card-tags">
-				{#each getVisibleTags(post) as tag}
-					<span class="blog-card-tag">{tag}</span>
-				{/each}
-				{#if getHiddenTagCount(post) > 0}
-					<span class="blog-card-tag blog-card-tag-overflow">
-						+{getHiddenTagCount(post)}
-					</span>
-				{/if}
-			</div>
-		{/if}
+		<span class="blog-card-category">{post.category}</span>
 
 		<p class="blog-card-excerpt">
 			{post.description}
@@ -135,30 +118,19 @@
 		border-radius: 0.22rem;
 	}
 
-	.blog-card-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.blog-card-tag {
+	.blog-card-category {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.22rem 0.55rem;
+		align-self: flex-start;
+		padding: 0.22rem 0.6rem;
 		border-radius: 0.45rem;
-		background-color: rgb(var(--text-rgb) / 0.045);
+		background-color: rgb(var(--accent-rgb) / 0.1);
 		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
+		font-size: 0.66rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.52);
-	}
-
-	.blog-card-tag-overflow {
-		background-color: transparent;
-		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		color: rgb(var(--text-rgb) / 0.48);
+		color: rgb(var(--accent-rgb) / 0.82);
 	}
 
 	.blog-card-excerpt {

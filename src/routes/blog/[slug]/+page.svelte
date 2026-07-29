@@ -86,6 +86,13 @@
 				</section>
 
 				<section class="project-side-section">
+					<h3 class="project-side-title">Category</h3>
+					<div class="mt-3">
+						<span class="project-chip project-chip-category">{data.post.category}</span>
+					</div>
+				</section>
+
+				<section class="project-side-section">
 					<h3 class="project-side-title">Tags</h3>
 					<div class="fact-chips mt-3">
 						{#if data.post.tags.length > 0}
@@ -262,6 +269,12 @@
 		font-weight: 700;
 		line-height: 1.25;
 		color: rgb(var(--text-rgb) / 0.68);
+	}
+
+	.project-chip-category {
+		border-color: rgb(var(--accent-rgb) / 0.22);
+		background-color: rgb(var(--accent-rgb) / 0.1);
+		color: rgb(var(--accent-rgb) / 0.88);
 	}
 
 	.suggested-articles-list {

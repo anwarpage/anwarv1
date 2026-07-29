@@ -260,9 +260,8 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 		const title = frontmatter.title?.trim() || titleFromSlug(slug);
 		const date = frontmatter.date?.trim() || new Date().toISOString().slice(0, 10);
 		const description = frontmatter.excerpt?.trim() || extractExcerpt(content);
-		const categoryTags = frontmatter.category ? parseTags(frontmatter.category) : [];
-		const tags = toUniqueTags([...(frontmatter.tags ?? []), ...categoryTags]);
-		const category = categoryTags[0] || frontmatter.category?.trim() || tags[0] || 'General';
+		const tags = toUniqueTags(frontmatter.tags ?? []);
+		const category = frontmatter.category?.trim() || 'General';
 		const coverImageUrl = frontmatter.coverImageUrl?.trim() || null;
 		const published = frontmatter.published ?? true;
 
@@ -278,7 +277,9 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 				dateLabel: formatBlogDate(date),
 				coverImageUrl,
 				featured: frontmatter.featured ?? false,
-				type: frontmatter.type ?? 'blog',
+				type:
+						frontmatter.type ??
+						(category.toLowerCase() === 'publications' ? 'publication' : 'blog'),
 				contentHtml: renderMarkdownToHtml(content),
 				readTimeMinutes: estimateReadTimeMinutes(content),
 				author: {
