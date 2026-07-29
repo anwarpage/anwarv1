@@ -3,6 +3,8 @@ import { renderMarkdownToHtml } from '$lib/server/markdown';
 
 type RawMarkdownModuleMap = Record<string, string>;
 
+export type ContentType = 'blog' | 'publication';
+
 type BlogPostFrontmatter = {
 	title?: string;
 	slug?: string;
@@ -12,6 +14,8 @@ type BlogPostFrontmatter = {
 	tags?: string[];
 	coverImageUrl?: string;
 	published?: boolean;
+	featured?: boolean;
+	type?: ContentType;
 };
 
 export type BlogPostListItem = {
@@ -23,6 +27,8 @@ export type BlogPostListItem = {
 	date: string;
 	dateLabel: string;
 	coverImageUrl: string | null;
+	featured: boolean;
+	type: ContentType;
 };
 
 export type BlogPostDetail = BlogPostListItem & {
@@ -155,6 +161,17 @@ function parseFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
+		if (key === 'featured') {
+			frontmatter.featured = !['false', '0', 'no'].includes(value.toLowerCase());
+			continue;
+		}
+
+		if (key === 'type') {
+			const normalized = value.toLowerCase().trim();
+			frontmatter.type = normalized === 'publication' ? 'publication' : 'blog';
+			continue;
+		}
+
 		if (key === 'cover_image_url') {
 			frontmatter.coverImageUrl = value;
 			continue;
@@ -224,6 +241,8 @@ type InternalBlogPost = {
 	date: string;
 	dateLabel: string;
 	coverImageUrl: string | null;
+	featured: boolean;
+	type: ContentType;
 	contentHtml: string;
 	readTimeMinutes: number;
 	author: {
@@ -258,6 +277,8 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 				date,
 				dateLabel: formatBlogDate(date),
 				coverImageUrl,
+				featured: frontmatter.featured ?? false,
+				type: frontmatter.type ?? 'blog',
 				contentHtml: renderMarkdownToHtml(content),
 				readTimeMinutes: estimateReadTimeMinutes(content),
 				author: {
@@ -280,7 +301,9 @@ export function getPublishedBlogPosts(): BlogPostListItem[] {
 		tags: post.tags,
 		date: post.date,
 		dateLabel: post.dateLabel,
-		coverImageUrl: post.coverImageUrl
+		coverImageUrl: post.coverImageUrl,
+		featured: post.featured,
+		type: post.type
 	}));
 }
 
@@ -321,6 +344,8 @@ export function getPublishedBlogPostBySlug(slug: string): BlogPostDetail | null 
 		date: foundPost.date,
 		dateLabel: foundPost.dateLabel,
 		coverImageUrl: foundPost.coverImageUrl,
+		featured: foundPost.featured,
+		type: foundPost.type,
 		contentHtml: foundPost.contentHtml,
 		readTimeMinutes: foundPost.readTimeMinutes,
 		suggestedArticles,

@@ -4,6 +4,8 @@ date: 2024-09-17
 slug: premises-cloud-costscape-efisiensi-infrastruktur-it-banjarmasin
 excerpt: Adaptasi populer dari paper proceeding BUAF 2024 tentang perbandingan efisiensi biaya infrastruktur on-premises, hybrid cloud, dan public cloud pada perguruan tinggi di Banjarmasin.
 tags: Cloud Computing, Cost Optimazation, Infrastruture, Data Center
+coverImageUrl: /blog/banner/cloudpremise.webp
+featured: true
 published: true
 ---
 

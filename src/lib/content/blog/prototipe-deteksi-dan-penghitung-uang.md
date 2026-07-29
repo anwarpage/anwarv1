@@ -4,6 +4,7 @@ date: 2024-05-30
 slug: prototipe-deteksi-dan-penghitung-uang-berbasis-deep-learning-untuk-membantu-tunanetra
 excerpt: Adaptasi populer dari karya tulis ilmiah lomba tahun 2024 tentang prototipe deteksi dan penghitung uang berbasis deep learning sebagai solusi asistif bagi tunanetra di Kalimantan Selatan.
 tags: Machine Learning, Computer Vision, Deep Learning
+coverImageUrl: /blog/banner/computer_vision.webp
 published: true
 ---
 

@@ -2,56 +2,27 @@
 	import { browser } from '$app/environment';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import BlogPostCard from '$lib/components/blog/BlogPostCard.svelte';
 	import EmptyState from '$lib/components/listing/EmptyState.svelte';
-	import FilterSelect from '$lib/components/listing/FilterSelect.svelte';
 	import SearchField from '$lib/components/listing/SearchField.svelte';
 	import { blogPageCopy } from '$lib/content/blog/page';
-	import { sortContentItems, type SortBy } from '$lib/utils/content-list';
+	import type { ContentType } from '$lib/server/blog-content';
+	import { sortContentItems } from '$lib/utils/content-list';
 	import { getSearchParamValue, syncQueryStateFromRoute } from '$lib/utils/route-query';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 
 	type WritingItem = PageData['posts'][number];
-	type FilterValue = 'all' | string;
-	type SortOption = {
-		value: SortBy;
-		label: string;
-	};
 
 	const MAX_VISIBLE_TAGS = 3;
 
 	let query = '';
 	let syncedRouteQuery = '';
-	let tagFilter: FilterValue = 'all';
-	let sortBy: SortBy = 'newest';
+	let activeTab: ContentType = 'blog';
 
 	const items: readonly WritingItem[] = data.posts;
-	const sortOptions: readonly SortOption[] = [
-		{ value: 'newest', label: 'Newest' },
-		{ value: 'oldest', label: 'Oldest' }
-	];
-
-	const buildOptions = (entries: readonly string[], allLabel: string) => [
-		{ value: 'all', label: allLabel },
-		...entries.map((entry) => ({ value: entry, label: entry }))
-	];
-
-	const toUniqueSortedList = (values: readonly string[]) =>
-		Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) =>
-			a.localeCompare(b)
-		);
-
-	const getVisibleTags = (item: WritingItem) => item.tags.slice(0, MAX_VISIBLE_TAGS);
-	const getHiddenTagCount = (item: WritingItem) => Math.max(0, item.tags.length - MAX_VISIBLE_TAGS);
-
-	function selectTag(nextValue: FilterValue) {
-		tagFilter = nextValue;
-	}
-
-	function selectSort(nextSort: SortBy) {
-		sortBy = nextSort;
-	}
+	const featuredPost = data.featuredPost;
 
 	$: routeQuery = browser ? getSearchParamValue(page.url) : '';
 	$: ({ query, syncedRouteQuery } = syncQueryStateFromRoute(routeQuery, {
@@ -59,13 +30,11 @@
 		syncedRouteQuery
 	}));
 
-	$: tagOptions = toUniqueSortedList(items.flatMap((item) => item.tags));
-	$: tagFilterOptions = buildOptions(tagOptions, blogPageCopy.tagFilterAllLabel);
-	$: selectedTagLabel = tagFilter === 'all' ? blogPageCopy.tagFilterAllLabel : tagFilter;
-	$: selectedSortLabel =
-		sortOptions.find((option) => option.value === sortBy)?.label ?? sortOptions[0].label;
+	$: hasPosts = items.length > 0;
 
-	$: filteredByQuery = items.filter((item) => {
+	$: tabbedItems = items.filter((item) => item.type === activeTab);
+
+	$: filteredItems = tabbedItems.filter((item) => {
 		const q = query.trim().toLowerCase();
 		if (!q) return true;
 		const tags = item.tags.join(' ').toLowerCase();
@@ -78,13 +47,13 @@
 		);
 	});
 
-	$: filteredItems = filteredByQuery.filter((item) => {
-		return tagFilter === 'all' || item.tags.includes(tagFilter);
-	});
+	$: sortedItems = sortContentItems(filteredItems, 'newest');
+	$: hasNoResults = hasPosts && tabbedItems.length > 0 && sortedItems.length === 0;
+	$: isTabEmpty = tabbedItems.length === 0;
 
-	$: sortedItems = sortContentItems(filteredItems, sortBy);
-	$: hasPosts = items.length > 0;
-	$: hasNoResults = hasPosts && sortedItems.length === 0;
+	function switchTab(tab: ContentType) {
+		activeTab = tab;
+	}
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -95,35 +64,105 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
-		<div>
+	<!-- ── Header ── -->
+	<section class="blog-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+		<div class="text-center">
 			<h1 class="type-page-title text-black">
 				{blogPageCopy.title}
 			</h1>
-		</div>
-
-		<div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
-			<SearchField bind:value={query} placeholder={blogPageCopy.searchPlaceholder} />
-			<FilterSelect
-				selectedLabel={selectedTagLabel}
-				selectedValue={tagFilter}
-				options={tagFilterOptions}
-				ariaLabel={blogPageCopy.tagFilterAriaLabel}
-				maxVisibleOptions={6}
-				on:select={(event) => selectTag(event.detail as FilterValue)}
-			/>
-			<FilterSelect
-				selectedLabel={selectedSortLabel}
-				selectedValue={sortBy}
-				options={sortOptions}
-				ariaLabel={blogPageCopy.sortAriaLabel}
-				animatedIcon={true}
-				on:select={(event) => selectSort(event.detail as SortBy)}
-			/>
+			<p class="blog-header-description">
+				{blogPageCopy.description}
+			</p>
 		</div>
 	</section>
 
-	<section class="pb-10 sm:pb-12">
+	<!-- ── Featured Post ── -->
+	{#if featuredPost}
+		<section class="pb-10 sm:pb-12" aria-label={blogPageCopy.featuredLabel}>
+			<span class="blog-featured-label">{blogPageCopy.featuredLabel}</span>
+
+			<div class="blog-featured-card">
+				{#if featuredPost.coverImageUrl}
+					<div class="blog-featured-image">
+						<img
+							src={featuredPost.coverImageUrl}
+							alt=""
+							loading="eager"
+							class="blog-featured-image-img"
+						/>
+					</div>
+				{/if}
+
+				<div class="blog-featured-body">
+					<div class="blog-featured-meta">
+						<span class="type-meta blog-featured-date">{featuredPost.dateLabel}</span>
+					</div>
+
+					<h2 class="blog-featured-title">
+						<a href={resolve(`/blog/${featuredPost.slug}`)} class="blog-featured-title-link">
+							{featuredPost.title}
+						</a>
+					</h2>
+
+					{#if featuredPost.tags.length > 0}
+						<div class="blog-featured-tags">
+							{#each featuredPost.tags.slice(0, MAX_VISIBLE_TAGS) as tag}
+								<span class="blog-featured-tag">{tag}</span>
+							{/each}
+							{#if featuredPost.tags.length > MAX_VISIBLE_TAGS}
+								<span class="blog-featured-tag blog-featured-tag-overflow">
+									+{featuredPost.tags.length - MAX_VISIBLE_TAGS}
+								</span>
+							{/if}
+						</div>
+					{/if}
+
+					<p class="blog-featured-excerpt">
+						{featuredPost.description}
+					</p>
+
+					<a href={resolve(`/blog/${featuredPost.slug}`)} class="blog-featured-cta">
+						Read article
+					</a>
+				</div>
+			</div>
+		</section>
+	{/if}
+
+	<!-- ── Search + Toggle Bar ── -->
+	<section class="pb-8 sm:pb-10">
+		<div class="blog-toolbar">
+			<div class="blog-search">
+				<SearchField bind:value={query} placeholder={blogPageCopy.searchPlaceholder} />
+			</div>
+
+			<div class="blog-tabs" role="tablist" aria-label="Content type">
+				<button
+					type="button"
+					role="tab"
+					class="blog-tab"
+					class:blog-tab-active={activeTab === 'blog'}
+					aria-selected={activeTab === 'blog'}
+					on:click={() => switchTab('blog')}
+				>
+					{blogPageCopy.blogTabLabel}
+				</button>
+				<button
+					type="button"
+					role="tab"
+					class="blog-tab"
+					class:blog-tab-active={activeTab === 'publication'}
+					aria-selected={activeTab === 'publication'}
+					on:click={() => switchTab('publication')}
+				>
+					{blogPageCopy.publicationTabLabel}
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ── Content ── -->
+	<section class="pb-12 sm:pb-14 md:pb-16">
 		{#if !hasPosts}
 			<EmptyState
 				title={blogPageCopy.emptyState.title}
@@ -131,57 +170,22 @@
 				mutedDescription={blogPageCopy.emptyState.mutedDescription}
 				links={blogPageCopy.emptyState.links}
 			/>
-		{:else if hasNoResults}
-			<div class="py-10 text-center">
-				<p class="text-[15px] text-black/55">
-					{blogPageCopy.noResultsMessage}
+		{:else if isTabEmpty}
+			<div class="blog-empty-tab">
+				<p class="blog-empty-tab-text">
+					{activeTab === 'blog'
+						? blogPageCopy.noBlogPostsMessage
+						: blogPageCopy.noPublicationsMessage}
 				</p>
 			</div>
+		{:else if hasNoResults}
+			<div class="blog-empty-tab">
+				<p class="blog-empty-tab-text">{blogPageCopy.noResultsMessage}</p>
+			</div>
 		{:else}
-			<div>
-				{#each sortedItems as item, index (item.slug)}
-					<article
-						class="blog-list-item py-6 sm:py-8 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-					>
-						<div
-							class="type-data md:type-date text-[12px] font-semibold tracking-[0.02em] text-black/46 md:text-black/55"
-						>
-							{item.dateLabel}
-						</div>
-
-						<div class="mt-2.5 md:mt-0">
-							<h2 class="type-item-title-lg text-black">
-								<a href={resolve(`/blog/${item.slug}`)} class="blog-title-link">
-									{item.title}
-								</a>
-							</h2>
-
-							<div class="mt-3 flex flex-wrap gap-2">
-								{#each getVisibleTags(item) as tag}
-									<span
-										class="inline-flex rounded-md bg-black/[0.04] px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/55 uppercase"
-									>
-										{tag}
-									</span>
-								{/each}
-								{#if getHiddenTagCount(item) > 0}
-									<span
-										class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-black/50 uppercase"
-									>
-										+{getHiddenTagCount(item)}
-									</span>
-								{/if}
-							</div>
-
-							{#if item.description}
-								<p
-									class="blog-description mt-3 text-[0.96rem] leading-7 text-black/56 md:mt-4 md:text-base"
-								>
-									{item.description}
-								</p>
-							{/if}
-						</div>
-					</article>
+			<div class="blog-grid">
+				{#each sortedItems as post (post.slug)}
+					<BlogPostCard {post} />
 				{/each}
 			</div>
 		{/if}
@@ -189,32 +193,321 @@
 </div>
 
 <style>
-	.blog-list-item:first-child {
-		padding-top: 0;
+	/* ── Header ── */
+
+	.blog-header-description {
+		margin: 0.75rem auto 0;
+		max-width: 36rem;
+		font-size: 0.95rem;
+		line-height: 1.7;
+		color: rgb(var(--text-rgb) / 0.55);
 	}
 
-	.blog-title-link {
-		color: inherit;
+	@media (min-width: 640px) {
+		.blog-header-description {
+			margin-top: 0.85rem;
+			font-size: 1rem;
+		}
+	}
+
+	/* ── Featured Post ── */
+
+	.blog-featured-label {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgb(var(--accent-rgb) / 0.78);
+		margin-bottom: 0.65rem;
+	}
+
+	.blog-featured-card {
+		display: grid;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 1rem;
+		background:
+			linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 55%),
+			var(--surface);
+		overflow: hidden;
+		transition: border-color 160ms ease;
+	}
+
+	@media (hover: hover) {
+		.blog-featured-card:hover {
+			border-color: rgb(var(--accent-rgb) / 0.3);
+		}
+	}
+
+	.blog-featured-image {
+		overflow: hidden;
+		border-bottom: 1px solid rgb(var(--text-rgb) / 0.08);
+	}
+
+	.blog-featured-image-img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 8;
+		object-fit: cover;
+	}
+
+	.blog-featured-body {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.blog-featured-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.blog-featured-date {
+		color: rgb(var(--text-rgb) / 0.5);
+		font-size: 0.72rem;
+	}
+
+	.blog-featured-title {
+		margin: 0 0 0.5rem;
+		font-family: var(--font-heading);
+		font-size: 1.35rem;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+	}
+
+	.blog-featured-title-link {
+		color: rgb(var(--text-rgb));
 		text-decoration: none;
 		transition: color 160ms ease;
 	}
 
-	.blog-title-link:hover {
-		color: rgb(var(--accent-rgb) / 0.95);
+	@media (hover: hover) {
+		.blog-featured-title-link:hover {
+			color: rgb(var(--accent-rgb) / 0.92);
+		}
 	}
 
-	.blog-title-link:focus-visible {
-		color: rgb(var(--accent-rgb) / 0.95);
+	.blog-featured-title-link:focus-visible {
+		color: rgb(var(--accent-rgb));
 		outline: 2px solid rgb(var(--accent-rgb) / 0.38);
 		outline-offset: 0.14em;
 		border-radius: 0.22rem;
 	}
 
-	.blog-description {
+	.blog-featured-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-bottom: 0.65rem;
+	}
+
+	.blog-featured-tag {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.22rem 0.55rem;
+		border-radius: 0.45rem;
+		background-color: rgb(var(--text-rgb) / 0.045);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.52);
+	}
+
+	.blog-featured-tag-overflow {
+		background-color: transparent;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		color: rgb(var(--text-rgb) / 0.48);
+	}
+
+	.blog-featured-excerpt {
+		margin: 0 0 1rem;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		color: rgb(var(--text-rgb) / 0.55);
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
-		line-clamp: 2;
-		-webkit-line-clamp: 2;
+		line-clamp: 3;
+		-webkit-line-clamp: 3;
 		overflow: hidden;
+	}
+
+	.blog-featured-cta {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		padding: 0.48rem 0.95rem;
+		border-radius: 0.6rem;
+		background-color: rgb(var(--accent-rgb) / 0.12);
+		color: rgb(var(--accent-rgb) / 0.92);
+		font-family: var(--font-heading);
+		font-size: 0.82rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+
+	@media (hover: hover) {
+		.blog-featured-cta:hover {
+			background-color: rgb(var(--accent-rgb) / 0.2);
+			color: rgb(var(--accent-rgb));
+		}
+	}
+
+	.blog-featured-cta:focus-visible {
+		outline: 2px solid rgb(var(--accent-rgb) / 0.38);
+		outline-offset: 2px;
+	}
+
+	@media (min-width: 640px) {
+		.blog-featured-body {
+			padding: 1.75rem;
+		}
+
+		.blog-featured-title {
+			font-size: 1.6rem;
+		}
+
+		.blog-featured-excerpt {
+			font-size: 0.94rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.blog-featured-card {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+		}
+
+		.blog-featured-image {
+			border-bottom: 0;
+			border-right: 1px solid rgb(var(--text-rgb) / 0.08);
+		}
+
+		.blog-featured-image-img {
+			aspect-ratio: auto;
+			height: 100%;
+		}
+
+		.blog-featured-body {
+			padding: 2rem;
+		}
+
+		.blog-featured-title {
+			font-size: 1.75rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.blog-featured-body {
+			padding: 2.25rem 2.5rem;
+		}
+
+		.blog-featured-title {
+			font-size: 1.88rem;
+		}
+	}
+
+	/* ── Toolbar ── */
+
+	.blog-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.blog-search {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.blog-tabs {
+		display: flex;
+		flex-shrink: 0;
+		gap: 0;
+		border: 1px solid rgb(var(--text-rgb) / 0.14);
+		border-radius: 0.75rem;
+		background-color: rgb(var(--text-rgb) / 0.02);
+		padding: 0.2rem;
+	}
+
+	.blog-tab {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 0.95rem;
+		border: 0;
+		border-radius: 0.6rem;
+		background-color: transparent;
+		color: rgb(var(--text-rgb) / 0.55);
+		font-family: var(--font-heading);
+		font-size: 0.84rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease,
+			box-shadow 160ms ease;
+	}
+
+	.blog-tab:hover {
+		color: rgb(var(--text-rgb) / 0.8);
+	}
+
+	.blog-tab-active {
+		background-color: #3e86ff;
+		color: #fff;
+		box-shadow:
+			0 2px 8px rgb(62 134 255 / 0.32),
+			0 0 0 0.5px rgb(62 134 255 / 0.3);
+	}
+
+	.blog-tab:focus-visible {
+		outline: 2px solid rgb(62 134 255 / 0.48);
+		outline-offset: 1px;
+	}
+
+	/* ── Grid ── */
+
+	.blog-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.blog-grid {
+			gap: 1.5rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.blog-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1.75rem;
+		}
+	}
+
+	/* ── Empty / No Results ── */
+
+	.blog-empty-tab {
+		padding: 3rem 1.25rem;
+		text-align: center;
+	}
+
+	.blog-empty-tab-text {
+		margin: 0 auto;
+		max-width: 30rem;
+		font-size: 0.95rem;
+		line-height: 1.65;
+		color: rgb(var(--text-rgb) / 0.5);
 	}
 </style>

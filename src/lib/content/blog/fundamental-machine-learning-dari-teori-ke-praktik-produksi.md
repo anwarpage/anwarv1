@@ -4,6 +4,7 @@ slug: fundamental-machine-learning-dari-teori-ke-praktik-produksi
 excerpt: Banyak orang belajar machine learning dari model, padahal fondasinya adalah framing masalah, kualitas data, evaluasi yang tepat, dan disiplin eksperimen. Artikel ini membahas alur lengkap dari teori inti sampai setup teknis yang siap dipakai.
 date: 2026-03-28
 tags: Machine Learning, AI Fundamentals, Data Science, Python, MLOps
+coverImageUrl: /blog/banner/machine_learning.webp
 published: true
 ---
 
