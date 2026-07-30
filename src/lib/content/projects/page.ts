@@ -1,9 +1,10 @@
 export const projectsPageCopy = {
-	title: 'All Projects',
-	subtitle: 'A collection of projects I’ve built, explored, and contributed to.',
+	title: 'Selected Work',
+	description:
+		'A curated collection of projects exploring machine learning, AI, and data-driven solutions — from concepts to deployed products.',
 	seoTitle: 'Projects - M. Kaspul Anwar',
 	seoDescription:
-		'Selected projects by M. Kaspul Anwar across AI, data, and modern web development.',
+		'Selected projects by M. Kaspul Anwar across Machine Learning, AI, data, and modern Software Engineering.',
 	detailButtonLabel: 'View Details',
 	projectButtonLabel: 'View Project',
 	githubButtonLabel: 'GitHub',
@@ -12,6 +13,7 @@ export const projectsPageCopy = {
 	categoryFilterAllLabel: 'All Categories',
 	typeFilterAriaLabel: 'Filter by type',
 	typeFilterAllLabel: 'All Types',
+	featuredLabel: 'Featured Project',
 	noResultsMessage: 'No projects match your filters. Try another keyword or reset category/type.',
 	emptyState: {
 		title: 'No projects published yet.',

@@ -17,6 +17,7 @@ type ProjectFrontmatter = {
 	projectUrl?: string;
 	githubUrl?: string;
 	techStack?: string[];
+	featured?: boolean;
 };
 
 export type ProjectListItem = {
@@ -33,6 +34,7 @@ export type ProjectListItem = {
 	githubUrl: string | null;
 	techStack: string[];
 	description: string;
+	featured: boolean;
 };
 
 export type ProjectDetail = ProjectListItem & {
@@ -106,7 +108,7 @@ function normalizeSlug(value: string) {
 }
 
 function parseFrontmatter(rawMarkdown: string) {
-	const normalizedRawMarkdown = rawMarkdown.replace(/^\uFEFF/, '');
+	const normalizedRawMarkdown = rawMarkdown.replace(/^﻿/, '');
 	const frontmatterMatch = normalizedRawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 
 	if (!frontmatterMatch) {
@@ -178,6 +180,11 @@ function parseFrontmatter(rawMarkdown: string) {
 
 		if (key === 'github_url' || key === 'githubUrl') {
 			frontmatter.githubUrl = value;
+			continue;
+		}
+
+		if (key === 'featured') {
+			frontmatter.featured = !['false', '0', 'no'].includes(value.toLowerCase());
 		}
 	}
 
@@ -232,7 +239,8 @@ const allProjects: InternalProject[] = Object.entries(projectModules)
 			githubUrl: frontmatter.githubUrl?.trim() || null,
 			techStack: frontmatter.techStack ?? [],
 			description: extractDescription(content),
-			contentHtml: renderMarkdownToHtml(content)
+			contentHtml: renderMarkdownToHtml(content),
+			featured: frontmatter.featured ?? false
 		};
 	})
 	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
@@ -251,12 +259,31 @@ function toListItem(project: InternalProject): ProjectListItem {
 		projectUrl: project.projectUrl,
 		githubUrl: project.githubUrl,
 		techStack: project.techStack,
-		description: project.description
+		description: project.description,
+		featured: project.featured
 	};
 }
 
 export function getPublishedProjects(): ProjectListItem[] {
 	return allProjects.map(toListItem);
+}
+
+/**
+ * Selects the featured project based on the `featured: true` frontmatter field.
+ *
+ * Resolution order:
+ * 1. Most recent project marked `featured: true`
+ * 2. `null` — no featured section rendered when nothing is flagged
+ *
+ * Authors control which project appears by setting `featured: true` in
+ * the project's frontmatter. Date order is only used as a tiebreaker.
+ */
+export function resolveFeaturedProject(
+	projects: ProjectListItem[]
+): ProjectListItem | null {
+	const featuredProjects = projects.filter((project) => project.featured);
+	if (featuredProjects.length === 0) return null;
+	return featuredProjects[0];
 }
 
 export function getPublishedProjectBySlug(slug: string): ProjectDetail | null {
