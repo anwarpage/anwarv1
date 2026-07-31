@@ -9,7 +9,7 @@ export type ContactChannelItem = {
 export const contactPageCopy = {
 	seoDescription:
 		'Contact M. Kaspul Anwar for AI engineering, machine learning, and data science opportunities.',
-	title: 'Contact Me',
+	title: "Let's Connect",
 	heroDescription:
 		'For opportunities, product collaboration, or AI engineering work, feel free to reach out. I keep the process straightforward and communication clear.',
 	preferredChannelLabel: 'Preferred Channel',

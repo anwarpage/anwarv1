@@ -32,189 +32,274 @@
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<!-- Header -->
-	<section class="contact-header">
-		<p class="type-meta-wide contact-header-overline">Get in Touch</p>
-		<h1 class="type-page-title mt-4 text-black">{contactPageCopy.title}</h1>
-		<p class="type-body-lg mx-auto mt-4 max-w-2xl text-black/58">
-			{contactPageCopy.heroDescription}
-		</p>
+	<!-- ── Header ── -->
+	<section class="contact-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+		<div class="text-center">
+			<h1 class="type-page-title text-black">
+				{contactPageCopy.title}
+			</h1>
+			<p class="contact-header-description">
+				{contactPageCopy.heroDescription}
+			</p>
+		</div>
 	</section>
 
-	<!-- Contact Content -->
-	<section class="contact-content">
-		<!-- Featured Email Card -->
-		<div class="email-card">
-			<div class="email-card-layout">
-				<div class="email-icon-shell" aria-hidden="true">
-					<Mail size={22} strokeWidth={1.8} />
-				</div>
+	<!-- ── Two-Column Bento ── -->
+	<section class="contact-grid pb-12 sm:pb-14 md:pb-16">
+		<!-- Left: Email First (spans all rows) -->
+		<div class="card card-email">
+			<div class="card-email-icon" aria-hidden="true">
+				<Mail size={24} strokeWidth={1.6} />
+			</div>
 
-				<div class="email-card-body">
-					<p class="type-meta-wide text-black/50">{contactPageCopy.preferredChannelLabel}</p>
-					<h2 class="type-section-title mt-2 text-black">{contactPageCopy.preferredChannelTitle}</h2>
-					<p class="type-body mt-3 max-w-lg text-black/58">
-						{contactPageCopy.preferredChannelDescription}
-					</p>
+			<div class="card-email-content">
+				<p class="type-meta-wide text-black/48">{contactPageCopy.preferredChannelLabel}</p>
+				<h2 class="card-email-title">{contactPageCopy.preferredChannelTitle}</h2>
+				<p class="card-email-desc">
+					{contactPageCopy.preferredChannelDescription}
+				</p>
 
-					<div class="email-card-actions">
-						<a href={mailtoHref} class="email-cta">
-							<Mail size={15} strokeWidth={2} />
-							<span>{contactPageCopy.emailButtonLabel}</span>
-							<ArrowUpRight size={14} strokeWidth={2} />
-						</a>
+				<div class="card-email-actions">
+					<a href={mailtoHref} class="card-email-cta">
+						<Mail size={15} strokeWidth={2} />
+						<span>{contactPageCopy.emailButtonLabel}</span>
+						<ArrowUpRight size={14} strokeWidth={2} />
+					</a>
 
-						<div class="email-badges">
-							{#each contactPageCopy.metaBadges as badge (badge)}
-								<span class="email-badge">{badge}</span>
-							{/each}
-						</div>
+					<div class="card-email-badges">
+						{#each contactPageCopy.metaBadges as badge (badge)}
+							<span class="card-email-badge">{badge}</span>
+						{/each}
 					</div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Other Channels Section -->
-		<div class="channels-section">
-			<p class="type-meta-wide text-black/50">{contactPageCopy.otherChannelsLabel}</p>
-			<h2 class="type-section-title mt-2 text-black">{contactPageCopy.otherChannelsTitle}</h2>
+		<!-- Right: LinkedIn, GitHub, Instagram stacked -->
+		{#each contactChannels as channel (channel.label)}
+			<a
+				href={channel.href}
+				target={channel.external ? '_blank' : undefined}
+				rel={channel.external ? 'noreferrer' : undefined}
+				class="card card-social"
+			>
+				<div class="card-social-icon" aria-hidden="true">
+					<svelte:component this={channel.icon} size={20} strokeWidth={1.6} />
+				</div>
 
-			<ul class="channel-list">
-				{#each contactChannels as channel (channel.label)}
-					<li class="channel-list-item">
-						<a
-							href={channel.href}
-							target={channel.external ? '_blank' : undefined}
-							rel={channel.external ? 'noreferrer' : undefined}
-							class="channel-row"
-						>
-							<div class="channel-row-icon" aria-hidden="true">
-								<svelte:component this={channel.icon} size={18} strokeWidth={1.8} />
-							</div>
+				<div class="card-social-body">
+					<p class="type-meta-wide text-black/48">{channel.label}</p>
+					<p class="card-social-value">{channel.value}</p>
+					<p class="type-body-compact mt-0.5 text-black/52">{channel.description}</p>
+				</div>
 
-							<div class="channel-row-body">
-								<p class="type-meta-wide text-black/50">{channel.label}</p>
-								<p class="channel-row-value">{channel.value}</p>
-								<p class="type-body-compact mt-0.5 text-black/56">{channel.description}</p>
-							</div>
-
-							<span class="channel-row-arrow">
-								<ArrowUpRight size={14} strokeWidth={2} />
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
+				<span class="card-social-arrow">
+					<ArrowUpRight size={14} strokeWidth={2} />
+				</span>
+			</a>
+		{/each}
 	</section>
 </div>
 
 <style>
 	/* ── Header ── */
-	.contact-header {
-		padding-top: 3.5rem;
-		padding-bottom: 2.5rem;
-		text-align: center;
+
+	.contact-header-description {
+		margin: 0.75rem auto 0;
+		max-width: 36rem;
+		font-size: 0.95rem;
+		line-height: 1.7;
+		color: rgb(var(--text-rgb) / 0.55);
 	}
 
-	.contact-header-overline {
-		color: rgb(var(--text-rgb) / 0.5);
+	@media (min-width: 640px) {
+		.contact-header-description {
+			margin-top: 0.85rem;
+			font-size: 1rem;
+		}
 	}
 
-	/* ── Contact content wrapper ── */
-	.contact-content {
-		padding-bottom: 2.5rem;
+	/* ── Grid ── */
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
 	}
 
-	/* ── Featured Email Card ── */
-	.email-card {
-		border: 1px solid rgb(var(--accent-rgb) / 0.16);
+	@media (min-width: 768px) {
+		.contact-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: 1.25rem;
+		}
+	}
+
+	/* ── Shared Card ── */
+
+	.card {
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
 		border-radius: 1rem;
-		background-color: rgb(var(--accent-rgb) / 0.035);
-		padding: 1.5rem;
-		transition: border-color 160ms ease;
+		background-color: var(--surface);
+		transition: border-color 200ms ease;
 	}
 
-	.email-card-layout {
+	@media (hover: hover) {
+		.card:hover {
+			border-color: rgb(var(--accent-rgb) / 0.28);
+		}
+	}
+
+	/* ── Email Card (left column, spans all rows) ── */
+
+	.card-email {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		justify-content: center;
 		text-align: center;
-		gap: 1.25rem;
+		padding: 2rem 1.75rem;
 	}
 
-	.email-icon-shell {
-		display: inline-flex;
+	@media (min-width: 768px) {
+		.card-email {
+			grid-row: span 3;
+			padding: 2.5rem 2.25rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.card-email {
+			padding: 3rem;
+		}
+	}
+
+	.card-email-icon {
+		display: flex;
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
-		width: 3rem;
-		height: 3rem;
+		width: 3.25rem;
+		height: 3.25rem;
 		border-radius: 50%;
-		background-color: rgb(var(--accent-rgb) / 0.12);
-		border: 1px solid rgb(var(--accent-rgb) / 0.2);
+		background-color: rgb(var(--accent-rgb) / 0.09);
+		border: 1px solid rgb(var(--accent-rgb) / 0.22);
 		color: rgb(var(--accent-rgb));
+		margin-bottom: 1.25rem;
 	}
 
-	.email-card-body {
-		min-width: 0;
+	@media (min-width: 768px) {
+		.card-email-icon {
+			width: 3.5rem;
+			height: 3.5rem;
+			margin-bottom: 1.5rem;
+		}
 	}
 
-	.email-card-actions {
+	.card-email-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.card-email-title {
+		margin: 0.35rem 0 0;
+		font-family: var(--font-heading);
+		font-size: 1.5rem;
+		font-weight: 800;
+		letter-spacing: -0.05em;
+		line-height: 1.15;
+		color: rgb(var(--text-rgb));
+	}
+
+	@media (min-width: 768px) {
+		.card-email-title {
+			font-size: 1.72rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.card-email-title {
+			font-size: 1.88rem;
+		}
+	}
+
+	.card-email-desc {
+		margin: 0.75rem 0 0;
+		max-width: 28rem;
+		font-size: 0.925rem;
+		line-height: 1.7;
+		color: rgb(var(--text-rgb) / 0.55);
+	}
+
+	@media (min-width: 768px) {
+		.card-email-desc {
+			margin-top: 0.85rem;
+			font-size: 0.95rem;
+		}
+	}
+
+	.card-email-actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
 		gap: 0.75rem;
-		margin-top: 1.25rem;
+		margin-top: 1.5rem;
 	}
 
-	.email-cta {
+	@media (min-width: 768px) {
+		.card-email-actions {
+			margin-top: 1.75rem;
+		}
+	}
+
+	.card-email-cta {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.625rem 1.125rem;
+		padding: 0.6rem 1.125rem;
 		border: 1px solid rgb(var(--accent-rgb) / 0.42);
-		border-radius: 0.8rem;
-		background-color: rgb(var(--accent-rgb) / 0.14);
+		border-radius: 0.75rem;
+		background-color: rgb(var(--accent-rgb) / 0.1);
 		color: rgb(var(--accent-rgb));
+		font-family: var(--font-heading);
 		font-size: 0.875rem;
 		font-weight: 700;
 		line-height: 1.4;
-		box-shadow: 0 10px 28px -24px rgb(var(--accent-rgb) / 0.95);
 		text-decoration: none;
 		transition:
-			border-color 160ms ease,
-			background-color 160ms ease,
-			box-shadow 160ms ease;
+			border-color 180ms ease,
+			background-color 180ms ease;
 	}
 
-	.email-cta:hover {
-		border-color: rgb(var(--accent-rgb) / 0.62);
-		background-color: rgb(var(--accent-rgb) / 0.22);
-		box-shadow: 0 14px 32px -22px rgb(var(--accent-rgb) / 0.58);
+	@media (hover: hover) {
+		.card-email-cta:hover {
+			border-color: rgb(var(--accent-rgb) / 0.6);
+			background-color: rgb(var(--accent-rgb) / 0.18);
+		}
 	}
 
-	.email-cta:focus-visible {
+	.card-email-cta:focus-visible {
 		outline: 2px solid rgb(var(--accent-rgb) / 0.5);
 		outline-offset: 2px;
 	}
 
-	.email-badges {
+	.card-email-badges {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: center;
 		gap: 0.5rem;
 	}
 
-	.email-badge {
+	.card-email-badge {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.3rem 0.7rem;
+		padding: 0.28rem 0.65rem;
 		border: 1px solid rgb(var(--text-rgb) / 0.1);
 		border-radius: 9999px;
-		background-color: rgb(var(--surface-rgb) / 0.8);
-		color: rgb(var(--text-rgb) / 0.5);
+		background-color: rgb(var(--text-rgb) / 0.03);
+		color: rgb(var(--text-rgb) / 0.48);
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		font-weight: 600;
@@ -223,177 +308,102 @@
 		white-space: nowrap;
 	}
 
-	/* ── Channels Section ── */
-	.channels-section {
-		margin-top: 3rem;
-	}
+	/* ── Social Cards (right column, stacked) ── */
 
-	/* ── Channel List ── */
-	.channel-list {
-		margin: 1.25rem 0 0;
-		padding: 0;
-		list-style: none;
-		border-top: 1px solid rgb(var(--text-rgb) / 0.08);
-	}
-
-	.channel-list-item {
-		border-bottom: 1px solid rgb(var(--text-rgb) / 0.08);
-	}
-
-	.channel-row {
+	.card-social {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.875rem;
-		padding: 1rem 0.125rem;
+		padding: 1.25rem;
 		text-decoration: none;
 		color: inherit;
-		transition: background-color 160ms ease;
 	}
 
-	.channel-row:hover {
-		background-color: rgb(var(--accent-rgb) / 0.022);
+	@media (min-width: 768px) {
+		.card-social {
+			padding: 1.35rem 1.5rem;
+		}
 	}
 
-	.channel-row:focus-visible {
+	@media (min-width: 1024px) {
+		.card-social {
+			padding: 1.5rem 1.65rem;
+		}
+	}
+
+	.card-social:focus-visible {
 		outline: 2px solid rgb(var(--accent-rgb) / 0.5);
 		outline-offset: 1px;
-		border-radius: 0.25rem;
+		border-radius: 1rem;
 	}
 
-	.channel-row-icon {
-		display: inline-flex;
+	.card-social-icon {
+		display: flex;
 		align-items: center;
 		justify-content: center;
 		flex-shrink: 0;
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: 50%;
-		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		background-color: rgb(var(--surface-rgb));
-		color: rgb(var(--text-rgb) / 0.58);
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		background-color: rgb(var(--text-rgb) / 0.03);
+		color: rgb(var(--text-rgb) / 0.55);
 		transition:
-			border-color 160ms ease,
-			color 160ms ease;
+			border-color 200ms ease,
+			color 200ms ease;
 	}
 
-	.channel-row:hover .channel-row-icon {
-		border-color: rgb(var(--accent-rgb) / 0.32);
-		color: rgb(var(--accent-rgb) / 0.82);
+	@media (hover: hover) {
+		.card-social:hover .card-social-icon {
+			border-color: rgb(var(--accent-rgb) / 0.3);
+			color: rgb(var(--accent-rgb) / 0.78);
+		}
 	}
 
-	.channel-row-body {
+	.card-social-body {
 		flex: 1;
 		min-width: 0;
-		padding-top: 0.1rem;
+		padding-top: 0.05rem;
 	}
 
-	.channel-row-value {
-		margin-top: 0.2rem;
+	.card-social-value {
+		margin-top: 0.15rem;
 		font-family: var(--font-heading);
-		font-size: 1rem;
+		font-size: 0.95rem;
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		line-height: 1.3;
-		color: rgb(var(--text-rgb) / 0.88);
+		color: rgb(var(--text-rgb) / 0.85);
 		word-break: break-word;
 	}
 
-	.channel-row-arrow {
+	@media (min-width: 768px) {
+		.card-social-value {
+			font-size: 1rem;
+		}
+	}
+
+	.card-social-arrow {
 		display: inline-flex;
 		flex-shrink: 0;
-		margin-top: 0.2rem;
-		color: rgb(var(--text-rgb) / 0.3);
-		transition: color 160ms ease;
+		margin-top: 0.15rem;
+		color: rgb(var(--text-rgb) / 0.25);
+		transition: color 200ms ease;
 	}
 
-	.channel-row:hover .channel-row-arrow {
-		color: rgb(var(--accent-rgb) / 0.8);
-	}
-
-	/* ── Responsive: sm (640px+) ── */
-	@media (min-width: 640px) {
-		.contact-header {
-			padding-top: 5rem;
-			padding-bottom: 3rem;
-		}
-
-		.contact-content {
-			padding-bottom: 3rem;
-		}
-
-		.email-card {
-			padding: 2rem;
-		}
-
-		.email-card-layout {
-			flex-direction: row;
-			align-items: flex-start;
-			text-align: left;
-			gap: 1.5rem;
-		}
-
-		.email-icon-shell {
-			width: 3.25rem;
-			height: 3.25rem;
-		}
-
-		.email-card-actions {
-			justify-content: flex-start;
-		}
-
-		.channels-section {
-			margin-top: 3.5rem;
-		}
-
-		.channel-row {
-			gap: 1rem;
-			padding: 1.125rem 0.25rem;
-		}
-
-		.channel-row-body {
-			padding-top: 0.05rem;
-		}
-
-		.channel-row-value {
-			font-size: 1.05rem;
-		}
-	}
-
-	/* ── Responsive: lg (1024px+) ── */
-	@media (min-width: 1024px) {
-		.contact-header {
-			padding-top: 6rem;
-			padding-bottom: 3.5rem;
-		}
-
-		.contact-content {
-			padding-bottom: 3.5rem;
-		}
-
-		.email-card {
-			padding: 2.5rem;
-		}
-
-		.email-card-layout {
-			gap: 2rem;
-		}
-
-		.channels-section {
-			margin-top: 4rem;
-		}
-
-		.channel-row {
-			padding: 1.25rem 0.25rem;
+	@media (hover: hover) {
+		.card-social:hover .card-social-arrow {
+			color: rgb(var(--accent-rgb) / 0.72);
 		}
 	}
 
 	/* ── Reduced motion ── */
+
 	@media (prefers-reduced-motion: reduce) {
-		.email-card,
-		.email-cta,
-		.channel-row,
-		.channel-row-icon,
-		.channel-row-arrow {
+		.card,
+		.card-email-cta,
+		.card-social-icon,
+		.card-social-arrow {
 			transition: none;
 		}
 	}
