@@ -4,7 +4,7 @@ date: 2025-06-22
 category: Mobile
 tags: Quran, Education, Memorization
 type: Freelance
-image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/hafalq_app.png
+image: /projects/hafalq.webp
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/HafalQ
 team: Wifda Muna Fatihia M. Tr. Kom, M. Kaspul Anwar, Muhammad Fahrul Bahri, Akhmad Hafidz Ardianto, Muhammad Lutfan

@@ -4,7 +4,7 @@ date: 2026-04-01
 type: Freelance
 category: Website
 tags: Civic Tech, Public Service, Environmental Approval
-image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/sikopling.png
+image: /projects/sikopling.webp
 project_url: https://sikopling.vercel.app/
 github_url: https://github.com/mkaspulanwar/sikopling
 team: M. Kaspul Anwar

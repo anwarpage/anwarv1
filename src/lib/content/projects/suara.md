@@ -4,7 +4,7 @@ date: 2025-12-12
 category: Mobile
 tags: Civic Tech, E-Democracy, Public Policy
 type: Personal
-image: https://patbgrya5hry2dxm.public.blob.vercel-storage.com/projects/suara_app.png
+image: /projects/suara.webp
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/SUARA-230104040212-TUGASAKHIR
 team: M. Kaspul Anwar
