@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">anwar.page</h1>
 <p align="center">
-  Personal website for M. Kaspul Anwar, built with SvelteKit and a Supabase-ready backend architecture.
+  Personal website for M. Kaspul Anwar, built with SvelteKit.
 </p>
 
 <p align="center">
@@ -24,7 +24,6 @@
 - [Quick Start](#quick-start)
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
-- [Supabase Backend Notes](#supabase-backend-notes)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Contributing](#contributing)
 - [Content Management](#content-management)
@@ -51,17 +50,16 @@ Secara implementasi, website ini menggunakan SvelteKit sebagai full-stack framew
 
 ## Tech Stack
 
-| Layer           | Technology                           |
-| --------------- | ------------------------------------ |
-| Framework       | SvelteKit 2                          |
-| UI              | Svelte 5                             |
-| Language        | TypeScript                           |
-| Styling         | Tailwind CSS 4                       |
-| Icons           | Lucide Svelte                        |
-| Fonts           | Fontsource (Inter, Manrope)          |
-| Backend Service | Supabase (PostgreSQL)                |
-| Deployment      | Vercel + `@sveltejs/adapter-vercel`  |
-| Tooling         | Vite, ESLint, Prettier, svelte-check |
+| Layer      | Technology                           |
+| ---------- | ------------------------------------ |
+| Framework  | SvelteKit 2                          |
+| UI         | Svelte 5                             |
+| Language   | TypeScript                           |
+| Styling    | Tailwind CSS 4                       |
+| Icons      | Lucide Svelte                        |
+| Fonts      | Fontsource (Inter, Manrope)          |
+| Deployment | Vercel + `@sveltejs/adapter-vercel`  |
+| Tooling    | Vite, ESLint, Prettier, svelte-check |
 
 ## Architecture
 
@@ -70,7 +68,6 @@ flowchart LR
   U["User Browser"] --> W["SvelteKit Pages"]
   W -. "page content" .-> D["src/lib/content/home.ts"]
   W -. "global site config" .-> C["src/lib/config/site.ts"]
-  W -. "backend data layer (planned/active by env)" .-> S["Supabase"]
 ```
 
 ## Project Structure
@@ -147,25 +144,7 @@ Open: `http://localhost:5173`
 
 Gunakan template dari [`.env.example`](./.env.example).
 
-| Variable                    | Required     | Scope         | Description                                         |
-| --------------------------- | ------------ | ------------- | --------------------------------------------------- |
-| `PUBLIC_SUPABASE_URL`       | Yes\*        | Client/Server | URL project Supabase.                               |
-| `PUBLIC_SUPABASE_ANON_KEY`  | Yes\*        | Client/Server | Anon key Supabase untuk akses dengan RLS.           |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional\*\* | Server        | Key privileged untuk operasi server-only.           |
-| `SUPABASE_DB_URL`           | Optional     | Server/Tools  | PostgreSQL connection string (migrasi/ops tooling). |
-
-`*` Wajib saat fitur Supabase diaktifkan di source.
-
-`**` Jangan pernah expose ke client.
-
-Contoh:
-
-```env
-PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-SUPABASE_DB_URL=postgresql://postgres:password@db.your-project-id.supabase.co:5432/postgres
-```
+Saat ini project tidak memerlukan environment variables untuk berjalan. Tambahkan variabel ke `.env` hanya ketika mengintegrasikan layanan eksternal.
 
 ## Available Scripts
 
@@ -178,21 +157,6 @@ SUPABASE_DB_URL=postgresql://postgres:password@db.your-project-id.supabase.co:54
 | `npm run check:watch` | Type check mode watch.                |
 | `npm run lint`        | Jalankan Prettier check + ESLint.     |
 | `npm run format`      | Format code dengan Prettier.          |
-
-## Supabase Backend Notes
-
-Project ini menyiapkan Supabase sebagai backend service utama melalui environment variables.
-
-Status source code saat ini:
-
-- Konfigurasi env Supabase sudah disiapkan.
-- Integrasi query/client Supabase belum terlihat langsung pada branch ini.
-
-Rekomendasi langkah berikutnya:
-
-1. Tambah `src/lib/supabase/client.ts` untuk browser client.
-2. Tambah `src/lib/supabase/server.ts` untuk server-side client.
-3. Pindahkan data statis tertentu ke tabel Supabase sesuai kebutuhan.
 
 ## Deployment (Vercel)
 
@@ -236,5 +200,4 @@ Static asset tidak muncul
 ## Security Notes
 
 - Jangan commit file `.env`.
-- Simpan `SUPABASE_SERVICE_ROLE_KEY` hanya di server environment.
 - Rotate key jika pernah terekspos.

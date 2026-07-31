@@ -155,13 +155,6 @@ export const homeTechStackItems: readonly HomeTechItem[] = [
 		grayDark: 1.14
 	},
 	{
-		name: 'Supabase',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
-		fallback: 'Sb',
-		grayLight: 0.94,
-		grayDark: 1.13
-	},
-	{
 		name: 'Vercel',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
 		fallback: 'Vc',

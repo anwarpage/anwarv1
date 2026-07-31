@@ -23,7 +23,6 @@ Kontribusi yang diterima:
 - Perbaikan aksesibilitas dan responsivitas.
 - Peningkatan performa frontend.
 - Peningkatan struktur data konten (`src/lib/content/home.ts`, `src/lib/content/resume.ts`, dll).
-- Integrasi backend Supabase (server/client) yang aman.
 - Perbaikan dokumentasi (`README.md`, `CONTRIBUTING.md`, dll).
 
 ## Development Setup
@@ -53,8 +52,6 @@ PowerShell:
 Copy-Item .env.example .env
 ```
 
-Jika mengerjakan fitur Supabase, isi juga variable Supabase pada `.env`.
-
 ### 4) Jalankan project
 
 ```bash
@@ -67,7 +64,7 @@ Jangan commit langsung ke branch utama.
 
 Gunakan branch deskriptif:
 
-- `feat/add-supabase-server-client`
+- `feat/add-new-feature`
 - `fix/mobile-navigation`
 - `docs/improve-readme-contributing`
 - `refactor/simplify-blog-filter`
@@ -85,7 +82,7 @@ Gunakan branch deskriptif:
 
 Disarankan format Conventional Commits:
 
-- `feat: add supabase server helper`
+- `feat: add analytics tracking`
 - `fix: improve mobile navigation`
 - `docs: improve setup section in readme`
 - `refactor: simplify search filtering logic`
@@ -122,7 +119,6 @@ Jika ada perubahan UI signifikan, sertakan screenshot sebelum/sesudah di PR.
 ## Security and Secrets
 
 - Jangan pernah commit `.env`.
-- Jangan expose `SUPABASE_SERVICE_ROLE_KEY` ke client.
 - Gunakan key public (`PUBLIC_*`) hanya untuk konteks yang aman.
 - Jika key terlanjur terekspos, segera rotate key di provider terkait.
 
