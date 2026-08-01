@@ -1,4 +1,4 @@
-import { profileData, shortDescription, mySkills } from './about';
+import { profileData, shortDescription, expertiseAreas } from './about';
 import { education } from './education';
 import { experiences } from './experience';
 import { leadership } from './leadership';
@@ -37,11 +37,11 @@ export const resumePageCopy = {
 	basedInLabel: 'Based in',
 	currentlyLabel: 'Currently',
 	languagesLabel: 'Languages',
-	skillsHeading: 'Skills & Expertise',
+	expertiseHeading: 'Areas of Expertise',
 	leadershipHeading: 'Leadership & Activities',
 	awardsHeading: 'Awards & Recognition',
 	experienceHeading: 'Experience',
 	educationHeading: 'Education'
 } as const;
 
-export { profileData, shortDescription, mySkills, education, experiences, leadership, awards, certifications };
+export { profileData, shortDescription, expertiseAreas, education, experiences, leadership, awards, certifications };

@@ -2,27 +2,36 @@ export const profileData = {
 	name: 'M. Kaspul Anwar',
 	role: 'Machine Learning & Data Enthusiast',
 	photo: '/documents/profile-closeup.jpg',
-	basedIn: 'Banjarmasin, Indonesia',
+	basedIn: 'Indonesia',
 	currently: 'Final-Year Information Technology Student',
 	languages: 'Indonesian (Native), English (Professional)'
 } as const;
 
-export const shortDescription = `I'm M. Kaspul Anwar, an Information Technology undergraduate student at Universitas Islam Negeri Antasari with a strong interest in Machine Learning, Data Analytics, and Artificial Intelligence.
+export const shortDescription = `Passionate about Machine Learning, Data, and Artificial Intelligence, with a focus on building intelligent systems and data-driven applications. I enjoy developing machine learning models, analyzing data, and creating practical software solutions that solve real-world problems. Continuously learning, building, and exploring new technologies to transform data into meaningful impact.`;
 
-I enjoy working with data, building machine learning models, and turning information into practical insights. Through academic, personal, and learning-based projects, I have gained experience with Python, TensorFlow, databases, and software implementation.
-
-Currently, I'm continuing to improve my skills in machine learning and data-focused development, while being open to opportunities where I can learn, contribute, and grow in AI-related fields.`;
-
-export const mySkills = [
-	'Artificial Intelligence',
-	'Machine Learning',
-	'Natural Language Processing',
-	'Data Analysis',
-	'Analytical Thinking',
-	'Communication',
-	'Teamwork',
-	'Adaptability',
-	'Initiative',
-	'Resilience',
-	'Leadership'
+export const expertiseAreas = [
+	{
+		icon: 'brain',
+		title: 'Machine Learning',
+		description:
+			'Building and deploying predictive models — from classical algorithms to deep learning — with a focus on real-world data, experimentation, and production systems.'
+	},
+	{
+		icon: 'bot',
+		title: 'AI Agents',
+		description:
+			'Designing autonomous agent workflows using tool-calling, memory, and reasoning patterns to solve complex, multi-step tasks reliably.'
+	},
+	{
+		icon: 'sparkles',
+		title: 'LLM & Generative AI',
+		description:
+			'Working with large language models for text generation, retrieval-augmented generation, and fine-tuning domain-specific applications.'
+	},
+	{
+		icon: 'server',
+		title: 'Backend Development',
+		description:
+			'Building scalable APIs and data pipelines with FastAPI, PostgreSQL, and cloud infrastructure to serve ML models in production.'
+	}
 ] as const;

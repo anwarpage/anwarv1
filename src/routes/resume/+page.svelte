@@ -3,27 +3,35 @@
 		profileData,
 		resumePageCopy,
 		shortDescription,
-		mySkills,
+		expertiseAreas,
 		leadership,
 		awards,
 		education,
 		experiences
 	} from '$lib/content/resume/page';
-	import { Download, Globe, GraduationCap, MapPin } from '@lucide/svelte';
+	import {
+		Brain,
+		Bot,
+		Download,
+		Globe,
+		GraduationCap,
+		MapPin,
+		Server,
+		Sparkles
+	} from '@lucide/svelte';
 	import DescriptionBlock from '$lib/components/content/DescriptionBlock.svelte';
 
-	const personalDetails = [
-		{ icon: MapPin, label: resumePageCopy.basedInLabel, value: profileData.basedIn },
-		{
-			icon: GraduationCap,
-			label: resumePageCopy.currentlyLabel,
-			value: profileData.currently
-		},
-		{
-			icon: Globe,
-			label: resumePageCopy.languagesLabel,
-			value: profileData.languages
-		}
+	const expertiseIcons: Record<string, typeof Brain> = {
+		brain: Brain,
+		bot: Bot,
+		sparkles: Sparkles,
+		server: Server
+	};
+
+	const profileBadges = [
+		{ icon: MapPin, value: profileData.basedIn },
+		{ icon: GraduationCap, value: profileData.currently },
+		{ icon: Globe, value: profileData.languages }
 	] as const;
 </script>
 
@@ -60,45 +68,47 @@
 
 			<p class="resume-profile-about">{shortDescription}</p>
 
-			<a
-				href="/documents/resume.pdf"
-				download={resumePageCopy.downloadResumeFileName}
-				class="resume-profile-cta"
-			>
-				<Download size={15} strokeWidth={2} />
-				<span>{resumePageCopy.downloadResumeLabel}</span>
-			</a>
+			<div class="resume-profile-actions">
+				<div class="resume-profile-badges">
+					{#each profileBadges as badge}
+						<span class="resume-profile-badge">
+							<svelte:component this={badge.icon} size={13} strokeWidth={1.6} />
+							<span>{badge.value}</span>
+						</span>
+					{/each}
+				</div>
+
+				<a
+					href="/documents/resume.pdf"
+					download={resumePageCopy.downloadResumeFileName}
+					class="resume-profile-cta"
+				>
+					<Download size={15} strokeWidth={2} />
+					<span>{resumePageCopy.downloadResumeLabel}</span>
+				</a>
+			</div>
 		</div>
 	</section>
 
-	<!-- ── Details + Skills Grid ── -->
+	<!-- ── Areas of Expertise ── -->
 	<section class="pb-8 sm:pb-10">
-		<div class="resume-grid">
-			<div class="resume-grid-card">
-				<h3 class="resume-grid-card-heading">Details</h3>
-				<div class="resume-details-list">
-					{#each personalDetails as detail (detail.label)}
-						<div class="resume-detail-row">
-							<span class="resume-detail-icon" aria-hidden="true">
-								<svelte:component this={detail.icon} size={15} strokeWidth={1.6} />
-							</span>
-							<div class="min-w-0">
-								<span class="resume-detail-label">{detail.label}</span>
-								<span class="resume-detail-value">{detail.value}</span>
-							</div>
-						</div>
-					{/each}
-				</div>
-			</div>
+		<div class="resume-timeline-header">
+			<h2 class="type-section-title text-black">{resumePageCopy.expertiseHeading}</h2>
+			<span class="resume-timeline-count">{expertiseAreas.length}</span>
+		</div>
 
-			<div class="resume-grid-card">
-				<h3 class="resume-grid-card-heading">{resumePageCopy.skillsHeading}</h3>
-				<div class="resume-skills-grid">
-					{#each mySkills as skill}
-						<span class="resume-skill-chip">{skill}</span>
-					{/each}
+		<div class="resume-expertise-grid">
+			{#each expertiseAreas as area}
+				<div class="resume-expertise-card">
+					<div class="resume-expertise-icon">
+						<svelte:component this={expertiseIcons[area.icon]} size={20} strokeWidth={1.8} />
+					</div>
+					<div class="resume-expertise-body">
+						<h3 class="resume-expertise-title">{area.title}</h3>
+						<p class="resume-expertise-desc">{area.description}</p>
+					</div>
 				</div>
-			</div>
+			{/each}
 		</div>
 	</section>
 
@@ -305,7 +315,7 @@
 		height: 110px;
 		border-radius: 50%;
 		overflow: hidden;
-		border: 2px solid rgb(var(--text-rgb) / 0.08);
+		border: 2px solid rgb(var(--accent-rgb) / 0.3);
 	}
 
 	@media (min-width: 640px) {
@@ -377,11 +387,54 @@
 		}
 	}
 
+	/* ── Profile Actions Row ── */
+	.resume-profile-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.85rem;
+		margin-top: 1.35rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-actions {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+	}
+
+	.resume-profile-badges {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.resume-profile-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.32rem 0.65rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.5rem;
+		background-color: rgb(var(--text-rgb) / 0.025);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: rgb(var(--text-rgb) / 0.58);
+	}
+
+	.resume-profile-badge :global(svg) {
+		color: rgb(var(--accent-rgb) / 0.48);
+		flex-shrink: 0;
+	}
+
 	.resume-profile-cta {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		margin-top: 1.35rem;
 		padding: 0.52rem 1.15rem;
 		border: 1px solid rgb(var(--accent-rgb) / 0.35);
 		border-radius: 0.6rem;
@@ -393,6 +446,7 @@
 		letter-spacing: -0.01em;
 		text-decoration: none;
 		width: fit-content;
+		flex-shrink: 0;
 		box-shadow: 0 4px 14px -12px rgb(var(--accent-rgb) / 0.5);
 		transition:
 			border-color 180ms ease,
@@ -413,122 +467,90 @@
 		outline-offset: 2px;
 	}
 
-	/* ── Two-Column Grid ── */
-	.resume-grid {
+	/* ── Areas of Expertise ── */
+	.resume-expertise-grid {
 		display: grid;
-		gap: 1rem;
+		gap: 0.75rem;
 	}
 
-	@media (min-width: 768px) {
-		.resume-grid {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-			gap: 1.25rem;
+	@media (min-width: 640px) {
+		.resume-expertise-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.85rem;
 		}
 	}
 
-	.resume-grid-card {
+	.resume-expertise-card {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.9rem;
 		border: 1px solid rgb(var(--text-rgb) / 0.1);
 		border-radius: 1rem;
 		background-color: var(--surface);
-		padding: 1.25rem 1.35rem;
+		padding: 1.15rem 1.25rem;
+		transition: border-color 180ms ease;
 	}
 
 	@media (min-width: 640px) {
-		.resume-grid-card {
-			padding: 1.5rem 1.65rem;
+		.resume-expertise-card {
+			padding: 1.3rem 1.4rem;
+			gap: 1rem;
 		}
-	}
-
-	.resume-grid-card-heading {
-		margin: 0 0 0.85rem;
-		font-family: var(--font-heading);
-		font-size: 0.95rem;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		color: rgb(var(--text-rgb) / 0.78);
-	}
-
-	/* ── Details List ── */
-	.resume-details-list {
-		display: flex;
-		flex-direction: column;
-		gap: 0;
-	}
-
-	.resume-detail-row {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.7rem;
-		padding: 0.55rem 0;
-	}
-
-	.resume-detail-row + .resume-detail-row {
-		border-top: 1px solid rgb(var(--text-rgb) / 0.07);
-	}
-
-	.resume-detail-icon {
-		display: flex;
-		align-items: center;
-		flex-shrink: 0;
-		margin-top: 0.12rem;
-		color: rgb(var(--accent-rgb) / 0.5);
-	}
-
-	.resume-detail-label {
-		display: block;
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		font-weight: 600;
-		letter-spacing: 0.07em;
-		text-transform: uppercase;
-		color: rgb(var(--text-rgb) / 0.4);
-		line-height: 1.5;
-	}
-
-	.resume-detail-value {
-		display: block;
-		font-size: 0.84rem;
-		font-weight: 500;
-		line-height: 1.5;
-		color: rgb(var(--text-rgb) / 0.68);
-	}
-
-	@media (min-width: 640px) {
-		.resume-detail-value {
-			font-size: 0.875rem;
-		}
-	}
-
-	/* ── Skills Grid ── */
-	.resume-skills-grid {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.resume-skill-chip {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.28rem 0.65rem;
-		border: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-radius: 0.5rem;
-		background-color: rgb(var(--text-rgb) / 0.025);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.03em;
-		color: rgb(var(--text-rgb) / 0.6);
-		transition:
-			border-color 180ms ease,
-			background-color 180ms ease,
-			color 180ms ease;
 	}
 
 	@media (hover: hover) {
-		.resume-skill-chip:hover {
-			border-color: rgb(var(--accent-rgb) / 0.32);
-			background-color: rgb(var(--accent-rgb) / 0.07);
-			color: rgb(var(--accent-rgb) / 0.82);
+		.resume-expertise-card:hover {
+			border-color: rgb(var(--text-rgb) / 0.18);
+		}
+	}
+
+	.resume-expertise-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.6rem;
+		background: linear-gradient(
+			135deg,
+			rgb(var(--accent-rgb) / 0.12) 0%,
+			rgb(var(--accent-rgb) / 0.05) 100%
+		);
+		border: 1px solid rgb(var(--accent-rgb) / 0.14);
+		color: rgb(var(--accent-rgb) / 0.7);
+	}
+
+	.resume-expertise-body {
+		min-width: 0;
+	}
+
+	.resume-expertise-title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 0.92rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+		color: rgb(var(--text-rgb) / 0.82);
+	}
+
+	@media (min-width: 640px) {
+		.resume-expertise-title {
+			font-size: 0.95rem;
+		}
+	}
+
+	.resume-expertise-desc {
+		margin: 0.3rem 0 0;
+		font-size: 0.8rem;
+		line-height: 1.6;
+		color: rgb(var(--text-rgb) / 0.5);
+	}
+
+	@media (min-width: 640px) {
+		.resume-expertise-desc {
+			font-size: 0.825rem;
 		}
 	}
 
@@ -684,7 +706,7 @@
 	/* ── Reduced Motion ── */
 	@media (prefers-reduced-motion: reduce) {
 		.resume-profile-cta,
-		.resume-skill-chip,
+		.resume-expertise-card,
 		.resume-card {
 			transition: none;
 		}

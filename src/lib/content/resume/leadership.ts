@@ -3,10 +3,10 @@ import type { ResumeTimelineItem } from './page';
 
 export const leadership: readonly ResumeTimelineItem[] = [
 	{
-		organization: 'AI & Data Science Community',
-		title: 'Community Lead',
+		organization: 'Dicoding Community Network',
+		title: 'Community Contributor',
 		period: formatResumePeriod('2025-01', '2025-12'),
-		logo: '/logos/hmti.png',
+		logo: '/logos/dicoding.jpeg',
 		location: 'Banjarmasin, Indonesia',
 		activityType: 'Community',
 		description: [
