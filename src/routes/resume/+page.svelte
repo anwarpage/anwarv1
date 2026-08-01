@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { profile } from '$lib/config/site';
 	import {
+		profileData,
 		resumePageCopy,
 		shortDescription,
 		mySkills,
@@ -13,22 +13,22 @@
 	import DescriptionBlock from '$lib/components/content/DescriptionBlock.svelte';
 
 	const personalDetails = [
-		{ icon: MapPin, label: resumePageCopy.basedInLabel, value: 'Banjarmasin, Indonesia' },
+		{ icon: MapPin, label: resumePageCopy.basedInLabel, value: profileData.basedIn },
 		{
 			icon: GraduationCap,
 			label: resumePageCopy.currentlyLabel,
-			value: 'Final-Year Information Technology Student'
+			value: profileData.currently
 		},
 		{
 			icon: Globe,
 			label: resumePageCopy.languagesLabel,
-			value: 'Indonesian (Native), English (Professional)'
+			value: profileData.languages
 		}
 	] as const;
 </script>
 
 <svelte:head>
-	<title>Resume - {profile.name}</title>
+	<title>Resume - {profileData.name}</title>
 	<meta name="description" content={resumePageCopy.seoDescription} />
 </svelte:head>
 
@@ -47,14 +47,14 @@
 			<div class="resume-profile-hero">
 				<div class="resume-profile-photo">
 					<img
-						src="/documents/profile-closeup.jpg"
-						alt={`Portrait of ${profile.name}`}
+						src={profileData.photo}
+						alt={`Portrait of ${profileData.name}`}
 						class="resume-profile-img"
 					/>
 				</div>
 				<div class="resume-profile-heading">
-					<h2 class="resume-profile-name">{profile.name}</h2>
-					<p class="resume-profile-role">{profile.role}</p>
+					<h2 class="resume-profile-name">{profileData.name}</h2>
+					<p class="resume-profile-role">{profileData.role}</p>
 				</div>
 			</div>
 

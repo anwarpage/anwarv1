@@ -1,4 +1,4 @@
-import { shortDescription, mySkills } from './about';
+import { profileData, shortDescription, mySkills } from './about';
 import { education } from './education';
 import { experiences } from './experience';
 import { leadership } from './leadership';
@@ -44,4 +44,4 @@ export const resumePageCopy = {
 	educationHeading: 'Education'
 } as const;
 
-export { shortDescription, mySkills, education, experiences, leadership, awards, certifications };
+export { profileData, shortDescription, mySkills, education, experiences, leadership, awards, certifications };
