@@ -1,351 +1,692 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { profile } from '$lib/config/site';
-	import { shortDescription, mySkills, education, experiences } from '$lib/content/resume';
-	import { ChevronDown, ChevronUp, Download, Mail, ExternalLink } from '@lucide/svelte';
+	import {
+		resumePageCopy,
+		shortDescription,
+		mySkills,
+		leadership,
+		awards,
+		education,
+		experiences
+	} from '$lib/content/resume/page';
+	import { Download, Globe, GraduationCap, MapPin } from '@lucide/svelte';
+	import DescriptionBlock from '$lib/components/content/DescriptionBlock.svelte';
 
-	type ContactLink = {
-		label: string;
-		href: string;
-		target?: '_blank';
-		rel?: 'noreferrer';
-		download?: string;
-		icon: typeof Download;
-		isPrimary?: boolean;
-	};
-
-	const contactLinks: ContactLink[] = [
+	const personalDetails = [
+		{ icon: MapPin, label: resumePageCopy.basedInLabel, value: 'Banjarmasin, Indonesia' },
 		{
-			label: 'Download Resume',
-			href: '/documents/resume.pdf',
-			download: 'resume-m-kaspul-anwar.pdf',
-			icon: Download,
-			isPrimary: true
+			icon: GraduationCap,
+			label: resumePageCopy.currentlyLabel,
+			value: 'Final-Year Information Technology Student'
 		},
 		{
-			label: 'Get In Touch',
-			href: resolve(profile.contact),
-			icon: Mail
-		},
-		{
-			label: 'View LinkedIn',
-			href: 'https://linkedin.com/in/mkaspulanwar',
-			target: '_blank',
-			rel: 'noreferrer',
-			icon: ExternalLink
+			icon: Globe,
+			label: resumePageCopy.languagesLabel,
+			value: 'Indonesian (Native), English (Professional)'
 		}
 	] as const;
-
-	const educationPreviewLimit = 2;
-	const experiencePreviewLimit = 3;
-	const skillsText = mySkills.join(' • ');
-
-	let showAllEducation = false;
-	let showAllExperiences = false;
-
-	function toggleEducationItems() {
-		showAllEducation = !showAllEducation;
-	}
-
-	function toggleExperienceItems() {
-		showAllExperiences = !showAllExperiences;
-	}
-
-	$: visibleEducation = showAllEducation ? education : education.slice(0, educationPreviewLimit);
-	$: visibleExperiences = showAllExperiences
-		? experiences
-		: experiences.slice(0, experiencePreviewLimit);
-	$: hasMoreEducation = education.length > educationPreviewLimit;
-	$: hasMoreExperiences = experiences.length > experiencePreviewLimit;
 </script>
-
-<!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <svelte:head>
 	<title>Resume - {profile.name}</title>
-	<meta name="description" content={shortDescription.replace(/\s+/g, ' ').trim()} />
+	<meta name="description" content={resumePageCopy.seoDescription} />
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section class="py-8 sm:py-9">
-		<div>
-			<h1 class="type-page-title text-black">My Resume</h1>
+	<!-- ── Header ── -->
+	<section class="resume-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+		<div class="text-center">
+			<h1 class="type-page-title text-black">{resumePageCopy.title}</h1>
+			<p class="resume-header-desc">{resumePageCopy.description}</p>
 		</div>
 	</section>
 
-	<section class="pb-8 sm:pb-9">
-		<div class="grid gap-6 sm:gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-7">
-			<div
-				class="mx-auto w-full max-w-[clamp(170px,58vw,220px)] sm:max-w-[240px] lg:mx-0 lg:max-w-[260px]"
-			>
-				<div
-					class="rounded-[1rem] border border-black/12 bg-white p-2 sm:rounded-[1.2rem] sm:p-2.5"
-				>
+	<!-- ── Profile Card ── -->
+	<section class="pb-8 sm:pb-10">
+		<div class="resume-profile">
+			<div class="resume-profile-hero">
+				<div class="resume-profile-photo">
 					<img
-						src="/documents/profile.jpg"
+						src="/documents/profile-closeup.jpg"
 						alt={`Portrait of ${profile.name}`}
-						class="aspect-[4/5] w-full rounded-[0.9rem] border border-black/8 object-cover sm:rounded-[1rem]"
+						class="resume-profile-img"
 					/>
 				</div>
+				<div class="resume-profile-heading">
+					<h2 class="resume-profile-name">{profile.name}</h2>
+					<p class="resume-profile-role">{profile.role}</p>
+				</div>
+			</div>
 
-				<div class="mt-4 hidden w-full flex-col gap-2.5 lg:flex">
-					{#each contactLinks as link (link.label)}
-						<a
-							href={link.href}
-							target={link.target}
-							rel={link.rel}
-							download={link.download}
-							class={`group inline-flex items-center justify-between rounded-xl border px-4 py-3 text-[13px] font-semibold text-black transition hover:border-black/20 sm:text-sm ${link.isPrimary ? 'primary-cta border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
-						>
-							<span>{link.label}</span>
-							<svelte:component
-								this={link.icon}
-								size={16}
-								strokeWidth={2}
-								class="transition group-hover:translate-x-[1px]"
-							/>
-						</a>
+			<p class="resume-profile-about">{shortDescription}</p>
+
+			<a
+				href="/documents/resume.pdf"
+				download={resumePageCopy.downloadResumeFileName}
+				class="resume-profile-cta"
+			>
+				<Download size={15} strokeWidth={2} />
+				<span>{resumePageCopy.downloadResumeLabel}</span>
+			</a>
+		</div>
+	</section>
+
+	<!-- ── Details + Skills Grid ── -->
+	<section class="pb-8 sm:pb-10">
+		<div class="resume-grid">
+			<div class="resume-grid-card">
+				<h3 class="resume-grid-card-heading">Details</h3>
+				<div class="resume-details-list">
+					{#each personalDetails as detail (detail.label)}
+						<div class="resume-detail-row">
+							<span class="resume-detail-icon" aria-hidden="true">
+								<svelte:component this={detail.icon} size={15} strokeWidth={1.6} />
+							</span>
+							<div class="min-w-0">
+								<span class="resume-detail-label">{detail.label}</span>
+								<span class="resume-detail-value">{detail.value}</span>
+							</div>
+						</div>
 					{/each}
 				</div>
 			</div>
 
-			<div class="min-w-0">
-				<h2
-					class="text-center text-[2.15rem] leading-[0.95] font-extrabold tracking-[-0.06em] text-black sm:text-[2.9rem] md:text-[3.45rem] lg:text-left"
-				>
-					{profile.name}
-				</h2>
-
-				<p class="type-body-lg mt-3 text-center font-medium text-black/52 lg:text-left">
-					{profile.role}
-				</p>
-
-				<div class="mx-auto mt-5 flex w-full max-w-[360px] flex-col gap-2.5 lg:hidden">
-					{#each contactLinks as link (link.label)}
-						<a
-							href={link.href}
-							target={link.target}
-							rel={link.rel}
-							download={link.download}
-							class={`group inline-flex items-center justify-between rounded-xl border px-4 py-3 text-[13px] font-semibold text-black transition hover:border-black/20 sm:text-sm ${link.isPrimary ? 'primary-cta border-black/10 bg-black/[0.02] hover:bg-black/[0.04]' : 'border-black/10 hover:bg-black/[0.03]'}`}
-						>
-							<span>{link.label}</span>
-							<svelte:component
-								this={link.icon}
-								size={16}
-								strokeWidth={2}
-								class="transition group-hover:translate-x-[1px]"
-							/>
-						</a>
+			<div class="resume-grid-card">
+				<h3 class="resume-grid-card-heading">{resumePageCopy.skillsHeading}</h3>
+				<div class="resume-skills-grid">
+					{#each mySkills as skill}
+						<span class="resume-skill-chip">{skill}</span>
 					{/each}
-				</div>
-
-				<p class="type-body-lg mt-4 max-w-3xl whitespace-pre-line text-black/58">
-					{shortDescription}
-				</p>
-
-				<div class="mt-6 rounded-2xl border border-black/12 px-5 py-4.5 sm:px-6 sm:py-5">
-					<h2 class="text-[1.05rem] leading-tight font-extrabold tracking-[0.01em] text-black">
-						My Skills
-					</h2>
-
-					<p
-						class="type-data type-body mt-3 text-black/56"
-						aria-label={`Skills: ${mySkills.join(', ')}`}
-					>
-						{skillsText}
-					</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
+	<!-- ── Education ── -->
 	{#if education.length > 0}
-		<section class="py-3 sm:py-4">
-			<div class="flex items-center justify-between gap-3">
-				<h2 class="type-section-title text-black">Education</h2>
-				<span
-					class="inline-flex rounded-lg border border-black/10 px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/56"
-				>
-					{education.length} education {education.length === 1 ? 'entry' : 'entries'}
-				</span>
+		<section class="resume-timeline-section">
+			<div class="resume-timeline-header">
+				<h2 class="type-section-title text-black">{resumePageCopy.educationHeading}</h2>
+				<span class="resume-timeline-count">{education.length}</span>
 			</div>
 
-			<div class="mt-1.5">
-				{#each visibleEducation as item, index (`${item.organization}-${item.period}-${index}`)}
-					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">
-							{item.period}
-						</div>
-
-						<div class="mt-1.5 md:mt-0">
-							<div class="flex items-start gap-3">
-								{#if item.logo}
-									<img
-										src={item.logo}
-										alt={`Logo ${item.organization}`}
-										class="h-[2.95rem] w-[2.95rem] shrink-0 rounded-lg border border-black/12 bg-white object-contain p-[0.38rem] shadow-[0_1px_0_rgba(15,23,32,0.04)]"
-										loading="lazy"
-									/>
-								{/if}
-								<div class="min-w-0">
-									<h3 class="type-item-title-md text-black">
-										{item.organization}
-									</h3>
-									<p class="type-meta mt-1 hidden text-black/52 md:block">
-										{item.title}
-									</p>
-								</div>
-							</div>
-
-							<p class="type-meta mt-1 text-black/52 md:hidden">
-								{item.title}
-							</p>
-
-							<p class="type-body mt-2 text-black/56">
-								{item.description}
-							</p>
-
-							{#if item.gpa || item.location}
-								<div class="mt-1.5 flex flex-wrap items-center gap-2">
-									{#if item.gpa}
-										<span
-											class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.08em] text-black/52 uppercase"
-										>
-											{item.gpa}
-										</span>
-									{/if}
-									{#if item.location}
-										<span
-											class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.08em] text-black/52 uppercase"
-										>
-											{item.location}
-										</span>
-									{/if}
-								</div>
+			<div class="resume-timeline-cards">
+				{#each education as item, index (`${item.organization}-${item.period}-${index}`)}
+					<article class="resume-card">
+						<div class="resume-card-period type-meta-wide">{item.period}</div>
+						<div class="resume-card-head">
+							{#if item.logo}
+								<img src={item.logo} alt="" class="resume-card-logo" loading="lazy" />
 							{/if}
+							<div class="min-w-0">
+								<h3 class="resume-card-title">{item.organization}</h3>
+								<p class="resume-card-subtitle">{item.title}</p>
+							</div>
 						</div>
+						{#if item.gpa || item.location}
+							<div class="resume-card-tags">
+								{#if item.gpa}
+									<span class="resume-tag resume-tag-accent">{item.gpa}</span>
+								{/if}
+								{#if item.location}
+									<span class="resume-tag">{item.location}</span>
+								{/if}
+							</div>
+						{/if}
+						<DescriptionBlock description={item.description} />
 					</article>
 				{/each}
 			</div>
-
-			{#if hasMoreEducation}
-				<div class="mt-4 flex justify-center">
-					<button
-						type="button"
-						class="resume-toggle-btn type-body-compact inline-flex cursor-pointer items-center gap-1.5 rounded-[0.75rem] border px-3.5 py-2.5 font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-						onclick={toggleEducationItems}
-					>
-						{showAllEducation ? 'Show Less' : 'Show More'}
-						{#if showAllEducation}
-							<ChevronUp size={14} strokeWidth={2.2} />
-						{:else}
-							<ChevronDown size={14} strokeWidth={2.2} />
-						{/if}
-					</button>
-				</div>
-			{/if}
 		</section>
 	{/if}
 
+	<!-- ── Experience ── -->
 	{#if experiences.length > 0}
-		<section class="py-3 sm:py-4">
-			<div class="flex items-center justify-between gap-3">
-				<h2 class="type-section-title text-black">Experience</h2>
-				<span
-					class="inline-flex rounded-lg border border-black/10 px-3 py-2 text-[12px] font-semibold tracking-[0.01em] text-black/56"
-				>
-					{experiences.length} experience {experiences.length === 1 ? 'entry' : 'entries'}
-				</span>
+		<section class="resume-timeline-section">
+			<div class="resume-timeline-header">
+				<h2 class="type-section-title text-black">{resumePageCopy.experienceHeading}</h2>
+				<span class="resume-timeline-count">{experiences.length}</span>
 			</div>
 
-			<div class="mt-1.5">
-				{#each visibleExperiences as item, index (`${item.organization}-${item.period}-${index}`)}
-					<article class="py-2.5 sm:py-3 md:grid md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-						<div class="type-date text-black/55">
-							{item.period}
-						</div>
-
-						<div class="mt-1.5 md:mt-0">
-							<h3 class="type-item-title-md text-black">
-								{item.title}
-							</h3>
-
-							<div class="mt-2.5 flex items-center gap-2.5">
-								{#if item.logo}
-									<img
-										src={item.logo}
-										alt={`Logo ${item.organization}`}
-										class="h-[1.65rem] w-[1.65rem] rounded-md border border-black/12 bg-white object-contain p-0.5 shadow-[0_1px_0_rgba(15,23,32,0.04)]"
-										loading="lazy"
-									/>
-								{/if}
-								<p class="type-meta-wide text-black/50">
-									{item.organization}
-								</p>
-							</div>
-
-							<p class="type-body mt-2 text-black/56">
-								{item.description}
-							</p>
-
-							{#if item.location || item.activityType}
-								<div class="mt-1.5 flex flex-wrap items-center gap-2">
-									{#if item.location}
-										<span
-											class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.08em] text-black/52 uppercase"
-										>
-											{item.location}
-										</span>
-									{/if}
-									{#if item.activityType}
-										<span
-											class="inline-flex rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold tracking-[0.08em] text-black/52 uppercase"
-										>
-											{item.activityType}
-										</span>
-									{/if}
-								</div>
+			<div class="resume-timeline-cards">
+				{#each experiences as item, index (`${item.organization}-${item.period}-${index}`)}
+					<article class="resume-card">
+						<div class="resume-card-period type-meta-wide">{item.period}</div>
+						<div class="resume-card-head">
+							{#if item.logo}
+								<img src={item.logo} alt="" class="resume-card-logo" loading="lazy" />
 							{/if}
+							<div class="min-w-0">
+								<h3 class="resume-card-title">{item.title}</h3>
+								<p class="resume-card-subtitle">{item.organization}</p>
+							</div>
 						</div>
+						{#if item.location || item.activityType}
+							<div class="resume-card-tags">
+								{#if item.location}
+									<span class="resume-tag">{item.location}</span>
+								{/if}
+								{#if item.activityType}
+									<span class="resume-tag">{item.activityType}</span>
+								{/if}
+							</div>
+						{/if}
+						<DescriptionBlock description={item.description} />
 					</article>
 				{/each}
 			</div>
+		</section>
+	{/if}
 
-			{#if hasMoreExperiences}
-				<div class="mt-4 flex justify-center">
-					<button
-						type="button"
-						class="resume-toggle-btn type-body-compact inline-flex cursor-pointer items-center gap-1.5 rounded-[0.75rem] border px-3.5 py-2.5 font-semibold focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-						onclick={toggleExperienceItems}
-					>
-						{showAllExperiences ? 'Show Less' : 'Show More'}
-						{#if showAllExperiences}
-							<ChevronUp size={14} strokeWidth={2.2} />
-						{:else}
-							<ChevronDown size={14} strokeWidth={2.2} />
+	<!-- ── Leadership & Activities ── -->
+	{#if leadership.length > 0}
+		<section class="resume-timeline-section">
+			<div class="resume-timeline-header">
+				<h2 class="type-section-title text-black">{resumePageCopy.leadershipHeading}</h2>
+				<span class="resume-timeline-count">{leadership.length}</span>
+			</div>
+
+			<div class="resume-timeline-cards">
+				{#each leadership as item, index (`${item.organization}-${item.period}-${index}`)}
+					<article class="resume-card">
+						<div class="resume-card-period type-meta-wide">{item.period}</div>
+						<div class="resume-card-head">
+							{#if item.logo}
+								<img src={item.logo} alt="" class="resume-card-logo" loading="lazy" />
+							{/if}
+							<div class="min-w-0">
+								<h3 class="resume-card-title">{item.title}</h3>
+								<p class="resume-card-subtitle">{item.organization}</p>
+							</div>
+						</div>
+						{#if item.location || item.activityType}
+							<div class="resume-card-tags">
+								{#if item.location}
+									<span class="resume-tag">{item.location}</span>
+								{/if}
+								{#if item.activityType}
+									<span class="resume-tag">{item.activityType}</span>
+								{/if}
+							</div>
 						{/if}
-					</button>
-				</div>
-			{/if}
+						<DescriptionBlock description={item.description} />
+					</article>
+				{/each}
+			</div>
+		</section>
+	{/if}
+
+	<!-- ── Awards & Recognition ── -->
+	{#if awards.length > 0}
+		<section class="resume-timeline-section pb-12 sm:pb-14 md:pb-16">
+			<div class="resume-timeline-header">
+				<h2 class="type-section-title text-black">{resumePageCopy.awardsHeading}</h2>
+				<span class="resume-timeline-count">{awards.length}</span>
+			</div>
+
+			<div class="resume-timeline-cards">
+				{#each awards as item, index (`${item.title}-${item.period}-${index}`)}
+					<article class="resume-card">
+						<div class="resume-card-period type-meta-wide">{item.period}</div>
+						<div class="resume-card-head">
+							{#if item.logo}
+								<img src={item.logo} alt="" class="resume-card-logo" loading="lazy" />
+							{/if}
+							<div class="min-w-0">
+								<h3 class="resume-card-title">{item.title}</h3>
+								<p class="resume-card-subtitle">{item.issuer}</p>
+							</div>
+						</div>
+						<DescriptionBlock description={item.description} />
+					</article>
+				{/each}
+			</div>
 		</section>
 	{/if}
 </div>
 
 <style>
-	.resume-toggle-btn {
-		color: rgb(var(--accent-rgb));
-		border-color: rgb(var(--accent-rgb) / 0.38);
-		background-color: rgb(var(--accent-rgb) / 0.08);
-		transition:
-			color 140ms ease,
-			border-color 140ms ease,
-			background-color 140ms ease;
+	/* ── Header ── */
+	.resume-header-desc {
+		margin: 0.75rem auto 0;
+		max-width: 34rem;
+		font-size: 0.95rem;
+		line-height: 1.7;
+		color: rgb(var(--text-rgb) / 0.55);
 	}
 
-	.resume-toggle-btn:hover {
+	@media (min-width: 640px) {
+		.resume-header-desc {
+			margin-top: 0.85rem;
+			font-size: 1rem;
+		}
+	}
+
+	/* ── Profile Card ── */
+	.resume-profile {
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 1.25rem;
+		background-color: var(--surface);
+		padding: 1.5rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile {
+			padding: 2rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.resume-profile {
+			padding: 2.25rem 2.5rem;
+		}
+	}
+
+	.resume-profile-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 1.1rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-hero {
+			flex-direction: row;
+			align-items: center;
+			text-align: left;
+			gap: 1.5rem;
+		}
+	}
+
+	.resume-profile-photo {
+		flex-shrink: 0;
+		width: 110px;
+		height: 110px;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 2px solid rgb(var(--text-rgb) / 0.08);
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-photo {
+			width: 124px;
+			height: 124px;
+		}
+	}
+
+	.resume-profile-img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.resume-profile-heading {
+		min-width: 0;
+	}
+
+	.resume-profile-name {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 1.55rem;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1.08;
+		color: rgb(var(--text-rgb));
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-name {
+			font-size: 1.72rem;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.resume-profile-name {
+			font-size: 1.88rem;
+		}
+	}
+
+	.resume-profile-role {
+		margin: 0.3rem 0 0;
+		font-size: 0.9rem;
+		font-weight: 500;
+		line-height: 1.5;
+		color: rgb(var(--text-rgb) / 0.5);
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-role {
+			font-size: 0.95rem;
+		}
+	}
+
+	.resume-profile-about {
+		margin: 1.35rem 0 0;
+		font-size: 0.875rem;
+		line-height: 1.75;
+		color: rgb(var(--text-rgb) / 0.56);
+		white-space: pre-line;
+	}
+
+	@media (min-width: 640px) {
+		.resume-profile-about {
+			font-size: 0.9rem;
+			margin-top: 1.5rem;
+		}
+	}
+
+	.resume-profile-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 1.35rem;
+		padding: 0.52rem 1.15rem;
+		border: 1px solid rgb(var(--accent-rgb) / 0.35);
+		border-radius: 0.6rem;
+		background-color: rgb(var(--accent-rgb) / 0.09);
 		color: rgb(var(--accent-rgb));
-		border-color: rgb(var(--accent-rgb) / 0.56);
-		background-color: rgb(var(--accent-rgb) / 0.14);
+		font-family: var(--font-heading);
+		font-size: 0.82rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+		width: fit-content;
+		box-shadow: 0 4px 14px -12px rgb(var(--accent-rgb) / 0.5);
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	@media (hover: hover) {
+		.resume-profile-cta:hover {
+			border-color: rgb(var(--accent-rgb) / 0.54);
+			background-color: rgb(var(--accent-rgb) / 0.17);
+			box-shadow: 0 8px 22px -14px rgb(var(--accent-rgb) / 0.48);
+		}
+	}
+
+	.resume-profile-cta:focus-visible {
+		outline: 2px solid rgb(var(--accent-rgb) / 0.5);
+		outline-offset: 2px;
+	}
+
+	/* ── Two-Column Grid ── */
+	.resume-grid {
+		display: grid;
+		gap: 1rem;
+	}
+
+	@media (min-width: 768px) {
+		.resume-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			gap: 1.25rem;
+		}
+	}
+
+	.resume-grid-card {
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 1rem;
+		background-color: var(--surface);
+		padding: 1.25rem 1.35rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-grid-card {
+			padding: 1.5rem 1.65rem;
+		}
+	}
+
+	.resume-grid-card-heading {
+		margin: 0 0 0.85rem;
+		font-family: var(--font-heading);
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: rgb(var(--text-rgb) / 0.78);
+	}
+
+	/* ── Details List ── */
+	.resume-details-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.resume-detail-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.7rem;
+		padding: 0.55rem 0;
+	}
+
+	.resume-detail-row + .resume-detail-row {
+		border-top: 1px solid rgb(var(--text-rgb) / 0.07);
+	}
+
+	.resume-detail-icon {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		margin-top: 0.12rem;
+		color: rgb(var(--accent-rgb) / 0.5);
+	}
+
+	.resume-detail-label {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.4);
+		line-height: 1.5;
+	}
+
+	.resume-detail-value {
+		display: block;
+		font-size: 0.84rem;
+		font-weight: 500;
+		line-height: 1.5;
+		color: rgb(var(--text-rgb) / 0.68);
+	}
+
+	@media (min-width: 640px) {
+		.resume-detail-value {
+			font-size: 0.875rem;
+		}
+	}
+
+	/* ── Skills Grid ── */
+	.resume-skills-grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.resume-skill-chip {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.28rem 0.65rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.5rem;
+		background-color: rgb(var(--text-rgb) / 0.025);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		color: rgb(var(--text-rgb) / 0.6);
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	@media (hover: hover) {
+		.resume-skill-chip:hover {
+			border-color: rgb(var(--accent-rgb) / 0.32);
+			background-color: rgb(var(--accent-rgb) / 0.07);
+			color: rgb(var(--accent-rgb) / 0.82);
+		}
+	}
+
+	/* ── Timeline Sections ── */
+	.resume-timeline-section {
+		padding: 1.5rem 0;
+	}
+
+	@media (min-width: 640px) {
+		.resume-timeline-section {
+			padding: 2rem 0;
+		}
+	}
+
+	.resume-timeline-header {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-timeline-header {
+			margin-bottom: 1.5rem;
+		}
+	}
+
+	.resume-timeline-count {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.55rem;
+		height: 1.55rem;
+		padding: 0 0.35rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.12);
+		border-radius: 9999px;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 700;
+		color: rgb(var(--text-rgb) / 0.45);
+	}
+
+	.resume-timeline-cards {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	@media (min-width: 640px) {
+		.resume-timeline-cards {
+			gap: 0.85rem;
+		}
+	}
+
+	/* ── Shared Card ── */
+	.resume-card {
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 1rem;
+		background-color: var(--surface);
+		padding: 1.15rem 1.25rem;
+		transition: border-color 180ms ease;
+	}
+
+	@media (min-width: 640px) {
+		.resume-card {
+			padding: 1.35rem 1.5rem;
+		}
+	}
+
+	@media (hover: hover) {
+		.resume-card:hover {
+			border-color: rgb(var(--text-rgb) / 0.18);
+		}
+	}
+
+	.resume-card-period {
+		display: inline-block;
+		margin-bottom: 0.65rem;
+		font-size: 0.68rem;
+		color: rgb(var(--text-rgb) / 0.45);
+	}
+
+	.resume-card-head {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.7rem;
+	}
+
+	.resume-card-logo {
+		height: 2.4rem;
+		width: 2.4rem;
+		flex-shrink: 0;
+		border-radius: 0.5rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		background-color: var(--surface);
+		object-fit: contain;
+		padding: 0.3rem;
+	}
+
+	.resume-card-title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 1.02rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
+		color: rgb(var(--text-rgb));
+	}
+
+	@media (min-width: 640px) {
+		.resume-card-title {
+			font-size: 1.08rem;
+		}
+	}
+
+	.resume-card-subtitle {
+		margin: 0.15rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: rgb(var(--text-rgb) / 0.48);
+	}
+
+	.resume-card-tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.6rem;
+	}
+
+	.resume-tag {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.15rem 0.5rem;
+		border: 1px solid rgb(var(--text-rgb) / 0.1);
+		border-radius: 0.35rem;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: rgb(var(--text-rgb) / 0.48);
+	}
+
+	.resume-tag-accent {
+		border-color: rgb(var(--accent-rgb) / 0.2);
+		background-color: rgb(var(--accent-rgb) / 0.06);
+		color: rgb(var(--accent-rgb) / 0.76);
+	}
+
+	/* ── Reduced Motion ── */
+	@media (prefers-reduced-motion: reduce) {
+		.resume-profile-cta,
+		.resume-skill-chip,
+		.resume-card {
+			transition: none;
+		}
 	}
 </style>
