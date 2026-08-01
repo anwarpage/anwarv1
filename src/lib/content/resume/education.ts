@@ -6,7 +6,7 @@ export const education: readonly ResumeTimelineItem[] = [
 		organization: 'Universitas Islam Negeri Antasari Banjarmasin',
 		title: 'Bachelor of Information Technology (S. Kom)',
 		period: formatResumePeriod('2023-09'),
-		logo: '/logos/uin-antasari.png',
+		logo: '/logos/uin-antasari.webp',
 		gpa: 'GPA: 3.90 / 4.00',
 		location: 'Indonesia',
 		description: [
