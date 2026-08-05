@@ -7,15 +7,15 @@ export const awards: readonly ResumeAwardItem[] = [
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
 		period: formatResumeMonth('2024-09'),
 		logo: '/logos/uinsi.png',
-		description: [
+		description: 
 			'Presented an academic paper titled “Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin” at the 8th Borneo Undergraduate Academic Forum 2024, Science and Technology panel.',
-		]
+		
 	},
 	{
 		title: 'The 3rd Best Presentation in Science and Technology',
 		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
 		period: formatResumeMonth('2024-09'),
-		logo: '/logos/dbs.png',
+		logo: '/logos/uinsi.png',
 		description:
 			'Presented an academic paper titled “Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin” at the 8th Borneo Undergraduate Academic Forum 2024, Science and Technology panel.'
 	}

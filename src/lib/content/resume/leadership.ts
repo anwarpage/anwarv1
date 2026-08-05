@@ -23,9 +23,7 @@ export const leadership: readonly ResumeTimelineItem[] = [
 		location: 'Remote',
 		activityType: 'Community',
 		description: [
-			'Mentored 15 high school students in introductory programming and data literacy through a structured 12-week weekend workshop program.',
-			'Designed hands-on exercises using Python and Jupyter Notebooks that made technical concepts accessible to beginners with no prior coding experience.',
-			'Three mentees went on to win regional STEM competitions, and two secured scholarships for undergraduate CS programs.'
+			
 		]
 	},
 ];
