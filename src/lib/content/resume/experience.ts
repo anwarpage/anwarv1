@@ -3,6 +3,20 @@ import type { ResumeTimelineItem } from './page';
 
 export const experiences: readonly ResumeTimelineItem[] = [
 	{
+		organization: 'Badan Pusat Statistik',
+		title: 'Data Analyst / Scientist Intern',
+		period: formatResumePeriod('2025-04', '2026-02'),
+		logo: '/logos/bps.webp',
+		location: 'Martapura, Indonesia',
+		activityType: 'Internship',
+		description: [
+			'Assisted the President in managing daily operations across 5 internal divisions, ensuring alignment with organizational goals and semester targets.',
+			'Spearheaded a student-led tech workshop series that attracted 150+ attendees across three events, covering web development, data analytics, and UI/UX design.',
+			'Streamlined internal communication by introducing Notion-based documentation and weekly async stand-ups, cutting meeting time by 30%.',
+			'Coordinated a campus-wide hackathon with 25 participating teams, managing logistics, sponsorship outreach, and mentor recruitment end-to-end.'
+		]
+	},
+	{
 		organization: 'DBS Coding Camp 2026',
 		title: 'AI Engineer Cohort (Progressif)',
 		period: formatResumePeriod('2026-02'),
