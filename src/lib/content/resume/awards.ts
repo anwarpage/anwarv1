@@ -3,34 +3,21 @@ import type { ResumeAwardItem } from './page';
 
 export const awards: readonly ResumeAwardItem[] = [
 	{
-		title: 'Best Technical Paper Award',
-		issuer: 'National Student Conference on AI & Informatics 2025',
-		period: formatResumeMonth('2025-11'),
+		title: 'The 1st Best Novelty in Science and Technology',
+		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
+		period: formatResumeMonth('2024-09'),
 		logo: '/logos/uinsi.png',
 		description: [
-			'Selected from 80+ submissions across 30 universities for research on lightweight transformer models for Indonesian text classification.',
-			'Proposed a novel knowledge distillation approach that reduced model size by 60% while retaining 97% of the original BERT-based model\'s accuracy.',
-			'Presented findings to a panel of 5 judges and an audience of 200+ conference attendees during a 20-minute oral presentation session.'
+			'Presented an academic paper titled “Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin” at the 8th Borneo Undergraduate Academic Forum 2024, Science and Technology panel.',
 		]
 	},
 	{
-		title: 'Outstanding Project Showcase — 1st Place',
-		issuer: 'Banjarmasin Data Science Hackathon 2025',
-		period: formatResumeMonth('2025-08'),
-		logo: '/logos/dicoding.jpeg',
-		description: [
-			'Won first place among 25 teams for building a predictive analytics dashboard that visualizes flood risk patterns using historical weather data and ensemble ML models.',
-			'Engineered a feature pipeline combining satellite rainfall estimates, river level sensor data, and topographic features to achieve 92% prediction accuracy.',
-			'The dashboard was recognized by the local disaster management agency for its potential application in early-warning systems.'
-		]
-	},
-	{
-		title: 'Top 5 Finalist — AI for Social Impact Challenge',
-		issuer: 'Southeast Asia Tech Fellowship 2024',
-		period: formatResumeMonth('2024-11'),
+		title: 'The 3rd Best Presentation in Science and Technology',
+		issuer: 'The 8th Borneo Undergraduate Academic Forum 2024',
+		period: formatResumeMonth('2024-09'),
 		logo: '/logos/dbs.png',
 		description:
-			'Selected as a top 5 finalist from 200+ applicants across Southeast Asia for proposing an ML-driven early warning system for river pollution detection using satellite imagery and water quality sensor data.'
+			'Presented an academic paper titled “Premises Cloud Costscape pada Efisiensi Infrastruktur IT Perguruan Tinggi di Banjarmasin” at the 8th Borneo Undergraduate Academic Forum 2024, Science and Technology panel.'
 	}
 ];
 
