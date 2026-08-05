@@ -9,6 +9,9 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		logo: '/logos/bps.webp',
 		location: 'Martapura, Indonesia',
 		activityType: 'Internship',
+		description: [
+			
+		]
 	},
 	// {
 	// 	organization: 'DBS Coding Camp 2026',
