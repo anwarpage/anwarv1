@@ -5,7 +5,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 	{
 		organization: 'Badan Pusat Statistik',
 		title: 'Data Analyst / Scientist Intern',
-		period: formatResumePeriod('2025-04', '2026-02'),
+		period: formatResumePeriod('2026-08', '2027-01'),
 		logo: '/logos/bps.webp',
 		location: 'Martapura, Indonesia',
 		activityType: 'Internship',
