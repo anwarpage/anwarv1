@@ -1,7 +1,7 @@
 export const profileData = {
 	name: 'M. Kaspul Anwar',
 	role: 'Machine Learning & Data Enthusiast',
-	photo: '/documents/profile-closeup.jpg',
+	photo: '/documents/profile.avif',
 	basedIn: 'Indonesia',
 	currently: 'Final-Year Information Technology Student',
 	languages: 'Indonesian (Native), English (Professional)'

@@ -5,7 +5,7 @@ category: Machine Learning
 tags: Medical Imaging, Computer Vision, Tumor Segmentation
 type: Personal
 team: M. Kaspul Anwar, Andri Rahmadani
-image: /projects/neurascan.webp
+image: /projects/neurascan.avif
 project_url: /projects
 github_url: https://github.com/AndriRahmadani12/brain-tumor-web-app
 tech_stack: Python, PyTorch, Mask R-CNN, FastAPI, SvelteKit, TypeScript, PostgreSQL, Docker

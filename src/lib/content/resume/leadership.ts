@@ -6,7 +6,7 @@ export const leadership: readonly ResumeTimelineItem[] = [
 		organization: 'Information Technology Student Association',
 		title: 'Vice President',
 		period: formatResumePeriod('2025-04', '2026-02'),
-		logo: '/logos/hmti.webp',
+		logo: '/logos/hmti.avif',
 		location: 'Banjarbaru, Indonesia',
 		activityType: 'Organization',
 		description: [
@@ -19,7 +19,7 @@ export const leadership: readonly ResumeTimelineItem[] = [
 		organization: 'Dicoding Community Network',
 		title: 'Community Contributor',
 		period: formatResumePeriod('2024-08', '2024-12'),
-		logo: '/logos/dicoding.webp',
+		logo: '/logos/dicoding.avif',
 		location: 'Remote',
 		activityType: 'Community',
 		description: [

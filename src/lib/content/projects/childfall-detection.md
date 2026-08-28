@@ -4,7 +4,7 @@ date: 2025-03-01
 category: Machine Learning
 tags: Computer Vision, Fall Detection, IoT, Edge AI
 type: Personal
-image: /projects/childfall_detection.webp
+image: /projects/childfall_detection.avif
 project_url: /projects
 github_url: https://github.com/AndriRahmadani12/child-fall-detection-system-iot-deeplearning
 team: M. Kaspul Anwar, Andri Rahmadani, Henny Kartika, Muhammad Lutfan

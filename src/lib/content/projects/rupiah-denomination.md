@@ -4,7 +4,7 @@ date: 2024-05-01
 category: Machine Learning
 tags: Computer Vision, Object Detection, Accessibility
 type: Competition
-image: /projects/rupiah_denomination.webp
+image: /projects/rupiah_denomination.avif
 project_url: /projects
 github_url: https://github.com/mkaspulanwar/rupiah-currency-detection
 team: M. Kaspul Anwar, Andri Rahmadani, Muhammad Lutfan

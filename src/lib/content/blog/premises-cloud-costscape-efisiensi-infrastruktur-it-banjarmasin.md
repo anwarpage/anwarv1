@@ -5,7 +5,7 @@ slug: premises-cloud-costscape-efisiensi-infrastruktur-it-banjarmasin
 excerpt: Adaptasi populer dari paper proceeding BUAF 2024 tentang perbandingan efisiensi biaya infrastruktur on-premises, hybrid cloud, dan public cloud pada perguruan tinggi di Banjarmasin.
 category: Publications
 tags: Cloud Computing, Cost Optimazation, Infrastruture, Data Center
-coverImageUrl: /blog/banner/cloudpremise.webp
+coverImageUrl: /blog/banner/cloudpremise.avif
 featured: true
 published: true
 ---
@@ -89,7 +89,7 @@ Agar pembaca mendapat konteks yang utuh, berikut beberapa visual dari paper yang
 
 <p align="center">
   <img
-    src="/blog/content/Arsitektur-Cloud-Computing.webp"
+    src="/blog/content/Arsitektur-Cloud-Computing.avif"
     alt="Arsitektur Cloud Computing"
   />
 </p>
@@ -99,7 +99,7 @@ Diagram pertama membantu menjelaskan bahwa cloud bukan sekadar “server di inte
 
 <p align="center">
   <img
-    src="/blog/content/Cloud-Deployment-Model.webp"
+    src="/blog/content/Cloud-Deployment-Model.avif"
     alt="Empat model deployment cloud dalam satu kerangka"
   />
 </p>
@@ -126,7 +126,7 @@ Setelah data terkumpul, saya menggunakan dua pendekatan analisis:
 
 <p align="center">
   <img
-    src="/blog/content/Alur-Prosedur-Metode-Penelitian.webp"
+    src="/blog/content/Alur-Prosedur-Metode-Penelitian.avif"
     alt="Alur prosedur penelitian"
   />
 </p>
@@ -502,7 +502,7 @@ Karena UIN Antasari saya jadikan titik acuan, saya juga menghitung efisiensi rel
 
 <p align="center">
   <img
-    src="/blog/content/Grafik-Efisiensi-Relatif.webp"
+    src="/blog/content/Grafik-Efisiensi-Relatif.avif"
     alt="Grafik efisiensi relatif 2019–2023"
   />
 </p>

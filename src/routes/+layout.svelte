@@ -205,7 +205,7 @@
 		<div bind:this={navbarShellEl} class="navbar-shell">
 			<div class="navbar-inner flex items-center justify-between gap-4">
 				<a href={resolve('/')} class="flex min-w-0 items-center">
-					<img src="/logos/logo_white.webp" alt="Anwar" class="object-contain" />
+					<img src="/logos/logo_white.avif" alt="Anwar" class="object-contain" />
 				</a>
 
 				<nav
