@@ -94,7 +94,7 @@
 								src={item.icon}
 								alt={item.name}
 								class="tech-icon-image h-[1.58rem] w-[1.58rem] object-contain sm:h-[1.62rem] sm:w-[1.62rem]"
-								style={`--tech-icon-scale:${item.scale ?? 1};--tech-gray-light:${item.grayLight ?? 0.95};--tech-gray-dark:${item.grayDark ?? 1.14};--tech-contrast-light:${item.contrastLight ?? 1.03};--tech-contrast-dark:${item.contrastDark ?? 1.07};--tech-dark-invert:${item.darkInvert ? 1 : 0};`}
+								style={`--tech-icon-scale:${item.scale ?? 1};--tech-gray-light:${item.grayLight ?? 0.95};--tech-contrast-light:${item.contrastLight ?? 1.03};`}
 								loading="lazy"
 								on:error={() => setIconFailed(item.name)}
 							/>
@@ -208,7 +208,6 @@
 			</a>
 		</div>
 	</section>
-
 </div>
 
 <style>
@@ -564,7 +563,6 @@
 		}
 	}
 
-
 	.tech-icon-shell {
 		border: 1px solid rgb(var(--text-rgb) / 0.14);
 		background-color: rgb(var(--surface-rgb) / 0.9);
@@ -588,12 +586,6 @@
 			filter 180ms ease,
 			opacity 180ms ease,
 			transform 180ms ease;
-	}
-
-	:root.dark .tech-icon-image {
-		opacity: 0.9;
-		filter: grayscale(1) saturate(0) contrast(var(--tech-contrast-dark, 1.07))
-			brightness(var(--tech-gray-dark, 1.14)) invert(var(--tech-dark-invert, 0));
 	}
 
 	.group:hover .tech-icon-image {

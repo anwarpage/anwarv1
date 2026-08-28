@@ -19,21 +19,13 @@
 		Mail,
 		MessageCircle,
 		Instagram,
-		Moon,
-		Sun,
 		ArrowUpRight,
 		Heart
 	} from '@lucide/svelte';
 
-	type ThemeMode = 'light' | 'dark';
-	const themeStorageKey = 'anwar.dev-theme';
-
 	let mobileOpen = false;
-	let theme: ThemeMode = 'light';
 	let navbarShellEl: HTMLDivElement | null = null;
 
-	const navbarAccentActionButtonClass =
-		'navbar-action-button inline-flex h-10 w-10 items-center justify-center rounded-xl border';
 	const navbarMenuButtonClass =
 		'navbar-menu-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
 	const normalizePath = (path: string) => {
@@ -98,50 +90,7 @@
 		}
 	};
 
-	const applyTheme = (nextTheme: ThemeMode) => {
-		theme = nextTheme;
-		const root = document.documentElement;
-		const isDark = nextTheme === 'dark';
-		root.classList.toggle('dark', isDark);
-		root.dataset.theme = nextTheme;
-		root.style.colorScheme = nextTheme;
-	};
-
-	const readStoredTheme = (): ThemeMode | null => {
-		try {
-			const storedTheme = localStorage.getItem(themeStorageKey);
-			if (storedTheme === 'dark' || storedTheme === 'light') {
-				return storedTheme;
-			}
-		} catch {
-			// Ignore storage access errors and use fallback theme.
-		}
-		return null;
-	};
-
-	const toggleTheme = () => {
-		const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
-		try {
-			localStorage.setItem(themeStorageKey, nextTheme);
-		} catch {
-			// Ignore storage write errors to keep toggle functional.
-		}
-		applyTheme(nextTheme);
-	};
-
 	onMount(() => {
-		const initialTheme =
-			readStoredTheme() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-		applyTheme(initialTheme);
-
-		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-		const handleSystemThemeChange = (event: MediaQueryListEvent) => {
-			if (readStoredTheme()) {
-				return;
-			}
-			applyTheme(event.matches ? 'dark' : 'light');
-		};
-
 		const handlePointerDown = (event: PointerEvent) => {
 			const target = event.target as HTMLElement | null;
 			if (!target) return;
@@ -150,10 +99,8 @@
 			}
 		};
 
-		mediaQuery.addEventListener('change', handleSystemThemeChange);
 		window.addEventListener('pointerdown', handlePointerDown);
 		return () => {
-			mediaQuery.removeEventListener('change', handleSystemThemeChange);
 			window.removeEventListener('pointerdown', handlePointerDown);
 		};
 	});
@@ -255,22 +202,16 @@
 
 <div class="min-h-screen bg-white text-black">
 	<header class="site-header sticky z-50">
-		<div
-			bind:this={navbarShellEl}
-			class="navbar-shell mx-auto max-w-6xl px-6 sm:px-7 md:px-8 lg:px-9"
-		>
-			<div
-				class="navbar-inner flex items-center justify-between gap-4 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
-			>
-				<a href={resolve('/')} class="flex min-w-0 items-center lg:justify-self-start">
-					<img
-						src="/logos/logo_white.webp"
-						alt="Anwar"
-						class="h-10 w-auto object-contain sm:h-11"
-					/>
+		<div bind:this={navbarShellEl} class="navbar-shell">
+			<div class="navbar-inner flex items-center justify-between gap-4">
+				<a href={resolve('/')} class="flex min-w-0 items-center">
+					<img src="/logos/logo_white.webp" alt="Anwar" class="object-contain" />
 				</a>
 
-				<nav class="hidden h-full items-center justify-center gap-6 lg:flex xl:gap-8">
+				<nav
+					aria-label="Primary navigation"
+					class="hidden h-full items-center gap-6 min-[481px]:flex"
+				>
 					{#each primaryNavbarItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
@@ -285,45 +226,7 @@
 					{/each}
 				</nav>
 
-				<div class="hidden items-center justify-end gap-2 lg:flex">
-					<button
-						type="button"
-						aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-						aria-pressed={theme === 'dark'}
-						title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-						class={navbarAccentActionButtonClass}
-						on:click={toggleTheme}
-					>
-						<span class="navbar-theme-icon" aria-hidden="true">
-							<span class="navbar-theme-icon-sun">
-								<Sun size={17} strokeWidth={2} />
-							</span>
-							<span class="navbar-theme-icon-moon">
-								<Moon size={17} strokeWidth={2} />
-							</span>
-						</span>
-					</button>
-				</div>
-
-				<div class="flex items-center gap-2 lg:hidden">
-					<button
-						type="button"
-						aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-						aria-pressed={theme === 'dark'}
-						title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-						class={navbarAccentActionButtonClass}
-						on:click={toggleTheme}
-					>
-						<span class="navbar-theme-icon" aria-hidden="true">
-							<span class="navbar-theme-icon-sun">
-								<Sun size={17} strokeWidth={2} />
-							</span>
-							<span class="navbar-theme-icon-moon">
-								<Moon size={17} strokeWidth={2} />
-							</span>
-						</span>
-					</button>
-
+				<div class="flex items-center gap-2 min-[481px]:hidden">
 					<button
 						type="button"
 						class={navbarMenuButtonClass}
@@ -346,7 +249,7 @@
 			<div
 				id="mobile-navbar-menu"
 				class:mobile-navbar-panel-open={mobileOpen}
-				class="mobile-navbar-panel lg:hidden"
+				class="mobile-navbar-panel min-[481px]:hidden"
 				aria-hidden={!mobileOpen}
 			>
 				<div class="mobile-navbar-panel-inner">
@@ -403,17 +306,23 @@
 	<footer>
 		<div class="mx-auto max-w-6xl px-7 pt-6 pb-10 sm:px-7 sm:pt-8 sm:pb-12 md:px-9 lg:px-10">
 			<div class="footer-shell">
-				<div class="footer-card-body flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+				<div
+					class="footer-card-body flex flex-col gap-5 md:flex-row md:items-start md:justify-between"
+				>
 					<div class="max-w-xl text-center md:text-left">
 						<span class="footer-status-badge">Open For Opportunity</span>
 						<p class="footer-description">
-							Always excited to learn, collaborate, and create impactful AI and data-driven solutions. Let's build something together.
+							Always excited to learn, collaborate, and create impactful AI and data-driven
+							solutions. Let's build something together.
 						</p>
 					</div>
 
 					<div class="flex shrink-0 flex-col items-center gap-2 md:items-start">
 						<h3 class="footer-social-heading">Let's Connect</h3>
-						<nav aria-label="Social links" class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start">
+						<nav
+							aria-label="Social links"
+							class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start"
+						>
 							{#each socialLinks as link}
 								{@const IconComponent = socialIconMap[link.icon]}
 								<a
@@ -488,6 +397,8 @@
 	}
 
 	.navbar-shell {
+		/* Golden-section point of the 500px–550px range: 500px + (550px − 500px) / φ ≈ 531px. */
+		--navbar-width: 531px;
 		--navbar-bg-rgb: 62 134 255;
 		--navbar-bg-alpha: 0.82;
 		--navbar-border-alpha: 0.58;
@@ -495,7 +406,9 @@
 		position: relative;
 		isolation: isolate;
 		width: calc(100% - 3.5rem);
-		max-width: 58rem;
+		max-width: var(--navbar-width);
+		margin-inline: auto;
+		padding-inline: 1.5rem;
 		border: 1px solid rgb(255 255 255 / var(--navbar-border-alpha));
 		border-radius: var(--navbar-radius);
 		background-color: rgb(var(--navbar-bg-rgb) / var(--navbar-bg-alpha));
@@ -515,92 +428,6 @@
 		width: auto;
 	}
 
-	.navbar-action-button {
-		border-color: rgb(255 255 255 / 0.38);
-		background-color: rgb(25 78 168 / 0.2);
-		color: rgb(255 255 255 / 0.96);
-		touch-action: manipulation;
-		transition:
-			border-color 160ms ease,
-			background-color 160ms ease,
-			color 160ms ease;
-	}
-
-	.navbar-theme-icon {
-		position: relative;
-		display: inline-block;
-		width: 17px;
-		height: 17px;
-		flex: none;
-	}
-
-	.navbar-theme-icon-sun,
-	.navbar-theme-icon-moon {
-		position: absolute;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transition: opacity 100ms ease;
-	}
-
-	.navbar-theme-icon-sun {
-		opacity: 0;
-		transition-delay: 0ms;
-	}
-
-	.navbar-theme-icon-moon {
-		opacity: 1;
-		transition-delay: 110ms;
-	}
-
-	:root.dark .navbar-theme-icon-sun {
-		opacity: 1;
-		transition-delay: 110ms;
-	}
-
-	:root.dark .navbar-theme-icon-moon {
-		opacity: 0;
-		transition-delay: 0ms;
-	}
-
-	:root.dark .navbar-action-button {
-		border-color: rgb(255 255 255 / 0.3);
-		background-color: rgb(6 24 55 / 0.24);
-		color: rgb(255 246 199 / 0.96);
-	}
-
-	@media (hover: hover) {
-		.navbar-action-button:hover {
-			border-color: rgb(114 165 255 / 0.82);
-			background-color: #173f7a;
-			color: white;
-		}
-
-		:root.dark .navbar-action-button:hover {
-			border-color: rgb(255 233 143 / 0.9);
-			background-color: #ffd866;
-			color: #173f7a;
-		}
-	}
-
-	.navbar-action-button:active {
-		border-color: rgb(89 148 255 / 0.9);
-		background-color: #102c59;
-		color: white;
-	}
-
-	:root.dark .navbar-action-button:active {
-		border-color: #ffe998;
-		background-color: #f4c84f;
-		color: #102c59;
-	}
-
-	.navbar-action-button:focus-visible {
-		outline: 2px solid white;
-		outline-offset: 2px;
-	}
-
 	.navbar-menu-button {
 		border-color: white;
 		background-color: white;
@@ -613,27 +440,9 @@
 		color: #286edc;
 	}
 
-	:root.dark .navbar-shell {
-		--navbar-bg-alpha: 0.72;
-		--navbar-border-alpha: 0.36;
-		box-shadow:
-			0 13px 34px -20px rgb(0 0 0 / 0.78),
-			0 0 0 1px rgb(255 255 255 / 0.1) inset,
-			0 1px 0 rgb(255 255 255 / 0.2) inset,
-			0 -1px 0 rgb(0 0 0 / 0.28) inset;
-		backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.1)
-			brightness(0.9);
-		-webkit-backdrop-filter: blur(16px) saturate(var(--navbar-glass-saturation)) contrast(1.1)
-			brightness(0.9);
-	}
-
 	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
 		.navbar-shell {
 			--navbar-bg-alpha: 0.96;
-		}
-
-		:root.dark .navbar-shell {
-			--navbar-bg-alpha: 0.92;
 		}
 	}
 
@@ -643,44 +452,26 @@
 			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
 		}
-
-		:root.dark .navbar-shell {
-			--navbar-bg-alpha: 0.92;
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
-		}
 	}
 
-	@media (min-width: 640px) {
+	/*
+	 * Two navbar categories only:
+	 *  - Mobile (≤ 480px): hamburger menu with the collapsible panel.
+	 *  - Desktop (> 480px): horizontal inline links; the tablet layout uses the
+	 *    same desktop navbar.
+	 */
+	@media (min-width: 481px) {
 		.site-header {
 			--navbar-content-height: 4rem;
-			height: var(--navbar-bar-height);
+			height: auto;
 		}
 
 		.navbar-shell {
-			width: calc(100% - 3.5rem);
 			padding-inline: 1.75rem;
 		}
 
 		.navbar-shell img {
 			height: 1.39rem;
-		}
-
-		.navbar-inner {
-			height: var(--navbar-content-height);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.navbar-shell {
-			width: calc(100% - 5rem);
-			max-width: 46rem;
-		}
-	}
-
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.navbar-shell {
-			width: calc(100% - 4.5rem);
 		}
 	}
 
@@ -766,24 +557,9 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.navbar-action-button,
-		.navbar-theme-icon-sun,
-		.navbar-theme-icon-moon {
-			transition: none;
-		}
-
+		.navbar-menu-button,
 		.mobile-navbar-panel {
 			transition: none;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.site-header {
-			height: auto;
-		}
-
-		.mobile-navbar-panel {
-			display: none;
 		}
 	}
 
@@ -952,59 +728,6 @@
 		color: rgb(var(--accent-rgb));
 	}
 
-	/* ── Dark mode ── */
-
-	:root.dark .footer-shell::before {
-		--footer-bg-alpha: 0.72;
-		--footer-border-alpha: 0.36;
-		box-shadow:
-			0 13px 34px -20px rgb(0 0 0 / 0.78),
-			0 0 0 1px rgb(255 255 255 / 0.1) inset,
-			0 1px 0 rgb(255 255 255 / 0.2) inset,
-			0 -1px 0 rgb(0 0 0 / 0.28) inset;
-		backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.1)
-			brightness(0.9);
-		-webkit-backdrop-filter: blur(16px) saturate(var(--footer-glass-saturation)) contrast(1.1)
-			brightness(0.9);
-	}
-
-	:root.dark .footer-social-cta {
-		border-color: rgb(255 255 255 / 0.3);
-		background-color: rgb(6 24 55 / 0.24);
-		color: rgb(255 246 199 / 0.96);
-	}
-
-	:root.dark .footer-social-cta:hover {
-		border-color: rgb(255 233 143 / 0.9);
-		background-color: #ffd866;
-		color: #173f7a;
-	}
-
-	:root.dark .footer-social-cta:active {
-		border-color: #ffe998;
-		background-color: #f4c84f;
-		color: #102c59;
-	}
-
-	:root.dark .footer-status-badge {
-		border-color: rgb(255 255 255 / 0.2);
-		background-color: rgb(255 255 255 / 0.06);
-		color: rgb(255 246 199 / 0.95);
-	}
-
-	:root.dark .footer-copyright,
-	:root.dark .footer-made-with {
-		color: rgb(var(--text-rgb) / 0.35);
-	}
-
-	:root.dark .footer-made-with-link {
-		color: rgb(var(--text-rgb) / 0.5);
-	}
-
-	:root.dark .footer-made-with-link:hover {
-		color: rgb(var(--accent-rgb) / 0.9);
-	}
-
 	/* ── Responsive ── */
 
 	@media (min-width: 640px) {
@@ -1045,21 +768,11 @@
 		.footer-shell::before {
 			--footer-bg-alpha: 0.96;
 		}
-
-		:root.dark .footer-shell::before {
-			--footer-bg-alpha: 0.92;
-		}
 	}
 
 	@media (prefers-reduced-transparency: reduce) {
 		.footer-shell::before {
 			--footer-bg-alpha: 0.96;
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
-		}
-
-		:root.dark .footer-shell::before {
-			--footer-bg-alpha: 0.92;
 			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
 		}

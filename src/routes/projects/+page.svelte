@@ -119,7 +119,7 @@
 
 <div class="project-page mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<!-- ── Header ── -->
-	<section class="projects-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+	<section class="projects-header pt-14 pb-8 sm:pt-16 sm:pb-10 md:pt-20">
 		<div class="text-center">
 			<h1 class="type-page-title text-black">
 				{projectsPageCopy.title}
@@ -180,10 +180,7 @@
 					{/if}
 
 					<div class="projects-featured-actions">
-						<a
-							href={resolve(`/projects/${featuredProject.slug}`)}
-							class="projects-featured-cta"
-						>
+						<a href={resolve(`/projects/${featuredProject.slug}`)} class="projects-featured-cta">
 							{projectsPageCopy.detailButtonLabel}
 						</a>
 
@@ -327,14 +324,6 @@
 		--listing-focus-ring-color: rgb(var(--accent-rgb) / 0.16);
 	}
 
-	:global(:root.dark) .project-page {
-		--project-muted-color: #aeb4bf;
-		--project-border-color: rgb(var(--text-rgb) / 0.1);
-		--listing-border-hover-color: rgb(var(--accent-rgb) / 0.48);
-		--listing-border-focus-color: rgb(var(--accent-rgb) / 0.62);
-		--listing-focus-ring-color: rgb(var(--accent-rgb) / 0.18);
-	}
-
 	.projects-muted {
 		color: var(--project-muted-color);
 	}
@@ -374,8 +363,7 @@
 		border: 1px solid rgb(var(--text-rgb) / 0.12);
 		border-radius: 1rem;
 		background:
-			linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 55%),
-			var(--surface);
+			linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 55%), var(--surface);
 		overflow: hidden;
 		transition: border-color 160ms ease;
 	}
@@ -748,11 +736,6 @@
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: #3e86ff;
-	}
-
-	:global(:root.dark) .projects-card-type-badge {
-		background-color: rgb(114 167 255 / 0.16);
-		color: #72a7ff;
 	}
 
 	.projects-card-title {
