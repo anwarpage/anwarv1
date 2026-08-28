@@ -1,7 +1,7 @@
 <script lang="ts">
 	import MarkdownContent from '$lib/components/content/MarkdownContent.svelte';
 	import { ArrowLeft, ArrowUpRight, CalendarDays, Github } from '@lucide/svelte';
-	import 'highlight.js/styles/github-dark.css';
+	import 'highlight.js/styles/github.css';
 	import type { PageData } from './$types';
 
 	export let data: PageData;

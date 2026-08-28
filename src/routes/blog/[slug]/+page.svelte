@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import MarkdownContent from '$lib/components/content/MarkdownContent.svelte';
 	import { ArrowLeft, ArrowUp, CalendarDays } from '@lucide/svelte';
-	import 'highlight.js/styles/github-dark.css';
+	import 'highlight.js/styles/github.css';
 	import type { PageData } from './$types';
 
 	export let data: PageData;

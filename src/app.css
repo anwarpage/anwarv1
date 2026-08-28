@@ -346,7 +346,7 @@ select {
 	font: inherit;
 }
 
-/* Theme-aware overrides for existing utility classes */
+/* Variable-based overrides for existing utility classes */
 .bg-white {
 	background-color: var(--surface) !important;
 }
