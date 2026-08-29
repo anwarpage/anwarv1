@@ -8,12 +8,7 @@
 <article class="post-row">
 	{#if post.coverImageUrl}
 		<div class="post-row-image">
-			<img
-				src={post.coverImageUrl}
-				alt=""
-				loading="lazy"
-				class="post-row-image-img"
-			/>
+			<img src={post.coverImageUrl} alt="" loading="lazy" class="post-row-image-img" />
 		</div>
 	{/if}
 
@@ -33,7 +28,6 @@
 			{post.description}
 		</p>
 	</div>
-
 </article>
 
 <style>

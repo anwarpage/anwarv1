@@ -22,8 +22,6 @@ export const leadership: readonly ResumeTimelineItem[] = [
 		logo: '/logos/dicoding.avif',
 		location: 'Remote',
 		activityType: 'Community',
-		description: [
-			
-		]
-	},
+		description: []
+	}
 ];

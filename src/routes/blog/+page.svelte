@@ -63,7 +63,7 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<!-- ── Header ── -->
-	<section class="blog-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+	<section class="blog-header pt-14 pb-8 sm:pt-16 sm:pb-10 md:pt-20">
 		<div class="text-center">
 			<h1 class="type-page-title text-black">
 				{blogPageCopy.title}
@@ -215,8 +215,7 @@
 		border: 1px solid rgb(var(--text-rgb) / 0.12);
 		border-radius: 1rem;
 		background:
-			linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 55%),
-			var(--surface);
+			linear-gradient(135deg, rgb(var(--accent-rgb) / 0.045), transparent 55%), var(--surface);
 		overflow: hidden;
 		transition: border-color 160ms ease;
 	}

@@ -19,12 +19,13 @@ export const profile = {
 export interface SocialLink {
 	label: string;
 	url: string;
-	icon: 'github' | 'linkedin' | 'instagram' | 'mail';
+	icon: 'github' | 'linkedin' | 'instagram' | 'medium' | 'mail';
 }
 
 export const socialLinks: SocialLink[] = [
 	{ label: 'GitHub', url: 'https://github.com/mkaspulanwar', icon: 'github' },
 	{ label: 'LinkedIn', url: 'https://linkedin.com/in/mkaspulanwar', icon: 'linkedin' },
 	{ label: 'Instagram', url: 'https://instagram.com/mkaspulanwar', icon: 'instagram' },
+	{ label: 'Medium', url: 'https://medium.com/@mkaspulanwar', icon: 'medium' },
 	{ label: 'Email', url: 'mailto:mkaspulanwar2002@gmail.com', icon: 'mail' }
 ] as const;

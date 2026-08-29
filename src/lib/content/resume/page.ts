@@ -44,4 +44,13 @@ export const resumePageCopy = {
 	educationHeading: 'Education'
 } as const;
 
-export { profileData, shortDescription, expertiseAreas, education, experiences, leadership, awards, certifications };
+export {
+	profileData,
+	shortDescription,
+	expertiseAreas,
+	education,
+	experiences,
+	leadership,
+	awards,
+	certifications
+};

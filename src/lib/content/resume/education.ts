@@ -23,8 +23,6 @@ export const education: readonly ResumeTimelineItem[] = [
 		logo: '/logos/amz.avif',
 		gpa: 'GPA: 3.80 / 4.00',
 		location: 'Banjarmasin, Indonesia',
-		description: [
-			
-		]
+		description: []
 	}
 ];

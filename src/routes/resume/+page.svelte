@@ -42,7 +42,7 @@
 
 <div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<!-- ── Header ── -->
-	<section class="resume-header pt-14 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+	<section class="resume-header pt-14 pb-8 sm:pt-16 sm:pb-10 md:pt-20">
 		<div class="text-center">
 			<h1 class="type-page-title text-black">{resumePageCopy.title}</h1>
 			<p class="resume-header-desc">{resumePageCopy.description}</p>

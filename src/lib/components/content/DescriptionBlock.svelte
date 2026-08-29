@@ -155,11 +155,7 @@
 		right: 0;
 		padding-left: 2.5rem;
 		line-height: 1.68;
-		background: linear-gradient(
-			to right,
-			transparent 0%,
-			var(--surface) 35%
-		);
+		background: linear-gradient(to right, transparent 0%, var(--surface) 35%);
 	}
 
 	.desc-block.expanded .desc-toggle {

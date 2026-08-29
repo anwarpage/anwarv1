@@ -108,7 +108,7 @@ function normalizeSlug(value: string) {
 }
 
 function parseFrontmatter(rawMarkdown: string) {
-	const normalizedRawMarkdown = rawMarkdown.replace(/^﻿/, '');
+	const normalizedRawMarkdown = rawMarkdown.replace(/^\uFEFF/, '');
 	const frontmatterMatch = normalizedRawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 
 	if (!frontmatterMatch) {
@@ -278,9 +278,7 @@ export function getPublishedProjects(): ProjectListItem[] {
  * Authors control which project appears by setting `featured: true` in
  * the project's frontmatter. Date order is only used as a tiebreaker.
  */
-export function resolveFeaturedProject(
-	projects: ProjectListItem[]
-): ProjectListItem | null {
+export function resolveFeaturedProject(projects: ProjectListItem[]): ProjectListItem | null {
 	const featuredProjects = projects.filter((project) => project.featured);
 	if (featuredProjects.length === 0) return null;
 	return featuredProjects[0];

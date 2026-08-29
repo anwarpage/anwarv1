@@ -14,12 +14,6 @@ export const homeSeo = {
 } as const;
 
 export const homeSectionCopy = {
-	latestProjectsTitle: 'Latest Projects',
-	viewAllProjectsLabel: 'View All Projects',
-	viewProjectLabel: 'Explore Project',
-	latestBlogTitle: 'Latest Blog',
-	viewAllBlogLabel: 'View All Posts',
-	readArticleLabel: 'Read Article',
 	techStackTitle: 'Tech Stack',
 	availabilityTitle: 'Open to Opportunities',
 	availabilityDescription:

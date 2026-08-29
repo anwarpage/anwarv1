@@ -9,9 +9,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 		logo: '/logos/bps.avif',
 		location: 'Martapura, Indonesia',
 		activityType: 'Internship',
-		description: [
-			
-		]
+		description: []
 	},
 	// {
 	// 	organization: 'DBS Coding Camp 2026',
@@ -34,7 +32,7 @@ export const experiences: readonly ResumeTimelineItem[] = [
 	// 		'The program emphasized production-grade ML engineering — from experimentation and prototyping through deployment, monitoring, and iterative improvement.'
 	// 	]
 	// },
-	
+
 	{
 		organization: 'Google Cloud Skills Boost',
 		title: 'Google Cloud Arcade Facilitator 2025',

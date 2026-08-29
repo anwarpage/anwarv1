@@ -3,13 +3,7 @@
 	import { homeSectionCopy, homeTechStackItems } from '$lib/content/home';
 	import { profile } from '$lib/config/site';
 	import { siteSeo, toAbsoluteUrl } from '$lib/config/seo';
-	import { ArrowRight, ArrowUpRight, FileText, FolderOpen } from '@lucide/svelte';
-	import type { PageData } from './$types';
-
-	export let data: PageData;
-
-	type ProjectItem = PageData['latestProjects'][number];
-	type BlogItem = PageData['latestPosts'][number];
+	import { FileText, FolderOpen } from '@lucide/svelte';
 
 	let failedIcons: Record<string, boolean> = {};
 
@@ -19,9 +13,6 @@
 			[name]: true
 		};
 	};
-
-	const getVisibleProjectTags = (project: ProjectItem) => project.tags.slice(0, 2);
-	const getVisibleBlogTags = (post: BlogItem) => post.tags.slice(0, 2);
 </script>
 
 <svelte:head>
@@ -110,104 +101,6 @@
 			{/each}
 		</div>
 	</section>
-
-	<section class="py-10 sm:py-12">
-		<h2 class="type-section-title text-black">{homeSectionCopy.latestProjectsTitle}</h2>
-
-		<div class="latest-projects-grid mt-6">
-			{#each data.latestProjects as project}
-				<article class="latest-project-card">
-					<a href={resolve(`/projects/${project.slug}`)} class="latest-project-image-link">
-						<img
-							src={project.imageUrl ?? '/documents/profile.jpg'}
-							alt={`${project.title} preview`}
-							class="latest-project-image"
-							loading="lazy"
-						/>
-					</a>
-
-					<div class="pt-4">
-						<p class="type-data text-[12px] font-medium text-black/46">{project.dateLabel}</p>
-
-						<h3 class="latest-project-title mt-2 text-black">
-							<a href={resolve(`/projects/${project.slug}`)}>{project.title}</a>
-						</h3>
-
-						<p class="latest-project-description type-body-compact mt-2 text-black/56">
-							{project.description}
-						</p>
-
-						<div class="mt-3 flex flex-wrap gap-2">
-							{#each getVisibleProjectTags(project) as tag}
-								<span class="latest-project-tag">{tag}</span>
-							{/each}
-						</div>
-
-						<a
-							href={resolve(`/projects/${project.slug}`)}
-							class="latest-project-action mt-4 inline-flex items-center gap-2 text-sm font-semibold"
-						>
-							{homeSectionCopy.viewProjectLabel}
-							<ArrowUpRight size={15} strokeWidth={2.1} />
-						</a>
-					</div>
-				</article>
-			{/each}
-		</div>
-
-		<div class="mt-7 flex justify-center">
-			<a href={resolve('/projects')} class="view-all-projects-btn">
-				{homeSectionCopy.viewAllProjectsLabel}
-				<ArrowRight size={15} strokeWidth={2.1} />
-			</a>
-		</div>
-	</section>
-
-	<section class="py-10 sm:py-12">
-		<h2 class="type-section-title text-black">{homeSectionCopy.latestBlogTitle}</h2>
-
-		<div class="latest-blog-grid mt-6">
-			{#each data.latestPosts as post, index (post.slug)}
-				<article class="latest-blog-card">
-					<div class="latest-blog-meta">
-						<span class="latest-blog-index">{String(index + 1).padStart(2, '0')}</span>
-						<p class="type-data text-[12px] font-medium text-black/46">{post.dateLabel}</p>
-					</div>
-
-					<div class="latest-blog-content">
-						<h3 class="latest-blog-title text-black">
-							<a href={resolve(`/blog/${post.slug}`)}>{post.title}</a>
-						</h3>
-
-						<p class="latest-blog-description type-body-compact mt-2 text-black/56">
-							{post.description}
-						</p>
-
-						<div class="mt-3 flex flex-wrap gap-2">
-							{#each getVisibleBlogTags(post) as tag}
-								<span class="latest-blog-tag">{tag}</span>
-							{/each}
-						</div>
-					</div>
-
-					<a
-						href={resolve(`/blog/${post.slug}`)}
-						class="latest-blog-action inline-flex items-center gap-2 text-sm font-semibold"
-					>
-						{homeSectionCopy.readArticleLabel}
-						<ArrowUpRight size={15} strokeWidth={2.1} />
-					</a>
-				</article>
-			{/each}
-		</div>
-
-		<div class="mt-7 flex justify-center">
-			<a href={resolve('/blog')} class="view-all-blog-btn">
-				{homeSectionCopy.viewAllBlogLabel}
-				<ArrowRight size={15} strokeWidth={2.1} />
-			</a>
-		</div>
-	</section>
 </div>
 
 <style>
@@ -287,201 +180,6 @@
 		color: rgb(var(--accent-rgb));
 	}
 
-	.latest-projects-grid {
-		display: grid;
-		gap: 1.25rem;
-	}
-
-	.latest-project-card {
-		min-width: 0;
-	}
-
-	.latest-project-image-link {
-		display: block;
-		overflow: hidden;
-		border: 1px solid rgb(var(--text-rgb) / 0.12);
-		border-radius: 0.9rem;
-		background-color: rgb(var(--text-rgb) / 0.025);
-		transition: border-color 180ms ease;
-	}
-
-	.latest-project-image {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		transition: transform 220ms ease;
-	}
-
-	.latest-project-image-link:hover {
-		border-color: rgb(var(--accent-rgb) / 0.38);
-	}
-
-	.latest-project-image-link:hover .latest-project-image {
-		transform: scale(1.018);
-	}
-
-	.latest-project-title {
-		font-family: var(--font-heading);
-		font-size: 1.08rem;
-		line-height: 1.25;
-		font-weight: 800;
-		letter-spacing: -0.035em;
-	}
-
-	.latest-project-title a:hover {
-		color: rgb(var(--accent-rgb));
-	}
-
-	.latest-project-description {
-		display: -webkit-box;
-		overflow: hidden;
-		-webkit-box-orient: vertical;
-		line-clamp: 3;
-		-webkit-line-clamp: 3;
-	}
-
-	.latest-project-tag {
-		display: inline-flex;
-		border: 1px solid rgb(var(--text-rgb) / 0.1);
-		border-radius: 0.38rem;
-		padding: 0.3rem 0.46rem;
-		color: rgb(var(--text-rgb) / 0.54);
-		font-size: 0.65rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.latest-project-action {
-		color: rgb(var(--accent-rgb));
-	}
-
-	.latest-project-action:hover {
-		color: rgb(var(--accent-rgb) / 0.78);
-	}
-
-	.view-all-projects-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.48rem;
-		border: 1px solid rgb(var(--accent-rgb) / 0.38);
-		border-radius: 0.8rem;
-		padding: 0.72rem 0.92rem;
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb));
-		font-size: 0.84rem;
-		font-weight: 700;
-		transition:
-			border-color 180ms ease,
-			background-color 180ms ease;
-	}
-
-	.view-all-projects-btn:hover {
-		border-color: rgb(var(--accent-rgb) / 0.62);
-		background-color: rgb(var(--accent-rgb) / 0.17);
-	}
-
-	.latest-blog-action:hover {
-		color: rgb(var(--accent-rgb) / 0.76);
-	}
-
-	.latest-blog-grid {
-		display: grid;
-		gap: 0.7rem;
-	}
-
-	.latest-blog-card {
-		display: grid;
-		gap: 0.95rem;
-		min-width: 0;
-		border: 1px solid transparent;
-		border-radius: 0.9rem;
-		padding: 1rem;
-		background-color: rgb(var(--text-rgb) / 0.018);
-		transition:
-			border-color 180ms ease,
-			background-color 180ms ease;
-	}
-
-	.latest-blog-card:hover {
-		border-color: rgb(var(--accent-rgb) / 0.12);
-		background-color: rgb(var(--accent-rgb) / 0.025);
-	}
-
-	.latest-blog-meta {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.8rem;
-	}
-
-	.latest-blog-index {
-		font-family: var(--font-mono);
-		color: rgb(var(--accent-rgb) / 0.88);
-		font-size: 0.72rem;
-		font-weight: 800;
-		letter-spacing: 0.16em;
-	}
-
-	.latest-blog-title {
-		font-family: var(--font-heading);
-		font-size: 1.08rem;
-		line-height: 1.35;
-		font-weight: 800;
-		letter-spacing: -0.035em;
-	}
-
-	.latest-blog-title a:hover {
-		color: rgb(var(--accent-rgb));
-	}
-
-	.latest-blog-description {
-		display: -webkit-box;
-		overflow: hidden;
-		-webkit-box-orient: vertical;
-		line-clamp: 3;
-		-webkit-line-clamp: 3;
-	}
-
-	.latest-blog-tag {
-		display: inline-flex;
-		border-radius: 999px;
-		padding: 0.32rem 0.5rem;
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb) / 0.9);
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.latest-blog-action {
-		color: rgb(var(--accent-rgb));
-	}
-
-	.view-all-blog-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.48rem;
-		border: 1px solid rgb(var(--accent-rgb) / 0.38);
-		border-radius: 0.8rem;
-		padding: 0.72rem 0.92rem;
-		background-color: rgb(var(--accent-rgb) / 0.1);
-		color: rgb(var(--accent-rgb));
-		font-size: 0.84rem;
-		font-weight: 700;
-		transition:
-			border-color 180ms ease,
-			background-color 180ms ease;
-	}
-
-	.view-all-blog-btn:hover {
-		border-color: rgb(var(--accent-rgb) / 0.62);
-		background-color: rgb(var(--accent-rgb) / 0.17);
-	}
-
 	@media (min-width: 640px) {
 		.hero-intro {
 			flex-direction: row;
@@ -502,23 +200,6 @@
 
 		.hero-action {
 			width: auto;
-		}
-
-		.latest-projects-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
-		.latest-blog-card {
-			grid-template-columns: 7.5rem minmax(0, 1fr) auto;
-			align-items: start;
-			gap: 1.2rem;
-			padding: 1.1rem 1.2rem;
-		}
-
-		.latest-blog-meta {
-			display: grid;
-			justify-items: start;
-			gap: 0.55rem;
 		}
 	}
 

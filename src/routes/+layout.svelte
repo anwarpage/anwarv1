@@ -10,7 +10,7 @@
 	import spaceGroteskBoldFont from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
 	import plexMonoRegularFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 	import { page } from '$app/stores';
-	import { base, resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import {
 		Menu,
 		X,
@@ -22,68 +22,27 @@
 		ArrowUpRight,
 		Heart
 	} from '@lucide/svelte';
+	import MediumIcon from '$lib/components/icons/MediumIcon.svelte';
 
 	let mobileOpen = false;
 	let navbarShellEl: HTMLDivElement | null = null;
 
 	const navbarMenuButtonClass =
 		'navbar-menu-button inline-flex h-10 w-10 items-center justify-center rounded-xl border transition';
-	const normalizePath = (path: string) => {
-		const pathOnly = path.split(/[?#]/)[0] || '/';
-		if (pathOnly === '/') return '/';
-		return pathOnly.replace(/\/+$/, '');
-	};
-	const withBase = (href: string) => {
-		if (!href.startsWith('/')) return href;
-		return `${base}${href}`;
-	};
-	const normalizeHash = (value: string) => value.toLowerCase();
-	const getTargetHash = (href: string) => {
-		const hashIndex = href.indexOf('#');
-		if (hashIndex === -1) return '';
-		return normalizeHash(href.slice(hashIndex));
-	};
-	const matchesActivePath = (currentPath: string, currentHash: string, href: string) => {
-		const targetPath = normalizePath(withBase(href));
-		const targetHash = getTargetHash(href);
-		const pathMatches =
-			targetPath === '/'
-				? currentPath === '/'
-				: currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
-		if (!pathMatches) return false;
-		if (!targetHash) return true;
-		return normalizeHash(currentHash) === targetHash;
-	};
-	let currentPath = '/';
-	let currentHash = '';
 	let canonicalUrl: string = siteSeo.siteUrl;
-	let activeHrefSet = new Set<string>();
-	const primaryNavOrder = ['/resume', '/projects', '/blog', '/contact'] as const;
+	const primaryNavOrder = ['/resume', '/projects'] as const;
 	const navItemByHref = new Map(navItems.map((item) => [item.href, item]));
 	const primaryNavbarItems = primaryNavOrder
 		.map((href) => navItemByHref.get(href))
 		.filter((item): item is (typeof navItems)[number] => Boolean(item));
-	const mobilePrimaryNavbarItems = primaryNavbarItems.filter(
-		(item) => item.href !== profile.contact
-	);
-	const isNavItemActive = (href: string | undefined, path: string, hash: string) =>
-		typeof href === 'string' && matchesActivePath(path, hash, href);
 	const socialIconMap = {
 		github: Github,
 		linkedin: Linkedin,
 		instagram: Instagram,
+		medium: MediumIcon,
 		mail: Mail
 	} as const;
-	$: currentPath = normalizePath($page.url.pathname);
-	$: currentHash = $page.url.hash;
 	$: canonicalUrl = toAbsoluteUrl($page.url.pathname);
-	$: {
-		activeHrefSet = new Set(
-			navItems
-				.filter((item) => isNavItemActive(item.href, currentPath, currentHash))
-				.map((item) => item.href)
-		);
-	}
 	const handleWindowKeydown = (event: KeyboardEvent) => {
 		if (event.key === 'Escape' && mobileOpen) {
 			mobileOpen = false;
@@ -203,30 +162,36 @@
 <div class="min-h-screen bg-white text-black">
 	<header class="site-header sticky z-50">
 		<div bind:this={navbarShellEl} class="navbar-shell">
-			<div class="navbar-inner flex items-center justify-between gap-4">
-				<a href={resolve('/')} class="flex min-w-0 items-center">
+			<div class="navbar-inner flex items-center gap-6">
+				<a href={resolve('/')} class="flex h-full min-w-0 items-center">
 					<img src="/logos/logo_white.avif" alt="Anwar" class="object-contain" />
 				</a>
 
 				<nav
 					aria-label="Primary navigation"
-					class="hidden h-full items-center gap-6 min-[481px]:flex"
+					class="hidden h-full items-center gap-6 min-[481px]:ml-auto min-[481px]:flex"
 				>
 					{#each primaryNavbarItems as item (item.href)}
 						<a
 							href={resolve(item.href)}
-							class={`nav-font border-b py-1 text-[15px] font-medium transition ${
-								activeHrefSet.has(item.href)
-									? 'navbar-nav-link-active border-white text-white'
-									: 'navbar-nav-link border-transparent text-white/80'
-							}`}
+							class="navbar-nav-link nav-font flex h-full items-center text-[15px] font-medium transition"
 						>
 							{item.label}
 						</a>
 					{/each}
 				</nav>
 
-				<div class="flex items-center gap-2 min-[481px]:hidden">
+				<a
+					href={resolve(profile.contact)}
+					class="navbar-contact-cta hidden items-center justify-center rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition min-[481px]:flex"
+				>
+					<span class="flex items-center gap-2.5">
+						<MessageCircle size={17} strokeWidth={2} />
+						Contact
+					</span>
+				</a>
+
+				<div class="ml-auto flex items-center gap-2 min-[481px]:hidden">
 					<button
 						type="button"
 						class={navbarMenuButtonClass}
@@ -266,7 +231,7 @@
 							<ArrowUpRight size={15} strokeWidth={2} />
 						</a>
 
-						{#each mobilePrimaryNavbarItems as item (item.href)}
+						{#each primaryNavbarItems as item (item.href)}
 							<a
 								href={resolve(item.href)}
 								tabindex={mobileOpen ? 0 : -1}
@@ -283,7 +248,7 @@
 						<a
 							href={resolve(profile.contact)}
 							tabindex={mobileOpen ? 0 : -1}
-							class="mobile-dropdown-cta mt-1 flex items-center justify-center rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
+							class="navbar-contact-cta mt-1 flex items-center justify-center rounded-[1rem] px-3.5 py-3 text-[0.92rem] font-semibold tracking-[-0.01em] transition"
 							on:click={() => {
 								mobileOpen = false;
 							}}
@@ -382,10 +347,8 @@
 	.site-header {
 		--navbar-radius: 20px;
 		--navbar-content-height: 3.75rem;
-		--navbar-bar-height: calc(var(--navbar-content-height) + 2px);
 		top: 0.75rem;
-		height: var(--navbar-bar-height, 3.875rem);
-		border-bottom: 1px solid transparent;
+		height: var(--navbar-content-height, 3.75rem);
 		background-color: transparent;
 		overflow: visible;
 	}
@@ -397,19 +360,14 @@
 	}
 
 	.navbar-shell {
-		/* Golden-section point of the 500px–550px range: 500px + (550px − 500px) / φ ≈ 531px. */
-		--navbar-width: 531px;
 		--navbar-bg-rgb: 62 134 255;
 		--navbar-bg-alpha: 0.82;
-		--navbar-border-alpha: 0.58;
 		--navbar-glass-saturation: 1.618;
 		position: relative;
 		isolation: isolate;
 		width: calc(100% - 3.5rem);
-		max-width: var(--navbar-width);
 		margin-inline: auto;
 		padding-inline: 1.5rem;
-		border: 1px solid rgb(255 255 255 / var(--navbar-border-alpha));
 		border-radius: var(--navbar-radius);
 		background-color: rgb(var(--navbar-bg-rgb) / var(--navbar-bg-alpha));
 		box-shadow:
@@ -461,29 +419,51 @@
 	 *    same desktop navbar.
 	 */
 	@media (min-width: 481px) {
+		/* Bar height stays 3.75rem (60px) from the base rule; desktop only
+		   switches the header to auto height. */
 		.site-header {
-			--navbar-content-height: 4rem;
 			height: auto;
 		}
 
 		.navbar-shell {
+			width: min(calc(100% - 3.5rem), 33rem);
 			padding-inline: 1.75rem;
 		}
-
-		.navbar-shell img {
-			height: 1.39rem;
-		}
 	}
 
-	.navbar-nav-link,
-	.navbar-nav-link-active {
-		color: rgb(255 255 255 / 0.82);
-	}
-
-	.navbar-nav-link:hover,
-	.navbar-nav-link-active {
-		border-color: white;
+	.navbar-nav-link {
+		position: relative;
 		color: white;
+	}
+
+	/*
+	 * Hover underline. Links span the full bar height for their hit
+	 * area, so the indicator is offset from the bottom edge to sit directly
+	 * beneath the label instead of at the navbar's edge where it could be
+	 * clipped or hard to see.
+	 */
+	.navbar-nav-link::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0.875rem;
+		height: 1px;
+		border-radius: 9999px;
+		background-color: rgb(255 255 255 / 0.72);
+		opacity: 0;
+		transform: scaleX(0);
+		transform-origin: center;
+		transition:
+			opacity 160ms ease,
+			transform 160ms ease;
+	}
+
+	@media (hover: hover) {
+		.navbar-nav-link:hover::after {
+			opacity: 1;
+			transform: scaleX(1);
+		}
 	}
 
 	.mobile-menu-scroll {
@@ -510,7 +490,7 @@
 	}
 
 	.mobile-navbar-panel-open {
-		max-height: calc(100dvh - var(--navbar-bar-height) - 1.5rem);
+		max-height: calc(100dvh - var(--navbar-content-height) - 1.5rem);
 		opacity: 1;
 		pointer-events: auto;
 		transform: translateY(0);
@@ -545,20 +525,22 @@
 		color: white;
 	}
 
-	.mobile-dropdown-cta {
+	/* Shared by the desktop navbar Contact button and the mobile menu CTA. */
+	.navbar-contact-cta {
 		border: 1px solid white;
 		background-color: white;
 		color: #3e86ff;
 	}
 
-	.mobile-dropdown-cta:hover {
+	.navbar-contact-cta:hover {
 		border-color: rgb(255 255 255 / 0.9);
 		background-color: rgb(255 255 255 / 0.9);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.navbar-menu-button,
-		.mobile-navbar-panel {
+		.mobile-navbar-panel,
+		.navbar-nav-link::after {
 			transition: none;
 		}
 	}

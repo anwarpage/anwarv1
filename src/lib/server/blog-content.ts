@@ -278,8 +278,7 @@ const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 				coverImageUrl,
 				featured: frontmatter.featured ?? false,
 				type:
-						frontmatter.type ??
-						(category.toLowerCase() === 'publications' ? 'publication' : 'blog'),
+					frontmatter.type ?? (category.toLowerCase() === 'publications' ? 'publication' : 'blog'),
 				contentHtml: renderMarkdownToHtml(content),
 				readTimeMinutes: estimateReadTimeMinutes(content),
 				author: {
