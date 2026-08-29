@@ -74,7 +74,7 @@
 
 		<div class="mt-6 grid grid-cols-4 gap-x-2 gap-y-4 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-9">
 			{#each homeTechStackItems as item (item.name)}
-				<div class="group flex flex-col items-center text-center">
+				<div class="tech-stack-item flex flex-col items-center text-center">
 					<div
 						class="tech-icon-shell flex h-[3.5rem] w-[3.5rem] items-center justify-center rounded-[1rem]"
 					>
@@ -85,7 +85,7 @@
 								src={item.icon}
 								alt={item.name}
 								class="tech-icon-image h-[1.58rem] w-[1.58rem] object-contain sm:h-[1.62rem] sm:w-[1.62rem]"
-								style={`--tech-icon-scale:${item.scale ?? 1};--tech-gray-light:${item.grayLight ?? 0.95};--tech-contrast-light:${item.contrastLight ?? 1.03};`}
+								style={`--tech-icon-scale:${item.scale ?? 1}`}
 								loading="lazy"
 								on:error={() => setIconFailed(item.name)}
 							/>
@@ -247,35 +247,17 @@
 	.tech-icon-shell {
 		border: 1px solid rgb(var(--text-rgb) / 0.14);
 		background-color: rgb(var(--surface-rgb) / 0.9);
-		transition:
-			border-color 180ms ease,
-			transform 180ms ease;
+		transition: transform 180ms ease;
 	}
 
-	.group:hover .tech-icon-shell {
-		border-color: rgb(var(--accent-rgb) / 0.68);
-		background-color: rgb(var(--accent-rgb) / 0.07);
-		transform: translateY(-1px);
+	@media (hover: hover) {
+		.tech-stack-item:hover .tech-icon-shell {
+			transform: translateY(-1px);
+		}
 	}
 
 	.tech-icon-image {
-		opacity: 0.84;
-		filter: grayscale(1) saturate(0) contrast(var(--tech-contrast-light, 1.03))
-			brightness(var(--tech-gray-light, 0.95));
 		transform: scale(var(--tech-icon-scale, 1));
-		transition:
-			filter 180ms ease,
-			opacity 180ms ease,
-			transform 180ms ease;
-	}
-
-	.group:hover .tech-icon-image {
-		opacity: 1;
-		filter: none;
-	}
-
-	.group:hover .tech-fallback {
-		color: rgb(var(--text-rgb) / 0.82);
 	}
 
 	.tech-fallback {
@@ -284,5 +266,15 @@
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		color: rgb(var(--text-rgb) / 0.62);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tech-icon-shell {
+			transition: none;
+		}
+
+		.tech-stack-item:hover .tech-icon-shell {
+			transform: none;
+		}
 	}
 </style>

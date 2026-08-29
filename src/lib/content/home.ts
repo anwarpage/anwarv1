@@ -3,8 +3,6 @@ export type HomeTechItem = {
 	icon: string;
 	fallback: string;
 	scale?: number;
-	grayLight?: number;
-	contrastLight?: number;
 };
 
 export const homeSeo = {
@@ -27,110 +25,92 @@ export const homeTechStackItems: readonly HomeTechItem[] = [
 		name: 'Python',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
 		fallback: 'Py',
-		scale: 1.18,
-		grayLight: 0.8
+		scale: 1.18
 	},
 	{
 		name: 'JupyterLab',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
-		fallback: 'JL',
-		grayLight: 0.95
+		fallback: 'JL'
 	},
 	{
 		name: 'C++',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
 		fallback: 'C++',
-		scale: 1.2,
-		grayLight: 0.9
+		scale: 1.2
 	},
 	{
 		name: 'Svelte',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg',
-		fallback: 'Sv',
-		grayLight: 0.94
+		fallback: 'Sv'
 	},
 	{
 		name: 'Next.js',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
-		fallback: 'Nx',
-		grayLight: 0.9
+		fallback: 'Nx'
 	},
 	{
 		name: 'FastAPI',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
-		fallback: 'Fa',
-		grayLight: 0.96
+		fallback: 'Fa'
 	},
 	{
 		name: 'Git',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-		fallback: 'Git',
-		grayLight: 0.94
+		fallback: 'Git'
 	},
 	{
 		name: 'TypeScript',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-		fallback: 'TS',
-		grayLight: 0.94
+		fallback: 'TS'
 	},
 	{
 		name: 'Vite',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
-		fallback: 'Vi',
-		grayLight: 0.95
+		fallback: 'Vi'
 	},
 	{
 		name: 'Tailwind',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-		fallback: 'Tw',
-		grayLight: 0.95
+		fallback: 'Tw'
 	},
 	{
 		name: 'TensorFlow',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
-		fallback: 'Tf',
-		grayLight: 0.94
+		fallback: 'Tf'
 	},
 	{
 		name: 'PyTorch',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
-		fallback: 'Pt',
-		grayLight: 0.93
+		fallback: 'Pt'
 	},
 	{
 		name: 'Power BI',
 		icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23F2C811',
-		fallback: 'BI',
-		grayLight: 0.94
+		fallback: 'BI'
 	},
 	{
 		name: 'Tableau',
 		icon: 'https://api.iconify.design/simple-icons:tableau.svg?color=%23E97627',
-		fallback: 'Tb',
-		grayLight: 0.94
+		fallback: 'Tb'
 	},
 	{
 		name: 'Anaconda',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg',
-		fallback: 'An',
-		grayLight: 0.95
+		fallback: 'An'
 	},
 	{
 		name: 'Google Colab',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
-		fallback: 'GC',
-		grayLight: 0.95
+		fallback: 'GC'
 	},
 	{
 		name: 'Appwrite',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/appwrite/appwrite-original.svg',
-		fallback: 'Aw',
-		grayLight: 0.95
+		fallback: 'Aw'
 	},
 	{
 		name: 'Vercel',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
-		fallback: 'Vc',
-		grayLight: 0.86
+		fallback: 'Vc'
 	}
 ];
