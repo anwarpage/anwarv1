@@ -9,6 +9,9 @@
 
 	let failedIcons: Record<string, boolean> = {};
 	let heroStageEl: HTMLElement;
+	let heroFrameEl: HTMLElement;
+	let heroCtaAnchorEl: HTMLElement;
+	let heroSocialLinksEl: HTMLElement;
 	let heroVideoEl: HTMLVideoElement;
 
 	const setIconFailed = (name: string) => {
@@ -22,6 +25,13 @@
 		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 		let heroIsVisible = true;
 		let frameRequest = 0;
+		let resizeTimer = 0;
+		let stageTop = 0;
+		let travel = 1;
+		let frameWidth = 1;
+		let frameHeight = 1;
+		let maxInset = 14;
+		let lastProgress = -1;
 
 		const syncVideoPlayback = () => {
 			if (!heroVideoEl) return;
@@ -36,55 +46,90 @@
 			});
 		};
 
+		const resetHeroStyles = () => {
+			heroFrameEl.style.removeProperty('transform');
+			heroFrameEl.style.removeProperty('border-radius');
+			heroCtaAnchorEl.style.removeProperty('translate');
+			heroSocialLinksEl.style.removeProperty('translate');
+			lastProgress = -1;
+		};
+
+		const measureHero = () => {
+			const stageRect = heroStageEl.getBoundingClientRect();
+			stageTop = Math.max(0, stageRect.top + window.scrollY);
+			frameWidth = Math.max(1, heroFrameEl.offsetWidth);
+			frameHeight = Math.max(1, heroFrameEl.offsetHeight);
+			travel = Math.max(1, heroStageEl.offsetHeight - frameHeight);
+			maxInset = Math.min(48, Math.max(14, frameWidth * 0.035));
+		};
+
 		const updateHero = () => {
 			frameRequest = 0;
-			if (!heroStageEl || motionQuery.matches) return;
+			if (motionQuery.matches) return;
 
-			const stageTop = Math.max(0, heroStageEl.getBoundingClientRect().top + window.scrollY);
-			const travel = Math.max(1, heroStageEl.offsetHeight - window.innerHeight);
 			const progress = Math.min(1, Math.max(0, (window.scrollY - stageTop) / travel));
-			const maxInset = Math.min(48, Math.max(14, window.innerWidth * 0.035));
+			if (Math.abs(progress - lastProgress) < 0.001) return;
 
-			heroStageEl.style.setProperty('--hero-progress', progress.toFixed(4));
-			heroStageEl.style.setProperty('--hero-inset', `${(progress * maxInset).toFixed(2)}px`);
-			heroStageEl.style.setProperty('--hero-radius', `${(progress * 32).toFixed(2)}px`);
+			const inset = progress * maxInset;
+			const scaleX = 1 - (inset * 2) / frameWidth;
+			const scaleY = 1 - (inset * 2) / frameHeight;
+
+			heroFrameEl.style.transform = `scale3d(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)}, 1)`;
+			heroFrameEl.style.borderRadius = `${(progress * 32).toFixed(2)}px`;
+			heroCtaAnchorEl.style.translate = `0 ${(-inset).toFixed(2)}px`;
+			heroSocialLinksEl.style.translate = `${(-inset).toFixed(2)}px ${(-inset).toFixed(2)}px`;
+			lastProgress = progress;
 		};
 
 		const requestHeroUpdate = () => {
-			if (!frameRequest) frameRequest = window.requestAnimationFrame(updateHero);
+			if (heroIsVisible && !frameRequest) frameRequest = window.requestAnimationFrame(updateHero);
+		};
+
+		const handleResize = () => {
+			if (resizeTimer) window.clearTimeout(resizeTimer);
+			resizeTimer = window.setTimeout(() => {
+				resizeTimer = 0;
+				measureHero();
+				lastProgress = -1;
+				requestHeroUpdate();
+			}, 120);
 		};
 
 		const visibilityObserver = new IntersectionObserver(
 			([entry]) => {
 				heroIsVisible = entry.isIntersecting;
+				if (heroIsVisible) requestHeroUpdate();
 				syncVideoPlayback();
 			},
 			{ threshold: 0.01 }
 		);
 
 		const handleMotionPreference = () => {
-			heroStageEl.style.removeProperty('--hero-progress');
-			heroStageEl.style.removeProperty('--hero-inset');
-			heroStageEl.style.removeProperty('--hero-radius');
-			requestHeroUpdate();
+			resetHeroStyles();
+			if (!motionQuery.matches) {
+				measureHero();
+				requestHeroUpdate();
+			}
 			syncVideoPlayback();
 		};
 
 		visibilityObserver.observe(heroStageEl);
 		window.addEventListener('scroll', requestHeroUpdate, { passive: true });
-		window.addEventListener('resize', requestHeroUpdate, { passive: true });
+		window.addEventListener('resize', handleResize, { passive: true });
 		document.addEventListener('visibilitychange', syncVideoPlayback);
 		motionQuery.addEventListener('change', handleMotionPreference);
-		updateHero();
+		measureHero();
+		if (!motionQuery.matches) updateHero();
 		syncVideoPlayback();
 
 		return () => {
 			visibilityObserver.disconnect();
 			window.removeEventListener('scroll', requestHeroUpdate);
-			window.removeEventListener('resize', requestHeroUpdate);
+			window.removeEventListener('resize', handleResize);
 			document.removeEventListener('visibilitychange', syncVideoPlayback);
 			motionQuery.removeEventListener('change', handleMotionPreference);
 			if (frameRequest) window.cancelAnimationFrame(frameRequest);
+			if (resizeTimer) window.clearTimeout(resizeTimer);
 		};
 	});
 </script>
@@ -104,7 +149,7 @@
 
 <section bind:this={heroStageEl} class="hero-stage" aria-labelledby="hero-title">
 	<div class="hero-sticky">
-		<div class="hero-frame">
+		<div bind:this={heroFrameEl} class="hero-frame">
 			<video
 				bind:this={heroVideoEl}
 				class="hero-video"
@@ -120,44 +165,44 @@
 				<source src="/hero/developer-work.mp4" type="video/mp4" />
 			</video>
 			<div class="hero-scrim" aria-hidden="true"></div>
-
-			<div class="hero-copy">
-				<h1 id="hero-title" class="hero-title" aria-label={profile.homeHeadline}>
-					<span class="hero-title-line" aria-hidden="true">Where Data</span>
-					<span class="hero-title-line hero-title-emphasis" aria-hidden="true">
-						Becomes Intelligence
-					</span>
-				</h1>
-
-				<div class="hero-identity">
-					<p class="hero-name">{profile.name}</p>
-					<p class="hero-role">{profile.role}</p>
-				</div>
-			</div>
-
-			<div class="hero-cta-anchor">
-				<a href={resolve('/projects')} class="hero-cta">
-					<span>See My Work</span>
-					<span class="hero-cta-icon" aria-hidden="true">
-						<ArrowUpRight size={17} strokeWidth={2.2} />
-					</span>
-				</a>
-			</div>
-
-			<nav class="hero-social-links" aria-label="Social media links">
-				{#each socialLinks as link}
-					<a
-						href={link.url}
-						target={link.icon === 'mail' ? undefined : '_blank'}
-						rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
-						class="hero-social-link"
-						aria-label={link.label}
-					>
-						<SocialIcon icon={link.icon} size={20} strokeWidth={2.6} />
-					</a>
-				{/each}
-			</nav>
 		</div>
+
+		<div class="hero-copy">
+			<h1 id="hero-title" class="hero-title" aria-label={profile.homeHeadline}>
+				<span class="hero-title-line" aria-hidden="true">Where Data</span>
+				<span class="hero-title-line hero-title-emphasis" aria-hidden="true">
+					Becomes Intelligence
+				</span>
+			</h1>
+
+			<div class="hero-identity">
+				<p class="hero-name">{profile.name}</p>
+				<p class="hero-role">{profile.role}</p>
+			</div>
+		</div>
+
+		<div bind:this={heroCtaAnchorEl} class="hero-cta-anchor">
+			<a href={resolve('/projects')} class="hero-cta">
+				<span>See My Work</span>
+				<span class="hero-cta-icon" aria-hidden="true">
+					<ArrowUpRight size={17} strokeWidth={2.2} />
+				</span>
+			</a>
+		</div>
+
+		<nav bind:this={heroSocialLinksEl} class="hero-social-links" aria-label="Social media links">
+			{#each socialLinks as link}
+				<a
+					href={link.url}
+					target={link.icon === 'mail' ? undefined : '_blank'}
+					rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
+					class="hero-social-link"
+					aria-label={link.label}
+				>
+					<SocialIcon icon={link.icon} size={20} strokeWidth={2.6} />
+				</a>
+			{/each}
+		</nav>
 	</div>
 </section>
 
@@ -200,9 +245,6 @@
 
 <style>
 	.hero-stage {
-		--hero-progress: 0;
-		--hero-inset: 0px;
-		--hero-radius: 0px;
 		position: relative;
 		height: 170svh;
 		margin-top: -3.75rem;
@@ -212,20 +254,22 @@
 		position: sticky;
 		top: 0;
 		height: 100svh;
-		padding: var(--hero-inset);
+		container-type: inline-size;
 	}
 
 	.hero-frame {
-		position: relative;
+		position: absolute;
+		inset: 0;
 		isolation: isolate;
-		container-type: inline-size;
-		width: 100%;
-		height: 100%;
-		border-radius: var(--hero-radius);
+		border-radius: 0;
 		background: #111820 url('/hero/developer-work-poster.jpg') center / cover no-repeat;
 		box-shadow: 0 28px 70px -32px rgb(5 24 54 / 0.65);
 		overflow: hidden;
-		transform: translateZ(0);
+		transform: scale3d(1, 1, 1);
+		transform-origin: center;
+		contain: paint;
+		will-change: transform;
+		backface-visibility: hidden;
 	}
 
 	.hero-video,
@@ -251,6 +295,7 @@
 
 	.hero-copy {
 		position: absolute;
+		z-index: 1;
 		inset: 0;
 		display: flex;
 		flex-direction: column;
@@ -321,9 +366,11 @@
 
 	.hero-cta-anchor {
 		position: absolute;
+		z-index: 2;
 		bottom: max(1.5rem, env(safe-area-inset-bottom));
 		left: 50%;
 		transform: translateX(-50%);
+		will-change: translate;
 	}
 
 	.hero-cta {
@@ -379,12 +426,14 @@
 
 	.hero-social-links {
 		position: absolute;
+		z-index: 2;
 		right: clamp(1.25rem, 2.5vw, 2.25rem);
 		bottom: max(1.25rem, env(safe-area-inset-bottom));
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 0.2rem;
+		will-change: translate;
 	}
 
 	.hero-social-link {
@@ -550,6 +599,14 @@
 		.hero-frame {
 			border-radius: 1.5rem;
 			box-shadow: 0 24px 60px -36px rgb(5 24 54 / 0.6);
+			transform: none;
+			will-change: auto;
+		}
+
+		.hero-cta-anchor,
+		.hero-social-links {
+			translate: none;
+			will-change: auto;
 		}
 
 		.hero-video {
