@@ -11,18 +11,8 @@
 	import plexMonoRegularFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 	import { page } from '$app/stores';
 	import { resolve } from '$app/paths';
-	import {
-		Menu,
-		X,
-		Github,
-		Linkedin,
-		Mail,
-		MessageCircle,
-		Instagram,
-		ArrowUpRight,
-		Heart
-	} from '@lucide/svelte';
-	import MediumIcon from '$lib/components/icons/MediumIcon.svelte';
+	import SocialIcon from '$lib/components/icons/SocialIcon.svelte';
+	import { Menu, X, MessageCircle, ArrowUpRight, Heart } from '@lucide/svelte';
 
 	let mobileOpen = false;
 	let navbarShellEl: HTMLDivElement | null = null;
@@ -35,13 +25,6 @@
 	const primaryNavbarItems = primaryNavOrder
 		.map((href) => navItemByHref.get(href))
 		.filter((item): item is (typeof navItems)[number] => Boolean(item));
-	const socialIconMap = {
-		github: Github,
-		linkedin: Linkedin,
-		instagram: Instagram,
-		medium: MediumIcon,
-		mail: Mail
-	} as const;
 	$: canonicalUrl = toAbsoluteUrl($page.url.pathname);
 	const handleWindowKeydown = (event: KeyboardEvent) => {
 		if (event.key === 'Escape' && mobileOpen) {
@@ -289,7 +272,6 @@
 							class="flex flex-wrap items-start justify-center gap-2.5 md:justify-start"
 						>
 							{#each socialLinks as link}
-								{@const IconComponent = socialIconMap[link.icon]}
 								<a
 									href={link.url}
 									target={link.icon === 'mail' ? undefined : '_blank'}
@@ -297,7 +279,7 @@
 									class="footer-social-cta"
 									aria-label={link.label}
 								>
-									<IconComponent size={18} strokeWidth={2} />
+									<SocialIcon icon={link.icon} size={18} strokeWidth={2} />
 								</a>
 							{/each}
 						</nav>

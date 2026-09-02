@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import SocialIcon from '$lib/components/icons/SocialIcon.svelte';
 	import { homeSectionCopy, homeTechStackItems } from '$lib/content/home';
-	import { profile } from '$lib/config/site';
+	import { profile, socialLinks } from '$lib/config/site';
 	import { siteSeo, toAbsoluteUrl } from '$lib/config/seo';
-	import { FileText, FolderOpen } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
+	import { onMount } from 'svelte';
 
 	let failedIcons: Record<string, boolean> = {};
+	let heroStageEl: HTMLElement;
+	let heroVideoEl: HTMLVideoElement;
 
 	const setIconFailed = (name: string) => {
 		failedIcons = {
@@ -13,6 +17,76 @@
 			[name]: true
 		};
 	};
+
+	onMount(() => {
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let heroIsVisible = true;
+		let frameRequest = 0;
+
+		const syncVideoPlayback = () => {
+			if (!heroVideoEl) return;
+
+			if (motionQuery.matches || !heroIsVisible || document.hidden) {
+				heroVideoEl.pause();
+				return;
+			}
+
+			void heroVideoEl.play().catch(() => {
+				// The poster remains visible if a browser blocks autoplay.
+			});
+		};
+
+		const updateHero = () => {
+			frameRequest = 0;
+			if (!heroStageEl || motionQuery.matches) return;
+
+			const stageTop = Math.max(0, heroStageEl.getBoundingClientRect().top + window.scrollY);
+			const travel = Math.max(1, heroStageEl.offsetHeight - window.innerHeight);
+			const progress = Math.min(1, Math.max(0, (window.scrollY - stageTop) / travel));
+			const maxInset = Math.min(48, Math.max(14, window.innerWidth * 0.035));
+
+			heroStageEl.style.setProperty('--hero-progress', progress.toFixed(4));
+			heroStageEl.style.setProperty('--hero-inset', `${(progress * maxInset).toFixed(2)}px`);
+			heroStageEl.style.setProperty('--hero-radius', `${(progress * 32).toFixed(2)}px`);
+		};
+
+		const requestHeroUpdate = () => {
+			if (!frameRequest) frameRequest = window.requestAnimationFrame(updateHero);
+		};
+
+		const visibilityObserver = new IntersectionObserver(
+			([entry]) => {
+				heroIsVisible = entry.isIntersecting;
+				syncVideoPlayback();
+			},
+			{ threshold: 0.01 }
+		);
+
+		const handleMotionPreference = () => {
+			heroStageEl.style.removeProperty('--hero-progress');
+			heroStageEl.style.removeProperty('--hero-inset');
+			heroStageEl.style.removeProperty('--hero-radius');
+			requestHeroUpdate();
+			syncVideoPlayback();
+		};
+
+		visibilityObserver.observe(heroStageEl);
+		window.addEventListener('scroll', requestHeroUpdate, { passive: true });
+		window.addEventListener('resize', requestHeroUpdate, { passive: true });
+		document.addEventListener('visibilitychange', syncVideoPlayback);
+		motionQuery.addEventListener('change', handleMotionPreference);
+		updateHero();
+		syncVideoPlayback();
+
+		return () => {
+			visibilityObserver.disconnect();
+			window.removeEventListener('scroll', requestHeroUpdate);
+			window.removeEventListener('resize', requestHeroUpdate);
+			document.removeEventListener('visibilitychange', syncVideoPlayback);
+			motionQuery.removeEventListener('change', handleMotionPreference);
+			if (frameRequest) window.cancelAnimationFrame(frameRequest);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -28,45 +102,66 @@
 	<meta name="twitter:url" content={toAbsoluteUrl('/')} />
 </svelte:head>
 
-<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
-	<section
-		class="hero-section flex min-h-[calc(100svh-73px)] items-center sm:min-h-[calc(100svh-81px)]"
-	>
-		<div class="hero-copy mx-auto max-w-4xl text-center">
-			<div class="hero-intro">
-				<p class="hero-name nav-font">{profile.name}</p>
-				<span class="hero-intro-divider" aria-hidden="true"></span>
-				<p class="hero-role type-data">{profile.role}</p>
+<section bind:this={heroStageEl} class="hero-stage" aria-labelledby="hero-title">
+	<div class="hero-sticky">
+		<div class="hero-frame">
+			<video
+				bind:this={heroVideoEl}
+				class="hero-video"
+				poster="/hero/developer-work-poster.jpg"
+				muted
+				autoplay
+				loop
+				playsinline
+				preload="metadata"
+				aria-hidden="true"
+				tabindex="-1"
+			>
+				<source src="/hero/developer-work.mp4" type="video/mp4" />
+			</video>
+			<div class="hero-scrim" aria-hidden="true"></div>
+
+			<div class="hero-copy">
+				<h1 id="hero-title" class="hero-title" aria-label={profile.homeHeadline}>
+					<span class="hero-title-line" aria-hidden="true">Where Data</span>
+					<span class="hero-title-line hero-title-emphasis" aria-hidden="true">
+						Becomes Intelligence
+					</span>
+				</h1>
+
+				<div class="hero-identity">
+					<p class="hero-name">{profile.name}</p>
+					<p class="hero-role">{profile.role}</p>
+				</div>
 			</div>
 
-			<h1 class="hero-title font-extrabold text-black">
-				{profile.homeHeadline}
-			</h1>
-
-			<p class="hero-description type-body-lg mx-auto mt-5 max-w-2xl text-black/58">
-				{profile.homeDescription}
-			</p>
-
-			<div class="hero-actions mt-7 flex flex-wrap items-center justify-center gap-3">
-				<a
-					href={resolve('/projects')}
-					class="hero-action hero-btn-primary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-				>
-					<FolderOpen size={15} strokeWidth={2.1} />
-					Explore Projects
-				</a>
-
-				<a
-					href={resolve(profile.resume)}
-					class="hero-action hero-btn-secondary inline-flex items-center justify-center gap-2 rounded-[0.85rem] border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-black/15 focus-visible:outline-none"
-				>
-					<FileText size={15} strokeWidth={2.1} />
-					{homeSectionCopy.viewResumeLabel}
+			<div class="hero-cta-anchor">
+				<a href={resolve('/projects')} class="hero-cta">
+					<span>See My Work</span>
+					<span class="hero-cta-icon" aria-hidden="true">
+						<ArrowUpRight size={17} strokeWidth={2.2} />
+					</span>
 				</a>
 			</div>
+
+			<nav class="hero-social-links" aria-label="Social media links">
+				{#each socialLinks as link}
+					<a
+						href={link.url}
+						target={link.icon === 'mail' ? undefined : '_blank'}
+						rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
+						class="hero-social-link"
+						aria-label={link.label}
+					>
+						<SocialIcon icon={link.icon} size={20} strokeWidth={2.6} />
+					</a>
+				{/each}
+			</nav>
 		</div>
-	</section>
+	</div>
+</section>
 
+<div class="mx-auto max-w-6xl px-7 sm:px-7 md:px-9 lg:px-10">
 	<section class="py-10 sm:py-12">
 		<div>
 			<h2 class="type-section-title text-black">{homeSectionCopy.techStackTitle}</h2>
@@ -104,143 +199,313 @@
 </div>
 
 <style>
-	.hero-title {
-		max-width: 13ch;
-		margin-inline: auto;
-		font-size: clamp(2.75rem, 8vw, 5.5rem);
-		line-height: 0.98;
-		letter-spacing: -0.085em;
+	.hero-stage {
+		--hero-progress: 0;
+		--hero-inset: 0px;
+		--hero-radius: 0px;
+		position: relative;
+		height: 170svh;
+		margin-top: -3.75rem;
 	}
 
-	.hero-intro {
+	.hero-sticky {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		padding: var(--hero-inset);
+	}
+
+	.hero-frame {
+		position: relative;
+		isolation: isolate;
+		container-type: inline-size;
+		width: 100%;
+		height: 100%;
+		border-radius: var(--hero-radius);
+		background: #111820 url('/hero/developer-work-poster.jpg') center / cover no-repeat;
+		box-shadow: 0 28px 70px -32px rgb(5 24 54 / 0.65);
+		overflow: hidden;
+		transform: translateZ(0);
+	}
+
+	.hero-video,
+	.hero-scrim {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.hero-video {
+		z-index: -2;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.hero-scrim {
+		z-index: -1;
+		background:
+			radial-gradient(circle at 50% 43%, transparent 0%, rgb(4 8 14 / 0.24) 68%),
+			linear-gradient(180deg, rgb(3 7 12 / 0.5), rgb(3 7 12 / 0.38) 45%, rgb(3 7 12 / 0.72));
+	}
+
+	.hero-copy {
+		position: absolute;
+		inset: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.45rem;
-		margin-bottom: 1.65rem;
+		justify-content: center;
+		max-width: 76rem;
+		margin-inline: auto;
+		padding: clamp(6.75rem, 12vh, 9rem) clamp(1.5rem, 6vw, 5rem) 10rem;
+		color: white;
+		text-align: center;
+		text-shadow: 0 2px 28px rgb(2 11 24 / 0.5);
+	}
+
+	.hero-title {
+		width: 100%;
+		max-width: 16ch;
+		margin-inline: auto;
+		font-size: clamp(3rem, 6.6vw, 6.35rem);
+		line-height: 0.96;
+		font-weight: 650;
+		letter-spacing: -0.068em;
+		text-wrap: balance;
+	}
+
+	.hero-title-line {
+		display: block;
+		max-width: 100%;
+		margin-inline: auto;
+		white-space: nowrap;
+	}
+
+	.hero-title-emphasis {
+		margin-top: 0.12em;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 0.93em;
+		font-style: italic;
+		font-weight: 400;
+		letter-spacing: -0.06em;
+	}
+
+	.hero-identity {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(0.45rem, 0.8vh, 0.6rem);
+		margin-top: clamp(1.85rem, 3.4vh, 2.65rem);
 	}
 
 	.hero-name,
 	.hero-role {
-		font-size: 0.69rem;
-		font-weight: 700;
-		letter-spacing: 0.15em;
+		font-weight: 600;
 		text-transform: uppercase;
 	}
 
 	.hero-name {
-		color: rgb(var(--text-rgb) / 0.78);
+		font-family: var(--font-heading);
+		font-size: clamp(0.76rem, 1vw, 0.88rem);
+		letter-spacing: 0.14em;
+		color: rgb(255 255 255 / 0.96);
 	}
 
 	.hero-role {
-		color: rgb(var(--accent-rgb));
+		font-family: var(--font-mono);
+		font-size: clamp(0.6rem, 0.82vw, 0.7rem);
+		letter-spacing: 0.1em;
+		color: rgb(255 255 255 / 0.68);
 	}
 
-	.hero-intro-divider {
-		display: block;
-		width: 1.8rem;
-		height: 1px;
-		background-color: rgb(var(--text-rgb) / 0.22);
+	.hero-cta-anchor {
+		position: absolute;
+		bottom: max(1.5rem, env(safe-area-inset-bottom));
+		left: 50%;
+		transform: translateX(-50%);
 	}
 
-	.hero-description {
-		line-height: 1.7;
+	.hero-cta {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 1rem;
+		min-height: 3.15rem;
+		padding: 0.38rem 0.4rem 0.38rem 1.15rem;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: 1rem;
+		background: rgb(9 15 23 / 0.34);
+		color: white;
+		font-family: var(--font-heading);
+		font-size: 0.92rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+		white-space: nowrap;
+		box-shadow:
+			0 18px 42px -18px rgb(0 0 0 / 0.82),
+			0 1px 0 rgb(255 255 255 / 0.15) inset;
+		backdrop-filter: blur(16px) saturate(1.2);
+		-webkit-backdrop-filter: blur(16px) saturate(1.2);
+		text-shadow: none;
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease,
+			transform 180ms ease,
+			box-shadow 180ms ease;
 	}
 
-	.hero-actions {
+	.hero-cta-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.42rem;
+		height: 2.42rem;
+		border: 1px solid white;
+		border-radius: 0.67rem;
+		background: white;
+		color: #101923;
+		box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.85);
+		transition:
+			background-color 180ms ease,
+			color 180ms ease,
+			transform 180ms ease;
+	}
+
+	.hero-cta:focus-visible {
+		outline: 3px solid white;
+		outline-offset: 4px;
+	}
+
+	.hero-social-links {
+		position: absolute;
+		right: clamp(1.25rem, 2.5vw, 2.25rem);
+		bottom: max(1.25rem, env(safe-area-inset-bottom));
+		display: flex;
 		flex-direction: column;
-		width: min(100%, 15.5rem);
-		margin-inline: auto;
+		align-items: center;
+		gap: 0.2rem;
 	}
 
-	.hero-action {
-		width: 100%;
+	.hero-social-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 0.5rem;
+		color: white;
+		filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.7));
+		touch-action: manipulation;
+		transition:
+			opacity 180ms ease,
+			transform 180ms ease;
 	}
 
-	.hero-btn-primary {
-		border-color: rgb(var(--accent-rgb) / 0.55);
-		background-color: rgb(var(--accent-rgb) / 0.15);
-		color: rgb(var(--accent-rgb));
-	}
-
-	.hero-btn-primary:hover {
-		border-color: rgb(var(--accent-rgb) / 0.72);
-		background-color: rgb(var(--accent-rgb) / 0.24);
-	}
-
-	.hero-btn-secondary {
-		border-color: rgb(var(--text-rgb) / 0.16);
-		background-color: rgb(var(--surface-rgb) / 0.88);
-		color: rgb(var(--text-rgb) / 0.74);
-	}
-
-	.hero-btn-secondary:hover {
-		border-color: rgb(var(--accent-rgb) / 0.5);
-		background-color: rgb(var(--accent-rgb) / 0.08);
-		color: rgb(var(--accent-rgb));
-	}
-
-	@media (min-width: 640px) {
-		.hero-intro {
-			flex-direction: row;
-			justify-content: center;
-			gap: 0.75rem;
-			margin-bottom: 1.8rem;
+	@media (hover: hover) {
+		.hero-cta:hover {
+			transform: translateY(-2px);
+			border-color: rgb(255 255 255 / 0.45);
+			background: rgb(255 255 255 / 0.2);
+			box-shadow: 0 15px 32px -16px rgb(0 0 0 / 0.8);
 		}
 
-		.hero-intro-divider {
-			width: 1px;
-			height: 0.85rem;
+		.hero-cta:hover .hero-cta-icon {
+			transform: rotate(4deg) translate(1px, -1px);
 		}
 
-		.hero-actions {
-			flex-direction: row;
-			width: auto;
-		}
-
-		.hero-action {
-			width: auto;
+		.hero-social-link:hover {
+			opacity: 0.72;
+			transform: translateX(-3px);
 		}
 	}
 
-	@media (max-width: 639.98px) {
+	.hero-cta:active {
+		transform: translateY(1px) scale(0.985);
+	}
+
+	.hero-cta:active .hero-cta-icon {
+		background: rgb(232 238 247);
+		transform: scale(0.96);
+	}
+
+	.hero-social-link:active {
+		opacity: 0.58;
+		transform: scale(0.92);
+	}
+
+	.hero-social-link:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 1px;
+	}
+
+	@media (max-width: 767.98px) {
+		.hero-stage {
+			height: 140svh;
+		}
+
 		.hero-copy {
-			max-width: 20rem;
-			padding-block: 2rem;
+			padding: 6.5rem 1.25rem 9rem;
 		}
 
 		.hero-title {
-			max-width: 11ch;
-			font-size: clamp(2.55rem, 12vw, 3rem);
-			line-height: 0.99;
-			letter-spacing: -0.075em;
+			font-size: clamp(2.5rem, 9.8cqi, 4.5rem);
+			line-height: 0.98;
+			letter-spacing: -0.06em;
+		}
+	}
+
+	@media (max-width: 479.98px) {
+		.hero-title {
+			font-size: clamp(2rem, 11cqi, 3.4rem);
 		}
 
-		.hero-intro {
-			gap: 0.38rem;
-			margin-bottom: 1.45rem;
+		.hero-title-emphasis {
+			font-size: 0.84em;
+			letter-spacing: -0.05em;
 		}
 
-		.hero-name,
-		.hero-role {
-			font-size: 0.64rem;
-			letter-spacing: 0.14em;
+		.hero-cta-anchor {
+			bottom: max(1rem, env(safe-area-inset-bottom));
+			left: 1rem;
+			transform: none;
 		}
 
-		.hero-intro-divider {
-			width: 1.45rem;
+		.hero-cta {
+			gap: 0.7rem;
+			min-height: 2.9rem;
+			padding-left: 0.9rem;
+			font-size: 0.82rem;
 		}
 
-		.hero-description {
-			max-width: 19rem;
-			margin-top: 1.15rem;
-			font-size: 0.91rem;
-			line-height: 1.65;
+		.hero-cta-icon {
+			width: 2.2rem;
+			height: 2.2rem;
 		}
 
-		.hero-actions {
-			margin-top: 1.45rem;
-			gap: 0.62rem;
+		.hero-social-links {
+			right: 0.75rem;
+			bottom: max(0.75rem, env(safe-area-inset-bottom));
+			gap: 0.1rem;
+		}
+
+		.hero-social-link {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+	}
+
+	@media (max-width: 339.98px) {
+		.hero-title-emphasis {
+			font-size: 0.8em;
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.hero-cta {
+			background: #111a24;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
 		}
 	}
 
@@ -269,6 +534,35 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.hero-stage {
+			height: auto;
+			margin-top: -3.75rem;
+			padding: 0.9rem;
+		}
+
+		.hero-sticky {
+			position: relative;
+			height: min(48rem, calc(100svh - 1.8rem));
+			min-height: 38rem;
+			padding: 0;
+		}
+
+		.hero-frame {
+			border-radius: 1.5rem;
+			box-shadow: 0 24px 60px -36px rgb(5 24 54 / 0.6);
+		}
+
+		.hero-video {
+			display: none;
+		}
+
+		.hero-copy {
+			transform: none;
+		}
+
+		.hero-cta,
+		.hero-cta-icon,
+		.hero-social-link,
 		.tech-icon-shell {
 			transition: none;
 		}

@@ -1,4 +1,4 @@
-﻿export const navItems = [
+export const navItems = [
 	{ label: 'Resume', href: '/resume' },
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
@@ -11,7 +11,7 @@ export const profile = {
 	email: 'mkaspulanwar2002@gmail.com',
 	resume: '/resume',
 	contact: '/contact',
-	homeHeadline: 'Building AI solutions from data to product',
+	homeHeadline: 'Where Data Becomes Intelligence',
 	homeDescription:
 		'I combine machine learning, data, and full-stack development to create practical AI applications'
 } as const;
