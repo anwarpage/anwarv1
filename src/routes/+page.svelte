@@ -23,9 +23,11 @@
 
 	onMount(() => {
 		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const mobileHeroQuery = window.matchMedia('(max-width: 767.98px)');
 		let heroIsVisible = true;
 		let frameRequest = 0;
 		let resizeTimer = 0;
+		let scrollIdleTimer = 0;
 		let stageTop = 0;
 		let travel = 1;
 		let frameWidth = 1;
@@ -61,6 +63,8 @@
 			frameHeight = Math.max(1, heroFrameEl.offsetHeight);
 			travel = Math.max(1, heroStageEl.offsetHeight - frameHeight);
 			maxInset = Math.min(48, Math.max(14, frameWidth * 0.035));
+
+			if (mobileHeroQuery.matches) heroFrameEl.style.removeProperty('border-radius');
 		};
 
 		const updateHero = () => {
@@ -70,19 +74,36 @@
 			const progress = Math.min(1, Math.max(0, (window.scrollY - stageTop) / travel));
 			if (Math.abs(progress - lastProgress) < 0.001) return;
 
-			const inset = progress * maxInset;
-			const scaleX = 1 - (inset * 2) / frameWidth;
-			const scaleY = 1 - (inset * 2) / frameHeight;
+			const insetX = progress * maxInset;
+			const scaleX = 1 - (insetX * 2) / frameWidth;
+			const scaleY = mobileHeroQuery.matches ? scaleX : 1 - (progress * maxInset * 2) / frameHeight;
+			const insetY = (frameHeight * (1 - scaleY)) / 2;
 
 			heroFrameEl.style.transform = `scale3d(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)}, 1)`;
-			heroFrameEl.style.borderRadius = `${(progress * 32).toFixed(2)}px`;
-			heroCtaAnchorEl.style.translate = `0 ${(-inset).toFixed(2)}px`;
-			heroSocialLinksEl.style.translate = `${(-inset).toFixed(2)}px ${(-inset).toFixed(2)}px`;
+			if (!mobileHeroQuery.matches) {
+				heroFrameEl.style.borderRadius = `${(progress * 32).toFixed(2)}px`;
+			}
+			heroCtaAnchorEl.style.translate = `0 ${(-insetY).toFixed(2)}px`;
+			heroSocialLinksEl.style.translate = `${(-insetX).toFixed(2)}px ${(-insetY).toFixed(2)}px`;
 			lastProgress = progress;
 		};
 
 		const requestHeroUpdate = () => {
 			if (heroIsVisible && !frameRequest) frameRequest = window.requestAnimationFrame(updateHero);
+		};
+
+		const handleScroll = () => {
+			requestHeroUpdate();
+			if (!mobileHeroQuery.matches || motionQuery.matches || !heroIsVisible) return;
+
+			heroVideoEl.pause();
+			heroFrameEl.classList.add('is-scrolling');
+			if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+			scrollIdleTimer = window.setTimeout(() => {
+				scrollIdleTimer = 0;
+				heroFrameEl.classList.remove('is-scrolling');
+				syncVideoPlayback();
+			}, 160);
 		};
 
 		const handleResize = () => {
@@ -114,7 +135,7 @@
 		};
 
 		visibilityObserver.observe(heroStageEl);
-		window.addEventListener('scroll', requestHeroUpdate, { passive: true });
+		window.addEventListener('scroll', handleScroll, { passive: true });
 		window.addEventListener('resize', handleResize, { passive: true });
 		document.addEventListener('visibilitychange', syncVideoPlayback);
 		motionQuery.addEventListener('change', handleMotionPreference);
@@ -124,12 +145,14 @@
 
 		return () => {
 			visibilityObserver.disconnect();
-			window.removeEventListener('scroll', requestHeroUpdate);
+			window.removeEventListener('scroll', handleScroll);
 			window.removeEventListener('resize', handleResize);
 			document.removeEventListener('visibilitychange', syncVideoPlayback);
 			motionQuery.removeEventListener('change', handleMotionPreference);
 			if (frameRequest) window.cancelAnimationFrame(frameRequest);
 			if (resizeTimer) window.clearTimeout(resizeTimer);
+			if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+			heroFrameEl.classList.remove('is-scrolling');
 		};
 	});
 </script>
@@ -267,8 +290,6 @@
 		overflow: hidden;
 		transform: scale3d(1, 1, 1);
 		transform-origin: center;
-		contain: paint;
-		will-change: transform;
 		backface-visibility: hidden;
 	}
 
@@ -370,7 +391,6 @@
 		bottom: max(1.5rem, env(safe-area-inset-bottom));
 		left: 50%;
 		transform: translateX(-50%);
-		will-change: translate;
 	}
 
 	.hero-cta {
@@ -433,7 +453,6 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.2rem;
-		will-change: translate;
 	}
 
 	.hero-social-link {
@@ -493,6 +512,15 @@
 			height: 140svh;
 		}
 
+		.hero-frame {
+			border-radius: clamp(1.25rem, 6vw, 2rem);
+			box-shadow: none;
+		}
+
+		.hero-frame:global(.is-scrolling) .hero-video {
+			visibility: hidden;
+		}
+
 		.hero-copy {
 			padding: 6.5rem 1.25rem 9rem;
 		}
@@ -501,6 +529,16 @@
 			font-size: clamp(2.5rem, 9.8cqi, 4.5rem);
 			line-height: 0.98;
 			letter-spacing: -0.06em;
+		}
+
+		.hero-cta {
+			background: rgb(9 15 23 / 0.68);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
+		.hero-social-link {
+			filter: none;
 		}
 	}
 
@@ -600,13 +638,11 @@
 			border-radius: 1.5rem;
 			box-shadow: 0 24px 60px -36px rgb(5 24 54 / 0.6);
 			transform: none;
-			will-change: auto;
 		}
 
 		.hero-cta-anchor,
 		.hero-social-links {
 			translate: none;
-			will-change: auto;
 		}
 
 		.hero-video {
