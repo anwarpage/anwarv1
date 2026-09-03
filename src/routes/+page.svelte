@@ -27,7 +27,6 @@
 		let heroIsVisible = true;
 		let frameRequest = 0;
 		let resizeTimer = 0;
-		let scrollIdleTimer = 0;
 		let stageTop = 0;
 		let travel = 1;
 		let frameWidth = 1;
@@ -38,7 +37,7 @@
 		const syncVideoPlayback = () => {
 			if (!heroVideoEl) return;
 
-			if (motionQuery.matches || !heroIsVisible || document.hidden) {
+			if (motionQuery.matches || mobileHeroQuery.matches || !heroIsVisible || document.hidden) {
 				heroVideoEl.pause();
 				return;
 			}
@@ -63,8 +62,6 @@
 			frameHeight = Math.max(1, heroFrameEl.offsetHeight);
 			travel = Math.max(1, heroStageEl.offsetHeight - frameHeight);
 			maxInset = Math.min(48, Math.max(14, frameWidth * 0.035));
-
-			if (mobileHeroQuery.matches) heroFrameEl.style.removeProperty('border-radius');
 		};
 
 		const updateHero = () => {
@@ -78,11 +75,10 @@
 			const scaleX = 1 - (insetX * 2) / frameWidth;
 			const scaleY = mobileHeroQuery.matches ? scaleX : 1 - (progress * maxInset * 2) / frameHeight;
 			const insetY = (frameHeight * (1 - scaleY)) / 2;
+			const cornerRadius = progress * (mobileHeroQuery.matches ? 24 : 32);
 
 			heroFrameEl.style.transform = `scale3d(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)}, 1)`;
-			if (!mobileHeroQuery.matches) {
-				heroFrameEl.style.borderRadius = `${(progress * 32).toFixed(2)}px`;
-			}
+			heroFrameEl.style.borderRadius = `${cornerRadius.toFixed(2)}px`;
 			heroCtaAnchorEl.style.translate = `0 ${(-insetY).toFixed(2)}px`;
 			heroSocialLinksEl.style.translate = `${(-insetX).toFixed(2)}px ${(-insetY).toFixed(2)}px`;
 			lastProgress = progress;
@@ -92,20 +88,6 @@
 			if (heroIsVisible && !frameRequest) frameRequest = window.requestAnimationFrame(updateHero);
 		};
 
-		const handleScroll = () => {
-			requestHeroUpdate();
-			if (!mobileHeroQuery.matches || motionQuery.matches || !heroIsVisible) return;
-
-			heroVideoEl.pause();
-			heroFrameEl.classList.add('is-scrolling');
-			if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
-			scrollIdleTimer = window.setTimeout(() => {
-				scrollIdleTimer = 0;
-				heroFrameEl.classList.remove('is-scrolling');
-				syncVideoPlayback();
-			}, 160);
-		};
-
 		const handleResize = () => {
 			if (resizeTimer) window.clearTimeout(resizeTimer);
 			resizeTimer = window.setTimeout(() => {
@@ -113,6 +95,7 @@
 				measureHero();
 				lastProgress = -1;
 				requestHeroUpdate();
+				syncVideoPlayback();
 			}, 120);
 		};
 
@@ -135,7 +118,7 @@
 		};
 
 		visibilityObserver.observe(heroStageEl);
-		window.addEventListener('scroll', handleScroll, { passive: true });
+		window.addEventListener('scroll', requestHeroUpdate, { passive: true });
 		window.addEventListener('resize', handleResize, { passive: true });
 		document.addEventListener('visibilitychange', syncVideoPlayback);
 		motionQuery.addEventListener('change', handleMotionPreference);
@@ -145,14 +128,12 @@
 
 		return () => {
 			visibilityObserver.disconnect();
-			window.removeEventListener('scroll', handleScroll);
+			window.removeEventListener('scroll', requestHeroUpdate);
 			window.removeEventListener('resize', handleResize);
 			document.removeEventListener('visibilitychange', syncVideoPlayback);
 			motionQuery.removeEventListener('change', handleMotionPreference);
 			if (frameRequest) window.cancelAnimationFrame(frameRequest);
 			if (resizeTimer) window.clearTimeout(resizeTimer);
-			if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
-			heroFrameEl.classList.remove('is-scrolling');
 		};
 	});
 </script>
@@ -178,14 +159,13 @@
 				class="hero-video"
 				poster="/hero/developer-work-poster.jpg"
 				muted
-				autoplay
 				loop
 				playsinline
 				preload="metadata"
 				aria-hidden="true"
 				tabindex="-1"
 			>
-				<source src="/hero/developer-work.mp4" type="video/mp4" />
+				<source src="/hero/developer-work.mp4" type="video/mp4" media="(min-width: 768px)" />
 			</video>
 			<div class="hero-scrim" aria-hidden="true"></div>
 		</div>
@@ -290,6 +270,8 @@
 		overflow: hidden;
 		transform: scale3d(1, 1, 1);
 		transform-origin: center;
+		contain: paint;
+		will-change: transform;
 		backface-visibility: hidden;
 	}
 
@@ -513,12 +495,11 @@
 		}
 
 		.hero-frame {
-			border-radius: clamp(1.25rem, 6vw, 2rem);
 			box-shadow: none;
 		}
 
-		.hero-frame:global(.is-scrolling) .hero-video {
-			visibility: hidden;
+		.hero-video {
+			display: none;
 		}
 
 		.hero-copy {
@@ -624,20 +605,20 @@
 		.hero-stage {
 			height: auto;
 			margin-top: -3.75rem;
-			padding: 0.9rem;
 		}
 
 		.hero-sticky {
 			position: relative;
-			height: min(48rem, calc(100svh - 1.8rem));
-			min-height: 38rem;
+			height: 100svh;
+			min-height: 32rem;
 			padding: 0;
 		}
 
 		.hero-frame {
-			border-radius: 1.5rem;
-			box-shadow: 0 24px 60px -36px rgb(5 24 54 / 0.6);
+			border-radius: 0;
+			box-shadow: none;
 			transform: none;
+			will-change: auto;
 		}
 
 		.hero-cta-anchor,
