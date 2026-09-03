@@ -1,4 +1,4 @@
-import { profile } from '$lib/config/site';
+import { profile } from '@/lib/config/site';
 
 export const siteSeo = {
 	siteUrl: 'https://anwar.page',

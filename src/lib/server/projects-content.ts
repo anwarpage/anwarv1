@@ -2,7 +2,8 @@ import 'server-only';
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderMarkdownToHtml } from '$lib/server/markdown';
+import { parseCommaSeparatedList, parseFrontmatter } from '@/lib/content/frontmatter';
+import { renderMarkdownToHtml } from '@/lib/server/markdown';
 
 const PROJECTS_DIRECTORY = path.join(process.cwd(), 'src', 'lib', 'content', 'projects');
 
@@ -67,36 +68,6 @@ function formatDateLabel(date: string) {
 	return PROJECT_DATE_FORMATTER.format(parsed);
 }
 
-function stripQuotes(value: string) {
-	if (
-		(value.startsWith('"') && value.endsWith('"')) ||
-		(value.startsWith("'") && value.endsWith("'"))
-	) {
-		return value.slice(1, -1);
-	}
-
-	return value;
-}
-
-function parseList(value: string) {
-	const normalized = value
-		.replace(/^\[(.*)]$/, '$1')
-		.split(',')
-		.map((item) => stripQuotes(item.trim()))
-		.filter(Boolean);
-
-	const seen = new Set<string>();
-	const unique: string[] = [];
-	for (const item of normalized) {
-		const key = item.toLowerCase();
-		if (seen.has(key)) continue;
-		seen.add(key);
-		unique.push(item);
-	}
-
-	return unique;
-}
-
 function fileStemFromFilename(filePath: string) {
 	return filePath.split('/').pop()?.replace(/\.md$/i, '') ?? 'untitled-project';
 }
@@ -119,34 +90,13 @@ function normalizeSlug(value: string) {
 		.replace(/^-+|-+$/g, '');
 }
 
-function parseFrontmatter(rawMarkdown: string) {
-	const normalizedRawMarkdown = rawMarkdown.replace(/^\uFEFF/, '');
-	const frontmatterMatch = normalizedRawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-
-	if (!frontmatterMatch) {
-		return {
-			frontmatter: {} as ProjectFrontmatter,
-			content: normalizedRawMarkdown
-		};
-	}
-
-	const frontmatterBlock = frontmatterMatch[1];
-	const content = normalizedRawMarkdown.slice(frontmatterMatch[0].length);
+function parseProjectFrontmatter(rawMarkdown: string) {
+	const { attributes, content } = parseFrontmatter(rawMarkdown);
 	const frontmatter: ProjectFrontmatter = {};
 
-	for (const line of frontmatterBlock.split(/\r?\n/)) {
-		const trimmed = line.trim();
-		if (!trimmed || trimmed.startsWith('#')) continue;
-
-		const delimiterIndex = trimmed.indexOf(':');
-		if (delimiterIndex === -1) continue;
-
-		const key = trimmed.slice(0, delimiterIndex).trim();
-		const value = stripQuotes(trimmed.slice(delimiterIndex + 1).trim());
-		if (!value) continue;
-
+	for (const [key, value] of Object.entries(attributes)) {
 		if (key === 'tags') {
-			frontmatter.tags = parseList(value);
+			frontmatter.tags = parseCommaSeparatedList(value);
 			continue;
 		}
 
@@ -156,12 +106,12 @@ function parseFrontmatter(rawMarkdown: string) {
 		}
 
 		if (key === 'tech_stack' || key === 'techStack') {
-			frontmatter.techStack = parseList(value);
+			frontmatter.techStack = parseCommaSeparatedList(value);
 			continue;
 		}
 
 		if (key === 'team' || key === 'team_members' || key === 'teamMembers') {
-			frontmatter.team = parseList(value);
+			frontmatter.team = parseCommaSeparatedList(value);
 			continue;
 		}
 
@@ -233,7 +183,7 @@ const allProjects: InternalProject[] = Object.entries(readProjectModules())
 	.map(([filePath, rawMarkdown]) => {
 		const fileStem = fileStemFromFilename(filePath);
 		const slug = normalizeSlug(fileStem) || 'untitled-project';
-		const { frontmatter, content } = parseFrontmatter(rawMarkdown);
+		const { frontmatter, content } = parseProjectFrontmatter(rawMarkdown);
 		const title = frontmatter.title?.trim() || titleFromFileStem(fileStem);
 		const date = frontmatter.date?.trim() || '1970-01-01';
 

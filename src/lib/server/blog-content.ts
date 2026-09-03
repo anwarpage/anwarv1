@@ -2,8 +2,9 @@ import 'server-only';
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { profile } from '$lib/config/site';
-import { renderMarkdownToHtml } from '$lib/server/markdown';
+import { profile } from '@/lib/config/site';
+import { parseCommaSeparatedList, parseFrontmatter } from '@/lib/content/frontmatter';
+import { renderMarkdownToHtml } from '@/lib/server/markdown';
 
 type RawMarkdownModuleMap = Record<string, string>;
 
@@ -73,17 +74,6 @@ function formatBlogDate(date: string) {
 	return BLOG_DATE_FORMATTER.format(parsedDate);
 }
 
-function stripQuotes(value: string) {
-	if (
-		(value.startsWith('"') && value.endsWith('"')) ||
-		(value.startsWith("'") && value.endsWith("'"))
-	) {
-		return value.slice(1, -1);
-	}
-
-	return value;
-}
-
 function slugFromFilename(filePath: string) {
 	return filePath.split('/').pop()?.replace(/\.md$/i, '') ?? 'untitled-post';
 }
@@ -94,13 +84,6 @@ function titleFromSlug(slug: string) {
 		.filter(Boolean)
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 		.join(' ');
-}
-
-function parseTags(value: string) {
-	return value
-		.split(',')
-		.map((tag) => tag.trim())
-		.filter(Boolean);
 }
 
 function toUniqueTags(values: readonly string[]) {
@@ -125,39 +108,18 @@ function countSharedTags(sourceTags: readonly string[], candidateTags: readonly 
 	return sharedCount;
 }
 
-function parseFrontmatter(rawMarkdown: string) {
-	const frontmatterMatch = rawMarkdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-
-	if (!frontmatterMatch) {
-		return {
-			frontmatter: {} as BlogPostFrontmatter,
-			content: rawMarkdown
-		};
-	}
-
-	const frontmatterBlock = frontmatterMatch[1];
-	const content = rawMarkdown.slice(frontmatterMatch[0].length);
+function parseBlogFrontmatter(rawMarkdown: string) {
+	const { attributes, content } = parseFrontmatter(rawMarkdown);
 	const frontmatter: BlogPostFrontmatter = {};
 
-	for (const line of frontmatterBlock.split(/\r?\n/)) {
-		const trimmed = line.trim();
-		if (!trimmed || trimmed.startsWith('#')) continue;
-
-		const delimiterIndex = trimmed.indexOf(':');
-		if (delimiterIndex === -1) continue;
-
-		const key = trimmed.slice(0, delimiterIndex).trim();
-		const value = stripQuotes(trimmed.slice(delimiterIndex + 1).trim());
-
-		if (!value) continue;
-
+	for (const [key, value] of Object.entries(attributes)) {
 		if (key === 'category' || key === 'post_category' || key === 'postCategory') {
 			frontmatter.category = value;
 			continue;
 		}
 
 		if (key === 'tags') {
-			const parsedTags = parseTags(value);
+			const parsedTags = parseCommaSeparatedList(value);
 			frontmatter.tags = parsedTags;
 
 			if (!frontmatter.category) {
@@ -264,7 +226,7 @@ type InternalBlogPost = {
 const allPublishedPosts: InternalBlogPost[] = Object.entries(markdownModules)
 	.map(([filePath, rawMarkdown]) => {
 		const fallbackSlug = slugFromFilename(filePath);
-		const { frontmatter, content } = parseFrontmatter(rawMarkdown);
+		const { frontmatter, content } = parseBlogFrontmatter(rawMarkdown);
 
 		const slug = frontmatter.slug?.trim() || fallbackSlug;
 		const title = frontmatter.title?.trim() || titleFromSlug(slug);

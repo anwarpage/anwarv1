@@ -9,6 +9,7 @@
 		"start": "next start",
 		"check": "tsc --noEmit",
 		"lint": "eslint .",
+		"test": "node --test src/lib/content/frontmatter.test.ts",
 		"format": "prettier --write ."
 	},
 	"dependencies": {

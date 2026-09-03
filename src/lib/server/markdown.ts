@@ -64,17 +64,35 @@ const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 };
 
 const allowedClasses: sanitizeHtml.IOptions['allowedClasses'] = {
+	table: ['markdown-table-has-index'],
 	code: [/^language-/, 'hljs'],
 	span: [/^hljs-/],
 	ul: ['contains-task-list'],
 	li: ['task-list-item']
 };
 
+const indexColumnLabels = new Set(['no', 'nomor', 'num', '#']);
+
+function classifyIndexedTables(html: string) {
+	return html.replace(/<table>([\s\S]*?)<\/table>/gi, (table, body: string) => {
+		const firstCell = body.match(/<tr[^>]*>\s*<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/i);
+		if (!firstCell) return table;
+
+		const label = sanitizeHtml(firstCell[1], { allowedTags: [], allowedAttributes: {} })
+			.trim()
+			.toLowerCase();
+
+		return indexColumnLabels.has(label)
+			? table.replace('<table>', '<table class="markdown-table-has-index">')
+			: table;
+	});
+}
+
 export function renderMarkdownToHtml(content: string) {
 	const rawHtml = markdown.parse(content);
 	const html = typeof rawHtml === 'string' ? rawHtml : '';
 
-	return sanitizeHtml(html, {
+	const sanitizedHtml = sanitizeHtml(html, {
 		allowedTags,
 		allowedAttributes,
 		allowedClasses,
@@ -103,4 +121,6 @@ export function renderMarkdownToHtml(content: string) {
 			})
 		}
 	});
+
+	return classifyIndexedTables(sanitizedHtml);
 }
