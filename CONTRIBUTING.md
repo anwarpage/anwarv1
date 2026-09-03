@@ -72,7 +72,7 @@ Gunakan branch deskriptif:
 ## Coding Standards
 
 - Gunakan TypeScript dengan strict mode.
-- Ikuti pola SvelteKit yang sudah ada.
+- Ikuti pola Next.js App Router; gunakan Server Components sebagai default dan Client Components hanya saat membutuhkan state, event handler, atau browser API.
 - Jaga perubahan tetap kecil, fokus, dan mudah direview.
 - Gunakan nama variabel/fungsi yang jelas.
 - Hindari hardcoded secrets, token, dan credentials.

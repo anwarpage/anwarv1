@@ -25,7 +25,7 @@ export const certifications: readonly ResumeAwardItem[] = [
 		title: 'Belajar Machine Learning untuk Pemula',
 		issuer: 'Dicoding Indonesia',
 		period: formatResumeMonth('2025-04'),
-		logo: '/logos/dicoding.jpeg',
+		logo: '/logos/dicoding.avif',
 		credentialUrl: 'https://www.dicoding.com/certificates/L4PQ96262PO1',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'
@@ -34,7 +34,7 @@ export const certifications: readonly ResumeAwardItem[] = [
 		title: 'Belajar Data Science',
 		issuer: 'Dicoding Indonesia',
 		period: formatResumeMonth('2025-04'),
-		logo: '/logos/dicoding.jpeg',
+		logo: '/logos/dicoding.avif',
 		credentialUrl: 'https://www.dicoding.com/certificates/JLX15J4L5Z72',
 		description:
 			'Certified in building, training, and deploying deep learning models using TensorFlow for computer vision and sequence-based tasks.'

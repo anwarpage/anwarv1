@@ -1,10 +1,22 @@
+import 'server-only';
+
+import fs from 'node:fs';
+import path from 'node:path';
 import { renderMarkdownToHtml } from '$lib/server/markdown';
 
-const projectModules = import.meta.glob('/src/lib/content/projects/*.md', {
-	query: '?raw',
-	import: 'default',
-	eager: true
-}) as Record<string, string>;
+const PROJECTS_DIRECTORY = path.join(process.cwd(), 'src', 'lib', 'content', 'projects');
+
+function readProjectModules() {
+	return Object.fromEntries(
+		fs
+			.readdirSync(PROJECTS_DIRECTORY, { withFileTypes: true })
+			.filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+			.map((entry) => {
+				const filePath = path.join(PROJECTS_DIRECTORY, entry.name);
+				return [filePath.replaceAll('\\', '/'), fs.readFileSync(filePath, 'utf8')];
+			})
+	);
+}
 
 type ProjectFrontmatter = {
 	title?: string;
@@ -217,7 +229,7 @@ function extractDescription(markdownContent: string) {
 		.trim();
 }
 
-const allProjects: InternalProject[] = Object.entries(projectModules)
+const allProjects: InternalProject[] = Object.entries(readProjectModules())
 	.map(([filePath, rawMarkdown]) => {
 		const fileStem = fileStemFromFilename(filePath);
 		const slug = normalizeSlug(fileStem) || 'untitled-project';

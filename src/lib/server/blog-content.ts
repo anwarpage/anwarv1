@@ -1,3 +1,7 @@
+import 'server-only';
+
+import fs from 'node:fs';
+import path from 'node:path';
 import { profile } from '$lib/config/site';
 import { renderMarkdownToHtml } from '$lib/server/markdown';
 
@@ -45,11 +49,17 @@ export type BlogPostDetail = BlogPostListItem & {
 	};
 };
 
-const markdownModules = import.meta.glob('/src/lib/content/blog/*.md', {
-	query: '?raw',
-	import: 'default',
-	eager: true
-}) as RawMarkdownModuleMap;
+const BLOG_DIRECTORY = path.join(process.cwd(), 'src', 'lib', 'content', 'blog');
+
+const markdownModules: RawMarkdownModuleMap = Object.fromEntries(
+	fs
+		.readdirSync(BLOG_DIRECTORY, { withFileTypes: true })
+		.filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+		.map((entry) => {
+			const filePath = path.join(BLOG_DIRECTORY, entry.name);
+			return [filePath.replaceAll('\\', '/'), fs.readFileSync(filePath, 'utf8')];
+		})
+);
 
 const BLOG_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
 	month: 'short',

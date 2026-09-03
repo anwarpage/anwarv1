@@ -1,3 +1,5 @@
+import 'server-only';
+
 import hljs from 'highlight.js';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';

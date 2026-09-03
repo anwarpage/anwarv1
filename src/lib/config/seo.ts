@@ -6,7 +6,7 @@ export const siteSeo = {
 	description:
 		'Personal website of M. Kaspul Anwar featuring machine learning projects, AI applications, technical writing, and professional experience.',
 	locale: 'en_US',
-	image: '/documents/profile-closeup.jpg',
+	image: '/documents/profile.avif',
 	imageWidth: 671,
 	imageHeight: 671,
 	aliases: [
@@ -23,7 +23,3 @@ export const siteSeo = {
 		'https://instagram.com/mkaspulanwar'
 	]
 } as const;
-
-export function toAbsoluteUrl(path = '/') {
-	return new URL(path, siteSeo.siteUrl).toString();
-}
