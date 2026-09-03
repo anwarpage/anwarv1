@@ -52,7 +52,7 @@ export function HomeHero() {
 		const requestUpdate = () =>
 			visible && !frameRequest && (frameRequest = requestAnimationFrame(update));
 		const syncVideo = () => {
-			if (reduceMotion.matches || mobile.matches || !visible || document.hidden) video.pause();
+			if (reduceMotion.matches || !visible || document.hidden) video.pause();
 			else void video.play().catch(() => undefined);
 		};
 		const resize = () => {
@@ -98,14 +98,20 @@ export function HomeHero() {
 					<video
 						ref={videoRef}
 						className="hero-video"
-						poster="/hero/developer-work-poster.jpg"
+						poster="/hero/rainforest-drive-34658305-poster.avif"
 						muted
 						loop
 						playsInline
 						preload="metadata"
+						disablePictureInPicture
 						aria-hidden="true"
 					>
-						<source src="/hero/developer-work.mp4" type="video/mp4" media="(min-width: 768px)" />
+						<source
+							src="/hero/rainforest-drive-34658305-mobile.mp4"
+							type="video/mp4"
+							media="(max-width: 767.98px)"
+						/>
+						<source src="/hero/rainforest-drive-34658305-desktop.mp4" type="video/mp4" />
 					</video>
 					<div className="hero-scrim" />
 				</div>

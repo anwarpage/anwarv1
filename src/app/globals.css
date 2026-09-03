@@ -195,6 +195,7 @@ button {
 	position: sticky;
 	top: 0;
 	height: 100svh;
+	overflow: hidden;
 	container-type: inline-size;
 }
 .hero-frame {
@@ -202,17 +203,32 @@ button {
 	inset: 0;
 	isolation: isolate;
 	overflow: hidden;
-	background: #111820 url('/hero/developer-work-poster.jpg') center/cover no-repeat;
+	border-radius: 2rem;
+	background: #111820 url('/hero/rainforest-drive-34658305-poster.avif') center/cover no-repeat;
 	box-shadow: 0 28px 70px -32px rgb(5 24 54 / 0.65);
 	transform-origin: center;
+	transform: translateZ(0) scale3d(1.06, 1.06, 1);
+	backface-visibility: hidden;
+	contain: paint;
 	will-change: transform;
-	transition:
-		transform 720ms cubic-bezier(0.16, 1, 0.3, 1),
-		border-radius 720ms cubic-bezier(0.16, 1, 0.3, 1);
+	transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-frame::after {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	border: 1px solid rgb(255 255 255 / 0.16);
+	border-radius: inherit;
+	opacity: 0;
+	pointer-events: none;
+	content: '';
+	transition: opacity 360ms ease-out 180ms;
 }
 .hero-stage-compact .hero-frame {
-	transform: scale3d(var(--hero-scale-x), var(--hero-scale-y), 1);
-	border-radius: 2rem;
+	transform: translateZ(0) scale3d(var(--hero-scale-x), var(--hero-scale-y), 1);
+}
+.hero-stage-compact .hero-frame::after {
+	opacity: 1;
 }
 .hero-video,
 .hero-scrim {
@@ -224,6 +240,8 @@ button {
 .hero-video {
 	z-index: -2;
 	object-fit: cover;
+	transform: translateZ(0);
+	backface-visibility: hidden;
 }
 .hero-scrim {
 	z-index: -1;
@@ -340,17 +358,13 @@ button {
 	filter: drop-shadow(0 2px 8px rgb(0 0 0/0.7));
 }
 @media (max-width: 767px) {
-	.hero-video {
-		display: none;
-	}
 	.hero-title {
 		font-size: clamp(2.5rem, 9.8cqi, 4.5rem);
 	}
 	.hero-frame {
-		box-shadow: none;
-	}
-	.hero-stage-compact .hero-frame {
 		border-radius: 1.5rem;
+		box-shadow: none;
+		transform: translateZ(0) scale3d(1.12, 1.06, 1);
 	}
 }
 @media (max-width: 480px) {
@@ -1298,7 +1312,11 @@ button {
 	}
 	.hero-frame {
 		transform: none !important;
+		border-radius: 0;
 		transition: none;
+	}
+	.hero-frame::after {
+		display: none;
 	}
 	.hero-cta-anchor,
 	.hero-social-links {

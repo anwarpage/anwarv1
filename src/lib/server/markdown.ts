@@ -40,7 +40,7 @@ const allowedTags = Array.from(
 const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 	...sanitizeHtml.defaults.allowedAttributes,
 	a: ['href', 'name', 'target', 'rel'],
-	img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+	img: ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding'],
 	input: ['type', 'checked', 'disabled'],
 	p: ['align'],
 	ol: ['start'],
@@ -104,7 +104,8 @@ export function renderMarkdownToHtml(content: string) {
 				rel: 'noopener noreferrer'
 			}),
 			img: sanitizeHtml.simpleTransform('img', {
-				loading: 'lazy'
+				loading: 'lazy',
+				decoding: 'async'
 			}),
 			iframe: sanitizeHtml.simpleTransform('iframe', {
 				loading: 'lazy'
