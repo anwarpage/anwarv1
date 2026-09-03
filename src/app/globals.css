@@ -322,6 +322,8 @@ button {
 	background: rgb(9 15 23/0.34);
 	font-weight: 700;
 	backdrop-filter: blur(16px);
+	transform: translateZ(0);
+	transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-cta-icon {
 	display: inline-flex;
@@ -332,6 +334,7 @@ button {
 	border-radius: 0.67rem;
 	color: #101923;
 	background: white;
+	transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-social-links {
 	position: absolute;
@@ -356,6 +359,33 @@ button {
 	justify-content: center;
 	color: white;
 	filter: drop-shadow(0 2px 8px rgb(0 0 0/0.7));
+	transform: translateZ(0);
+	transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta:focus-visible,
+.hero-social-link:focus-visible {
+	outline: 2px solid white;
+	outline-offset: 3px;
+}
+.hero-cta:focus-visible {
+	transform: translate3d(0, -4px, 0);
+}
+.hero-cta:focus-visible .hero-cta-icon {
+	transform: translate3d(3px, -3px, 0);
+}
+.hero-social-link:focus-visible {
+	transform: translate3d(-6px, 0, 0) scale(1.08);
+}
+@media (hover: hover) and (pointer: fine) {
+	.hero-cta:hover {
+		transform: translate3d(0, -4px, 0);
+	}
+	.hero-cta:hover .hero-cta-icon {
+		transform: translate3d(3px, -3px, 0);
+	}
+	.hero-social-link:hover {
+		transform: translate3d(-6px, 0, 0) scale(1.08);
+	}
 }
 @media (max-width: 767px) {
 	.hero-title {
@@ -1321,6 +1351,12 @@ button {
 	.hero-cta-anchor,
 	.hero-social-links {
 		translate: none !important;
+		transition: none;
+	}
+	.hero-cta,
+	.hero-cta-icon,
+	.hero-social-link {
+		transform: none !important;
 		transition: none;
 	}
 	.projects-card-image-wrap img {
