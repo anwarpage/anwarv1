@@ -5,6 +5,47 @@ export type HomeTechItem = {
 	scale?: number;
 };
 
+type HomeHeroAvatar = {
+	name: string;
+	icon: string;
+	type: 'profile' | 'technology';
+	variant: 'python' | 'colab' | 'profile-secondary' | 'profile-primary';
+};
+
+const featuredTechnologyIcons = {
+	python: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+	googleColab:
+		'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
+	fastApi: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg'
+} as const;
+
+export const homeHeroAvatars: readonly HomeHeroAvatar[] = [
+	{
+		name: 'Python',
+		icon: featuredTechnologyIcons.python,
+		type: 'technology',
+		variant: 'python'
+	},
+	{
+		name: 'Google Colab',
+		icon: featuredTechnologyIcons.googleColab,
+		type: 'technology',
+		variant: 'colab'
+	},
+	{
+		name: 'M. Kaspul Anwar alternate portrait',
+		icon: '/documents/profile-2.avif',
+		type: 'profile',
+		variant: 'profile-secondary'
+	},
+	{
+		name: 'M. Kaspul Anwar',
+		icon: '/documents/profile.avif',
+		type: 'profile',
+		variant: 'profile-primary'
+	}
+];
+
 export const homeSeo = {
 	titleSuffix: 'Machine Learning & Data Enthusiast',
 	description:
@@ -23,7 +64,7 @@ export const homeSectionCopy = {
 export const homeTechStackItems: readonly HomeTechItem[] = [
 	{
 		name: 'Python',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+		icon: featuredTechnologyIcons.python,
 		fallback: 'Py',
 		scale: 1.18
 	},
@@ -50,7 +91,7 @@ export const homeTechStackItems: readonly HomeTechItem[] = [
 	},
 	{
 		name: 'FastAPI',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
+		icon: featuredTechnologyIcons.fastApi,
 		fallback: 'Fa'
 	},
 	{
@@ -100,7 +141,7 @@ export const homeTechStackItems: readonly HomeTechItem[] = [
 	},
 	{
 		name: 'Google Colab',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg',
+		icon: featuredTechnologyIcons.googleColab,
 		fallback: 'GC'
 	},
 	{

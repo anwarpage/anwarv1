@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { profile, socialLinks } from '@/lib/config/site';
+import { homeHeroAvatars } from '@/lib/content/home';
 import { SocialIcon } from '@/components/social-icon';
 
 export function HomeHero() {
@@ -101,8 +103,20 @@ export function HomeHero() {
 						<em>Becomes Intelligence</em>
 					</h1>
 					<div className="hero-identity">
-						<p>{profile.name}</p>
-						<p>{profile.role}</p>
+						<div className="hero-avatar-stack" aria-hidden="true">
+							{homeHeroAvatars.map((avatar) => (
+								<span
+									key={avatar.name}
+									className={`hero-avatar hero-avatar-${avatar.type} hero-avatar-${avatar.variant}`}
+								>
+									<Image src={avatar.icon} alt="" width={56} height={56} />
+								</span>
+							))}
+						</div>
+						<div className="hero-identity-copy">
+							<p>{profile.name}</p>
+							<p>{profile.role}</p>
+						</div>
 					</div>
 				</div>
 				<div className="hero-cta-anchor">
