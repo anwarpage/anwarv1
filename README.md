@@ -4,7 +4,7 @@ Personal website for M. Kaspul Anwar, built with Next.js App Router and React.
 
 ## Features
 
-- Responsive portfolio home with a scroll-driven video hero.
+- Responsive portfolio home with a scroll-driven, grain-textured gradient hero.
 - Resume, projects, writing, and contact pages.
 - File-based Markdown content for projects and blog posts.
 - Search and filtering without a backend.
@@ -28,7 +28,7 @@ Personal website for M. Kaspul Anwar, built with Next.js App Router and React.
 ```text
 app/                    Next.js routes, metadata, and global styles
 components/             Shared server and client React components
-public/                 Images, video, icons, documents, and favicon files
+public/                 Images, icons, documents, and favicon files
 src/lib/config/         Shared profile and SEO configuration
 src/lib/content/        Portfolio copy and Markdown content
 src/lib/server/         Server-only content loading and Markdown rendering

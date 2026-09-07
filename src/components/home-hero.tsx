@@ -9,112 +9,92 @@ import { SocialIcon } from '@/components/social-icon';
 export function HomeHero() {
 	const stageRef = useRef<HTMLElement>(null);
 	const frameRef = useRef<HTMLDivElement>(null);
-	const videoRef = useRef<HTMLVideoElement>(null);
 
+	// Keep this query aligned with the desktop motion block in globals.css.
 	useEffect(() => {
 		const stage = stageRef.current;
 		const frame = frameRef.current;
-		const video = videoRef.current;
-		if (!stage || !frame || !video) return;
+		if (!stage || !frame) return;
 
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const mobile = window.matchMedia('(max-width: 767.98px)');
-		let visible = true;
-		let frameRequest = 0;
-		let resizeTimer = 0;
-		let stageTop = 0;
-		let compact = false;
-
-		const measure = () => {
-			const rect = stage.getBoundingClientRect();
-			stageTop = Math.max(0, rect.top + window.scrollY);
-			const frameWidth = Math.max(1, frame.offsetWidth);
-			const frameHeight = Math.max(1, frame.offsetHeight);
-			const inset = Math.min(48, Math.max(14, frameWidth * 0.035));
-			stage.style.setProperty('--hero-scale-x', String(1 - (inset * 2) / frameWidth));
-			stage.style.setProperty(
-				'--hero-scale-y',
-				String(mobile.matches ? 1 - (inset * 2) / frameWidth : 1 - (inset * 2) / frameHeight)
-			);
-			stage.style.setProperty('--hero-inset-x', `${inset}px`);
-			stage.style.setProperty(
-				'--hero-inset-y',
-				`${mobile.matches ? (frameHeight * (inset * 2)) / frameWidth / 2 : inset}px`
-			);
-		};
-		const update = () => {
-			frameRequest = 0;
-			const nextCompact = !reduceMotion.matches && window.scrollY > stageTop + 4;
-			if (compact === nextCompact) return;
-			compact = nextCompact;
-			stage.classList.toggle('hero-stage-compact', compact);
-		};
-		const requestUpdate = () =>
-			visible && !frameRequest && (frameRequest = requestAnimationFrame(update));
-		const syncVideo = () => {
-			if (reduceMotion.matches || !visible || document.hidden) video.pause();
-			else void video.play().catch(() => undefined);
-		};
-		const resize = () => {
-			clearTimeout(resizeTimer);
-			resizeTimer = window.setTimeout(() => {
-				measure();
-				requestUpdate();
-				syncVideo();
-			}, 120);
-		};
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				visible = entry.isIntersecting;
-				requestUpdate();
-				syncVideo();
-			},
-			{ threshold: 0.01 }
+		const desktopMotion = window.matchMedia(
+			'(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 		);
-		observer.observe(stage);
-		measure();
-		update();
-		syncVideo();
-		window.addEventListener('scroll', requestUpdate, { passive: true });
-		window.addEventListener('resize', resize, { passive: true });
-		document.addEventListener('visibilitychange', syncVideo);
-		reduceMotion.addEventListener('change', resize);
+		let stopMotion: (() => void) | undefined;
+
+		const syncMotion = () => {
+			stopMotion?.();
+			stopMotion = undefined;
+			if (!desktopMotion.matches) return;
+
+			let visible = true;
+			let frameRequest = 0;
+			let resizeTimer = 0;
+			let stageTop = 0;
+			let compact = false;
+
+			const measure = () => {
+				stageTop = Math.max(0, stage.getBoundingClientRect().top + window.scrollY);
+				const width = Math.max(1, frame.offsetWidth);
+				const height = Math.max(1, frame.offsetHeight);
+				const inset = Math.min(48, Math.max(14, width * 0.035));
+				stage.style.setProperty('--hero-scale-x', String(1 - (inset * 2) / width));
+				stage.style.setProperty('--hero-scale-y', String(1 - (inset * 2) / height));
+				stage.style.setProperty('--hero-inset', inset + 'px');
+			};
+			const update = () => {
+				frameRequest = 0;
+				const nextCompact = window.scrollY > stageTop + 4;
+				if (compact === nextCompact) return;
+				compact = nextCompact;
+				stage.classList.toggle('hero-stage-compact', compact);
+			};
+			const requestUpdate = () => {
+				if (visible && !frameRequest) frameRequest = requestAnimationFrame(update);
+			};
+			const resize = () => {
+				clearTimeout(resizeTimer);
+				resizeTimer = window.setTimeout(() => {
+					measure();
+					requestUpdate();
+				}, 120);
+			};
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					visible = entry.isIntersecting;
+					requestUpdate();
+				},
+				{ threshold: 0.01 }
+			);
+			observer.observe(stage);
+			measure();
+			update();
+			window.addEventListener('scroll', requestUpdate, { passive: true });
+			window.addEventListener('resize', resize, { passive: true });
+			stopMotion = () => {
+				observer.disconnect();
+				window.removeEventListener('scroll', requestUpdate);
+				window.removeEventListener('resize', resize);
+				cancelAnimationFrame(frameRequest);
+				clearTimeout(resizeTimer);
+				stage.classList.remove('hero-stage-compact');
+				for (const property of ['--hero-scale-x', '--hero-scale-y', '--hero-inset']) {
+					stage.style.removeProperty(property);
+				}
+			};
+		};
+
+		syncMotion();
+		desktopMotion.addEventListener('change', syncMotion);
 		return () => {
-			observer.disconnect();
-			window.removeEventListener('scroll', requestUpdate);
-			window.removeEventListener('resize', resize);
-			document.removeEventListener('visibilitychange', syncVideo);
-			reduceMotion.removeEventListener('change', resize);
-			cancelAnimationFrame(frameRequest);
-			clearTimeout(resizeTimer);
-			stage.classList.remove('hero-stage-compact');
+			desktopMotion.removeEventListener('change', syncMotion);
+			stopMotion?.();
 		};
 	}, []);
 
 	return (
 		<section ref={stageRef} className="hero-stage" aria-labelledby="hero-title">
 			<div className="hero-sticky">
-				<div ref={frameRef} className="hero-frame">
-					<video
-						ref={videoRef}
-						className="hero-video"
-						poster="/hero/rainforest-drive-34658305-poster.avif"
-						muted
-						loop
-						playsInline
-						preload="metadata"
-						disablePictureInPicture
-						aria-hidden="true"
-					>
-						<source
-							src="/hero/rainforest-drive-34658305-mobile.mp4"
-							type="video/mp4"
-							media="(max-width: 767.98px)"
-						/>
-						<source src="/hero/rainforest-drive-34658305-desktop.mp4" type="video/mp4" />
-					</video>
-					<div className="hero-scrim" />
-				</div>
+				<div ref={frameRef} className="hero-frame" aria-hidden="true" />
 				<div className="hero-copy">
 					<h1 id="hero-title" className="hero-title" aria-label={profile.homeHeadline}>
 						<span>Where Data</span>
@@ -128,7 +108,7 @@ export function HomeHero() {
 				<div className="hero-cta-anchor">
 					<Link href="/projects" className="hero-cta">
 						<span>See My Work</span>
-						<span className="hero-cta-icon">
+						<span className="hero-cta-icon" aria-hidden="true">
 							<ArrowUpRight size={17} />
 						</span>
 					</Link>
