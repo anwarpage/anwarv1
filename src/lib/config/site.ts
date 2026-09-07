@@ -19,13 +19,39 @@ export const profile = {
 export interface SocialLink {
 	label: string;
 	url: string;
-	icon: 'github' | 'linkedin' | 'instagram' | 'medium' | 'mail';
+	icon: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'medium';
+	external: boolean;
 }
 
-export const socialLinks: SocialLink[] = [
-	{ label: 'GitHub', url: 'https://github.com/mkaspulanwar', icon: 'github' },
-	{ label: 'LinkedIn', url: 'https://linkedin.com/in/mkaspulanwar', icon: 'linkedin' },
-	{ label: 'Instagram', url: 'https://instagram.com/mkaspulanwar', icon: 'instagram' },
-	{ label: 'Medium', url: 'https://medium.com/@mkaspulanwar', icon: 'medium' },
-	{ label: 'Email', url: 'mailto:mkaspulanwar2002@gmail.com', icon: 'mail' }
-] as const;
+export const socialLinks = [
+	{
+		label: 'GitHub',
+		url: 'https://github.com/mkaspulanwar',
+		icon: 'github',
+		external: true
+	},
+	{
+		label: 'LinkedIn',
+		url: 'https://linkedin.com/in/mkaspulanwar',
+		icon: 'linkedin',
+		external: true
+	},
+	{
+		label: 'Instagram',
+		url: 'https://instagram.com/mkaspulanwar',
+		icon: 'instagram',
+		external: true
+	},
+	{
+		label: 'YouTube',
+		url: 'https://www.youtube.com/@mkaspulanwar',
+		icon: 'youtube',
+		external: true
+	},
+	{
+		label: 'Medium',
+		url: 'https://medium.com/@mkaspulanwar',
+		icon: 'medium',
+		external: true
+	}
+] as const satisfies readonly SocialLink[];

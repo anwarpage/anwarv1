@@ -1,4 +1,4 @@
-import { profile } from '@/lib/config/site';
+import { profile, socialLinks } from '@/lib/config/site';
 
 export const siteSeo = {
 	siteUrl: 'https://anwar.page',
@@ -17,9 +17,5 @@ export const siteSeo = {
 		'Kaspul',
 		'Anwar'
 	],
-	sameAs: [
-		'https://github.com/mkaspulanwar',
-		'https://linkedin.com/in/mkaspulanwar',
-		'https://instagram.com/mkaspulanwar'
-	]
+	sameAs: socialLinks.filter((link) => link.external).map((link) => link.url)
 } as const;

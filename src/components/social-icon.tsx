@@ -1,6 +1,6 @@
-import { Mail, type LucideProps } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 import type { SocialLink } from '@/lib/config/site';
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/brand-icons';
+import { GitHubIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from '@/components/brand-icons';
 
 function MediumIcon({ size = 24 }: LucideProps) {
 	return (
@@ -14,8 +14,8 @@ const iconMap = {
 	github: GitHubIcon,
 	linkedin: LinkedInIcon,
 	instagram: InstagramIcon,
-	medium: MediumIcon,
-	mail: Mail
+	youtube: YouTubeIcon,
+	medium: MediumIcon
 };
 
 export function SocialIcon({

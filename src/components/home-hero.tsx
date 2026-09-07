@@ -4,9 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { profile, socialLinks } from '@/lib/config/site';
+import { profile } from '@/lib/config/site';
 import { homeHeroAvatars } from '@/lib/content/home';
-import { SocialIcon } from '@/components/social-icon';
+import { SocialLinks } from '@/components/social-links';
 
 export function HomeHero() {
 	const stageRef = useRef<HTMLElement>(null);
@@ -127,20 +127,11 @@ export function HomeHero() {
 						</span>
 					</Link>
 				</div>
-				<nav className="hero-social-links" aria-label="Social media links">
-					{socialLinks.map((link) => (
-						<a
-							key={link.label}
-							href={link.url}
-							target={link.icon === 'mail' ? undefined : '_blank'}
-							rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
-							className="hero-social-link"
-							aria-label={link.label}
-						>
-							<SocialIcon icon={link.icon} />
-						</a>
-					))}
-				</nav>
+				<SocialLinks
+					ariaLabel="Social media links"
+					className="hero-social-links"
+					linkClassName="hero-social-link"
+				/>
 			</div>
 		</section>
 	);

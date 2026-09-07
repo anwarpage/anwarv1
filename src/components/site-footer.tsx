@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Heart } from 'lucide-react';
-import { profile, socialLinks } from '@/lib/config/site';
-import { SocialIcon } from '@/components/social-icon';
+import { profile } from '@/lib/config/site';
+import { SocialLinks } from '@/components/social-links';
 
 export function SiteFooter() {
 	return (
@@ -18,20 +18,12 @@ export function SiteFooter() {
 					</div>
 					<div className="flex shrink-0 flex-col items-center gap-2 md:items-start">
 						<h3 className="footer-social-heading">Let&apos;s Connect</h3>
-						<nav aria-label="Social links" className="flex gap-2.5">
-							{socialLinks.map((link) => (
-								<a
-									key={link.label}
-									href={link.url}
-									target={link.icon === 'mail' ? undefined : '_blank'}
-									rel={link.icon === 'mail' ? undefined : 'noopener noreferrer'}
-									className="footer-social-cta"
-									aria-label={link.label}
-								>
-									<SocialIcon icon={link.icon} size={18} />
-								</a>
-							))}
-						</nav>
+						<SocialLinks
+							ariaLabel="Social links"
+							className="flex max-w-full flex-wrap justify-center gap-1.5 sm:gap-2.5"
+							linkClassName="footer-social-cta"
+							iconSize={18}
+						/>
 					</div>
 				</div>
 				<div className="footer-brand-wrapper">
