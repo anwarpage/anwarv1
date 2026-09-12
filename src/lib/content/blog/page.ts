@@ -22,7 +22,7 @@ export const blogPageCopy = {
 			'Still brewing ideas, editing headlines, and pretending each draft is the final one.',
 		links: [
 			{ href: '/projects', label: 'View Projects' },
-			{ href: '/resume', label: 'Open Resume' }
+			{ href: '/about', label: 'Learn About Me' }
 		]
 	}
 } as const;

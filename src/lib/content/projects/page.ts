@@ -22,7 +22,7 @@ export const projectsPageCopy = {
 		mutedDescription: 'Shipping soon, after the "just one more polish" phase is finally over.',
 		links: [
 			{ href: '/blog', label: 'Read Blog' },
-			{ href: '/resume', label: 'Open Resume' }
+			{ href: '/about', label: 'Learn About Me' }
 		]
 	}
 } as const;

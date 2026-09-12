@@ -9,14 +9,14 @@ import {
 	experiences,
 	leadership,
 	profileData,
-	resumePageCopy,
+	aboutPageCopy,
 	shortDescription,
 	type ResumeAwardItem,
 	type ResumeTimelineItem
 } from '@/lib/content/resume/page';
 import { DescriptionBlock } from '@/components/description-block';
 
-export const metadata: Metadata = { title: 'Resume', description: resumePageCopy.seoDescription };
+export const metadata: Metadata = { title: 'About', description: aboutPageCopy.seoDescription };
 const expertiseIcons: Record<string, LucideIcon> = {
 	brain: Brain,
 	bot: Bot,
@@ -70,7 +70,7 @@ function TimelineSection({
 	);
 }
 
-export default function ResumePage() {
+export default function AboutPage() {
 	const badges: { icon: LucideIcon; value: string }[] = [
 		{ icon: MapPin, value: profileData.basedIn },
 		{ icon: GraduationCap, value: profileData.currently },
@@ -79,8 +79,8 @@ export default function ResumePage() {
 	return (
 		<div className="page-shell">
 			<header className="page-header">
-				<h1>{resumePageCopy.title}</h1>
-				<p>{resumePageCopy.description}</p>
+				<h1>{aboutPageCopy.title}</h1>
+				<p>{aboutPageCopy.description}</p>
 			</header>
 			<section className="resume-profile">
 				<div className="resume-profile-hero">
@@ -108,17 +108,17 @@ export default function ResumePage() {
 					</div>
 					<a
 						href="/documents/resume.pdf"
-						download={resumePageCopy.downloadResumeFileName}
+						download={aboutPageCopy.downloadResumeFileName}
 						className="primary-action"
 					>
 						<Download size={15} />
-						{resumePageCopy.downloadResumeLabel}
+						{aboutPageCopy.downloadResumeLabel}
 					</a>
 				</div>
 			</section>
 			<section className="resume-section">
 				<div className="section-heading">
-					<h2>{resumePageCopy.expertiseHeading}</h2>
+					<h2>{aboutPageCopy.expertiseHeading}</h2>
 					<span>{expertiseAreas.length}</span>
 				</div>
 				<div className="expertise-grid">
@@ -138,10 +138,10 @@ export default function ResumePage() {
 					})}
 				</div>
 			</section>
-			<TimelineSection title={resumePageCopy.educationHeading} items={education} />
-			<TimelineSection title={resumePageCopy.experienceHeading} items={experiences} />
-			<TimelineSection title={resumePageCopy.leadershipHeading} items={leadership} />
-			<TimelineSection title={resumePageCopy.awardsHeading} items={awards} awardsMode />
+			<TimelineSection title={aboutPageCopy.educationHeading} items={education} />
+			<TimelineSection title={aboutPageCopy.experienceHeading} items={experiences} />
+			<TimelineSection title={aboutPageCopy.leadershipHeading} items={leadership} />
+			<TimelineSection title={aboutPageCopy.awardsHeading} items={awards} awardsMode />
 		</div>
 	);
 }

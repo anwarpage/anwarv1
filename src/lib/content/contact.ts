@@ -20,7 +20,7 @@ export const contactPageCopy = {
 	otherChannelsLabel: 'Other Channels',
 	otherChannelsTitle: 'Social & Professional',
 	metaBadges: ['UTC+8', 'Reply within 24h'] as const,
-	resumeLinkLabel: 'View Resume'
+	aboutLinkLabel: 'View About'
 } as const;
 
 export const contactChannels: readonly ContactChannelItem[] = [
@@ -56,7 +56,7 @@ export const contactSearchKeywords = [
 	contactPageCopy.otherChannelsLabel,
 	contactPageCopy.otherChannelsTitle,
 	contactPageCopy.emailButtonLabel,
-	contactPageCopy.resumeLinkLabel,
+	contactPageCopy.aboutLinkLabel,
 	...contactPageCopy.metaBadges,
 	...contactChannels.flatMap((item) => [item.label, item.value, item.description])
 ] as const;

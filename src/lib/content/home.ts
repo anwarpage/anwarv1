@@ -58,7 +58,7 @@ export const homeSectionCopy = {
 	availabilityDescription:
 		'Open to internship, part-time, remote, and full-time opportunities. Always excited to learn, collaborate, and build impactful solutions.',
 	getInTouchLabel: 'Get in Touch',
-	viewResumeLabel: 'View Resume'
+	viewAboutLabel: 'View About'
 } as const;
 
 export const homeTechStackItems: readonly HomeTechItem[] = [

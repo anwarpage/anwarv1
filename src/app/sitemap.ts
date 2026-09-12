@@ -4,7 +4,7 @@ import { getPublishedBlogPostEntries } from '@/lib/server/blog-content';
 import { getPublishedProjectEntries } from '@/lib/server/projects-content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const staticRoutes = ['', '/resume', '/projects', '/blog', '/contact'];
+	const staticRoutes = ['', '/about', '/projects', '/blog', '/contact'];
 	return [
 		...staticRoutes.map((route) => ({
 			url: `${siteSeo.siteUrl}${route}`,

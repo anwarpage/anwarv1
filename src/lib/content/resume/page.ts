@@ -26,12 +26,12 @@ export type ResumeAwardItem = {
 	credentialUrl?: string;
 };
 
-export const resumePageCopy = {
+export const aboutPageCopy = {
 	title: 'Background',
 	description:
 		'A snapshot of my journey through machine learning, data science, and software — from academic roots to hands-on engineering work.',
 	seoDescription:
-		'Explore the resume of M. Kaspul Anwar — an ML & Data enthusiast with experience in AI engineering, academic research, and software development.',
+		'Learn about M. Kaspul Anwar — an ML & Data enthusiast with experience in AI engineering, academic research, and software development.',
 	downloadResumeLabel: 'Download Resume',
 	downloadResumeFileName: 'resume-m-kaspul-anwar.pdf',
 	basedInLabel: 'Based in',

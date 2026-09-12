@@ -1,5 +1,5 @@
 export const navItems = [
-	{ label: 'Resume', href: '/resume' },
+	{ label: 'About', href: '/about' },
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Blog', href: '/blog' },
 	{ label: 'Contact', href: '/contact' }
@@ -9,7 +9,7 @@ export const profile = {
 	name: 'M. Kaspul Anwar',
 	role: 'Machine Learning & Data Enthusiast',
 	email: 'mkaspulanwar2002@gmail.com',
-	resume: '/resume',
+	about: '/about',
 	contact: '/contact',
 	homeHeadline: 'Where Data Becomes Intelligence',
 	homeDescription:

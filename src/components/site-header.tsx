@@ -7,8 +7,12 @@ import { Menu, MessageCircle, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { navItems, profile } from '@/lib/config/site';
 
-const primaryItems = navItems.filter(({ href }) => href !== profile.contact);
-const mobileItems = [{ href: '/', label: 'Home' }, ...primaryItems];
+const menuItems = navItems.filter(({ href }) => href !== '/blog');
+const desktopItems = menuItems.filter(({ href }) => href !== profile.contact);
+const mobileItems = [
+	{ href: '/', label: 'Home' },
+	...menuItems
+];
 
 function getAriaCurrent(pathname: string, href: string) {
 	if (pathname === href) return 'page' as const;
@@ -16,35 +20,19 @@ function getAriaCurrent(pathname: string, href: string) {
 	return undefined;
 }
 
-function ProfileAvatar() {
-	return <Image src="/documents/profile-2.avif" alt="M. Kaspul Anwar" width={40} height={40} />;
-}
-
-function ContactLink({ className, onClick }: { className: string; onClick?: () => void }) {
-	return (
-		<Link href={profile.contact} className={className} onClick={onClick}>
-			<MessageCircle size={17} />
-			Contact
-		</Link>
-	);
-}
-
 export function SiteHeader() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
 	const shellRef = useRef<HTMLDivElement>(null);
+	const menuButtonRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
 		if (!open) return;
 
-		const previousDocumentOverflow = document.documentElement.style.overflow;
-		const previousBodyOverflow = document.body.style.overflow;
-		const previousBodyPaddingRight = document.body.style.paddingRight;
-		const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-		const bodyPaddingRight = Number.parseFloat(getComputedStyle(document.body).paddingRight) || 0;
 		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
 				setOpen(false);
+				menuButtonRef.current?.focus();
 				return;
 			}
 
@@ -67,20 +55,22 @@ export function SiteHeader() {
 			}
 		};
 
-		if (scrollbarWidth > 0) {
-			document.body.style.paddingRight = `${bodyPaddingRight + scrollbarWidth}px`;
-		}
-		document.documentElement.style.overflow = 'hidden';
-		document.body.style.overflow = 'hidden';
 		window.addEventListener('keydown', handleKeyDown);
 
 		return () => {
 			window.removeEventListener('keydown', handleKeyDown);
-			document.documentElement.style.overflow = previousDocumentOverflow;
-			document.body.style.overflow = previousBodyOverflow;
-			document.body.style.paddingRight = previousBodyPaddingRight;
 		};
 	}, [open]);
+
+	useEffect(() => {
+		const desktopQuery = window.matchMedia('(min-width: 481px)');
+		const closeAtDesktopBreakpoint = (event: MediaQueryListEvent) => {
+			if (event.matches) setOpen(false);
+		};
+
+		desktopQuery.addEventListener('change', closeAtDesktopBreakpoint);
+		return () => desktopQuery.removeEventListener('change', closeAtDesktopBreakpoint);
+	}, []);
 
 	return (
 		<header className={`site-header sticky z-50 ${open ? 'site-header-menu-open' : ''}`}>
@@ -91,19 +81,37 @@ export function SiteHeader() {
 				aria-modal={open || undefined}
 				aria-label={open ? 'Site navigation' : undefined}
 			>
-				<div className="navbar-inner flex items-center gap-4">
+				<div className="navbar-inner flex items-center">
+					<Link
+						href="/"
+						className="navbar-mobile-home flex items-center justify-center min-[481px]:hidden"
+						aria-label="Go to home"
+						onClick={() => setOpen(false)}
+					>
+						<Image
+							src="/documents/profile-2.avif"
+							alt=""
+							width={40}
+							height={40}
+						/>
+					</Link>
 					<Link
 						href="/"
 						className="navbar-avatar-link hidden items-center min-[481px]:flex"
 						aria-label="Home"
 					>
-						<ProfileAvatar />
+						<Image
+							src="/documents/profile-2.avif"
+							alt="M. Kaspul Anwar"
+							width={40}
+							height={40}
+						/>
 					</Link>
 					<nav
 						aria-label="Primary navigation"
-						className="ml-auto hidden items-center gap-4 min-[481px]:flex"
+						className="navbar-primary hidden items-center gap-4 min-[481px]:flex"
 					>
-						{primaryItems.map((item) => {
+						{desktopItems.map((item) => {
 							const ariaCurrent = getAriaCurrent(pathname, item.href);
 							return (
 								<Link
@@ -117,25 +125,29 @@ export function SiteHeader() {
 							);
 						})}
 					</nav>
-					<ContactLink className="navbar-contact-cta hidden h-10 items-center gap-2.5 px-3.5 text-sm font-semibold min-[481px]:flex" />
 					<button
+						ref={menuButtonRef}
 						type="button"
-						className="navbar-menu-button flex items-center justify-center min-[481px]:hidden"
+						className={`navbar-menu-button flex items-center justify-center min-[481px]:hidden ${open ? 'navbar-menu-button-open' : ''}`}
 						aria-label={open ? 'Close menu' : 'Open menu'}
 						aria-expanded={open}
 						aria-controls="mobile-navbar-menu"
 						onClick={() => setOpen((value) => !value)}
 					>
-						{open ? <X size={22} /> : <Menu size={22} />}
+						<span className="navbar-menu-label" aria-hidden="true">
+							{open ? 'Close' : 'Menu'}
+						</span>
+						<span className="navbar-menu-icon" aria-hidden="true">
+							{open ? <X size={18} strokeWidth={2.25} /> : <Menu size={18} strokeWidth={2.25} />}
+						</span>
 					</button>
-					<div
-						className={`navbar-mobile-actions ml-auto flex items-center min-[481px]:hidden ${open ? 'navbar-mobile-actions-panel' : ''}`}
+					<Link
+						href={profile.contact}
+						className="navbar-contact-cta hidden h-10 items-center gap-2.5 px-3.5 text-sm font-semibold min-[481px]:flex"
 					>
-						<ContactLink
-							className="navbar-contact-cta navbar-mobile-contact flex h-10 items-center gap-2.5 px-3.5 text-sm font-semibold"
-							onClick={() => setOpen(false)}
-						/>
-					</div>
+						<MessageCircle size={17} />
+						Contact
+					</Link>
 				</div>
 				<div
 					id="mobile-navbar-menu"
