@@ -104,7 +104,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 				<Analytics />
 				<SpeedInsights />
 				<noscript>
-					<style>{`html.app-is-loading { overflow-y: auto; } .app-loader { display: none !important; }`}</style>
+					<style>{`html.app-is-loading { overflow-y: auto; } html.app-is-loading body { height: auto; overflow: visible; } .app-loader { display: none !important; }`}</style>
 				</noscript>
 			</body>
 		</html>

@@ -1,79 +1,19 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
-const EXIT_DURATION_MS = 760;
-const MINIMUM_DURATION_MS = 1650;
-const MAXIMUM_DURATION_MS = 3000;
+const EXIT_DURATION_MS = 680;
+const MINIMUM_DURATION_MS = 1550;
+const MAXIMUM_DURATION_MS = 2800;
 
 const loadingMessages = [
-	'Finding the signal in the noise.',
-	'Teaching data to tell its story.',
-	'Connecting dots. Literally.',
-	'Turning raw data into something useful.',
-	'One more byte, then we are ready.'
+	'Deploying downhill. What could go wrong?',
+	'Taking the scenic route to production…',
+	'The tests passed. Suspicious.',
+	'It worked on my machine five minutes ago.',
+	'Clearing cache. Emotionally, too.'
 ] as const;
 
-const glyphs: Record<string, readonly string[]> = {
-	a: ['01110', '10001', '00001', '01111', '10001', '10011', '01101'],
-	n: ['00000', '00000', '10110', '11001', '10001', '10001', '10001'],
-	w: ['00000', '00000', '10001', '10001', '10101', '10101', '01010'],
-	r: ['00000', '00000', '10110', '11001', '10000', '10000', '10000'],
-	'.': ['0', '0', '0', '0', '0', '0', '1']
-};
-
-type PointStyle = CSSProperties & {
-	'--point-delay': string;
-	'--point-from-x': string;
-	'--point-from-y': string;
-	'--point-to-x': string;
-	'--point-to-y': string;
-};
-
-function createDataPoints() {
-	const points: Array<{ id: string; style: PointStyle }> = [];
-	const word = ['a', 'n', 'w', 'a', 'r', '.'];
-	const columnGap = 5.8;
-	let cursor = 0;
-
-	word.forEach((character, characterIndex) => {
-		const glyph = glyphs[character];
-		const width = glyph[0].length;
-
-		glyph.forEach((row, rowIndex) => {
-			[...row].forEach((cell, columnIndex) => {
-				if (cell !== '1') return;
-				const index = points.length;
-				const angle = index * 2.39996;
-				const radius = 95 + ((index * 41) % 155);
-				points.push({
-					id: `${characterIndex}-${rowIndex}-${columnIndex}`,
-					style: {
-						'--point-delay': `${(index % 13) * 9}ms`,
-						'--point-from-x': `${(Math.cos(angle) * radius).toFixed(2)}px`,
-						'--point-from-y': `${(Math.sin(angle) * radius * 0.68).toFixed(2)}px`,
-						'--point-to-x': `${((cursor + columnIndex) * columnGap).toFixed(2)}px`,
-						'--point-to-y': `${((rowIndex - 3) * columnGap).toFixed(2)}px`
-					}
-				});
-			});
-		});
-
-		cursor += width + (character === '.' ? 0 : 1.45);
-	});
-
-	const wordOffset = (((cursor - 1) * columnGap) / 2).toFixed(2);
-	return points.map((point) => ({
-		...point,
-		style: {
-			...point.style,
-			'--point-to-x': `calc(${point.style['--point-to-x']} - ${wordOffset}px)`
-		}
-	}));
-}
-
-const dataPoints = createDataPoints();
 type LoaderPhase = 'visible' | 'leaving' | 'hidden';
 
 function waitForPageLoad(signal: AbortSignal) {
@@ -87,8 +27,6 @@ function waitForPageLoad(signal: AbortSignal) {
 export function InitialLoader() {
 	const [phase, setPhase] = useState<LoaderPhase>('visible');
 	const messageRef = useRef<HTMLParagraphElement>(null);
-	const progressLabelRef = useRef<HTMLSpanElement>(null);
-	const progressBarRef = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
 		const startedAt = performance.now();
@@ -120,18 +58,8 @@ export function InitialLoader() {
 			setPhase('leaving');
 			removeTimer = window.setTimeout(
 				() => setPhase('hidden'),
-				reducedMotion ? 120 : EXIT_DURATION_MS
+				reducedMotion ? 100 : EXIT_DURATION_MS
 			);
-		};
-
-		const updateProgress = (value: number) => {
-			const roundedValue = Math.min(100, Math.round(value));
-			if (progressLabelRef.current) {
-				progressLabelRef.current.textContent = `${String(roundedValue).padStart(2, '0')}%`;
-			}
-			if (progressBarRef.current) {
-				progressBarRef.current.style.transform = `scaleX(${roundedValue / 100})`;
-			}
 		};
 
 		const tick = (now: number) => {
@@ -141,7 +69,7 @@ export function InitialLoader() {
 			previousFrame = now;
 
 			if (canComplete) {
-				progress = Math.min(100, progress + frameDuration * 0.045);
+				progress = Math.min(100, progress + frameDuration * 0.018);
 			} else {
 				const waitingProgress = minimumDuration
 					? Math.min(92, (elapsed / minimumDuration) * 92)
@@ -149,7 +77,6 @@ export function InitialLoader() {
 				progress = Math.max(progress, waitingProgress);
 			}
 
-			updateProgress(progress);
 			if (progress >= 100) {
 				completeTimer = window.setTimeout(startLeaving, reducedMotion ? 0 : 180);
 				return;
@@ -192,31 +119,44 @@ export function InitialLoader() {
 			aria-live="polite"
 			aria-label="Loading Anwar.dev"
 		>
-			<div className="app-loader-meta" aria-hidden="true">
-				<span>Raw data</span>
-				<span>Intelligence in progress</span>
-			</div>
-
-			<div className="app-loader-convergence" aria-hidden="true">
-				<div className="app-loader-points">
-					{dataPoints.map((point) => (
-						<i key={point.id} style={point.style} />
-					))}
+			<div className="app-loader-content">
+				<div className="app-loader-scene" aria-hidden="true">
+					<svg className="app-loader-slide" viewBox="0 0 240 104">
+						<path
+							className="app-loader-slide-rail"
+							d="M44 31h22c26 0 33 12 47 32 14 19 30 26 55 26h36"
+						/>
+						<path
+							className="app-loader-slide-ladder"
+							d="M46 32v57M65 32v57M46 48h19M46 64h19M46 80h19"
+						/>
+						<ellipse
+							className="app-loader-ripple app-loader-ripple-one"
+							cx="198"
+							cy="91"
+							rx="18"
+							ry="3.5"
+						/>
+						<ellipse
+							className="app-loader-ripple app-loader-ripple-two"
+							cx="198"
+							cy="91"
+							rx="11"
+							ry="2"
+						/>
+					</svg>
+					<span className="app-loader-duck">
+						<svg viewBox="0 0 64 48">
+							<path d="M18 20c0-9 7-16 16-16 8 0 14 5 16 12l10 4-10 5c-1 10-9 18-20 18H18C10 43 4 37 4 29c0-5 3-9 7-12 1 2 4 3 7 3Z" />
+							<circle cx="39" cy="14" r="2.2" />
+							<path className="app-loader-duck-beak" d="m50 16 10 4-10 5Z" />
+						</svg>
+					</span>
 				</div>
-				<div className="app-loader-wordmark">anwar.</div>
-			</div>
 
-			<div className="app-loader-footer">
 				<p ref={messageRef} className="app-loader-message">
 					{loadingMessages[0]}
 				</p>
-				<div className="app-loader-progress-meta" aria-hidden="true">
-					<span>Loading experience</span>
-					<span ref={progressLabelRef}>00%</span>
-				</div>
-				<div className="app-loader-progress" aria-hidden="true">
-					<span ref={progressBarRef} />
-				</div>
 			</div>
 		</div>
 	);
