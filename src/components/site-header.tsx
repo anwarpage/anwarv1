@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -9,10 +8,7 @@ import { navItems, profile } from '@/lib/config/site';
 
 const menuItems = navItems.filter(({ href }) => href !== '/blog');
 const desktopItems = menuItems.filter(({ href }) => href !== profile.contact);
-const mobileItems = [
-	{ href: '/', label: 'Home' },
-	...menuItems
-];
+const mobileItems = [{ href: '/', label: 'Home' }, ...menuItems];
 
 function getAriaCurrent(pathname: string, href: string) {
 	if (pathname === href) return 'page' as const;
@@ -84,28 +80,12 @@ export function SiteHeader() {
 				<div className="navbar-inner flex items-center">
 					<Link
 						href="/"
-						className="navbar-mobile-home flex items-center justify-center min-[481px]:hidden"
-						aria-label="Go to home"
+						className="navbar-brand-wordmark"
+						aria-label="Anwar.dev home"
 						onClick={() => setOpen(false)}
 					>
-						<Image
-							src="/documents/profile-2.avif"
-							alt=""
-							width={40}
-							height={40}
-						/>
-					</Link>
-					<Link
-						href="/"
-						className="navbar-avatar-link hidden items-center min-[481px]:flex"
-						aria-label="Home"
-					>
-						<Image
-							src="/documents/profile-2.avif"
-							alt="M. Kaspul Anwar"
-							width={40}
-							height={40}
-						/>
+						<span>anwar</span>
+						<i aria-hidden="true">.</i>
 					</Link>
 					<nav
 						aria-label="Primary navigation"

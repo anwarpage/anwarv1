@@ -5,6 +5,7 @@ import { profile } from '@/lib/config/site';
 import { siteSeo } from '@/lib/config/seo';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { InitialLoader } from '@/components/initial-loader';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -86,21 +87,25 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en">
+		<html lang="en" className="app-is-loading">
 			<body>
+				<InitialLoader />
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(structuredData).replaceAll('<', '\\u003c')
 					}}
 				/>
-				<div className="min-h-screen">
+				<div id="site-content" className="min-h-screen">
 					<SiteHeader />
 					<main>{children}</main>
 					<SiteFooter />
 				</div>
 				<Analytics />
 				<SpeedInsights />
+				<noscript>
+					<style>{`html.app-is-loading { overflow-y: auto; } .app-loader { display: none !important; }`}</style>
+				</noscript>
 			</body>
 		</html>
 	);
