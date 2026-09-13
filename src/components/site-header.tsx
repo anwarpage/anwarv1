@@ -7,9 +7,8 @@ import { Menu, MessageCircle, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { navItems, profile } from '@/lib/config/site';
 
-const menuItems = navItems.filter(({ href }) => href !== '/blog');
-const desktopItems = menuItems.filter(({ href }) => href !== profile.contact);
-const mobileItems = [{ href: '/', label: 'Home' }, ...menuItems];
+const desktopItems = navItems.filter(({ href }) => href !== profile.contact);
+const mobileItems = [{ href: '/', label: 'Home' }, ...navItems];
 
 function getAriaCurrent(pathname: string, href: string) {
 	if (pathname === href) return 'page' as const;
