@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const EXIT_DURATION_MS = 680;
@@ -7,11 +8,11 @@ const MINIMUM_DURATION_MS = 1550;
 const MAXIMUM_DURATION_MS = 2800;
 
 const loadingMessages = [
-	'Deploying downhill. What could go wrong?',
-	'Taking the scenic route to production…',
-	'The tests passed. Suspicious.',
-	'It worked on my machine five minutes ago.',
-	'Clearing cache. Emotionally, too.'
+	'Racing the rubber duck to production…',
+	'Typing faster than the tests can fail.',
+	'The duck has suspiciously clean commits.',
+	'No autocomplete was harmed in this race.',
+	'Deploying at 120 words per minute.'
 ] as const;
 
 type LoaderPhase = 'visible' | 'leaving' | 'hidden';
@@ -27,6 +28,9 @@ function waitForPageLoad(signal: AbortSignal) {
 export function InitialLoader() {
 	const [phase, setPhase] = useState<LoaderPhase>('visible');
 	const messageRef = useRef<HTMLParagraphElement>(null);
+	const raceRef = useRef<HTMLDivElement>(null);
+	const userRacerRef = useRef<HTMLSpanElement>(null);
+	const duckRacerRef = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
 		const startedAt = performance.now();
@@ -43,6 +47,7 @@ export function InitialLoader() {
 		let completeTimer = 0;
 		let removeTimer = 0;
 		let cancelled = false;
+		let raceFinished = false;
 
 		if (messageRef.current) {
 			messageRef.current.textContent =
@@ -62,6 +67,28 @@ export function InitialLoader() {
 			);
 		};
 
+		const updateRace = (value: number) => {
+			const normalizedValue = Math.min(100, Math.max(0, value));
+			const userPosition = 4 + normalizedValue * 0.88;
+			const duckPosition = Math.min(
+				89,
+				Math.max(
+					4,
+					4 +
+						normalizedValue * 0.86 +
+						Math.sin(normalizedValue * 0.13) * 3 -
+						Math.max(0, normalizedValue - 78) * 0.32
+				)
+			);
+
+			if (userRacerRef.current) userRacerRef.current.style.left = `${userPosition}%`;
+			if (duckRacerRef.current) duckRacerRef.current.style.left = `${duckPosition}%`;
+			if (normalizedValue >= 99 && !raceFinished) {
+				raceFinished = true;
+				raceRef.current?.classList.add('app-loader-race-finished');
+			}
+		};
+
 		const tick = (now: number) => {
 			const elapsed = now - startedAt;
 			const frameDuration = Math.min(40, now - previousFrame);
@@ -77,6 +104,7 @@ export function InitialLoader() {
 				progress = Math.max(progress, waitingProgress);
 			}
 
+			updateRace(progress);
 			if (progress >= 100) {
 				completeTimer = window.setTimeout(startLeaving, reducedMotion ? 0 : 180);
 				return;
@@ -120,38 +148,26 @@ export function InitialLoader() {
 			aria-label="Loading Anwar.dev"
 		>
 			<div className="app-loader-content">
-				<div className="app-loader-scene" aria-hidden="true">
-					<svg className="app-loader-slide" viewBox="0 0 240 104">
-						<path
-							className="app-loader-slide-rail"
-							d="M44 31h22c26 0 33 12 47 32 14 19 30 26 55 26h36"
-						/>
-						<path
-							className="app-loader-slide-ladder"
-							d="M46 32v57M65 32v57M46 48h19M46 64h19M46 80h19"
-						/>
-						<ellipse
-							className="app-loader-ripple app-loader-ripple-one"
-							cx="198"
-							cy="91"
-							rx="18"
-							ry="3.5"
-						/>
-						<ellipse
-							className="app-loader-ripple app-loader-ripple-two"
-							cx="198"
-							cy="91"
-							rx="11"
-							ry="2"
-						/>
-					</svg>
-					<span className="app-loader-duck">
-						<svg viewBox="0 0 64 48">
-							<path d="M18 20c0-9 7-16 16-16 8 0 14 5 16 12l10 4-10 5c-1 10-9 18-20 18H18C10 43 4 37 4 29c0-5 3-9 7-12 1 2 4 3 7 3Z" />
-							<circle cx="39" cy="14" r="2.2" />
-							<path className="app-loader-duck-beak" d="m50 16 10 4-10 5Z" />
-						</svg>
-					</span>
+				<div ref={raceRef} className="app-loader-race" aria-hidden="true">
+					<span className="app-loader-finish-line" />
+					<div className="app-loader-race-lane">
+						<span ref={userRacerRef} className="app-loader-racer app-loader-racer-user">
+							<span className="app-loader-racer-face">
+								<Image src="/documents/profile-2.avif" alt="" width={48} height={48} preload />
+							</span>
+						</span>
+					</div>
+					<div className="app-loader-race-lane">
+						<span ref={duckRacerRef} className="app-loader-racer app-loader-racer-duck">
+							<span className="app-loader-racer-face">
+								<svg viewBox="0 0 64 48">
+									<path d="M18 20c0-9 7-16 16-16 8 0 14 5 16 12l10 4-10 5c-1 10-9 18-20 18H18C10 43 4 37 4 29c0-5 3-9 7-12 1 2 4 3 7 3Z" />
+									<circle cx="39" cy="14" r="2.2" />
+									<path className="app-loader-duck-beak" d="m50 16 10 4-10 5Z" />
+								</svg>
+							</span>
+						</span>
+					</div>
 				</div>
 
 				<p ref={messageRef} className="app-loader-message">

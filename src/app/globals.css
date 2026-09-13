@@ -59,82 +59,112 @@ html.app-is-loading body {
 	text-align: center;
 }
 
-.app-loader-scene {
+.app-loader-race {
 	position: relative;
-	width: 15rem;
-	height: 6.5rem;
+	display: grid;
+	width: min(21rem, calc(100vw - 3rem));
+	gap: 1.1rem;
+	padding: 0.8rem 0.9rem;
+	border: 1px solid rgb(23 63 122 / 0.09);
+	border-radius: 1.1rem;
+	background: rgb(255 255 255 / 0.44);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.9),
+		0 1.5rem 4rem -2.75rem rgb(23 63 122 / 0.28);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
 }
 
-.app-loader-slide {
-	position: absolute;
-	inset: 0;
-	display: block;
-	width: 100%;
-	height: 100%;
-	overflow: visible;
+.app-loader-race-lane {
+	position: relative;
+	height: 2.7rem;
+	border-radius: 999px;
+	background: repeating-linear-gradient(
+			90deg,
+			rgb(23 63 122 / 0.1) 0 0.32rem,
+			transparent 0.32rem 0.62rem
+		)
+		left 50% / 100% 1px no-repeat;
 }
 
-.app-loader-slide-rail,
-.app-loader-slide-ladder {
-	fill: none;
-	stroke: rgb(23 63 122 / 0.2);
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	stroke-width: 1.35;
-}
-
-.app-loader-slide-rail {
-	stroke: rgb(47 118 223 / 0.3);
-	stroke-width: 1.6;
-}
-
-.app-loader-ripple {
-	fill: none;
-	stroke: rgb(47 118 223 / 0.26);
-	stroke-width: 1;
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: app-loader-ripple 2.8s ease-out infinite;
-}
-
-.app-loader-ripple-one {
-	animation-delay: -0.34s;
-}
-
-.app-loader-ripple-two {
-	animation-delay: -0.18s;
-}
-
-.app-loader-duck {
+.app-loader-racer {
 	position: absolute;
 	z-index: 2;
-	top: 0;
-	left: 0;
+	top: 50%;
+	left: 4%;
 	display: block;
-	width: 3rem;
-	offset-path: path('M 53 19 C 92 17 102 27 119 51 S 158 82 198 80');
-	offset-rotate: 0deg;
-	filter: drop-shadow(0 0.5rem 0.6rem rgb(30 74 140 / 0.13));
-	animation: app-loader-duck-slide 2.8s cubic-bezier(0.5, 0, 0.28, 1) infinite;
+	width: 2.7rem;
+	height: 2.7rem;
+	transform: translate(-50%, -50%);
+	transition: left 90ms linear;
+	will-change: left;
 }
 
-.app-loader-duck svg {
-	display: block;
+.app-loader-racer-face {
+	display: grid;
 	width: 100%;
+	height: 100%;
+	place-items: center;
+	overflow: hidden;
+	border: 1px solid rgb(23 63 122 / 0.12);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow:
+		0 0.6rem 1.2rem -0.7rem rgb(23 63 122 / 0.36),
+		0 0 0 0.18rem rgb(255 255 255 / 0.72);
+	animation: app-loader-racer-stride 620ms ease-in-out infinite alternate;
+}
+
+.app-loader-racer-user img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.app-loader-racer-duck .app-loader-racer-face {
+	background: #edf5ff;
+	animation-delay: -310ms;
+}
+
+.app-loader-racer-duck svg {
+	width: 72%;
 	height: auto;
 	fill: #397fe5;
-	animation: app-loader-duck-tilt 2.8s ease-in-out infinite;
 }
 
-.app-loader-duck circle {
+.app-loader-racer-duck circle {
 	fill: #10233e;
 }
 
-.app-loader-duck .app-loader-duck-beak {
+.app-loader-racer-duck .app-loader-duck-beak {
 	fill: #ffb65e;
 	transform-box: fill-box;
 	transform-origin: left center;
 	animation: app-loader-duck-quack 700ms ease-in-out infinite alternate;
+}
+
+.app-loader-finish-line {
+	position: absolute;
+	z-index: 1;
+	top: 0.7rem;
+	right: 1.15rem;
+	bottom: 0.7rem;
+	width: 0.52rem;
+	border-radius: 0.1rem;
+	background: conic-gradient(
+		from 90deg,
+		rgb(23 63 122 / 0.34) 25%,
+		transparent 0 50%,
+		rgb(23 63 122 / 0.34) 0 75%,
+		transparent 0
+	);
+	background-size: 0.52rem 0.52rem;
+}
+
+.app-loader-race-finished .app-loader-racer-user .app-loader-racer-face {
+	box-shadow:
+		0 0.7rem 1.4rem -0.65rem rgb(47 118 223 / 0.42),
+		0 0 0 0.22rem rgb(47 118 223 / 0.15);
 }
 
 .app-loader-message {
@@ -155,56 +185,12 @@ html.app-is-loading body {
 	}
 }
 
-@keyframes app-loader-duck-slide {
-	0% {
-		opacity: 0;
-		offset-distance: 0%;
+@keyframes app-loader-racer-stride {
+	from {
+		transform: translateY(0.08rem) rotate(-1deg);
 	}
-	6%,
-	16% {
-		opacity: 1;
-		offset-distance: 0%;
-	}
-	72% {
-		opacity: 1;
-		offset-distance: 100%;
-	}
-	82%,
-	100% {
-		opacity: 0;
-		offset-distance: 100%;
-	}
-}
-
-@keyframes app-loader-duck-tilt {
-	0% {
-		transform: rotate(-2deg);
-	}
-	18% {
-		transform: rotate(1deg);
-	}
-	54% {
-		transform: rotate(10deg);
-	}
-	72%,
-	100% {
-		transform: rotate(-3deg);
-	}
-}
-
-@keyframes app-loader-ripple {
-	0%,
-	55% {
-		opacity: 0;
-		transform: scale(0.45);
-	}
-	68% {
-		opacity: 0.7;
-	}
-	90%,
-	100% {
-		opacity: 0;
-		transform: scale(1.35);
+	to {
+		transform: translateY(-0.08rem) rotate(1deg);
 	}
 }
 
@@ -1819,15 +1805,12 @@ html.app-is-loading body {
 	.app-loader {
 		transition-duration: 120ms;
 	}
-	.app-loader-duck,
-	.app-loader-duck svg,
-	.app-loader-duck-beak,
-	.app-loader-ripple {
+	.app-loader-racer-face,
+	.app-loader-duck-beak {
 		animation: none;
 	}
-	.app-loader-duck {
-		opacity: 1;
-		offset-distance: 42%;
+	.app-loader-racer {
+		transition: none;
 	}
 	.hero-cta,
 	.hero-cta-icon,
