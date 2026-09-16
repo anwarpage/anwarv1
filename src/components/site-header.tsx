@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, MessageCircle, X } from 'lucide-react';
@@ -19,8 +19,19 @@ function getAriaCurrent(pathname: string, href: string) {
 export function SiteHeader() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
+	const [instantClose, setInstantClose] = useState(false);
 	const shellRef = useRef<HTMLDivElement>(null);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
+	const resetTransitionFrameRef = useRef<number | undefined>(undefined);
+
+	const closeBehindCurtain = () => {
+		setInstantClose(true);
+		setOpen(false);
+		cancelAnimationFrame(resetTransitionFrameRef.current ?? 0);
+		resetTransitionFrameRef.current = requestAnimationFrame(() => setInstantClose(false));
+	};
+
+	useEffect(() => () => cancelAnimationFrame(resetTransitionFrameRef.current ?? 0), []);
 
 	useEffect(() => {
 		if (!open) return;
@@ -82,7 +93,10 @@ export function SiteHeader() {
 						href="/"
 						className="navbar-mobile-home flex items-center justify-center min-[481px]:hidden"
 						aria-label="Go to home"
-						onClick={() => setOpen(false)}
+						onClick={() => {
+							if (pathname === '/') setOpen(false);
+						}}
+						onTransitionCovered={closeBehindCurtain}
 					>
 						<Image src="/documents/profile-2.avif" alt="" width={40} height={40} />
 					</Link>
@@ -137,7 +151,7 @@ export function SiteHeader() {
 				</div>
 				<div
 					id="mobile-navbar-menu"
-					className={`mobile-navbar-panel min-[481px]:hidden ${open ? 'mobile-navbar-panel-open' : ''}`}
+					className={`mobile-navbar-panel min-[481px]:hidden ${open ? 'mobile-navbar-panel-open' : ''} ${instantClose ? 'mobile-navbar-panel-instant' : ''}`}
 					aria-hidden={!open}
 				>
 					<nav className="mobile-navbar-panel-inner" aria-label="Mobile navigation">
@@ -150,7 +164,10 @@ export function SiteHeader() {
 									tabIndex={open ? 0 : -1}
 									aria-current={ariaCurrent}
 									className={`mobile-dropdown-link ${ariaCurrent ? 'mobile-dropdown-link-active' : ''}`}
-									onClick={() => setOpen(false)}
+									onClick={() => {
+										if (pathname === item.href) setOpen(false);
+									}}
+									onTransitionCovered={closeBehindCurtain}
 								>
 									<span className="mobile-nav-index" aria-hidden="true">
 										{String(index + 1).padStart(2, '0')}

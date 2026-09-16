@@ -8,6 +8,36 @@ button {
 	cursor: pointer;
 }
 
+.page-curtain {
+	position: fixed;
+	z-index: 100;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: auto;
+}
+
+.page-curtain[hidden] {
+	display: none;
+}
+
+.page-curtain-panel {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: calc(50% + 1px);
+	background: #edf6ff;
+	will-change: transform;
+}
+
+.page-curtain-left {
+	left: 0;
+	transform: translateX(-100%);
+}
+
+.page-curtain-right {
+	right: 0;
+	transform: translateX(100%);
+}
 html.app-is-loading {
 	overflow-y: scroll;
 	background: #f5faff;
@@ -37,16 +67,14 @@ html.app-is-loading body {
 	background: #f5faff;
 	transform: translate3d(0, 0, 0);
 	transition:
-		opacity 260ms ease 300ms,
-		clip-path 680ms cubic-bezier(0.76, 0, 0.24, 1),
-		visibility 0s linear 680ms;
+		opacity 280ms ease,
+		visibility 0s linear 320ms;
 }
 
 .app-loader-leaving {
 	visibility: hidden;
 	pointer-events: none;
 	opacity: 0;
-	clip-path: inset(0 0 100% 0);
 }
 
 .app-loader-content {
@@ -57,6 +85,15 @@ html.app-is-loading body {
 	flex-direction: column;
 	gap: 1.5rem;
 	text-align: center;
+	transform: translate3d(0, 0, 0) scale(1);
+	transition:
+		opacity 180ms ease,
+		transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-loader-leaving .app-loader-content {
+	opacity: 0;
+	transform: translate3d(0, -0.4rem, 0) scale(0.985);
 }
 
 .app-loader-race {
@@ -168,12 +205,31 @@ html.app-is-loading body {
 }
 
 .app-loader-message {
-	min-height: 1.4em;
-	color: rgb(18 32 58 / 0.58);
+	min-height: 1.45em;
+	max-width: min(28rem, calc(100vw - 3rem));
+	margin: 0;
+	color: #12203a;
 	font-family: var(--font-mono);
-	font-size: clamp(0.7rem, 2vw, 0.8rem);
-	line-height: 1.5;
-	letter-spacing: 0.015em;
+	font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0.025em;
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity 160ms ease,
+		transform 160ms ease;
+}
+
+.app-loader-message-changing {
+	opacity: 0;
+	transform: translateY(0.2rem);
+}
+
+.app-loader-message-humor {
+	color: rgb(18 32 58 / 0.7);
+	font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+	letter-spacing: 0.01em;
 }
 
 @keyframes app-loader-duck-quack {
@@ -205,7 +261,7 @@ html.app-is-loading body {
 	width: calc(100% - 3.5rem);
 	margin-inline: auto;
 	padding-inline: 0.5rem;
-	border: 1px solid rgb(0 0 0 / 0.25);
+	border: 1px solid rgb(0 0 0 / 0.2);
 	border-radius: 28px;
 	color: rgb(var(--text-rgb) / 0.9);
 	background: rgb(255 255 255 / 0.4);
@@ -391,6 +447,9 @@ html.app-is-loading body {
 		pointer-events: auto;
 		transform: translate3d(0, 0, 0);
 		transition-delay: 0s;
+	}
+	.mobile-navbar-panel-instant {
+		transition: none;
 	}
 	.mobile-navbar-panel-inner {
 		display: flex;
@@ -1802,8 +1861,18 @@ html.app-is-loading body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.page-curtain {
+		display: none;
+	}
 	.app-loader {
-		transition-duration: 120ms;
+		transition-duration: 100ms;
+	}
+	.app-loader-content,
+	.app-loader-message {
+		transition: none;
+	}
+	.app-loader-leaving .app-loader-content {
+		transform: none;
 	}
 	.app-loader-racer-face,
 	.app-loader-duck-beak {

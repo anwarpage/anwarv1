@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 
 export const metadata: Metadata = {
 	title: 'Page not found',

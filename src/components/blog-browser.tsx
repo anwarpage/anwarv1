@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 import Image from 'next/image';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';

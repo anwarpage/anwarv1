@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 import { blogPageCopy } from '@/lib/content/blog/page';
 import { getPublishedBlogPosts } from '@/lib/server/blog-content';
 import { BlogBrowser } from '@/components/blog-browser';

@@ -3,9 +3,11 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-const EXIT_DURATION_MS = 680;
+const EXIT_DURATION_MS = 320;
 const MINIMUM_DURATION_MS = 1550;
 const MAXIMUM_DURATION_MS = 2800;
+const MESSAGE_REVEAL_DELAY_MS = 350;
+const MESSAGE_FADE_MS = 160;
 
 const loadingMessages = [
 	'Racing the rubber duck to production…',
@@ -46,13 +48,24 @@ export function InitialLoader() {
 		let animationFrame = 0;
 		let completeTimer = 0;
 		let removeTimer = 0;
+		let messageRevealTimer = 0;
+		let messageSwapTimer = 0;
 		let cancelled = false;
 		let raceFinished = false;
 
 		if (messageRef.current) {
-			messageRef.current.textContent =
-				loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+			messageRef.current.textContent = 'Loading . . .';
 		}
+		messageRevealTimer = window.setTimeout(() => {
+			messageRef.current?.classList.add('app-loader-message-changing');
+			messageSwapTimer = window.setTimeout(() => {
+				if (!messageRef.current || cancelled) return;
+				messageRef.current.textContent =
+					loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+				messageRef.current.classList.add('app-loader-message-humor');
+				messageRef.current.classList.remove('app-loader-message-changing');
+			}, MESSAGE_FADE_MS);
+		}, MESSAGE_REVEAL_DELAY_MS);
 		document.documentElement.classList.add('app-is-loading');
 		document.body.setAttribute('aria-busy', 'true');
 		siteContent?.setAttribute('inert', '');
@@ -124,6 +137,8 @@ export function InitialLoader() {
 			cancelAnimationFrame(animationFrame);
 			window.clearTimeout(completeTimer);
 			window.clearTimeout(removeTimer);
+			window.clearTimeout(messageRevealTimer);
+			window.clearTimeout(messageSwapTimer);
 			document.documentElement.classList.remove('app-is-loading');
 			document.body.removeAttribute('aria-busy');
 			siteContent?.removeAttribute('inert');
@@ -145,7 +160,6 @@ export function InitialLoader() {
 			className={`app-loader ${phase === 'leaving' ? 'app-loader-leaving' : ''}`}
 			role="status"
 			aria-live="polite"
-			aria-label="Loading Anwar.dev"
 		>
 			<div className="app-loader-content">
 				<div ref={raceRef} className="app-loader-race" aria-hidden="true">
@@ -171,7 +185,7 @@ export function InitialLoader() {
 				</div>
 
 				<p ref={messageRef} className="app-loader-message">
-					{loadingMessages[0]}
+					Loading . . .
 				</p>
 			</div>
 		</div>

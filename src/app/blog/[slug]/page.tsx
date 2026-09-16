@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { getPublishedBlogPostBySlug, getPublishedBlogPostEntries } from '@/lib/server/blog-content';

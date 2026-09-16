@@ -6,6 +6,7 @@ import { siteSeo } from '@/lib/config/seo';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { InitialLoader } from '@/components/initial-loader';
+import { PageTransitionProvider } from '@/components/page-transition';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -96,11 +97,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 						__html: JSON.stringify(structuredData).replaceAll('<', '\\u003c')
 					}}
 				/>
-				<div id="site-content" className="min-h-screen">
-					<SiteHeader />
-					<main>{children}</main>
-					<SiteFooter />
-				</div>
+				<PageTransitionProvider>
+					<div id="site-content" className="min-h-screen">
+						<SiteHeader />
+						<main tabIndex={-1}>{children}</main>
+						<SiteFooter />
+					</div>
+				</PageTransitionProvider>
 				<Analytics />
 				<SpeedInsights />
 				<noscript>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { TransitionLink as Link } from '@/components/page-transition';
 import { projectsPageCopy } from '@/lib/content/projects/page';
 import { getPublishedProjects, resolveFeaturedProject } from '@/lib/server/projects-content';
 import { ProjectsBrowser } from '@/components/projects-browser';
