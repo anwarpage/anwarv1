@@ -1,7 +1,4 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Heart } from 'lucide-react';
-import { profile } from '@/lib/config/site';
+import { Coffee } from 'lucide-react';
 import { SocialLinks } from '@/components/social-links';
 
 export function SiteFooter() {
@@ -33,21 +30,10 @@ export function SiteFooter() {
 				</div>
 			</div>
 			<div className="footer-bottom-meta">
-				<p>© 2026 {profile.name}. All rights reserved.</p>
 				<p className="inline-flex items-center gap-1.5">
-					Made with <Heart size={14} fill="currentColor" className="text-red-400" /> using{' '}
-					<Image
-						src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
-						alt=""
-						width={14}
-						height={14}
-						unoptimized
-						className="h-3.5 w-3.5"
-					/>
-					<Link href="https://nextjs.org/" target="_blank">
-						Next.js.
-					</Link>
+					Built by M. Kaspul Anwar, running on <Coffee size={14} aria-hidden="true" /> coffee.
 				</p>
+				<p>anwar.page · stable v1.4</p>
 			</div>
 		</footer>
 	);

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { navItems, profile } from '@/lib/config/site';
 
 const desktopItems = navItems.filter(({ href }) => href !== profile.contact);
-const mobileItems = [{ href: '/', label: 'Home' }, ...navItems];
+const mobileItems = navItems;
 
 function getAriaCurrent(pathname: string, href: string) {
 	if (pathname === href) return 'page' as const;
