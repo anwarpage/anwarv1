@@ -16,10 +16,26 @@ function getAriaCurrent(pathname: string, href: string) {
 	return undefined;
 }
 
+function ScrollProgressAvatar({ progress, alt }: { progress: number; alt: string }) {
+	return (
+		<span
+			className="navbar-avatar-progress"
+			style={{ '--scroll-progress': progress } as React.CSSProperties}
+		>
+			<svg className="navbar-avatar-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+				<circle className="navbar-avatar-progress-track" cx="22" cy="22" r="20" pathLength="100" />
+				<circle className="navbar-avatar-progress-value" cx="22" cy="22" r="20" pathLength="100" />
+			</svg>
+			<Image src="/documents/profile-2.avif" alt={alt} width={40} height={40} />
+		</span>
+	);
+}
+
 export function SiteHeader() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
 	const [instantClose, setInstantClose] = useState(false);
+	const [scrollProgress, setScrollProgress] = useState(0);
 	const shellRef = useRef<HTMLDivElement>(null);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
 	const resetTransitionFrameRef = useRef<number | undefined>(undefined);
@@ -79,6 +95,40 @@ export function SiteHeader() {
 		return () => desktopQuery.removeEventListener('change', closeAtDesktopBreakpoint);
 	}, []);
 
+	useEffect(() => {
+		let frame: number | undefined;
+
+		const updateProgress = () => {
+			frame = undefined;
+			const root = document.documentElement;
+			const scrollableHeight = root.scrollHeight - root.clientHeight;
+			const nextProgress =
+				scrollableHeight > 0
+					? Math.max(0, Math.min(100, (root.scrollTop / scrollableHeight) * 100))
+					: 0;
+
+			setScrollProgress(nextProgress);
+		};
+
+		const scheduleUpdate = () => {
+			if (frame === undefined) frame = requestAnimationFrame(updateProgress);
+		};
+
+		scheduleUpdate();
+		window.addEventListener('scroll', scheduleUpdate, { passive: true });
+		window.addEventListener('resize', scheduleUpdate);
+
+		const resizeObserver = new ResizeObserver(scheduleUpdate);
+		resizeObserver.observe(document.body);
+
+		return () => {
+			if (frame !== undefined) cancelAnimationFrame(frame);
+			window.removeEventListener('scroll', scheduleUpdate);
+			window.removeEventListener('resize', scheduleUpdate);
+			resizeObserver.disconnect();
+		};
+	}, [pathname]);
+
 	return (
 		<header className={`site-header sticky z-50 ${open ? 'site-header-menu-open' : ''}`}>
 			<div
@@ -98,14 +148,14 @@ export function SiteHeader() {
 						}}
 						onTransitionCovered={closeBehindCurtain}
 					>
-						<Image src="/documents/profile-2.avif" alt="" width={40} height={40} />
+						<ScrollProgressAvatar progress={scrollProgress} alt="" />
 					</Link>
 					<Link
 						href="/"
 						className="navbar-avatar-link hidden items-center min-[481px]:flex"
 						aria-label="Home"
 					>
-						<Image src="/documents/profile-2.avif" alt="M. Kaspul Anwar" width={40} height={40} />
+						<ScrollProgressAvatar progress={scrollProgress} alt="M. Kaspul Anwar" />
 					</Link>
 					<nav
 						aria-label="Primary navigation"
