@@ -1,7 +1,7 @@
 export type HomeTechItem = {
 	name: string;
 	icon: string;
-	fallback: string;
+	group: 'languages' | 'frameworks' | 'tools';
 	scale?: number;
 };
 
@@ -52,106 +52,111 @@ export const homeSeo = {
 		'Portfolio of M. Kaspul Anwar, focused on AI engineering, data science, and real-world model implementation.'
 } as const;
 
-export const homeSectionCopy = {
-	techStackTitle: 'Tech Stack',
-	availabilityTitle: 'Open to Opportunities',
-	availabilityDescription:
-		'Open to internship, part-time, remote, and full-time opportunities. Always excited to learn, collaborate, and build impactful solutions.',
-	getInTouchLabel: 'Get in Touch',
-	viewAboutLabel: 'View About'
-} as const;
+export const homeTechGroups = [
+	{ id: 'languages', title: 'Languages', description: 'The foundations of everything I build.' },
+	{
+		id: 'frameworks',
+		title: 'Frameworks & Backend',
+		description: 'From learning models to usable products.'
+	},
+	{
+		id: 'tools',
+		title: 'Tools & Platforms',
+		description: 'A workspace for discovery and delivery.'
+	}
+] as const;
 
 export const homeTechStackItems: readonly HomeTechItem[] = [
 	{
 		name: 'Python',
+		group: 'languages',
 		icon: featuredTechnologyIcons.python,
-		fallback: 'Py',
 		scale: 1.18
 	},
 	{
 		name: 'JupyterLab',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg',
-		fallback: 'JL'
+		group: 'tools',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg'
 	},
 	{
 		name: 'C++',
+		group: 'languages',
 		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
-		fallback: 'C++',
 		scale: 1.2
 	},
 	{
 		name: 'Svelte',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg',
-		fallback: 'Sv'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg'
 	},
 	{
 		name: 'Next.js',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
-		fallback: 'Nx'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg'
 	},
 	{
 		name: 'FastAPI',
-		icon: featuredTechnologyIcons.fastApi,
-		fallback: 'Fa'
+		group: 'frameworks',
+		icon: featuredTechnologyIcons.fastApi
 	},
 	{
 		name: 'Git',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-		fallback: 'Git'
+		group: 'tools',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'
 	},
 	{
 		name: 'TypeScript',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-		fallback: 'TS'
+		group: 'languages',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'
 	},
 	{
 		name: 'Vite',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
-		fallback: 'Vi'
+		group: 'tools',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg'
 	},
 	{
 		name: 'Tailwind',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-		fallback: 'Tw'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
 	},
 	{
 		name: 'TensorFlow',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
-		fallback: 'Tf'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg'
 	},
 	{
 		name: 'PyTorch',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
-		fallback: 'Pt'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg'
 	},
 	{
 		name: 'Power BI',
-		icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23F2C811',
-		fallback: 'BI'
+		group: 'tools',
+		icon: 'https://api.iconify.design/simple-icons:powerbi.svg?color=%23F2C811'
 	},
 	{
 		name: 'Tableau',
-		icon: 'https://api.iconify.design/simple-icons:tableau.svg?color=%23E97627',
-		fallback: 'Tb'
+		group: 'tools',
+		icon: 'https://api.iconify.design/simple-icons:tableau.svg?color=%23E97627'
 	},
 	{
 		name: 'Anaconda',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg',
-		fallback: 'An'
+		group: 'tools',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg'
 	},
 	{
 		name: 'Google Colab',
-		icon: featuredTechnologyIcons.googleColab,
-		fallback: 'GC'
+		group: 'tools',
+		icon: featuredTechnologyIcons.googleColab
 	},
 	{
 		name: 'Appwrite',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/appwrite/appwrite-original.svg',
-		fallback: 'Aw'
+		group: 'frameworks',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/appwrite/appwrite-original.svg'
 	},
 	{
 		name: 'Vercel',
-		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
-		fallback: 'Vc'
+		group: 'tools',
+		icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg'
 	}
 ];

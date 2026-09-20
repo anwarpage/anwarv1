@@ -98,11 +98,16 @@ export function HomeHero() {
 			<div className="hero-sticky">
 				<div ref={frameRef} className="hero-frame" aria-hidden="true" />
 				<div className="hero-copy">
-					<h1 id="hero-title" className="hero-title" aria-label={profile.homeHeadline}>
+					<h1
+						id="hero-title"
+						className="hero-title"
+						aria-label={profile.homeHeadline}
+						data-aos="fade-up"
+					>
 						<span>Where Data</span>
 						<em>Becomes Intelligence</em>
 					</h1>
-					<div className="hero-identity">
+					<div className="hero-identity" data-aos="fade-up" data-aos-delay="100">
 						<div className="hero-avatar-stack" aria-hidden="true">
 							{homeHeroAvatars.map((avatar) => (
 								<span

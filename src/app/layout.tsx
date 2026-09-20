@@ -6,6 +6,7 @@ import { siteSeo } from '@/lib/config/seo';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { InitialLoader } from '@/components/initial-loader';
+import { ScrollAnimations } from '@/components/scroll-animations';
 import { PageTransitionProvider } from '@/components/page-transition';
 import './globals.css';
 
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 		<html lang="en" className="app-is-loading">
 			<body>
 				<InitialLoader />
+				<ScrollAnimations />
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{

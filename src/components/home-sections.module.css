@@ -1,0 +1,465 @@
+.about {
+	padding-block: clamp(4rem, 7vw, 7rem);
+	padding-inline: max(clamp(1.5rem, 6vw, 7rem), calc((100% - 82rem) / 2));
+	background: #f7f6f2;
+}
+
+.sectionLabel {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	color: #526176;
+	font: 500 0.65rem/1.5 var(--font-mono);
+	letter-spacing: 0.1em;
+}
+
+.labelDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #487bd0;
+}
+
+.sectionIndex {
+	margin-left: auto;
+	color: #6c7788;
+}
+
+.aboutGrid {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 5rem);
+	margin-top: 3.5rem;
+}
+
+.aboutCopy h2,
+.stackHeading h2 {
+	font-size: clamp(2.25rem, 3.8vw, 3.8rem);
+	font-weight: 500;
+	line-height: 1.12;
+	letter-spacing: -0.065em;
+	text-wrap: balance;
+}
+
+.aboutCopy h2 span,
+.stackHeading h2 span {
+	color: #768397;
+}
+
+.aboutCopy > p {
+	max-width: 33rem;
+	margin-top: 1.65rem;
+	color: #526176;
+	font-size: 1rem;
+	line-height: 1.85;
+}
+
+.textLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-top: 1.6rem;
+	padding-block: 0.5rem;
+	border-bottom: 1px solid #bac5d4;
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+.aboutCopy > p + p {
+	margin-top: 1rem;
+}
+.aboutCopy em {
+	color: #263f5c;
+}
+
+.about a:hover {
+	color: #3266b9;
+}
+.about a:focus-visible {
+	outline: 2px solid #3266b9;
+	outline-offset: 6px;
+	border-radius: 2px;
+}
+
+.network {
+	min-width: 0;
+	color: #4a739f;
+}
+.network svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.networkHeader {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	color: #647389;
+	font: 400 0.6rem/1.6 var(--font-mono);
+	letter-spacing: 0.07em;
+	padding-bottom: 1.2rem;
+	border-bottom: 1px solid #d9dedf;
+}
+.networkConnections {
+	stroke: #6e90bb;
+	stroke-opacity: 0.65;
+	stroke-width: 1.2;
+}
+.networkFlow {
+	stroke: #508d83;
+	stroke-width: 1.8;
+}
+.neuronLabel {
+	fill: #526176;
+	font: 500 19px var(--font-heading);
+}
+.networkNodes {
+	fill: #c9ddf3;
+	stroke: #6089b4;
+	stroke-width: 1.4;
+}
+.networkHighlight {
+	fill: #e7bb57;
+	stroke: #ba9035;
+}
+.networkLayers {
+	display: grid;
+	grid-template-columns: 1fr 4fr 1fr;
+	gap: 0.3rem;
+	color: #415873;
+	text-align: center;
+	font: 500 clamp(0.6rem, 1vw, 0.75rem)/1.6 var(--font-mono);
+}
+.networkLayers small {
+	display: block;
+	color: #647389;
+	font-size: 0.9em;
+	font-weight: 400;
+}
+.networkCaption {
+	margin-top: 1.5rem;
+	color: #647389;
+	font: 400 0.67rem/1.8 var(--font-mono);
+	text-align: center;
+}
+
+.aboutBottom {
+	display: grid;
+	grid-template-columns: 1fr 1.5fr;
+	gap: 2rem;
+	align-items: end;
+	margin-top: 3rem;
+	padding-top: 2rem;
+	border-top: 1px solid #dbe2eb;
+}
+.aboutNote {
+	color: #667386;
+	font-size: 0.85rem;
+	line-height: 1.8;
+}
+.stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2rem;
+}
+.stat {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 0.5rem;
+}
+.stat + .stat {
+	border-left: 1px solid #dbe2eb;
+	padding-left: 2rem;
+}
+.stat dt a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.85rem;
+	font-size: 0.8rem;
+	color: #526176;
+}
+.stat dd {
+	font: 400 clamp(3rem, 5.5vw, 5rem)/1 var(--font-heading);
+	letter-spacing: -0.065em;
+	font-variant-numeric: tabular-nums;
+}
+
+.stack {
+	padding-block: clamp(4rem, 7vw, 7rem);
+	padding-inline: max(clamp(1.75rem, 8vw, 8rem), calc((100% - 78rem) / 2));
+	background: #edf3f9;
+}
+.stackHeading {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 3rem;
+	margin: 2.4rem 0 3rem;
+}
+.stackHeading h2 {
+	font-size: clamp(2.25rem, 3.65vw, 3.7rem);
+}
+.stackHeading > p {
+	max-width: 20rem;
+	padding-bottom: 0.2rem;
+	color: #667386;
+	font-size: 0.95rem;
+	line-height: 1.8;
+}
+.groups {
+	display: grid;
+	grid-template-columns: 0.85fr 1.1fr 1.15fr;
+	border: 1px solid #e1e6ed;
+	border-radius: 1rem;
+	overflow: hidden;
+}
+.group {
+	min-width: 0;
+	padding: clamp(1.25rem, 2.4vw, 2.5rem);
+	background: #f8fbfe;
+}
+.group + .group {
+	border-left: 1px solid #e1e6ed;
+}
+.groupTop {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 2rem;
+	color: #507aaf;
+}
+.groupTop > span {
+	color: #788495;
+	font: 400 0.65rem var(--font-mono);
+}
+.group h3 {
+	font-size: 1.15rem;
+	font-weight: 500;
+	letter-spacing: -0.035em;
+}
+.group > p {
+	margin-top: 0.5rem;
+	min-height: 3rem;
+	max-width: 23ch;
+	color: #667386;
+	font-size: 0.8rem;
+	line-height: 1.6;
+}
+.techList {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: start;
+	gap: 0.6rem;
+	margin-top: 1.75rem;
+	list-style: none;
+	padding: 0;
+}
+.techList li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 2.6rem;
+	padding: 0.45rem 0.75rem 0.45rem 0.5rem;
+	border: 1px solid #e4e9f0;
+	border-radius: 0.5rem;
+	background: white;
+	font-size: 0.76rem;
+	white-space: nowrap;
+}
+.techIcon {
+	display: grid;
+	place-items: center;
+	width: 1.65rem;
+	height: 1.65rem;
+}
+.techIcon img {
+	object-fit: contain;
+}
+.stackFooter {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.4rem;
+	color: #6c7788;
+	font-size: 0.75rem;
+}
+.stackFooter > span:first-child {
+	font: 400 0.6rem/1.8 var(--font-mono);
+	letter-spacing: 0.07em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.group:hover {
+		background: #fff;
+	}
+	.techList li:hover {
+		border-color: #9db8d6;
+		background: #f1f6fd;
+		box-shadow: 0 8px 18px -12px rgb(51 87 129 / 0.45);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.group {
+		transition: background-color 200ms ease;
+	}
+	.techList li {
+		transition:
+			transform 220ms ease,
+			border-color 220ms ease,
+			background-color 220ms ease,
+			box-shadow 220ms ease;
+	}
+	.techIcon {
+		transition: transform 220ms ease;
+	}
+	.techList li:hover {
+		transform: translateY(-4px);
+	}
+	.techList li:hover .techIcon {
+		transform: rotate(-6deg) scale(1.08);
+	}
+}
+
+@media (max-width: 900px) {
+	.aboutGrid {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+	.network {
+		width: 100%;
+		max-width: 36rem;
+		margin-inline: auto;
+	}
+	.aboutCopy > p {
+		max-width: 40rem;
+	}
+	.aboutCopy h2 {
+		font-size: clamp(2.25rem, 4.5vw, 3rem);
+	}
+	.networkHeader {
+		font-size: 0.6rem;
+		gap: 0.5rem;
+	}
+	.groups {
+		grid-template-columns: 1fr;
+	}
+	.group + .group {
+		border-left: 0;
+		border-top: 1px solid #e1e6ed;
+	}
+	.group {
+		display: grid;
+		grid-template-columns: 1fr 1.5fr;
+		column-gap: 2rem;
+		padding: 1.75rem;
+	}
+	.groupTop {
+		grid-column: 1 / -1;
+		margin-bottom: 1rem;
+	}
+	.group > p {
+		grid-column: 1;
+		min-height: 0;
+	}
+	.techList {
+		grid-column: 2;
+		grid-row: 2 / 4;
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 600px) {
+	.about,
+	.stack {
+		padding-block: 3.25rem;
+	}
+	.sectionLabel {
+		font-size: 0.625rem;
+		letter-spacing: 0.04em;
+	}
+	.sectionIndex {
+		font-size: 0.6rem;
+	}
+	.aboutGrid {
+		margin-top: 1.75rem;
+	}
+	.aboutCopy h2 {
+		font-size: clamp(1.9rem, 7.6vw, 2.75rem);
+	}
+	.aboutCopy > p {
+		font-size: 0.9375rem;
+		line-height: 1.8;
+		margin-top: 1.25rem;
+	}
+	.network {
+		max-width: 28rem;
+	}
+	.networkLayers {
+		grid-template-columns: 1.2fr 2.6fr 1.2fr;
+		font-size: 0.6875rem;
+	}
+	.networkCaption {
+		margin-top: 1rem;
+		font-size: 0.6875rem;
+	}
+	.textLink {
+		min-height: 2.75rem;
+	}
+	.aboutBottom {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+		margin-top: 1.75rem;
+		padding-top: 1.5rem;
+	}
+	.aboutNote {
+		font-size: 0.78rem;
+	}
+	.stats {
+		gap: 1rem;
+	}
+	.stat + .stat {
+		padding-left: 1rem;
+	}
+	.stat dt a {
+		min-height: 2.75rem;
+		font-size: 0.75rem;
+		line-height: 1.5;
+		gap: 0.35rem;
+	}
+	.stat dt svg {
+		width: 13px;
+		flex-shrink: 0;
+	}
+	.stat dd {
+		font-size: 3rem;
+	}
+	.stackHeading {
+		align-items: start;
+		flex-direction: column;
+		gap: 1.3rem;
+		margin-top: 1.75rem;
+		margin-bottom: 2rem;
+	}
+	.stackHeading > p {
+		font-size: 0.9rem;
+	}
+	.group {
+		display: block;
+		padding: 1.4rem;
+	}
+	.groupTop {
+		margin-bottom: 1.5rem;
+	}
+	.group > p {
+		max-width: none;
+	}
+	.techList {
+		margin-top: 1.25rem;
+	}
+	.stackFooter {
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+}
