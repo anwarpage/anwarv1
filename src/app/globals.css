@@ -120,6 +120,10 @@ html.app-is-loading body {
 		visibility 0s linear 320ms;
 }
 
+.app-loader[hidden] {
+	display: none;
+}
+
 .app-loader-leaving {
 	visibility: hidden;
 	pointer-events: none;

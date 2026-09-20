@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const EXIT_DURATION_MS = 320;
 const MINIMUM_DURATION_MS = 1550;
@@ -20,8 +20,6 @@ const loadingMessages = [
 	'Racing the model toward a lower loss…'
 ] as const;
 
-type LoaderPhase = 'visible' | 'leaving' | 'hidden';
-
 function waitForPageLoad(signal: AbortSignal) {
 	if (document.readyState === 'complete') return Promise.resolve();
 
@@ -31,13 +29,17 @@ function waitForPageLoad(signal: AbortSignal) {
 }
 
 export function InitialLoader() {
-	const [phase, setPhase] = useState<LoaderPhase>('visible');
+	const loaderRef = useRef<HTMLDivElement>(null);
 	const messageRef = useRef<HTMLParagraphElement>(null);
 	const raceRef = useRef<HTMLDivElement>(null);
 	const userRacerRef = useRef<HTMLSpanElement>(null);
 	const duckRacerRef = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
+		const loader = loaderRef.current;
+		if (!loader) return;
+		loader.hidden = false;
+		loader.classList.remove('app-loader-leaving');
 		const startedAt = performance.now();
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const siteContent = document.getElementById('site-content');
@@ -50,6 +52,7 @@ export function InitialLoader() {
 		let previousFrame = startedAt;
 		let animationFrame = 0;
 		let completeTimer = 0;
+		let deadlineTimer = 0;
 		let removeTimer = 0;
 		let messageRevealTimer = 0;
 		let messageSwapTimer = 0;
@@ -76,9 +79,19 @@ export function InitialLoader() {
 		const startLeaving = () => {
 			if (hasStartedLeaving || cancelled) return;
 			hasStartedLeaving = true;
-			setPhase('leaving');
+			cancelAnimationFrame(animationFrame);
+			window.clearTimeout(completeTimer);
+			window.clearTimeout(deadlineTimer);
+			loader.classList.add('app-loader-leaving');
 			removeTimer = window.setTimeout(
-				() => setPhase('hidden'),
+				() => {
+					if (cancelled) return;
+					// Keep the server-rendered tree in place while other boundaries hydrate.
+					loader.hidden = true;
+					document.documentElement.classList.remove('app-is-loading');
+					document.body.removeAttribute('aria-busy');
+					siteContent?.removeAttribute('inert');
+				},
 				reducedMotion ? 100 : EXIT_DURATION_MS
 			);
 		};
@@ -106,6 +119,7 @@ export function InitialLoader() {
 		};
 
 		const tick = (now: number) => {
+			if (cancelled || hasStartedLeaving) return;
 			const elapsed = now - startedAt;
 			const frameDuration = Math.min(40, now - previousFrame);
 			const canComplete = (assetsReady && elapsed >= minimumDuration) || elapsed >= maximumDuration;
@@ -128,6 +142,14 @@ export function InitialLoader() {
 			animationFrame = requestAnimationFrame(tick);
 		};
 
+		// A throttled animation frame must not keep the rest of the site inert.
+		deadlineTimer = window.setTimeout(
+			() => {
+				updateRace(100);
+				startLeaving();
+			},
+			maximumDuration + (reducedMotion ? 0 : 500)
+		);
 		const fontsReady = document.fonts?.ready ?? Promise.resolve();
 		void Promise.all([waitForPageLoad(abortController.signal), fontsReady]).then(() => {
 			if (!cancelled) assetsReady = true;
@@ -139,6 +161,7 @@ export function InitialLoader() {
 			abortController.abort();
 			cancelAnimationFrame(animationFrame);
 			window.clearTimeout(completeTimer);
+			window.clearTimeout(deadlineTimer);
 			window.clearTimeout(removeTimer);
 			window.clearTimeout(messageRevealTimer);
 			window.clearTimeout(messageSwapTimer);
@@ -148,22 +171,8 @@ export function InitialLoader() {
 		};
 	}, []);
 
-	useEffect(() => {
-		if (phase !== 'hidden') return;
-
-		document.documentElement.classList.remove('app-is-loading');
-		document.body.removeAttribute('aria-busy');
-		document.getElementById('site-content')?.removeAttribute('inert');
-	}, [phase]);
-
-	if (phase === 'hidden') return null;
-
 	return (
-		<div
-			className={`app-loader ${phase === 'leaving' ? 'app-loader-leaving' : ''}`}
-			role="status"
-			aria-live="polite"
-		>
+		<div ref={loaderRef} className="app-loader" role="status" aria-live="polite">
 			<div className="app-loader-content">
 				<div ref={raceRef} className="app-loader-race" aria-hidden="true">
 					<span className="app-loader-finish-line" />

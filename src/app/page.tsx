@@ -5,6 +5,7 @@ import { HomeAbout, HomeTechStack } from '@/components/home-sections';
 import { HomeProjects, HomeWriting } from '@/components/home-highlights';
 import { getPublishedProjects } from '@/lib/server/projects-content';
 import { getPublishedBlogPosts } from '@/lib/server/blog-content';
+import ui from '@/components/home-ui.module.css';
 
 export const metadata: Metadata = {
 	title: { absolute: siteSeo.defaultTitle },
@@ -18,10 +19,12 @@ export default function HomePage() {
 	return (
 		<>
 			<HomeHero />
-			<HomeAbout projectCount={projects.length} mediumCount={posts.length} />
-			<HomeTechStack />
-			<HomeProjects projects={projects} />
-			<HomeWriting posts={posts} />
+			<div className={ui.sections}>
+				<HomeAbout projectCount={projects.length} mediumCount={posts.length} />
+				<HomeTechStack />
+				<HomeProjects projects={projects} />
+				<HomeWriting posts={posts} />
+			</div>
 		</>
 	);
 }

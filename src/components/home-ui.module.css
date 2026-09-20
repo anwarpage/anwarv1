@@ -1,0 +1,66 @@
+.sections {
+	--home-muted: #596b82;
+	--home-link: #285fca;
+}
+.title {
+	font-family: var(--font-heading);
+	font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+	font-weight: 600;
+	line-height: 1.05;
+	letter-spacing: -0.06em;
+	text-wrap: balance;
+}
+.title em {
+	font-family: Georgia, serif;
+	font-weight: 400;
+	color: var(--accent);
+	letter-spacing: -0.055em;
+}
+.intro {
+	max-width: 29rem;
+	margin-top: 1.25rem;
+	color: var(--home-muted);
+	font-size: 1rem;
+	line-height: 1.8;
+}
+.link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	width: fit-content;
+	min-height: 2.875rem;
+	padding: 0.65rem 1.1rem;
+	border: 1px solid rgb(var(--accent-rgb) / 0.2);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--home-link);
+	font: 500 0.875rem/1.5 var(--font-heading);
+	white-space: nowrap;
+}
+.link svg {
+	flex-shrink: 0;
+}
+.sections a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 6px;
+	border-radius: 6px;
+}
+.sections .link:focus-visible {
+	border-radius: 999px;
+}
+@media (hover: hover) and (pointer: fine) {
+	.link:hover {
+		color: var(--home-link);
+		background: #eaf2ff;
+		border-color: rgb(var(--accent-rgb) / 0.4);
+	}
+}
+@media (max-width: 600px) {
+	.title {
+		font-size: clamp(2.15rem, 9vw, 2.8rem);
+	}
+	.intro {
+		font-size: 0.9375rem;
+	}
+}

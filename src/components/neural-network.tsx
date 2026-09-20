@@ -28,10 +28,6 @@ export function NeuralNetwork() {
 	const flowArrow = `${id}-flow`;
 	return (
 		<figure className={styles.network} data-aos="fade-up" data-aos-delay="100">
-			<div className={styles.networkHeader} aria-hidden="true">
-				<span>FIG. 01 / NEURAL NETWORK</span>
-				<span>FORWARD PASS</span>
-			</div>
 			<svg
 				viewBox="0 0 720 370"
 				fill="none"
@@ -48,7 +44,7 @@ export function NeuralNetwork() {
 						markerHeight="5"
 						orient="auto-start-reverse"
 					>
-						<path d="M0 0 6 3 0 6Z" fill="#6e90bb" />
+						<path d="M0 0 6 3 0 6Z" fill="var(--accent)" />
 					</marker>
 					<marker
 						id={flowArrow}
@@ -109,7 +105,7 @@ export function NeuralNetwork() {
 				</span>
 			</div>
 			<figcaption className={styles.networkCaption}>
-				Small connections. Deeper understanding.
+				How a neural network connects the dots.
 			</figcaption>
 		</figure>
 	);

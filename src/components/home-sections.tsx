@@ -5,6 +5,7 @@ import { TransitionLink as Link } from '@/components/page-transition';
 import { profile, socialLinks } from '@/lib/config/site';
 import { homeTechGroups, homeTechStackItems } from '@/lib/content/home';
 import styles from './home-sections.module.css';
+import ui from './home-ui.module.css';
 
 export function HomeAbout({
 	projectCount,
@@ -13,61 +14,52 @@ export function HomeAbout({
 	projectCount: number;
 	mediumCount: number;
 }) {
-	const medium = socialLinks.find((link) => link.icon === 'medium')!;
+	const medium = socialLinks.find((link) => link.icon === 'medium');
 	return (
 		<section className={styles.about} aria-labelledby="home-about-title">
-			<div className={styles.sectionLabel} data-aos="fade">
-				<span className={styles.labelDot} /> A LITTLE ABOUT ME{' '}
-				<span className={styles.sectionIndex}>01 / ABOUT</span>
-			</div>
-			<div className={styles.aboutGrid}>
-				<div className={styles.aboutCopy} data-aos="fade-up">
-					<h2 id="home-about-title">
-						Learning by doing.
-						<br />
-						<span>Building with purpose.</span>
-					</h2>
-					<p>
-						I&apos;m {profile.name}, an <em>Information Technology student</em> at Universitas Islam
-						Negeri Antasari Banjarmasin, interested in machine learning, data, and web development.
-					</p>
-					<p>
-						Over the past few years, I&apos;ve worked on projects involving AI and web development.
-						Along the way, I&apos;ve built practical applications and explored how technology can
-						solve everyday problems.
-					</p>
-					<Link href={profile.about} className={styles.textLink}>
-						More about me <ArrowUpRight size={17} aria-hidden="true" />
-					</Link>
-				</div>
-				<NeuralNetwork />
-			</div>
-			<div className={styles.aboutBottom} data-aos="fade-up">
-				<p className={styles.aboutNote}>
-					Always learning.
-					<br />
-					Always building something.
+			<h2 id="home-about-title" className={`${ui.title} ${styles.aboutTitle}`} data-aos="fade-up">
+				A little <em>about me.</em>
+			</h2>
+			<div className={styles.aboutCopy} data-aos="fade-up">
+				<p>
+					I&apos;m {profile.name}, an <em>Information Technology student</em> at Universitas Islam
+					Negeri Antasari Banjarmasin, exploring the intersection of machine learning, data, and
+					artificial intelligence.
 				</p>
-				<dl className={styles.stats}>
-					<div className={styles.stat}>
-						<dt>
-							<Link href="/projects">
-								Featured Projects <ArrowUpRight size={16} aria-hidden="true" />
-							</Link>
-						</dt>
-						<dd>{String(projectCount).padStart(2, '0')}</dd>
-					</div>
-					<div className={styles.stat}>
-						<dt>
+				<p>
+					My work revolves around building data-driven systems, experimenting with machine
+					learning, and turning complex data into practical insights. I&apos;m particularly
+					interested in how AI can move beyond experiments and become useful solutions for
+					real-world problems.
+				</p>
+				<Link href={profile.about} className={ui.link}>
+					More about me <ArrowUpRight size={17} aria-hidden="true" />
+				</Link>
+			</div>
+			<NeuralNetwork />
+			<dl className={styles.stats} data-aos="fade-up">
+				<div className={styles.stat}>
+					<dt>
+						<Link href="/projects">
+							Featured Projects <ArrowUpRight size={15} aria-hidden="true" />
+						</Link>
+					</dt>
+					<dd>{String(projectCount).padStart(2, '0')}</dd>
+				</div>
+				<div className={styles.stat}>
+					<dt>
+						{medium ? (
 							<a href={medium.url} target="_blank" rel="noopener noreferrer">
-								Articles on Medium <ArrowUpRight size={16} aria-hidden="true" />
+								Articles on Medium <ArrowUpRight size={15} aria-hidden="true" />
 								<span className="sr-only"> (opens in a new tab)</span>
 							</a>
-						</dt>
-						<dd>{String(mediumCount).padStart(2, '0')}</dd>
-					</div>
-				</dl>
-			</div>
+						) : (
+							'Articles on Medium'
+						)}
+					</dt>
+					<dd>{String(mediumCount).padStart(2, '0')}</dd>
+				</div>
+			</dl>
 		</section>
 	);
 }
@@ -77,19 +69,12 @@ const groupIcons = { languages: Code2, frameworks: Layers3, tools: Wrench };
 export function HomeTechStack() {
 	return (
 		<section className={styles.stack} aria-labelledby="home-stack-title">
-			<div className={styles.sectionLabel} data-aos="fade">
-				<span className={styles.labelDot} /> THE TOOLKIT{' '}
-				<span className={styles.sectionIndex}>02 / TECH STACK</span>
-			</div>
 			<div className={styles.stackHeading} data-aos="fade-up">
-				<h2 id="home-stack-title">
-					Good ideas.
-					<br />
-					<span>The right tools.</span>
+				<h2 id="home-stack-title" className={ui.title}>
+					My everyday <em>toolkit.</em>
 				</h2>
-				<p>
-					A practical stack for exploring data, building intelligent systems, and bringing them to
-					the web.
+				<p className={ui.intro}>
+					The languages, frameworks, and tools I use to move between data, models, and the web.
 				</p>
 			</div>
 			<div className={styles.groups}>
@@ -102,12 +87,13 @@ export function HomeTechStack() {
 							data-aos="fade-up"
 							data-aos-delay={index * 75}
 						>
-							<div className={styles.groupTop}>
-								<Icon size={21} strokeWidth={1.5} aria-hidden="true" />
-								<span>0{index + 1}</span>
+							<div className={styles.groupHeading}>
+								<span className={styles.groupIcon}>
+									<Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+								</span>
+								<h3>{group.title}</h3>
+								<p>{group.description}</p>
 							</div>
-							<h3>{group.title}</h3>
-							<p>{group.description}</p>
 							<ul className={styles.techList}>
 								{homeTechStackItems
 									.filter((item) => item.group === group.id)
@@ -130,10 +116,6 @@ export function HomeTechStack() {
 						</article>
 					);
 				})}
-			</div>
-			<div className={styles.stackFooter} data-aos="fade">
-				<span>FROM EXPERIMENT TO EXPERIENCE</span>
-				<span>Built with curiosity. Refined through practice.</span>
 			</div>
 		</section>
 	);

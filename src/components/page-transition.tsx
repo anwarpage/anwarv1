@@ -34,6 +34,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 	const generationRef = useRef(0);
 	const contentRef = useRef<HTMLElement | null>(null);
 	const ownsInertRef = useRef(false);
+	const mountedRef = useRef(false);
 
 	const reset = useCallback(() => {
 		generationRef.current += 1;
@@ -88,6 +89,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 	}, [pending, reveal]);
 
 	useEffect(() => {
+		mountedRef.current = true;
 		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const handleMotionChange = () => {
 			if (!motion.matches || !activeRef.current) return;
@@ -96,6 +98,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 		};
 		motion.addEventListener('change', handleMotionChange);
 		return () => {
+			mountedRef.current = false;
 			motion.removeEventListener('change', handleMotionChange);
 			reset();
 		};
@@ -103,6 +106,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
 	const navigate = useCallback<Navigate>(
 		(href, options) => {
+			if (!mountedRef.current) return false;
 			const destination = new URL(href, window.location.href);
 			if (
 				destination.origin !== window.location.origin ||
@@ -126,7 +130,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 			const generation = generationRef.current;
 			void (async () => {
 				await animate(true);
-				if (generation !== generationRef.current) return;
+				if (!mountedRef.current || generation !== generationRef.current) return;
 				options.onCovered?.();
 				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 					reset();

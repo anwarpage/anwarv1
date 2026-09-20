@@ -1,0 +1,99 @@
+.carousel {
+	--slide-gap: 1.25rem;
+	min-width: 0;
+}
+.viewport {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: #b4c7df transparent;
+}
+.viewport[data-ready='true'] {
+	overflow: hidden;
+}
+.track {
+	display: flex;
+	touch-action: pan-y pinch-zoom;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.track > li {
+	/* Include the gap in the measured slide so the loop seam uses the same spacing. */
+	box-sizing: border-box;
+	flex: 0 0 calc((100% + var(--slide-gap)) / 3);
+	min-width: 0;
+	padding-right: var(--slide-gap);
+}
+.viewport:focus-visible,
+.controls button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+.controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+.hint {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--home-muted);
+	font-size: 0.8rem;
+}
+.navigation {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+.counter {
+	min-width: 4.5rem;
+	padding-right: 0.5rem;
+	color: #4c6480;
+	font: 400 0.75rem var(--font-mono);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.controls button {
+	display: grid;
+	width: 2.875rem;
+	height: 2.875rem;
+	place-items: center;
+	border-radius: 50%;
+	border: 1px solid #c5d4e8;
+	color: var(--home-link);
+	background: #fff;
+}
+.controls button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+	.controls button:not(:disabled):hover {
+		background: var(--home-link);
+		color: #fff;
+		border-color: var(--home-link);
+	}
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+	.track > li {
+		flex-basis: calc(44% + var(--slide-gap));
+	}
+}
+@media (max-width: 700px) {
+	.carousel {
+		--slide-gap: 1rem;
+	}
+	.track > li {
+		flex-basis: calc(87% + var(--slide-gap));
+	}
+	.hint {
+		font-size: 0.72rem;
+	}
+	.counter {
+		min-width: 3rem;
+	}
+}
