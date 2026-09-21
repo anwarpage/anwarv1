@@ -55,8 +55,8 @@ export function HomeProjects({ projects }: { projects: ProjectListItem[] }) {
 						A closer look at the applications and experiments I have built.
 					</p>
 				</div>
-				<div className={styles.projectAccent} aria-hidden="true">
-					<HomeArtwork kind="scan" />
+				<div className={styles.projectAccent}>
+					<HomeArtwork kind="project" />
 				</div>
 			</div>
 			<div data-aos="fade-up">
@@ -83,8 +83,8 @@ export function HomeWriting({ posts }: { posts: BlogPostListItem[] }) {
 	return (
 		<section className={styles.writing} aria-labelledby="home-writing-title">
 			<div className={styles.writingIntro} data-aos="fade-up">
-				<div className={styles.writingAccent} aria-hidden="true">
-					<HomeArtwork kind="notebook" />
+				<div className={styles.writingAccent}>
+					<HomeArtwork kind="writing" />
 				</div>
 				<h2 id="home-writing-title" className={ui.title}>
 					Writing

@@ -15,8 +15,11 @@ export function SiteFooter() {
 						<Image src="/documents/profile-2.avif" alt={profile.name} width={88} height={88} />
 					</div>
 					<Plus size={18} aria-hidden="true" />
-					<div className={styles.duck} aria-hidden="true">
-						<DuckAvatar />
+					<div className={styles.duckPartner}>
+						<div className={styles.duck} aria-hidden="true">
+							<DuckAvatar />
+						</div>
+						<span className={styles.duckSpeech}>You talk. I quack.</span>
 					</div>
 				</div>
 				<span className={styles.status}>

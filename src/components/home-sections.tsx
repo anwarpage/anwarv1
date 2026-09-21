@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { NeuralNetwork } from '@/components/neural-network';
+import { DuckNote } from '@/components/duck-note';
 import { ArrowUpRight, Code2, Layers3, Wrench } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/page-transition';
 import { profile, socialLinks } from '@/lib/config/site';
@@ -27,10 +28,9 @@ export function HomeAbout({
 					artificial intelligence.
 				</p>
 				<p>
-					My work revolves around building data-driven systems, experimenting with machine
-					learning, and turning complex data into practical insights. I&apos;m particularly
-					interested in how AI can move beyond experiments and become useful solutions for
-					real-world problems.
+					My work revolves around building data-driven systems, experimenting with machine learning,
+					and turning complex data into practical insights. I&apos;m particularly interested in how
+					AI can move beyond experiments and become useful solutions for real-world problems.
 				</p>
 				<Link href={profile.about} className={ui.link}>
 					More about me <ArrowUpRight size={17} aria-hidden="true" />
@@ -116,6 +116,9 @@ export function HomeTechStack() {
 						</article>
 					);
 				})}
+			</div>
+			<div className={styles.stackNote} data-aos="fade">
+				<DuckNote>My debugging partner has zero dependencies. And a beak.</DuckNote>
 			</div>
 		</section>
 	);

@@ -80,7 +80,7 @@
 	align-self: center;
 	min-width: 0;
 }
-.network svg {
+.network > svg {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -126,6 +126,14 @@
 	text-align: center;
 	color: var(--home-muted);
 	font: 400 0.75rem/1.7 var(--font-body);
+}
+.networkNote {
+	margin-top: 1rem;
+	color: var(--home-muted);
+}
+.stackNote {
+	margin-top: 2rem;
+	color: #fff;
 }
 .stack {
 	padding-block: clamp(4rem, 7vw, 7rem);

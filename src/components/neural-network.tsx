@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { DuckNote } from '@/components/duck-note';
 import styles from './home-sections.module.css';
 
 const layers = [
@@ -106,6 +107,9 @@ export function NeuralNetwork() {
 			</div>
 			<figcaption className={styles.networkCaption}>
 				How a neural network connects the dots.
+				<div className={styles.networkNote}>
+					<DuckNote>Still training. Me and the model.</DuckNote>
+				</div>
 			</figcaption>
 		</figure>
 	);
