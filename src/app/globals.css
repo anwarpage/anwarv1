@@ -593,20 +593,6 @@ html.app-is-loading body {
 	}
 }
 
-.footer-shell {
-	position: relative;
-	overflow: hidden;
-	border: 1px solid rgb(255 255 255 / 0.58);
-	border-radius: 20px;
-	color: rgb(255 255 255 / 0.92);
-	background: rgb(62 134 255 / 0.82);
-	box-shadow: 0 13px 34px -21px rgb(17 67 151 / 0.62);
-	backdrop-filter: blur(16px) saturate(1.6);
-}
-.footer-card-body {
-	padding: 2rem 1.5rem;
-}
-.footer-status-badge,
 .eyebrow {
 	display: inline-flex;
 	font-family: var(--font-mono);
@@ -614,69 +600,6 @@ html.app-is-loading body {
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-}
-.footer-status-badge {
-	padding: 0.35rem 0.875rem;
-	border: 1px solid rgb(255 255 255 / 0.3);
-	border-radius: 999px;
-	background: rgb(255 255 255 / 0.1);
-}
-.footer-description {
-	max-width: 32rem;
-	margin-top: 0.75rem;
-	color: rgb(255 255 255 / 0.75);
-	font-size: 0.9375rem;
-	line-height: 1.75;
-}
-.footer-social-heading {
-	color: rgb(255 255 255 / 0.62);
-	font-size: 0.8125rem;
-	font-weight: 600;
-}
-.footer-social-cta {
-	display: inline-flex;
-	padding: 0.6rem;
-	border: 1px solid rgb(255 255 255 / 0.38);
-	border-radius: 0.75rem;
-	background: rgb(25 78 168 / 0.2);
-}
-.footer-social-cta:hover {
-	background: #173f7a;
-}
-.footer-brand-wrapper {
-	height: clamp(2.55rem, 7.65vw, 6.8rem);
-	line-height: 0;
-}
-.footer-brand {
-	font-family: var(--font-heading);
-	font-size: clamp(6rem, 18vw, 16rem);
-	font-weight: 800;
-	line-height: 0.85;
-	text-align: center;
-	white-space: nowrap;
-}
-.footer-bottom-meta {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem 1.5rem;
-	padding-top: 1.25rem;
-	color: rgb(var(--text-rgb) / 0.45);
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	font-weight: 600;
-}
-@media (min-width: 640px) {
-	.footer-card-body {
-		padding: 2.5rem 2rem;
-	}
-}
-@media (max-width: 639px) {
-	.footer-bottom-meta {
-		flex-direction: column;
-		justify-content: center;
-	}
 }
 
 .hero-stage {
@@ -1922,8 +1845,7 @@ html.app-is-loading body {
 	}
 }
 @media (prefers-reduced-transparency: reduce) {
-	.navbar-shell,
-	.footer-shell {
+	.navbar-shell {
 		background: #3e86ff;
 		backdrop-filter: none;
 	}

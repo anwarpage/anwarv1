@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { DuckAvatar } from '@/components/duck-avatar';
 import { useEffect, useRef } from 'react';
 
 const EXIT_DURATION_MS = 320;
@@ -186,11 +187,7 @@ export function InitialLoader() {
 					<div className="app-loader-race-lane">
 						<span ref={duckRacerRef} className="app-loader-racer app-loader-racer-duck">
 							<span className="app-loader-racer-face">
-								<svg viewBox="0 0 64 48">
-									<path d="M18 20c0-9 7-16 16-16 8 0 14 5 16 12l10 4-10 5c-1 10-9 18-20 18H18C10 43 4 37 4 29c0-5 3-9 7-12 1 2 4 3 7 3Z" />
-									<circle cx="39" cy="14" r="2.2" />
-									<path className="app-loader-duck-beak" d="m50 16 10 4-10 5Z" />
-								</svg>
+								<DuckAvatar beakClassName="app-loader-duck-beak" />
 							</span>
 						</span>
 					</div>

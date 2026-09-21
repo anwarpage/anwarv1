@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react';
+import { useId, type SVGProps } from 'react';
 
 type BrandIconProps = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -32,21 +32,36 @@ export function LinkedInIcon({ size = 20, ...props }: BrandIconProps) {
 	);
 }
 
-export function InstagramIcon({ size = 20, ...props }: BrandIconProps) {
+export function InstagramIcon({
+	size = 20,
+	branded = false,
+	...props
+}: BrandIconProps & { branded?: boolean }) {
+	const gradientId = useId();
+	const ink = branded ? `url(#${gradientId})` : 'currentColor';
 	return (
 		<svg
 			viewBox="0 0 24 24"
 			width={size}
 			height={size}
 			fill="none"
-			stroke="currentColor"
+			stroke={ink}
 			strokeWidth="2"
 			aria-hidden="true"
 			{...props}
 		>
+			{branded && (
+				<defs>
+					<linearGradient id={gradientId} x1="0" y1="1" x2="1" y2="0">
+						<stop stopColor="#f58529" />
+						<stop offset=".45" stopColor="#dd2a7b" />
+						<stop offset="1" stopColor="#8134af" />
+					</linearGradient>
+				</defs>
+			)}
 			<rect x="3" y="3" width="18" height="18" rx="5" />
 			<circle cx="12" cy="12" r="4" />
-			<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+			<circle cx="17.5" cy="6.5" r="1" fill={ink} stroke="none" />
 		</svg>
 	);
 }
