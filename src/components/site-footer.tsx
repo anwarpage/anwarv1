@@ -43,19 +43,6 @@ export function SiteFooter() {
 			</section>
 
 			<div className={styles.directory}>
-				<div className={styles.reachOut}>
-					<h3>Start a conversation</h3>
-					<a className={styles.emailCard} href={`mailto:${profile.email}`}>
-						<span className={styles.emailIcon}>
-							<Mail size={20} aria-hidden="true" />
-						</span>
-						<span>
-							<span className={styles.emailLabel}>Say hello</span>
-							<span className={styles.emailAddress}>{profile.email}</span>
-						</span>
-						<ArrowUpRight size={16} aria-hidden="true" />
-					</a>
-				</div>
 				<div className={styles.connect}>
 					<h3>Let&apos;s Connect</h3>
 					<nav className={styles.socials} aria-label="Footer social links">
@@ -88,7 +75,7 @@ export function SiteFooter() {
 
 			<div className={styles.signature}>
 				<div className={styles.wordmark} aria-hidden="true">
-					<svg viewBox="0 40 1000 220" fill="currentColor" focusable="false">
+					<svg viewBox="0 -40 1000 300" fill="currentColor" focusable="false">
 						<text
 							x="500"
 							y="260"

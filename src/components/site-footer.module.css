@@ -140,54 +140,10 @@
 	max-width: 72rem;
 	margin-inline: auto;
 	display: grid;
-	grid-template-columns: 1.3fr 1fr 0.65fr;
+	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 2.5rem;
 	padding-block: 3.5rem 2rem;
 	align-items: start;
-}
-.reachOut {
-	min-width: 0;
-}
-.emailCard {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	width: fit-content;
-	max-width: 100%;
-	padding: 0.85rem;
-	border: 1px solid #dce7f6;
-	border-radius: 1rem;
-	background: #f3f7fd;
-}
-.emailIcon {
-	display: grid;
-	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	flex-shrink: 0;
-	border-radius: 0.75rem;
-	color: #285fca;
-	background: #e3edff;
-}
-.emailCard > span:nth-child(2) {
-	min-width: 0;
-}
-.emailCard > svg {
-	flex-shrink: 0;
-	color: #285fca;
-}
-.emailLabel {
-	display: block;
-	font-size: 0.85rem;
-	font-weight: 500;
-}
-.emailAddress {
-	display: block;
-	margin-top: 0.2rem;
-	font-size: 0.72rem;
-	line-height: 1.5;
-	color: #626d7c;
-	overflow-wrap: anywhere;
 }
 .directory h3 {
 	font: 500 0.875rem var(--font-heading);
@@ -222,7 +178,7 @@
 }
 .quickLinks ul {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: repeat(4, auto);
 	gap: 0.15rem 1.5rem;
 	list-style: none;
 	padding: 0;
@@ -239,13 +195,16 @@
 	container-type: inline-size;
 	margin-inline: calc(-1 * var(--footer-gutter));
 	overflow: hidden;
-	padding-top: 2rem;
+	padding-top: 0.5rem;
 }
 .wordmark {
-	height: 18cqw;
+	/* Match the SVG's added top space while preserving the lower-half fade. */
+	height: 26cqw;
 	overflow: hidden;
 	color: #9fb9dd;
 	user-select: none;
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
 }
 .wordmark svg {
 	display: block;
@@ -300,10 +259,6 @@
 	.quickLinks a:hover {
 		color: #285fca;
 	}
-	.emailCard:hover {
-		background: #eaf2ff;
-		border-color: #b4cef3;
-	}
 	.socials a:hover {
 		border-color: #95b6ed;
 	}
@@ -318,13 +273,18 @@
 		transform: translateY(-3px);
 	}
 }
-@media (max-width: 850px) {
+@media (max-width: 700px) {
 	.directory {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1fr;
 		gap: 2rem;
+		padding-block: 2.5rem 1rem;
+		text-align: center;
 	}
-	.reachOut {
-		grid-column: 1 / -1;
+	.socials {
+		justify-content: center;
+	}
+	.quickLinks {
+		justify-self: center;
 	}
 }
 @media (max-width: 480px) {
@@ -349,15 +309,7 @@
 		flex-direction: column;
 		align-items: stretch;
 	}
-	.directory {
-		grid-template-columns: 1fr;
-		padding-block: 2.5rem;
-	}
-	.reachOut {
-		grid-column: auto;
-	}
 	.quickLinks ul {
-		grid-template-columns: repeat(4, auto);
 		gap: 0.75rem;
 	}
 	.copyright {
