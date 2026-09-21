@@ -2,65 +2,84 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { contactChannels, contactPageCopy } from '@/lib/content/contact';
 import { profile } from '@/lib/config/site';
-import { GitHubIcon, InstagramIcon, LinkedInIcon } from '@/components/brand-icons';
+import { SocialIcon } from '@/components/social-icon';
+import { DuckAvatar } from '@/components/duck-avatar';
+import styles from '@/components/interior.module.css';
 
 export const metadata: Metadata = { title: 'Contact', description: contactPageCopy.seoDescription };
-const icons = { LinkedIn: LinkedInIcon, GitHub: GitHubIcon, Instagram: InstagramIcon };
 
 export default function ContactPage() {
 	return (
-		<div className="page-shell">
-			<header className="page-header">
-				<h1>{contactPageCopy.title}</h1>
-				<p>{contactPageCopy.heroDescription}</p>
+		<div className={styles.page}>
+			<header className={styles.contactHeader}>
+				<p className={styles.label}>Contact</p>
+				<h1 className={styles.title}>
+					Good things start
+					<br />
+					<em>with a hello.</em>
+				</h1>
+				<p className={styles.intro}>
+					Have a project in mind, a question about my work, or an opportunity to share? I&apos;d
+					love to hear what you&apos;re thinking.
+				</p>
 			</header>
-			<section className="contact-grid">
-				<article className="contact-email">
-					<div className="contact-icon">
-						<Mail size={24} />
+			<div className={styles.contactGrid}>
+				<section className={styles.emailCard} aria-labelledby="contact-email-title">
+					<Mail size={30} aria-hidden="true" />
+					<h2 id="contact-email-title">Straight to my inbox.</h2>
+					<p>
+						A little context goes a long way. Tell me about your idea, your team, or the problem
+						you&apos;re working on.
+					</p>
+					<a className={styles.email} href={`mailto:${profile.email}`}>
+						{profile.email.split('@')[0]}
+						<wbr />@{profile.email.split('@')[1]}
+					</a>
+					<a className={`${styles.button} ${styles.buttonLight}`} href={`mailto:${profile.email}`}>
+						Write an email <ArrowUpRight size={17} aria-hidden="true" />
+					</a>
+					<p className={styles.meta}>Based in Indonesia · UTC+8</p>
+				</section>
+				<div className={styles.contactAside}>
+					<div className={styles.duckCard}>
+						<span aria-hidden="true">
+							<DuckAvatar />
+						</span>
+						<p>
+							No chatbot here.
+							<br />
+							Just me. And a duck with opinions.
+						</p>
 					</div>
-					<div>
-						<p className="eyebrow">{contactPageCopy.preferredChannelLabel}</p>
-						<h2>{contactPageCopy.preferredChannelTitle}</h2>
-						<p>{contactPageCopy.preferredChannelDescription}</p>
-						<div className="contact-actions">
-							<a href={`mailto:${profile.email}`} className="primary-action">
-								<Mail size={15} />
-								{contactPageCopy.emailButtonLabel}
-								<ArrowUpRight size={14} />
-							</a>
-							<div className="chip-row">
-								{contactPageCopy.metaBadges.map((badge) => (
-									<span key={badge}>{badge}</span>
-								))}
-							</div>
-						</div>
-					</div>
-				</article>
-				<div className="contact-socials">
-					{contactChannels.map((channel) => {
-						const Icon = icons[channel.label];
-						return (
+					<nav className={styles.socialList} aria-label="Other ways to connect">
+						{contactChannels.map((channel) => (
 							<a
-								key={channel.label}
+								key={channel.icon}
 								href={channel.href}
-								target={channel.external ? '_blank' : undefined}
-								rel={channel.external ? 'noopener noreferrer' : undefined}
-								className="contact-social"
+								target="_blank"
+								rel="noopener noreferrer"
+								className={styles.socialLink}
 							>
-								<div className="contact-icon">
-									<Icon size={20} />
-								</div>
+								<span className={styles.socialMark} data-brand={channel.icon}>
+									<SocialIcon icon={channel.icon} size={24} branded />
+								</span>
 								<div>
-									<p className="eyebrow">{channel.label}</p>
-									<h3>{channel.value}</h3>
+									<strong>{channel.label}</strong>
 									<p>{channel.description}</p>
 								</div>
-								<ArrowUpRight size={14} className="ml-auto" />
+								<ArrowUpRight size={17} aria-hidden="true" />
+								<span className="sr-only"> (opens in a new tab)</span>
 							</a>
-						);
-					})}
+						))}
+					</nav>
 				</div>
+			</div>
+			<section className={styles.prompt}>
+				<h2>Not sure where to start?</h2>
+				<p>
+					A simple hello is welcome. For collaborations, a few lines about your goal, timeline, and
+					how I could help are a great starting point.
+				</p>
 			</section>
 		</div>
 	);

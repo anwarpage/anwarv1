@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import { TransitionLink as Link } from '@/components/page-transition';
-import { projectsPageCopy } from '@/lib/content/projects/page';
 import { getPublishedProjects, resolveFeaturedProject } from '@/lib/server/projects-content';
+import { projectsPageCopy } from '@/lib/content/projects/page';
 import { ProjectsBrowser } from '@/components/projects-browser';
-import { GitHubIcon } from '@/components/brand-icons';
+import { HomeArtwork } from '@/components/home-artwork';
+import styles from '@/components/interior.module.css';
 
 export const metadata: Metadata = {
 	title: 'Projects',
@@ -14,64 +13,29 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
 	const projects = getPublishedProjects();
 	const featured = resolveFeaturedProject(projects);
+	const ordered = featured
+		? [featured, ...projects.filter((p) => p.slug !== featured.slug)]
+		: projects;
 	return (
-		<div className="page-shell">
-			<header className="page-header">
-				<h1>{projectsPageCopy.title}</h1>
-				<p>{projectsPageCopy.description}</p>
+		<div className={styles.page}>
+			<header className={styles.header}>
+				<div className={styles.headerCopy}>
+					<p className={styles.label}>Projects</p>
+					<h1 className={styles.title}>
+						Built with curiosity.
+						<br />
+						<em>Made to be useful.</em>
+					</h1>
+					<p className={styles.intro}>
+						A collection of applications, experiments, and lessons learned along the way. From
+						working with data to putting ideas into people&apos;s hands.
+					</p>
+				</div>
+				<div className={styles.headerArt}>
+					<HomeArtwork kind="project" />
+				</div>
 			</header>
-			{featured && (
-				<section className="featured-section" aria-label={projectsPageCopy.featuredLabel}>
-					<span className="eyebrow">{projectsPageCopy.featuredLabel}</span>
-					<article className="featured-card">
-						{featured.imageUrl && (
-							<div className="featured-image">
-								<Image
-									src={featured.imageUrl}
-									alt=""
-									fill
-									sizes="(min-width: 768px) 53vw, 100vw"
-									loading="eager"
-								/>
-							</div>
-						)}
-						<div className="featured-body">
-							<div className="featured-meta">
-								<span>{featured.dateLabel}</span>
-								<span>{featured.category}</span>
-							</div>
-							<h2>
-								<Link href={`/projects/${featured.slug}`}>{featured.title}</Link>
-							</h2>
-							<p>{featured.description}</p>
-							<div className="chip-row">
-								{featured.techStack.slice(0, 4).map((tech) => (
-									<span key={tech}>{tech}</span>
-								))}
-							</div>
-							<div className="action-row">
-								<Link href={`/projects/${featured.slug}`} className="primary-action">
-									{projectsPageCopy.detailButtonLabel}
-								</Link>
-								{featured.githubUrl && (
-									<a
-										href={featured.githubUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="secondary-action"
-									>
-										<GitHubIcon size={17} />
-										GitHub
-									</a>
-								)}
-							</div>
-						</div>
-					</article>
-				</section>
-			)}
-			<section className="pb-14">
-				<ProjectsBrowser projects={projects} />
-			</section>
+			<ProjectsBrowser projects={ordered} />
 		</div>
 	);
 }

@@ -1,13 +1,13 @@
 'use client';
 
-import { TransitionLink as Link } from '@/components/page-transition';
 import Image from 'next/image';
-import { ArrowUpRight, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
+import { useState } from 'react';
+import { TransitionLink as Link } from '@/components/page-transition';
+import { DuckNote } from '@/components/duck-note';
 import type { ProjectListItem } from '@/lib/server/projects-content';
-import { projectsPageCopy } from '@/lib/content/projects/page';
-import { GitHubIcon } from '@/components/brand-icons';
 import { useUrlSearchQuery } from '@/hooks/use-url-search-query';
+import styles from './interior.module.css';
 
 export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 	const routeQuery = useUrlSearchQuery();
@@ -15,106 +15,108 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 	const query = editedQuery ?? routeQuery;
 	const [category, setCategory] = useState('all');
 	const [type, setType] = useState('all');
-	const categories = useMemo(
-		() => [...new Set(projects.map((item) => item.category))].sort(),
-		[projects]
+	const categories = [...new Set(projects.map((item) => item.category))].sort();
+	const types = [...new Set(projects.map((item) => item.projectType))].sort();
+	const needle = query.trim().toLowerCase();
+	const visible = projects.filter(
+		(item) =>
+			(category === 'all' || item.category === category) &&
+			(type === 'all' || item.projectType === type) &&
+			(!needle ||
+				[
+					item.title,
+					item.description,
+					item.category,
+					item.projectType,
+					...item.tags,
+					...item.techStack
+				].some((value) => value.toLowerCase().includes(needle)))
 	);
-	const types = useMemo(
-		() => [...new Set(projects.map((item) => item.projectType))].sort(),
-		[projects]
-	);
-	const visible = useMemo(() => {
-		const needle = query.trim().toLowerCase();
-		return projects.filter(
-			(item) =>
-				(category === 'all' || item.category === category) &&
-				(type === 'all' || item.projectType === type) &&
-				(!needle ||
-					[item.title, item.description, item.category, item.projectType, item.tags.join(' ')].some(
-						(value) => value.toLowerCase().includes(needle)
-					))
-		);
-	}, [projects, query, category, type]);
-
+	function reset() {
+		setEditedQuery('');
+		setCategory('all');
+		setType('all');
+	}
 	return (
-		<>
-			<div className="listing-toolbar">
-				<label className="search-field">
-					<Search size={16} />
+		<section aria-label="Project collection">
+			<div className={styles.collectionIntro}>
+				<div className={styles.filters} role="group" aria-label="Filter by category">
+					{['all', ...categories].map((value) => (
+						<button
+							key={value}
+							type="button"
+							aria-pressed={category === value}
+							onClick={() => setCategory(value)}
+						>
+							{value === 'all' ? 'All work' : value}
+						</button>
+					))}
+				</div>
+				<p className={styles.meta} role="status">
+					{visible.length} of {projects.length} projects
+				</p>
+			</div>
+			<div className={styles.toolbar}>
+				<label className={styles.search}>
+					<Search size={18} aria-hidden="true" />
 					<span className="sr-only">Search projects</span>
 					<input
+						type="search"
 						value={query}
 						onChange={(event) => setEditedQuery(event.target.value)}
-						placeholder={projectsPageCopy.searchPlaceholder}
+						placeholder="Search projects, tools, or ideas…"
 					/>
 				</label>
 				<select
-					value={category}
-					onChange={(event) => setCategory(event.target.value)}
-					aria-label={projectsPageCopy.categoryFilterAriaLabel}
-				>
-					<option value="all">{projectsPageCopy.categoryFilterAllLabel}</option>
-					{categories.map((value) => (
-						<option key={value}>{value}</option>
-					))}
-				</select>
-				<select
 					value={type}
 					onChange={(event) => setType(event.target.value)}
-					aria-label={projectsPageCopy.typeFilterAriaLabel}
+					aria-label="Filter by project type"
 				>
-					<option value="all">{projectsPageCopy.typeFilterAllLabel}</option>
+					<option value="all">All project types</option>
 					{types.map((value) => (
 						<option key={value}>{value}</option>
 					))}
 				</select>
 			</div>
 			{visible.length ? (
-				<div className="projects-grid">
+				<div className={styles.cards}>
 					{visible.map((item) => (
-						<article key={item.slug} className="projects-card">
-							<Link href={`/projects/${item.slug}`} className="projects-card-image-wrap">
-								<Image
-									src={item.imageUrl ?? '/documents/profile.avif'}
-									alt={`${item.title} preview`}
-									fill
-									sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-								/>
-								<span className="projects-card-category">{item.category}</span>
+						<article key={item.slug} className={styles.card}>
+							<Link href={`/projects/${item.slug}`} className={styles.cardLink}>
+								{item.imageUrl && (
+									<div className={styles.cover}>
+										<Image
+											src={item.imageUrl}
+											alt=""
+											fill
+											sizes="(max-width:600px) 90vw, (max-width:1280px) 44vw, 550px"
+										/>
+									</div>
+								)}
+								<div className={styles.cardBody}>
+									<div className={styles.meta}>
+										<span>{item.category}</span>
+										<time dateTime={item.date}>{item.date.slice(0, 4)}</time>
+									</div>
+									<h2>{item.title}</h2>
+									<p>{item.description}</p>
+									<span className={styles.cardCta}>
+										Explore project <ArrowRight size={16} aria-hidden="true" />
+									</span>
+								</div>
 							</Link>
-							<div className="projects-card-body">
-								<div className="projects-card-meta">
-									<span>{item.dateLabel}</span>
-									<span>{item.projectType}</span>
-								</div>
-								<h2>
-									<Link href={`/projects/${item.slug}`}>{item.title}</Link>
-								</h2>
-								<p>{item.description}</p>
-								<div className="projects-card-actions">
-									<Link href={`/projects/${item.slug}`} className="projects-card-cta">
-										{projectsPageCopy.detailButtonLabel}
-										<ArrowUpRight size={13} />
-									</Link>
-									{item.githubUrl && (
-										<a
-											href={item.githubUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="icon-button"
-											aria-label={`View ${item.title} on GitHub`}
-										>
-											<GitHubIcon size={15} />
-										</a>
-									)}
-								</div>
-							</div>
 						</article>
 					))}
 				</div>
 			) : (
-				<p className="empty-message">{projectsPageCopy.noResultsMessage}</p>
+				<div className={styles.empty}>
+					<DuckNote>No matches. Even the duck checked.</DuckNote>
+					<p>Try a different keyword or clear your filters.</p>
+					<button type="button" className={styles.button} onClick={reset}>
+						Reset filters
+					</button>
+				</div>
 			)}
-		</>
+		</section>
 	);
 }

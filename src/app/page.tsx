@@ -4,7 +4,7 @@ import { HomeHero } from '@/components/home-hero';
 import { HomeAbout, HomeTechStack } from '@/components/home-sections';
 import { HomeProjects, HomeWriting } from '@/components/home-highlights';
 import { getPublishedProjects } from '@/lib/server/projects-content';
-import { getPublishedBlogPosts } from '@/lib/server/blog-content';
+import { mediumArticles } from '@/lib/content/medium';
 import ui from '@/components/home-ui.module.css';
 
 export const metadata: Metadata = {
@@ -13,9 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-	// The owner confirms the Blog archive mirrors all of their Medium articles.
 	const projects = getPublishedProjects();
-	const posts = getPublishedBlogPosts();
+	const posts = mediumArticles;
 	return (
 		<>
 			<HomeHero />

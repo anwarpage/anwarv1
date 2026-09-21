@@ -1,134 +1,112 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import type { LucideIcon } from 'lucide-react';
 import { Bot, Brain, Download, Globe, GraduationCap, MapPin, Server, Sparkles } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import {
-	awards,
 	education,
-	expertiseAreas,
 	experiences,
-	leadership,
+	expertiseAreas,
 	profileData,
-	aboutPageCopy,
 	shortDescription,
-	type ResumeAwardItem,
+	aboutPageCopy,
 	type ResumeTimelineItem
 } from '@/lib/content/resume/page';
 import { DescriptionBlock } from '@/components/description-block';
+import { DuckNote } from '@/components/duck-note';
+import styles from '@/components/interior.module.css';
 
 export const metadata: Metadata = { title: 'About', description: aboutPageCopy.seoDescription };
-const expertiseIcons: Record<string, LucideIcon> = {
+const icons: Record<string, LucideIcon> = {
 	brain: Brain,
 	bot: Bot,
 	sparkles: Sparkles,
 	server: Server
 };
 
-function TimelineSection({
-	title,
-	items,
-	awardsMode = false
-}: {
-	title: string;
-	items: readonly (ResumeTimelineItem | ResumeAwardItem)[];
-	awardsMode?: boolean;
-}) {
+function Journey({ title, items }: { title: string; items: readonly ResumeTimelineItem[] }) {
 	if (!items.length) return null;
 	return (
-		<section className="resume-section">
-			<div className="section-heading">
-				<h2>{title}</h2>
-				<span>{items.length}</span>
-			</div>
-			<div className="resume-cards">
-				{items.map((item, index) => {
-					const award = awardsMode ? (item as ResumeAwardItem) : null;
-					const timeline = awardsMode ? null : (item as ResumeTimelineItem);
-					return (
-						<article className="resume-card" key={`${item.title}-${item.period}-${index}`}>
-							<span className="resume-period">{item.period}</span>
-							<div className="resume-card-head">
-								{item.logo && <Image src={item.logo} alt="" width={38} height={38} />}
-								<div>
-									<h3>{item.title}</h3>
-									<p>{award?.issuer ?? timeline?.organization}</p>
-								</div>
+		<section className={styles.journey}>
+			<h2>{title}</h2>
+			<div className={styles.timeline}>
+				{items.map((item) => (
+					<article className={styles.timelineCard} key={item.title + item.period}>
+						<p className={styles.meta}>{item.period}</p>
+						<div className={styles.timelineTop}>
+							{item.logo && <Image src={item.logo} alt="" width={44} height={44} />}
+							<div>
+								<h3>{item.title}</h3>
+								<p>{item.organization}</p>
 							</div>
-							{timeline && (timeline.gpa || timeline.location || timeline.activityType) && (
-								<div className="chip-row">
-									{timeline.gpa && <span>{timeline.gpa}</span>}
-									{timeline.location && <span>{timeline.location}</span>}
-									{timeline.activityType && <span>{timeline.activityType}</span>}
-								</div>
-							)}
-							<DescriptionBlock description={item.description} />
-						</article>
-					);
-				})}
+						</div>
+						<div className={styles.meta}>
+							{[item.location, item.gpa, item.activityType].filter(Boolean).map((value) => (
+								<span key={value}>{value}</span>
+							))}
+						</div>
+						<DescriptionBlock description={item.description} />
+					</article>
+				))}
 			</div>
 		</section>
 	);
 }
 
 export default function AboutPage() {
-	const badges: { icon: LucideIcon; value: string }[] = [
-		{ icon: MapPin, value: profileData.basedIn },
-		{ icon: GraduationCap, value: profileData.currently },
-		{ icon: Globe, value: profileData.languages }
+	const facts = [
+		{ Icon: MapPin, text: profileData.basedIn },
+		{ Icon: GraduationCap, text: profileData.currently },
+		{ Icon: Globe, text: profileData.languages }
 	];
 	return (
-		<div className="page-shell">
-			<header className="page-header">
-				<h1>{aboutPageCopy.title}</h1>
-				<p>{aboutPageCopy.description}</p>
-			</header>
-			<section className="resume-profile">
-				<div className="resume-profile-hero">
+		<div className={styles.page}>
+			<header className={styles.profile}>
+				<div className={styles.portrait}>
 					<Image
 						src={profileData.photo}
-						alt={`Portrait of ${profileData.name}`}
-						width={120}
-						height={120}
-						fetchPriority="high"
+						alt={profileData.name}
+						fill
+						sizes="(max-width:600px) 288px, 400px"
+						loading="eager"
 					/>
-					<div>
-						<h2>{profileData.name}</h2>
-						<p>{profileData.role}</p>
-					</div>
+					<span className={styles.portraitLabel}>A human. Still learning.</span>
 				</div>
-				<p className="resume-about">{shortDescription}</p>
-				<div className="resume-actions">
-					<div className="profile-badges">
-						{badges.map(({ icon: Icon, value }) => (
-							<span key={value}>
-								<Icon size={13} />
-								{value}
-							</span>
+				<div>
+					<p className={styles.label}>A little more about me</p>
+					<h1 className={styles.title}>
+						I&apos;m Anwar.
+						<br />
+						<em>Curiosity comes first.</em>
+					</h1>
+					<p className={styles.intro}>{shortDescription}</p>
+					<div className={styles.facts}>
+						{facts.map(({ Icon, text }) => (
+							<p className={styles.fact} key={text}>
+								<Icon size={17} aria-hidden="true" />
+								{text}
+							</p>
 						))}
 					</div>
 					<a
 						href="/documents/resume.pdf"
 						download={aboutPageCopy.downloadResumeFileName}
-						className="primary-action"
+						className={styles.button}
 					>
-						<Download size={15} />
-						{aboutPageCopy.downloadResumeLabel}
+						<Download size={17} aria-hidden="true" />
+						Download resume
 					</a>
 				</div>
-			</section>
-			<section className="resume-section">
-				<div className="section-heading">
-					<h2>{aboutPageCopy.expertiseHeading}</h2>
-					<span>{expertiseAreas.length}</span>
+			</header>
+			<section className={styles.expertise}>
+				<div className={styles.sectionHead}>
+					<h2>Where I put my curiosity to work.</h2>
 				</div>
-				<div className="expertise-grid">
+				<div className={styles.expertiseGrid}>
 					{expertiseAreas.map((area) => {
-						const Icon = expertiseIcons[area.icon] ?? Brain;
+						const Icon = icons[area.icon] ?? Brain;
 						return (
 							<article key={area.title}>
-								<div className="expertise-icon">
-									<Icon size={20} />
-								</div>
+								<Icon size={24} aria-hidden="true" />
 								<div>
 									<h3>{area.title}</h3>
 									<p>{area.description}</p>
@@ -138,10 +116,11 @@ export default function AboutPage() {
 					})}
 				</div>
 			</section>
-			<TimelineSection title={aboutPageCopy.educationHeading} items={education} />
-			<TimelineSection title={aboutPageCopy.experienceHeading} items={experiences} />
-			<TimelineSection title={aboutPageCopy.leadershipHeading} items={leadership} />
-			<TimelineSection title={aboutPageCopy.awardsHeading} items={awards} awardsMode />
+			<Journey title="Experience" items={experiences} />
+			<Journey title="Education" items={education} />
+			<div className={styles.note}>
+				<DuckNote>My rubber duck knows my entire career plan. It has notes.</DuckNote>
+			</div>
 		</div>
 	);
 }

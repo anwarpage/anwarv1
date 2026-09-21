@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { siteSeo } from '@/lib/config/seo';
-import { getPublishedBlogPostEntries } from '@/lib/server/blog-content';
 import { getPublishedProjectEntries } from '@/lib/server/projects-content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,11 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		})),
 		...getPublishedProjectEntries().map(({ slug }) => ({
 			url: `${siteSeo.siteUrl}/projects/${slug}`,
-			changeFrequency: 'monthly' as const,
-			priority: 0.7
-		})),
-		...getPublishedBlogPostEntries().map(({ slug }) => ({
-			url: `${siteSeo.siteUrl}/blog/${slug}`,
 			changeFrequency: 'monthly' as const,
 			priority: 0.7
 		}))

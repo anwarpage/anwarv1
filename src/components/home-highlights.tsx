@@ -5,7 +5,7 @@ import { HomeArtwork } from '@/components/home-artwork';
 import { ProjectCarousel } from '@/components/project-carousel';
 import { socialLinks } from '@/lib/config/site';
 import { resolveFeaturedProject, type ProjectListItem } from '@/lib/server/projects-content';
-import type { BlogPostListItem } from '@/lib/server/blog-content';
+import type { MediumArticle } from '@/lib/content/medium';
 import styles from './home-highlights.module.css';
 import ui from './home-ui.module.css';
 
@@ -77,7 +77,7 @@ export function HomeProjects({ projects }: { projects: ProjectListItem[] }) {
 	);
 }
 
-export function HomeWriting({ posts }: { posts: BlogPostListItem[] }) {
+export function HomeWriting({ posts }: { posts: MediumArticle[] }) {
 	if (!posts.length) return null;
 	const medium = socialLinks.find((link) => link.icon === 'medium');
 	return (
@@ -102,40 +102,36 @@ export function HomeWriting({ posts }: { posts: BlogPostListItem[] }) {
 			<div className={styles.readingDesk}>
 				<div className={styles.deskHeading} data-aos="fade">
 					<span>From the notebook</span>
-					<span>{posts.length} articles</span>
+					<span>
+						{posts.length} {posts.length === 1 ? 'article' : 'articles'}
+					</span>
 				</div>
 				<div className={styles.articleList}>
-					{posts.slice(0, 5).map((post, index) => (
-						<article key={post.slug} className={styles.article} data-aos="fade-up">
-							<Link
-								href={`/blog/${post.slug}`}
+					{posts.slice(0, 5).map((post) => (
+						<article key={post.mediumUrl} className={styles.article} data-aos="fade-up">
+							<a
+								href={post.mediumUrl}
+								target="_blank"
+								rel="noopener noreferrer"
 								className={styles.articleLink}
-								aria-labelledby={`home-article-${post.slug}`}
 							>
 								<div className={styles.articleBody}>
 									<div className={styles.meta}>
-										<span>
-											{index === 0 ? 'Latest · ' : ''}
-											{post.tags[0] ?? post.category}
-										</span>
-										<time dateTime={post.date}>{post.dateLabel}</time>
+										<span>{post.category}</span>
+										<span>Medium</span>
 									</div>
-									<h3 id={`home-article-${post.slug}`}>{post.title}</h3>
+									<h3>{post.title}</h3>
 									<span className={styles.readArticle}>
-										Read article <ArrowUpRight size={15} aria-hidden="true" />
+										Read on Medium <ArrowUpRight size={15} aria-hidden="true" />
+										<span className="sr-only"> (opens in a new tab)</span>
 									</span>
 								</div>
-								{post.coverImageUrl && (
+								{post.imageUrl && (
 									<div className={styles.articleThumb}>
-										<Image
-											src={post.coverImageUrl}
-											alt=""
-											fill
-											sizes="(max-width: 600px) 72px, 110px"
-										/>
+										<Image src={post.imageUrl} alt="" fill sizes="(max-width: 600px) 72px, 110px" />
 									</div>
 								)}
-							</Link>
+							</a>
 						</article>
 					))}
 				</div>
