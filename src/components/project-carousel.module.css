@@ -6,7 +6,7 @@
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scrollbar-width: thin;
-	scrollbar-color: #b4c7df transparent;
+	scrollbar-color: var(--home-muted) transparent;
 }
 .viewport[data-ready='true'] {
 	overflow: hidden;
@@ -52,7 +52,7 @@
 .counter {
 	min-width: 4.5rem;
 	padding-right: 0.5rem;
-	color: #4c6480;
+	color: var(--home-muted);
 	font: 400 0.75rem var(--font-mono);
 	text-align: right;
 	font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
 	height: 2.875rem;
 	place-items: center;
 	border-radius: 50%;
-	border: 1px solid #c5d4e8;
+	border: 1px solid var(--home-line);
 	color: var(--home-link);
 	background: #fff;
 }

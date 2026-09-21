@@ -18,10 +18,10 @@ export function HomeArtwork({ kind }: { kind: 'scan' | 'notebook' }) {
 			>
 				{kind === 'scan' ? (
 					<g transform="translate(169 46) rotate(-12 130 145)">
-						<rect x="35" y="39" width="236" height="262" rx="18" fill="#bed4ff" stroke="#94b7f8" />
-						<rect x="17" y="19" width="236" height="262" rx="18" fill="#dce8ff" stroke="#aec9fb" />
-						<rect width="236" height="262" rx="18" fill="#fff" stroke="#c7dafb" />
-						<path d="M19 32h37m-37 8h24M19 233h198" stroke="#98b9f3" />
+						<rect x="35" y="39" width="236" height="262" rx="18" fill="var(--home-ink)" />
+						<rect x="17" y="19" width="236" height="262" rx="18" fill="var(--home-blue)" />
+						<rect width="236" height="262" rx="18" fill="#fff" stroke="var(--home-line)" />
+						<path d="M19 32h37m-37 8h24M19 233h198" stroke="var(--home-line)" />
 						{Array.from({ length: 12 }, (_, row) =>
 							Array.from({ length: 12 }, (_, col) => {
 								const distance = Math.hypot((col - 5.5) / 0.85, row - 5.5);
@@ -45,30 +45,30 @@ export function HomeArtwork({ kind }: { kind: 'scan' | 'notebook' }) {
 				) : (
 					<>
 						{/* The perspective pages, plotted data and floating note form one small study desk. */}
-						<ellipse cx="304" cy="324" rx="187" ry="12" fill="#cfdef8" />
+						<ellipse cx="304" cy="324" rx="187" ry="12" fill="var(--home-ink)" opacity="0.2" />
 						<path d="m88 149 172 42 177-75 24 167-178 53-179-53Z" fill="var(--accent)" />
 						<path
 							d="m96 137 168 39 169-74 20 173-174 49-169-50Z"
-							fill="#c2d7fb"
-							stroke="#9fbeef"
+							fill="#d1d5db"
+							stroke="#9ca3af"
 							strokeLinejoin="round"
 						/>
 						<path
 							d="m101 128 163 38 169-72 14 174-169 49-166-51Z"
-							fill="#f7faff"
-							stroke="#bad0f4"
+							fill="#f3f4f6"
+							stroke="#9ca3af"
 							strokeLinejoin="round"
 						/>
 						<path
 							d="M101 128q84-15 163 38l14 145q-80-48-166-51Z"
 							fill="#fff"
-							stroke="#bad0f4"
+							stroke="#9ca3af"
 							strokeLinejoin="round"
 						/>
 						<path
 							d="M264 166q72-75 169-72l14 168q-97-1-169 49Z"
-							fill="#f8fbff"
-							stroke="#bad0f4"
+							fill="#f3f4f6"
+							stroke="#9ca3af"
 							strokeLinejoin="round"
 						/>
 						<path d="m264 166 14 145" stroke="#8fb4f5" strokeWidth="2" />

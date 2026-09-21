@@ -1,7 +1,7 @@
 .projects {
 	padding-block: clamp(4rem, 7vw, 7rem);
 	padding-inline: max(clamp(1.5rem, 5vw, 6rem), calc((100% - 84rem) / 2));
-	background: #f7f9fc;
+	background: var(--bg);
 }
 .projectHeading {
 	display: grid;
@@ -20,9 +20,9 @@
 }
 .project {
 	height: 100%;
-	border: 1px solid #d9e3ef;
+	border: 1px solid var(--home-line);
 	border-radius: 1.25rem;
-	background: #fff;
+	background: var(--home-surface);
 	overflow: hidden;
 }
 .cardLink {
@@ -33,8 +33,8 @@
 	position: relative;
 	aspect-ratio: 16/9;
 	overflow: hidden;
-	background: #e8eef6;
-	border-bottom: 1px solid #e2e9f2;
+	background: #f3f4f6;
+	border-bottom: 1px solid var(--home-line);
 }
 .cover img {
 	object-fit: contain;
@@ -48,7 +48,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.4rem 0.8rem;
-	color: #566b83;
+	color: var(--home-muted);
 	font-size: 0.72rem;
 	line-height: 1.6;
 }
@@ -78,18 +78,26 @@
 	border-radius: 1.25rem;
 }
 .writing {
+	--home-muted: var(--home-muted-on-dark);
+	--home-link: #a9c6ff;
+	--home-button-bg: #fff;
+	--home-button-text: var(--home-ink);
+	--home-button-border: #fff;
+	--home-button-hover: #e5e7eb;
+	--home-focus: #fff;
+	color: #fff;
 	display: grid;
 	grid-template-columns: 0.8fr 1.2fr;
 	align-items: start;
 	gap: clamp(2rem, 4vw, 4rem);
 	padding-block: clamp(4rem, 7vw, 7rem);
 	padding-inline: max(clamp(1.75rem, 8vw, 8rem), calc((100% - 78rem) / 2));
-	background: #f0eee7;
+	background: var(--home-ink);
 }
 .writingIntro {
 	text-align: center;
 	border-radius: 1.5rem;
-	background: #244c7c;
+	background: var(--home-blue);
 	padding: 0.5rem clamp(1.5rem, 3vw, 3rem) 2.5rem;
 	color: #fff;
 }
@@ -97,14 +105,14 @@
 	font-size: clamp(2.2rem, 3.6vw, 3.4rem);
 }
 .writingIntro h2 em {
-	color: #c8dffc;
+	color: #fff;
 }
 .writingIntro > p {
 	max-width: 25rem;
 	margin: 1.4rem auto 1.75rem;
 	font-size: 0.9375rem;
 	line-height: 1.8;
-	color: #dfebfa;
+	color: #fff;
 }
 .writingAccent {
 	max-width: 19rem;
@@ -121,16 +129,16 @@
 	gap: 1rem;
 	padding: 0.6rem 0.2rem 1.2rem;
 	font-size: 0.8rem;
-	color: #616d7c;
+	color: var(--home-muted);
 }
 .articleList {
 	padding-inline: 1.5rem;
-	border: 1px solid #dfdfd8;
+	border: 1px solid var(--home-dark-line);
 	border-radius: 1.25rem;
-	background: #fcfcfa;
+	background: var(--home-dark-surface);
 }
 .article + .article {
-	border-top: 1px solid #e0e3e7;
+	border-top: 1px solid var(--home-dark-line);
 }
 .articleLink {
 	display: flex;
@@ -157,7 +165,7 @@
 	aspect-ratio: 1;
 	border-radius: 0.75rem;
 	overflow: hidden;
-	background: #e4ebf5;
+	background: var(--home-dark-surface);
 }
 .articleThumb img {
 	object-fit: cover;

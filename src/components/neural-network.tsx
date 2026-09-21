@@ -55,7 +55,7 @@ export function NeuralNetwork() {
 						markerHeight="6"
 						orient="auto-start-reverse"
 					>
-						<path d="M0 0 6 3 0 6Z" fill="#508d83" />
+						<path d="M0 0 6 3 0 6Z" fill="var(--home-network-flow)" />
 					</marker>
 				</defs>
 				<g className={styles.networkConnections} markerEnd={`url(#${connectionArrow})`}>

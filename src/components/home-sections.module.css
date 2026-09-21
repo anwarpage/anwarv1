@@ -5,7 +5,7 @@
 	row-gap: 2rem;
 	padding-block: clamp(4rem, 7vw, 7rem);
 	padding-inline: max(clamp(1.5rem, 7vw, 8rem), calc((100% - 78rem) / 2));
-	background: #fcfcf9;
+	background: var(--home-surface);
 }
 .aboutTitle {
 	grid-column: 1/-1;
@@ -44,13 +44,14 @@
 	gap: 0.75rem;
 	min-width: 0;
 	padding: 1.25rem;
-	border: 1px solid #dce5f1;
+	border: 1px solid var(--home-blue);
 	border-radius: 1.125rem;
-	background: #eaf0f8;
+	background: var(--home-blue);
+	--home-focus: #fff;
 }
 .stat:nth-child(2) {
-	background: #f0efe8;
-	border-color: #e2e1d8;
+	background: var(--home-ink);
+	border-color: var(--home-ink);
 }
 .stat dt a {
 	display: inline-flex;
@@ -59,7 +60,7 @@
 	min-height: 44px;
 	font-size: 0.8rem;
 	line-height: 1.5;
-	color: #405670;
+	color: #fff;
 }
 .stat dt svg {
 	flex-shrink: 0;
@@ -67,10 +68,11 @@
 .stat dd {
 	font: 500 clamp(2.3rem, 4vw, 3.3rem)/1 var(--font-heading);
 	letter-spacing: -0.065em;
-	color: #224a80;
+	color: #fff;
 }
 .stat a:hover {
-	color: var(--home-link);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
 }
 .network {
 	grid-column: 2;
@@ -89,28 +91,28 @@
 	stroke-width: 1.2;
 }
 .networkFlow {
-	stroke: #508d83;
+	stroke: var(--home-network-flow);
 	stroke-width: 1.8;
 }
 .neuronLabel {
-	fill: #496786;
+	fill: var(--home-ink);
 	font: 500 19px var(--font-heading);
 }
 .networkNodes {
-	fill: #dcecff;
-	stroke: var(--accent);
+	fill: var(--accent);
+	stroke: var(--home-link);
 	stroke-width: 1.4;
 }
 .networkHighlight {
-	fill: #f5c974;
-	stroke: #c69539;
+	fill: #f5b624;
+	stroke: #9a6700;
 }
 .networkLayers {
 	display: grid;
 	grid-template-columns: 1fr 4fr 1fr;
 	gap: 0.3rem;
 	text-align: center;
-	color: #3f5b7b;
+	color: var(--home-ink);
 	font: 500 0.75rem/1.6 var(--font-body);
 }
 .networkLayers small {
@@ -128,9 +130,12 @@
 .stack {
 	padding-block: clamp(4rem, 7vw, 7rem);
 	padding-inline: max(clamp(1.75rem, 6vw, 7rem), calc((100% - 82rem) / 2));
-	background: #e6effb;
+	background: var(--home-blue);
 }
 .stackHeading {
+	--home-heading-accent: #fff;
+	--home-muted: #fff;
+	color: #fff;
 	text-align: center;
 	max-width: 45rem;
 	margin: 0 auto 3rem;
@@ -147,9 +152,9 @@
 .group {
 	min-width: 0;
 	padding: clamp(1.3rem, 2.5vw, 2.25rem);
-	border: 1px solid #d1dff0;
+	border: 1px solid var(--home-surface);
 	border-radius: 1.375rem;
-	background: #fdfefe;
+	background: var(--home-surface);
 }
 .groupIcon {
 	display: grid;
@@ -158,8 +163,8 @@
 	height: 3rem;
 	margin-bottom: 1.75rem;
 	border-radius: 0.85rem;
-	color: var(--accent);
-	background: #eaf2ff;
+	color: #fff;
+	background: var(--home-blue);
 }
 .groupHeading h3 {
 	font-size: 1.1rem;
@@ -188,9 +193,9 @@
 	gap: 0.5rem;
 	min-height: 2.75rem;
 	padding: 0.45rem 0.7rem 0.45rem 0.5rem;
-	border: 1px solid #e0e7f0;
+	border: 1px solid var(--home-line);
 	border-radius: 0.65rem;
-	background: #f6f8fc;
+	background: var(--home-surface);
 	font-size: 0.78rem;
 	white-space: nowrap;
 }
@@ -205,8 +210,8 @@
 }
 @media (hover: hover) and (pointer: fine) {
 	.techList li:hover {
-		border-color: #aac8f2;
-		background: #eaf2ff;
+		border-color: var(--home-blue);
+		background: #f3f4f6;
 	}
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
