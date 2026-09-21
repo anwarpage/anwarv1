@@ -1,5 +1,6 @@
 ---
 title: SIKOPLING - Saluran Interaktif Persetujuan Lingkungan
+description: A public service platform for environmental document submissions, application tracking, and consultations with government agencies.
 date: 2026-04-01
 type: Freelance
 category: Website

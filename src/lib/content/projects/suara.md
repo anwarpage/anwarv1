@@ -1,5 +1,6 @@
 ---
 title: Suara - Public Aspiration & Policy Voting Platform
+description: An Android app for exploring public policies, submitting aspirations, and voting on proposals through a single participation platform.
 date: 2025-12-12
 category: Mobile
 tags: Civic Tech, E-Democracy, Public Policy

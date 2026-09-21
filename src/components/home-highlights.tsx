@@ -10,7 +10,6 @@ import styles from './home-highlights.module.css';
 import ui from './home-ui.module.css';
 
 function ProjectPreview({ project }: { project: ProjectListItem }) {
-	const [name, ...subtitle] = project.title.split(' - ');
 	return (
 		<article className={styles.project}>
 			<Link
@@ -33,12 +32,8 @@ function ProjectPreview({ project }: { project: ProjectListItem }) {
 						<span>{project.category}</span>
 						<time dateTime={project.date}>{project.date.slice(0, 4)}</time>
 					</div>
-					<div className={styles.projectTitle}>
-						<h3>{name}</h3>
-						<ArrowUpRight size={21} aria-hidden="true" />
-					</div>
-					<p className={styles.projectSubtitle}>{subtitle.join(' - ') || project.description}</p>
-					<p className={styles.technologies}>{project.techStack.slice(0, 3).join(' · ')}</p>
+					<h3 className={styles.projectTitle}>{project.title}</h3>
+					<p className={styles.projectDescription}>{project.description}</p>
 				</div>
 			</Link>
 		</article>

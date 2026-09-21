@@ -1,5 +1,6 @@
 ---
 title: NeuraScan - Brain MRI Tumor Segmentation
+description: A web application that uses Mask R-CNN to identify and segment brain tumor regions in MRI scans.
 date: 2025-02-01
 category: Machine Learning
 tags: Medical Imaging, Computer Vision, Tumor Segmentation

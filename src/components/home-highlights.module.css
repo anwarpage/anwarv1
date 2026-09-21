@@ -53,43 +53,20 @@
 	line-height: 1.6;
 }
 .projectTitle {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
 	margin-top: 1rem;
-}
-.projectTitle h3 {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	overflow: hidden;
-	min-height: 2.4em;
-	font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+	font-size: clamp(1.15rem, 1.55vw, 1.4rem);
 	font-weight: 600;
-	letter-spacing: -0.045em;
-	line-height: 1.2;
+	letter-spacing: -0.035em;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
 }
-.projectTitle svg {
-	flex-shrink: 0;
-	color: var(--accent);
-}
-.projectSubtitle {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	overflow: hidden;
-	min-height: 3em;
-	margin-top: 0.6rem;
+.projectDescription {
+	margin-top: 0.75rem;
 	color: var(--home-muted);
 	font-size: 0.85rem;
-	line-height: 1.5;
-}
-.technologies {
-	margin-top: 1.25rem;
-	color: #526b8c;
-	font-size: 0.72rem;
 	line-height: 1.7;
+	overflow-wrap: anywhere;
 }
 .allProjects {
 	display: flex;
@@ -245,10 +222,10 @@
 	.projectBody {
 		padding: 1.1rem;
 	}
-	.projectTitle h3 {
-		font-size: 1.45rem;
+	.projectTitle {
+		font-size: 1.15rem;
 	}
-	.projectSubtitle {
+	.projectDescription {
 		font-size: 0.83rem;
 	}
 	.writingIntro {

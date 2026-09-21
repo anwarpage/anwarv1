@@ -1,5 +1,6 @@
 ---
 title: Rupiah Currency Denomination & Sum Detection
+description: A computer vision prototype that recognizes Rupiah banknotes and calculates their total to assist visually impaired users.
 date: 2024-05-01
 category: Machine Learning
 tags: Computer Vision, Object Detection, Accessibility

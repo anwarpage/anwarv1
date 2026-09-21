@@ -1,5 +1,6 @@
 ---
 title: Telegram Child Fall Detection System with ESP32
+description: A monitoring prototype that combines pose estimation and ESP32-CAM to detect child falls and send alerts through Telegram.
 date: 2025-03-01
 category: Machine Learning
 tags: Computer Vision, Fall Detection, IoT, Edge AI

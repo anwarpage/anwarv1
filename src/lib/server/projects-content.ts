@@ -21,6 +21,7 @@ function readProjectModules() {
 
 type ProjectFrontmatter = {
 	title?: string;
+	description?: string;
 	date?: string;
 	category?: string;
 	tags?: string[];
@@ -120,6 +121,11 @@ function parseProjectFrontmatter(rawMarkdown: string) {
 			continue;
 		}
 
+		if (key === 'description') {
+			frontmatter.description = value;
+			continue;
+		}
+
 		if (key === 'date') {
 			frontmatter.date = value;
 			continue;
@@ -200,7 +206,8 @@ const allProjects: InternalProject[] = Object.entries(readProjectModules())
 			projectUrl: frontmatter.projectUrl?.trim() || null,
 			githubUrl: frontmatter.githubUrl?.trim() || null,
 			techStack: frontmatter.techStack ?? [],
-			description: extractDescription(content),
+			// Keep older entries readable when no explicit summary has been authored.
+			description: frontmatter.description?.trim() || extractDescription(content),
 			contentHtml: renderMarkdownToHtml(content),
 			featured: frontmatter.featured ?? false
 		};

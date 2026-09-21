@@ -1,5 +1,6 @@
 ---
 title: HafalQ - Al Qur’an App with the Tasmi’ Method
+description: A Quran learning app with audio repetition, verse bookmarks, and reading preferences to support daily memorization.
 date: 2025-06-22
 category: Mobile
 tags: Quran, Education, Memorization
