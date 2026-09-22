@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { DuckAvatar } from '@/components/duck-avatar';
-import { TransitionLink as Link } from '@/components/page-transition';
+import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { TransitionLink as Link } from '@/components/layout/page-transition';
+import { notFoundCopy } from '@/content/not-found';
 import styles from './not-found.module.css';
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default function NotFound() {
 	return (
 		<section className={styles.page} aria-labelledby="not-found-title">
 			<div className={styles.illustration} aria-hidden="true">
-				<span className={styles.speech}>Works on my pond.</span>
+				<span className={styles.speech}>{notFoundCopy.speech}</span>
 				<div className={styles.number}>
 					<span>4</span>
 					<div className={styles.zero}>
@@ -24,28 +25,25 @@ export default function NotFound() {
 					</div>
 					<span>4</span>
 				</div>
-				<span className={styles.caption}>rubber duck debugging · no luck yet</span>
+				<span className={styles.caption}>{notFoundCopy.caption}</span>
 			</div>
 			<div className={styles.content}>
 				<p className={styles.status}>
-					<span>404</span> Page not found
+					<span>{notFoundCopy.statusCode}</span> {notFoundCopy.statusLabel}
 				</p>
 				<h1 id="not-found-title">
-					Even my duck <em>is stumped.</em>
+					{notFoundCopy.titleLead} <em>{notFoundCopy.titleEmphasis}</em>
 				</h1>
-				<p className={styles.description}>
-					This page doesn’t exist, or it may have moved. I asked my debugging duck for help. Its
-					only suggestion was “quack.”
-				</p>
+				<p className={styles.description}>{notFoundCopy.description}</p>
 				<div className={styles.actions}>
 					<Link href="/" className={styles.primary}>
-						<ArrowLeft size={17} aria-hidden="true" /> Back to home
+						<ArrowLeft size={17} aria-hidden="true" /> {notFoundCopy.backHomeLabel}
 					</Link>
 					<Link href="/projects" className={styles.secondary}>
-						Explore projects <ArrowUpRight size={17} aria-hidden="true" />
+						{notFoundCopy.exploreLabel} <ArrowUpRight size={17} aria-hidden="true" />
 					</Link>
 				</div>
-				<p className={styles.footnote}>The rest of the site is just one click away.</p>
+				<p className={styles.footnote}>{notFoundCopy.footnote}</p>
 			</div>
 		</section>
 	);

@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { profile } from '@/lib/config/site';
-import { siteSeo } from '@/lib/config/seo';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
-import { InitialLoader } from '@/components/initial-loader';
-import { ScrollAnimations } from '@/components/scroll-animations';
-import { PageTransitionProvider } from '@/components/page-transition';
+import { profile } from '@/content/site';
+import { siteSeo, structuredData } from '@/content/seo';
+import { SiteFooter } from '@/components/layout/site-footer';
+import { SiteHeader } from '@/components/layout/site-header';
+import { InitialLoader } from '@/components/layout/initial-loader';
+import { RevealProvider } from '@/components/layout/reveal';
+import { PageTransitionProvider } from '@/components/layout/page-transition';
+import { escapeScriptJson } from '@/lib/jsonld';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -51,52 +52,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#3e86ff', width: 'device-width', initialScale: 1 };
 
-const structuredData = {
-	'@context': 'https://schema.org',
-	'@graph': [
-		{
-			'@type': 'Person',
-			'@id': `${siteSeo.siteUrl}/#person`,
-			name: profile.name,
-			givenName: 'Kaspul',
-			familyName: 'Anwar',
-			alternateName: siteSeo.aliases,
-			url: siteSeo.siteUrl,
-			image: new URL(siteSeo.image, siteSeo.siteUrl).toString(),
-			jobTitle: profile.role,
-			email: `mailto:${profile.email}`,
-			sameAs: siteSeo.sameAs,
-			knowsAbout: [
-				'Machine Learning',
-				'Data Analytics',
-				'Artificial Intelligence',
-				'Data Science',
-				'Python',
-				'TensorFlow'
-			]
-		},
-		{
-			'@type': 'WebSite',
-			'@id': `${siteSeo.siteUrl}/#website`,
-			url: siteSeo.siteUrl,
-			name: profile.name,
-			alternateName: 'anwar.page',
-			inLanguage: 'en',
-			publisher: { '@id': `${siteSeo.siteUrl}/#person` }
-		}
-	]
-};
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
 		<html lang="en" className="app-is-loading">
 			<body>
 				<InitialLoader />
-				<ScrollAnimations />
+				<RevealProvider />
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(structuredData).replaceAll('<', '\\u003c')
+						__html: escapeScriptJson(JSON.stringify(structuredData))
 					}}
 				/>
 				<PageTransitionProvider>

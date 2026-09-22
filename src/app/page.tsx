@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { siteSeo } from '@/lib/config/seo';
-import { HomeHero } from '@/components/home-hero';
-import { HomeAbout, HomeTechStack } from '@/components/home-sections';
-import { HomeProjects, HomeWriting } from '@/components/home-highlights';
-import { getPublishedProjects } from '@/lib/server/projects-content';
-import { mediumArticles } from '@/lib/content/medium';
-import ui from '@/components/home-ui.module.css';
+import { siteSeo } from '@/content/seo';
+import { HomeHero } from '@/components/sections/home-hero';
+import { HomeAbout, HomeTechStack } from '@/components/sections/home-sections';
+import { HomeProjects, HomeWriting } from '@/components/sections/home-highlights';
+import { getPublishedProjects } from '@/lib/projects-content';
+import { getPublishedBlogPosts } from '@/lib/blog-content';
+import ui from '@/components/styles/home-ui.module.css';
 
 export const metadata: Metadata = {
 	title: { absolute: siteSeo.defaultTitle },
@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
 	const projects = getPublishedProjects();
-	const posts = mediumArticles;
+	const posts = getPublishedBlogPosts();
 	return (
 		<>
 			<HomeHero />
 			<div className={ui.sections}>
-				<HomeAbout projectCount={projects.length} mediumCount={posts.length} />
+				<HomeAbout projectCount={projects.length} postCount={posts.length} />
 				<HomeTechStack />
 				<HomeProjects projects={projects} />
 				<HomeWriting posts={posts} />

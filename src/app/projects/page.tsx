@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { getPublishedProjects, resolveFeaturedProject } from '@/lib/server/projects-content';
-import { projectsPageCopy } from '@/lib/content/projects/page';
-import { ProjectsBrowser } from '@/components/projects-browser';
-import { HomeArtwork } from '@/components/home-artwork';
-import styles from '@/components/interior.module.css';
+import { getPublishedProjects, resolveFeaturedProject } from '@/lib/projects-content';
+import { projectsPageCopy } from '@/content/projects/copy';
+import { ProjectsBrowser } from '@/components/sections/projects-browser';
+import { HomeArtwork } from '@/components/sections/home-artwork';
+import styles from '@/components/styles/interior.module.css';
 
 export const metadata: Metadata = {
 	title: 'Projects',
@@ -20,16 +20,13 @@ export default function ProjectsPage() {
 		<div className={styles.page}>
 			<header className={styles.header}>
 				<div className={styles.headerCopy}>
-					<p className={styles.label}>Projects</p>
+					<p className={styles.label}>{projectsPageCopy.label}</p>
 					<h1 className={styles.title}>
-						Built with curiosity.
+						{projectsPageCopy.headingLead}
 						<br />
-						<em>Made to be useful.</em>
+						<em>{projectsPageCopy.headingEmphasis}</em>
 					</h1>
-					<p className={styles.intro}>
-						A collection of applications, experiments, and lessons learned along the way. From
-						working with data to putting ideas into people&apos;s hands.
-					</p>
+					<p className={styles.intro}>{projectsPageCopy.intro}</p>
 				</div>
 				<div className={styles.headerArt}>
 					<HomeArtwork kind="project" />

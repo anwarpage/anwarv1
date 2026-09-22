@@ -1,0 +1,136 @@
+import 'server-only';
+
+import { coerceFrontmatter, type CoercedFrontmatter } from '@/lib/frontmatter';
+import {
+	extractDescription,
+	formatDateLabel,
+	normalizeSlug,
+	readContentFiles,
+	titleFromFileStem
+} from '@/lib/md-content';
+import { renderMarkdownToHtml } from '@/lib/markdown';
+
+// Canonical frontmatter schema. Authors write these exact keys in the
+// markdown files — no aliases. See README "Content management".
+const PROJECT_SCHEMA = {
+	title: 'string',
+	description: 'string',
+	date: 'string',
+	category: 'string',
+	tags: 'list',
+	projectType: 'string',
+	team: 'list',
+	image: 'string',
+	liveUrl: 'string',
+	githubUrl: 'string',
+	techStack: 'list',
+	featured: 'boolean'
+} as const satisfies Record<string, 'string' | 'list' | 'boolean'>;
+
+export type ProjectListItem = {
+	slug: string;
+	title: string;
+	date: string;
+	dateLabel: string;
+	category: string;
+	tags: string[];
+	projectType: string;
+	team: string[];
+	imageUrl: string | null;
+	liveUrl: string | null;
+	githubUrl: string | null;
+	techStack: string[];
+	description: string;
+	featured: boolean;
+};
+
+export type ProjectDetail = ProjectListItem & {
+	contentHtml: string;
+};
+
+type InternalProject = ProjectDetail;
+
+function asTrimmedString(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
+	return typeof value === 'string' ? value.trim() : '';
+}
+
+function asStringList(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
+	return Array.isArray(value) ? value : [];
+}
+
+const allProjects: InternalProject[] = readContentFiles('projects')
+	.map((file) => {
+		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
+		const date = asTrimmedString(frontmatter.date) || '1970-01-01';
+		const title = asTrimmedString(frontmatter.title) || titleFromFileStem(file.slug);
+
+		return {
+			slug: file.slug,
+			title,
+			date,
+			dateLabel: formatDateLabel(date),
+			category: asTrimmedString(frontmatter.category) || 'General',
+			tags: asStringList(frontmatter.tags),
+			projectType: asTrimmedString(frontmatter.projectType) || 'General Software',
+			team: asStringList(frontmatter.team),
+			imageUrl: asTrimmedString(frontmatter.image) || null,
+			liveUrl: asTrimmedString(frontmatter.liveUrl) || null,
+			githubUrl: asTrimmedString(frontmatter.githubUrl) || null,
+			techStack: asStringList(frontmatter.techStack),
+			// Keep older entries readable when no explicit summary has been authored.
+			description:
+				asTrimmedString(frontmatter.description) ||
+				extractDescription(file.body, 'Project details are available on this page.'),
+			contentHtml: renderMarkdownToHtml(file.body),
+			featured: frontmatter.featured === true
+		};
+	})
+	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
+function toListItem(project: InternalProject): ProjectListItem {
+	return {
+		slug: project.slug,
+		title: project.title,
+		date: project.date,
+		dateLabel: project.dateLabel,
+		category: project.category,
+		tags: project.tags,
+		projectType: project.projectType,
+		team: project.team,
+		imageUrl: project.imageUrl,
+		liveUrl: project.liveUrl,
+		githubUrl: project.githubUrl,
+		techStack: project.techStack,
+		description: project.description,
+		featured: project.featured
+	};
+}
+
+export function getPublishedProjects(): ProjectListItem[] {
+	return allProjects.map(toListItem);
+}
+
+/**
+ * Selects the featured project based on the `featured: true` frontmatter field.
+ *
+ * Resolution order:
+ * 1. Most recent project marked `featured: true`
+ * 2. `null` — no featured section rendered when nothing is flagged
+ *
+ * Authors control which project appears by setting `featured: true` in
+ * the project's frontmatter. Date order is only used as a tiebreaker.
+ */
+export function resolveFeaturedProject(projects: ProjectListItem[]): ProjectListItem | null {
+	const featuredProjects = projects.filter((project) => project.featured);
+	if (featuredProjects.length === 0) return null;
+	return featuredProjects[0];
+}
+
+export function getPublishedProjectBySlug(slug: string): ProjectDetail | null {
+	const normalized = normalizeSlug(slug);
+	return allProjects.find((project) => project.slug === normalized) ?? null;
+}
+
+export function getPublishedProjectEntries() {
+	return allProjects.map((project) => ({ slug: project.slug }));
+}

@@ -1,42 +1,40 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
-import { mediumArticles } from '@/lib/content/medium';
-import { socialLinks } from '@/lib/config/site';
-import { HomeArtwork } from '@/components/home-artwork';
-import styles from '@/components/interior.module.css';
+import { getPublishedBlogPosts } from '@/lib/blog-content';
+import { blogPageCopy } from '@/content/blog/copy';
+import { socialLinks } from '@/content/site';
+import { HomeArtwork } from '@/components/sections/home-artwork';
+import styles from '@/components/styles/interior.module.css';
 
 export const metadata: Metadata = {
 	title: 'Blog',
-	description:
-		'Articles by M. Kaspul Anwar on machine learning, data, and cloud infrastructure. Read the full stories on Medium.'
+	description: blogPageCopy.seoDescription
 };
 
 export default function BlogPage() {
+	const posts = getPublishedBlogPosts();
 	const medium = socialLinks.find((link) => link.icon === 'medium');
 	return (
 		<div className={styles.page}>
 			<header className={styles.header}>
 				<div className={styles.headerCopy}>
-					<p className={styles.label}>The notebook</p>
+					<p className={styles.label}>{blogPageCopy.label}</p>
 					<h1 className={styles.title}>
-						Things I learned.
+						{blogPageCopy.headingLead}
 						<br />
-						<em>Things I wrote down.</em>
+						<em>{blogPageCopy.headingEmphasis}</em>
 					</h1>
-					<p className={styles.intro}>
-						Notes from my research, projects, and experiments. All full articles live on Medium,
-						where the conversation continues.
-					</p>
+					<p className={styles.intro}>{blogPageCopy.intro}</p>
 				</div>
 				<div className={`${styles.headerArt} ${styles.blogArt}`}>
 					<HomeArtwork kind="writing" />
 				</div>
 			</header>
-			<section aria-label="Articles on Medium">
+			<section aria-label={blogPageCopy.articlesAriaLabel}>
 				<div className={styles.collectionIntro}>
 					<p className={styles.meta}>
-						{mediumArticles.length} {mediumArticles.length === 1 ? 'article' : 'articles'} · Read on
-						Medium
+						{posts.length} {posts.length === 1 ? 'article' : 'articles'} ·{' '}
+						{blogPageCopy.readOnMediumLabel}
 					</p>
 					{medium && (
 						<a
@@ -45,26 +43,29 @@ export default function BlogPage() {
 							rel="noopener noreferrer"
 							className={styles.cardCta}
 						>
-							Follow on Medium <ArrowUpRight size={16} aria-hidden="true" />
+							{blogPageCopy.followMediumLabel} <ArrowUpRight size={16} aria-hidden="true" />
 							<span className="sr-only"> (opens in a new tab)</span>
 						</a>
 					)}
 				</div>
 				<div className={styles.cards}>
-					{mediumArticles.map((article) => (
-						<article className={styles.card} key={article.mediumUrl}>
+					{posts.map((post) => (
+						<article className={styles.card} key={post.slug}>
 							<a
-								href={article.mediumUrl}
+								href={post.mediumUrl ?? medium?.url ?? '#'}
 								target="_blank"
 								rel="noopener noreferrer"
 								className={styles.cardLink}
 							>
 								<div className={styles.cardBody}>
-									<div className={styles.meta}>{article.category}</div>
-									<h2>{article.title}</h2>
-									<p>{article.description}</p>
+									<div className={styles.meta}>
+										<span>{post.category}</span>
+										{post.dateLabel && <span>{post.dateLabel}</span>}
+									</div>
+									<h2>{post.title}</h2>
+									<p>{post.description}</p>
 									<span className={styles.cardCta}>
-										Read on Medium <ArrowUpRight size={16} aria-hidden="true" />
+										{blogPageCopy.readOnMediumLabel} <ArrowUpRight size={16} aria-hidden="true" />
 										<span className="sr-only"> (opens in a new tab)</span>
 									</span>
 								</div>

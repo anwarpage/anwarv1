@@ -1,0 +1,206 @@
+.artwork {
+	width: 100%;
+	max-width: 19rem;
+	margin-inline: auto;
+	text-align: center;
+	container-type: inline-size;
+}
+.project {
+	padding: 1.2rem 0.75rem 0.5rem;
+	border: 1px solid var(--home-line);
+	border-radius: 1.5rem;
+	background: var(--home-surface);
+}
+.writing {
+	padding-top: 1.5rem;
+}
+/* Contact is frameless like writing: open composition on the page background. */
+.contact {
+	padding-top: 1.5rem;
+}
+.contact .speech {
+	background: #fff;
+	color: var(--home-ink);
+	transform: rotate(3deg);
+}
+.speech {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	padding: 0.6rem 0.8rem;
+	border-radius: 0.75rem 0.75rem 0.75rem 0.1rem;
+	background: var(--home-ink);
+	color: #fff;
+	font: 400 0.75rem/1.5 var(--font-mono);
+	text-wrap: balance;
+	transform: rotate(-4deg);
+}
+.writing .speech {
+	background: #fff;
+	color: var(--home-ink);
+	transform: rotate(3deg);
+}
+.scene {
+	position: relative;
+	aspect-ratio: 1.35;
+	isolation: isolate;
+}
+.orbit {
+	position: absolute;
+	inset: 12% 15% 9%;
+	border: 1px dashed var(--home-line);
+	border-radius: 50%;
+}
+.writing .orbit {
+	border-color: rgb(255 255 255 / 0.4);
+}
+.duck {
+	position: absolute;
+	width: 51%;
+	left: 22%;
+	top: 6%;
+	transform: rotate(-8deg);
+}
+.duck svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.writing .duck {
+	background: #fff;
+	border-radius: 50%;
+	padding: 4%;
+	width: 56%;
+	top: 5%;
+	left: 20%;
+	transform: rotate(6deg);
+}
+.laptop {
+	position: absolute;
+	inset: 40% 19% 18%;
+	display: grid;
+	place-items: center;
+	border: 2px solid #3a485d;
+	border-radius: 0.65rem;
+	background: var(--home-ink);
+	transform: rotate(-5deg);
+}
+.laptop::after {
+	content: '';
+	position: absolute;
+	left: -12%;
+	right: -12%;
+	bottom: -10%;
+	height: 12%;
+	border-radius: 2px 2px 8px 8px;
+	background: #65758c;
+}
+.sticker {
+	padding: 0.2em 0.4em;
+	border: 1px solid #fff;
+	border-radius: 0.3rem;
+	color: #fff;
+	font: 500 clamp(0.75rem, 7cqw, 1.2rem)/1.3 var(--font-mono);
+	transform: rotate(10deg);
+}
+.indicator {
+	position: absolute;
+	bottom: 10%;
+	right: 8%;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: #73d8ac;
+}
+.book {
+	position: absolute;
+	inset: 42% 14% 15%;
+	display: flex;
+	transform: rotate(-7deg);
+}
+.pageLeft,
+.pageRight {
+	position: relative;
+	width: 50%;
+	padding: 14% 9% 0;
+	border: 1px solid #c6cfdb;
+	border-bottom: 5px solid var(--home-ink);
+	background: #fff;
+}
+.pageLeft {
+	border-radius: 6px 0 0 6px;
+	transform: skewY(9deg);
+}
+.pageRight {
+	border-radius: 0 6px 6px 0;
+	transform: skewY(-9deg);
+}
+.book i {
+	display: block;
+	height: 2px;
+	margin-bottom: 12%;
+	background: #9aa8ba;
+}
+.book i:first-child {
+	background: var(--home-blue);
+}
+.book i:last-of-type {
+	width: 65%;
+}
+.book b {
+	position: absolute;
+	width: 12%;
+	height: 30%;
+	bottom: -20%;
+	right: 20%;
+	background: #f5b624;
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+.envelope {
+	position: absolute;
+	inset: 50% 10% 10% 58%;
+	border: 2px solid #3a485d;
+	border-radius: 0.5rem;
+	background: #fff;
+	transform: rotate(4deg);
+}
+.letter {
+	position: absolute;
+	top: -10%;
+	left: 14%;
+	width: 72%;
+	height: 34%;
+	background: #fff;
+	border: 2px solid #3a485d;
+	border-bottom: 0;
+	border-radius: 0.3rem 0.3rem 0 0;
+	transform: rotate(-3deg);
+}
+.letter i {
+	position: absolute;
+	top: 32%;
+	left: 12%;
+	width: 76%;
+	height: 2px;
+	background: #9aa8ba;
+	box-shadow: 0 8px 0 #9aa8ba;
+}
+.ground {
+	position: absolute;
+	z-index: -1;
+	bottom: 8%;
+	left: 14%;
+	width: 72%;
+	border-bottom: 1px solid var(--home-line);
+}
+.writing .ground {
+	border-color: rgb(255 255 255 / 0.45);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.duck {
+		transition: transform 240ms ease;
+	}
+	.artwork:hover .duck {
+		transform: translateY(-4px) rotate(0);
+	}
+}

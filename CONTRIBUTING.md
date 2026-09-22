@@ -10,6 +10,7 @@ Dokumen ini menjelaskan cara setup, standar kontribusi, dan alur pull request.
 - [Branching Strategy](#branching-strategy)
 - [Coding Standards](#coding-standards)
 - [Commit Message Style](#commit-message-style)
+- [Menambah Konten](#menambah-konten)
 - [Pull Request Checklist](#pull-request-checklist)
 - [Testing and Quality Gates](#testing-and-quality-gates)
 - [Security and Secrets](#security-and-secrets)
@@ -22,7 +23,7 @@ Kontribusi yang diterima:
 - Perbaikan bug UI/UX.
 - Perbaikan aksesibilitas dan responsivitas.
 - Peningkatan performa frontend.
-- Peningkatan struktur data konten (`src/lib/content/home.ts`, `src/lib/content/resume.ts`, dll).
+- Peningkatan struktur data konten (`src/content/home.ts`, `src/content/about.ts`, dll).
 - Perbaikan dokumentasi (`README.md`, `CONTRIBUTING.md`, dll).
 
 ## Development Setup
@@ -76,7 +77,10 @@ Gunakan branch deskriptif:
 - Jaga perubahan tetap kecil, fokus, dan mudah direview.
 - Gunakan nama variabel/fungsi yang jelas.
 - Hindari hardcoded secrets, token, dan credentials.
-- Untuk styling, gunakan utility Tailwind yang konsisten dengan style project.
+- Seluruh teks/copy UI ada di `src/content/` — jangan menulis string copy langsung di JSX.
+- Komponen dikelompokkan: primitif di `src/components/ui/`, app shell di `layout/`, section halaman di `sections/`.
+- Loader konten yang menyentuh filesystem wajib `import 'server-only'`.
+- Untuk styling, gunakan CSS Modules atau utility Tailwind yang konsisten dengan style project.
 
 ## Commit Message Style
 
@@ -86,6 +90,45 @@ Disarankan format Conventional Commits:
 - `fix: improve mobile navigation`
 - `docs: improve setup section in readme`
 - `refactor: simplify search filtering logic`
+
+## Menambah Konten
+
+Semua konten ada di `src/content/`. Menambah project cukup dengan **satu file Markdown** — route, listing, dan sitemap dibuat otomatis saat build. Blog post juga satu file Markdown (metadata), dan kartunya menautkan langsung ke Medium.
+
+**Project** → `src/content/projects/nama-project.md` (nama file = slug URL):
+
+```markdown
+---
+title: My Project
+description: Ringkasan satu baris untuk kartu.
+date: 2026-09-22
+category: Machine Learning
+tags: Computer Vision, YOLOv8
+projectType: Personal
+team: M. Kaspul Anwar
+image: /projects/my-project.avif
+liveUrl: https://my-project.vercel.app/
+githubUrl: https://github.com/mkaspulanwar/my-project
+techStack: Python, PyTorch, FastAPI
+featured: true
+---
+
+# body markdown
+```
+
+**Blog post** → `src/content/blog/nama-post.md` (file metadata; kartu di `/blog` dan home menautkan langsung ke `mediumUrl`, tanpa halaman detail lokal):
+
+```markdown
+---
+title: My Post
+description: Ringkasan satu baris untuk kartu.
+date: 2026-09-22
+category: Machine Learning
+mediumUrl: https://medium.com/@mkaspulanwar/my-post-xxxx
+---
+```
+
+Frontmatter menggunakan **key kanonik** (tanpa alias) — daftar lengkap key dan tipe ada di README bagian "Content management".
 
 ## Pull Request Checklist
 
@@ -118,9 +161,10 @@ Jika ada perubahan UI signifikan, sertakan screenshot sebelum/sesudah di PR.
 
 ## Security and Secrets
 
-- Jangan pernah commit `.env`.
+- Jangan pernah commit `.env` — semua file `.env*` sudah di-gitignore kecuali `.env.example` (template tanpa nilai).
 - Gunakan key public (`PUBLIC_*`) hanya untuk konteks yang aman.
 - Jika key terlanjur terekspos, segera rotate key di provider terkait.
+- Markdown eksternal dirender melalui pipeline sanitize-html (`src/lib/markdown.ts`) — jangan bypass dengan `dangerouslySetInnerHTML` langsung.
 
 ## Good First Contributions
 

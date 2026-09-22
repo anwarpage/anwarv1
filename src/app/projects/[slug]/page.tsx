@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { TransitionLink as Link } from '@/components/page-transition';
+import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react';
-import {
-	getPublishedProjectBySlug,
-	getPublishedProjectEntries
-} from '@/lib/server/projects-content';
-import { MarkdownContent } from '@/components/markdown-content';
-import { GitHubIcon } from '@/components/brand-icons';
+import { getPublishedProjectBySlug, getPublishedProjectEntries } from '@/lib/projects-content';
+import { projectDetailCopy } from '@/content/projects/copy';
+import { MarkdownContent } from '@/components/ui/markdown-content';
+import { GitHubIcon } from '@/components/ui/brand-icons';
 import 'highlight.js/styles/github.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,13 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
 	const project = getPublishedProjectBySlug((await params).slug);
 	if (!project) notFound();
-	const projectHref =
-		project.projectUrl && project.projectUrl !== '/projects' ? project.projectUrl : null;
+	const projectHref = project.liveUrl;
 	return (
 		<div className="detail-shell">
 			<Link href="/projects" className="back-link">
 				<ArrowLeft size={16} />
-				Back to projects
+				{projectDetailCopy.backLabel}
 			</Link>
 			<header className="detail-header">
 				<h1>{project.title}</h1>
@@ -47,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
 				<aside className="detail-side">
 					{(projectHref || project.githubUrl) && (
 						<section>
-							<h3>Links</h3>
+							<h3>{projectDetailCopy.linksHeading}</h3>
 							<div className="action-row">
 								{projectHref && (
 									<a
@@ -56,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
 										rel={projectHref.startsWith('http') ? 'noopener noreferrer' : undefined}
 										className="primary-action"
 									>
-										View Project
+										{projectDetailCopy.viewProjectLabel}
 										<ArrowUpRight size={15} />
 									</a>
 								)}
@@ -67,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
 										rel="noopener noreferrer"
 										className="secondary-action"
 									>
-										View GitHub
+										{projectDetailCopy.viewGithubLabel}
 										<GitHubIcon size={15} />
 									</a>
 								)}
@@ -76,13 +73,13 @@ export default async function ProjectPage({ params }: Props) {
 					)}
 					{project.team.length > 0 && (
 						<section>
-							<h3>Team</h3>
+							<h3>{projectDetailCopy.teamHeading}</h3>
 							<p>{project.team.join(', ')}</p>
 						</section>
 					)}
 					{project.tags.length > 0 && (
 						<section>
-							<h3>Tags</h3>
+							<h3>{projectDetailCopy.tagsHeading}</h3>
 							<div className="chip-row">
 								{project.tags.map((tag) => (
 									<span key={tag}>{tag}</span>
@@ -92,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
 					)}
 					{project.techStack.length > 0 && (
 						<section>
-							<h3>Tech Stack</h3>
+							<h3>{projectDetailCopy.techStackHeading}</h3>
 							<div className="chip-row">
 								{project.techStack.map((tech) => (
 									<span key={tech}>{tech}</span>

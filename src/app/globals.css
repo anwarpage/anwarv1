@@ -8,50 +8,50 @@ button {
 	cursor: pointer;
 }
 
-/* AOS supplies scroll detection; keep only the two restrained effects we use.
+/* The reveal provider supplies scroll detection; keep only the two restrained effects we use.
    Without JavaScript or with reduced motion, server-rendered content stays visible. */
 @media (prefers-reduced-motion: no-preference) {
-	html.aos-ready [data-aos] {
+	html.reveal-ready [data-reveal] {
 		opacity: 0;
 		/* Preparation must be immediate; otherwise above-the-fold fades reverse
 		   before they ever reach zero opacity. Animate only the revealed state. */
 		transition: none;
 	}
-	html.aos-ready [data-aos='fade-up'] {
+	html.reveal-ready [data-reveal='fade-up'] {
 		translate: 0 16px;
 	}
-	html.aos-ready [data-aos].aos-animate,
-	html.aos-ready [data-aos]:focus-within {
+	html.reveal-ready [data-reveal].is-revealed,
+	html.reveal-ready [data-reveal]:focus-within {
 		opacity: 1;
 		translate: none;
 	}
-	html.aos-ready [data-aos].aos-animate {
+	html.reveal-ready [data-reveal].is-revealed {
 		transition:
 			opacity 600ms ease,
 			translate 600ms cubic-bezier(0.22, 1, 0.36, 1),
 			background-color 200ms ease;
 		transition-delay: 0ms;
 	}
-	html.aos-ready .hero-stage [data-aos='fade-up']:not(.aos-animate) {
+	html.reveal-ready .hero-stage [data-reveal='fade-up']:not(.is-revealed) {
 		translate: 0 24px;
 	}
-	html.aos-ready .hero-stage [data-aos].aos-animate {
+	html.reveal-ready .hero-stage [data-reveal].is-revealed {
 		transition-duration: 800ms;
 	}
-	html.aos-ready .hero-identity.aos-animate {
+	html.reveal-ready .hero-identity.is-revealed {
 		transition-delay: 120ms;
 	}
-	html.aos-ready [data-aos]:focus-within {
+	html.reveal-ready [data-reveal]:focus-within {
 		transition: none;
 	}
 	@media (min-width: 601px) {
-		html.aos-ready [data-aos-delay='75'].aos-animate {
+		html.reveal-ready [data-reveal-delay='75'].is-revealed {
 			transition-delay: 75ms;
 		}
-		html.aos-ready [data-aos-delay='100'].aos-animate {
+		html.reveal-ready [data-reveal-delay='100'].is-revealed {
 			transition-delay: 100ms;
 		}
-		html.aos-ready [data-aos-delay='150'].aos-animate {
+		html.reveal-ready [data-reveal-delay='150'].is-revealed {
 			transition-delay: 150ms;
 		}
 	}

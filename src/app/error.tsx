@@ -1,5 +1,7 @@
 'use client';
 
+import { errorCopy } from '@/content/error';
+
 export default function ErrorPage({
 	reset
 }: {
@@ -8,11 +10,11 @@ export default function ErrorPage({
 }) {
 	return (
 		<div className="error-page">
-			<p className="eyebrow">Something went wrong</p>
-			<h1>Unable to load this page</h1>
-			<p>Please try again. If the problem continues, return to the home page.</p>
+			<p className="eyebrow">{errorCopy.eyebrow}</p>
+			<h1>{errorCopy.title}</h1>
+			<p>{errorCopy.description}</p>
 			<button type="button" className="primary-action" onClick={reset}>
-				Try again
+				{errorCopy.retryLabel}
 			</button>
 		</div>
 	);

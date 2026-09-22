@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { siteSeo } from '@/lib/config/seo';
-import { getPublishedProjectEntries } from '@/lib/server/projects-content';
+import { navItems } from '@/content/site';
+import { siteSeo } from '@/content/seo';
+import { getPublishedProjectEntries } from '@/lib/projects-content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const staticRoutes = ['', '/about', '/projects', '/blog', '/contact'];
+	const staticRoutes = ['', ...navItems.map((item) => item.href)];
 	return [
 		...staticRoutes.map((route) => ({
 			url: `${siteSeo.siteUrl}${route}`,

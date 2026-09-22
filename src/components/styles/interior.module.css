@@ -1,0 +1,554 @@
+.page {
+	--page-blue: #286bd5;
+	--page-muted: #4b5563;
+	--page-line: #d5dbe4;
+	--home-ink: var(--text);
+	--home-blue: var(--page-blue);
+	--home-line: var(--page-line);
+	--home-surface: var(--surface);
+	max-width: 80rem;
+	margin-inline: auto;
+	padding: 5rem clamp(1.25rem, 5vw, 5rem) 4rem;
+}
+.header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 15rem;
+	align-items: center;
+	gap: 3rem;
+	padding: 2rem 0 3.5rem;
+}
+.headerCopy {
+	max-width: 47rem;
+}
+.label {
+	color: var(--page-muted);
+	font: 500 0.75rem/1.5 var(--font-mono);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	margin-bottom: 1.2rem;
+}
+.title {
+	font: 600 clamp(2.6rem, 5.5vw, 4.8rem)/1.03 var(--font-heading);
+	letter-spacing: -0.06em;
+	text-wrap: balance;
+}
+.title em {
+	color: var(--page-blue);
+	font-family: Georgia, serif;
+	font-weight: 400;
+}
+.intro {
+	max-width: 37rem;
+	margin-top: 1.4rem;
+	color: var(--page-muted);
+	font-size: 1rem;
+	line-height: 1.85;
+}
+.headerArt {
+	min-width: 0;
+}
+.blogArt {
+	padding: 0 1rem 0.5rem;
+	border-radius: 1.5rem;
+	background: var(--page-blue);
+}
+.button {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.7rem;
+	min-height: 48px;
+	padding: 0.75rem 1.25rem;
+	border: 1px solid var(--text);
+	border-radius: 999px;
+	background: var(--text);
+	color: #fff;
+	font: 500 0.875rem/1.5 var(--font-heading);
+}
+.buttonLight {
+	background: #fff;
+	color: var(--text);
+	border-color: #fff;
+}
+.page :is(a, button, input, select, summary):focus-visible {
+	outline: 2px solid var(--page-blue);
+	outline-offset: 5px;
+}
+.page :is(button, summary) {
+	cursor: pointer;
+}
+.sectionHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 0 0 1.5rem;
+}
+.sectionHead h2 {
+	font: 600 clamp(1.5rem, 3vw, 2.2rem)/1.2 var(--font-heading);
+	letter-spacing: -0.04em;
+}
+.meta {
+	color: var(--page-muted);
+	font: 400 0.75rem/1.6 var(--font-mono);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+}
+.note {
+	padding: 1.5rem 0;
+	color: var(--page-muted);
+}
+.cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+/* Projects browse in three columns; blog keeps the two-column .cards base. */
+.cardsProjects {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--page-line);
+	border-radius: 1.4rem;
+	background: var(--surface);
+}
+.cardLink {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border-radius: inherit;
+}
+.page .cardLink:focus-visible {
+	outline-offset: -4px;
+}
+.cover {
+	position: relative;
+	aspect-ratio: 16/9;
+	border-bottom: 1px solid var(--page-line);
+	background: #f3f4f6;
+}
+.cover img {
+	object-fit: contain;
+}
+.cardBody {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 1.6rem;
+}
+.cardBody h2 {
+	font: 600 clamp(1.2rem, 2vw, 1.6rem)/1.35 var(--font-heading);
+	letter-spacing: -0.035em;
+	margin: 0.9rem 0 0.7rem;
+	overflow-wrap: anywhere;
+}
+.cardBody > p {
+	color: var(--page-muted);
+	font-size: 0.925rem;
+	line-height: 1.75;
+	margin-bottom: 1.4rem;
+}
+.cardCta {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: auto;
+	color: #245fc8;
+	font-size: 0.85rem;
+	min-height: 32px;
+}
+.collectionIntro {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	border-top: 1px solid var(--page-line);
+	padding: 1.5rem 0;
+}
+.toolbar {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+.search {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0 1rem;
+	border: 1px solid var(--page-line);
+	border-radius: 0.85rem;
+	background: #fff;
+}
+.search input {
+	width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	outline: none;
+	background: transparent;
+	color: var(--text);
+}
+.search:focus-within {
+	outline: 2px solid var(--page-blue);
+	outline-offset: 3px;
+}
+.page .search input:focus-visible {
+	outline: none;
+}
+.toolbar select {
+	min-height: 48px;
+	border: 1px solid var(--page-line);
+	border-radius: 0.85rem;
+	background: #fff;
+	padding: 0.6rem 2rem 0.6rem 1rem;
+	max-width: 100%;
+}
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.filters button {
+	min-height: 44px;
+	padding: 0.55rem 1rem;
+	border: 1px solid var(--page-line);
+	border-radius: 999px;
+	background: #fff;
+	font-size: 0.85rem;
+}
+.filters button[aria-pressed='true'] {
+	background: var(--page-blue);
+	color: #fff;
+	border-color: var(--page-blue);
+}
+.empty {
+	text-align: center;
+	padding: 3rem 1.5rem;
+	border: 1px dashed var(--page-line);
+	border-radius: 1.25rem;
+}
+.empty p {
+	margin: 1rem 0 1.5rem;
+	color: var(--page-muted);
+}
+.profile {
+	display: grid;
+	grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: center;
+	padding: 2rem 0 4rem;
+}
+.portrait {
+	position: relative;
+	aspect-ratio: 4/5;
+	max-width: 25rem;
+	width: 100%;
+	border-radius: 1.5rem;
+	overflow: hidden;
+	background: var(--page-blue);
+}
+.portrait img {
+	object-fit: cover;
+}
+.portraitLabel {
+	position: absolute;
+	bottom: 1.1rem;
+	left: 1.1rem;
+	right: 1.1rem;
+	padding: 0.7rem 1rem;
+	border-radius: 0.8rem;
+	background: var(--text);
+	color: #fff;
+	font: 400 0.75rem/1.5 var(--font-mono);
+	text-align: center;
+}
+.profile .title {
+	font-size: clamp(2.5rem, 4.7vw, 4.2rem);
+}
+.facts {
+	margin: 1.5rem 0;
+	display: grid;
+	gap: 0.85rem;
+}
+.fact {
+	display: flex;
+	align-items: start;
+	gap: 0.7rem;
+	color: var(--page-muted);
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+.fact svg {
+	flex-shrink: 0;
+	margin-top: 0.2rem;
+	color: var(--page-blue);
+}
+.expertise {
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border-radius: 1.5rem;
+	background: var(--text);
+	color: #fff;
+}
+.expertiseGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2rem;
+}
+.expertiseGrid article {
+	display: flex;
+	gap: 1rem;
+}
+.expertiseGrid svg {
+	flex-shrink: 0;
+	color: #a9c6ff;
+	margin-top: 0.15rem;
+}
+.expertiseGrid h3 {
+	font: 500 1.05rem/1.4 var(--font-heading);
+}
+.expertiseGrid p {
+	margin-top: 0.6rem;
+	font-size: 0.875rem;
+	line-height: 1.8;
+	color: #c5cfdd;
+}
+.journey {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	gap: 3rem;
+	padding: 3.5rem 0 0;
+}
+.journey h2 {
+	font: 600 2rem/1.2 var(--font-heading);
+	letter-spacing: -0.04em;
+}
+.timeline {
+	display: grid;
+	gap: 1rem;
+}
+.timelineCard {
+	padding: 1.5rem;
+	border: 1px solid var(--page-line);
+	border-radius: 1.25rem;
+	background: #fff;
+}
+.timelineTop {
+	display: flex;
+	align-items: start;
+	gap: 1rem;
+	margin: 0.8rem 0;
+}
+.timelineTop img {
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+	padding: 0.35rem;
+	border: 1px solid var(--page-line);
+	border-radius: 0.7rem;
+}
+.timelineTop h3 {
+	font: 600 1.1rem/1.4 var(--font-heading);
+	letter-spacing: -0.02em;
+}
+.timelineTop p {
+	margin-top: 0.3rem;
+	color: var(--page-muted);
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+.details {
+	margin-top: 1rem;
+	color: var(--page-muted);
+	font-size: 0.875rem;
+	line-height: 1.8;
+}
+.details summary {
+	min-height: 44px;
+	padding: 0.5rem 0;
+	color: #245fc8;
+	font-weight: 500;
+}
+.details ul {
+	list-style: disc;
+	padding-left: 1.2rem;
+}
+.details p + p,
+.details li + li {
+	margin-top: 0.5rem;
+}
+.contactGrid {
+	display: grid;
+	grid-template-columns: 1.2fr 0.8fr;
+	align-items: start;
+	gap: 1.5rem;
+}
+.emailCard {
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border-radius: 1.5rem;
+	background: var(--page-blue);
+	color: #fff;
+}
+.emailCard h2 {
+	font: 500 clamp(1.8rem, 3vw, 2.8rem)/1.15 var(--font-heading);
+	letter-spacing: -0.04em;
+	margin: 0 0 1rem;
+}
+.emailCard > p {
+	line-height: 1.8;
+	max-width: 30rem;
+}
+.emailCard .button {
+	margin-top: 1.5rem;
+}
+.emailCard .meta {
+	color: #fff;
+	margin-top: 1.5rem;
+}
+.emailCard a:focus-visible {
+	outline-color: #fff;
+}
+.contactAside {
+	display: flex;
+	flex-direction: column;
+}
+.socialList {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	border: 1px solid var(--page-line);
+	border-radius: 1.25rem;
+	overflow: hidden;
+	background: #fff;
+}
+.socialLink {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.5rem;
+}
+.socialLink + .socialLink {
+	border-top: 1px solid var(--page-line);
+}
+.socialLink > svg {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+.page .socialLink:focus-visible {
+	outline-offset: -4px;
+}
+.socialLink strong {
+	font: 500 1rem var(--font-heading);
+}
+.socialLink p {
+	color: var(--page-muted);
+	font-size: 0.8rem;
+	line-height: 1.6;
+	margin-top: 0.3rem;
+}
+.socialMark {
+	flex-shrink: 0;
+	color: var(--text);
+}
+.socialMark[data-brand='linkedin'] {
+	color: #0a66c2;
+}
+.prompt {
+	padding-top: 2.5rem;
+	max-width: 44rem;
+}
+.prompt h2 {
+	font: 600 1.2rem var(--font-heading);
+	margin-bottom: 0.75rem;
+}
+.prompt p {
+	color: var(--page-muted);
+	line-height: 1.8;
+}
+@media (hover: hover) and (pointer: fine) {
+	.socialLink {
+		transition: background-color 200ms ease;
+	}
+	.socialLink:hover {
+		background: #f6f8fb;
+	}
+	.cardLink:hover h2,
+	.socialLink:hover strong {
+		color: #245fc8;
+	}
+	.button:hover {
+		background: #26354a;
+	}
+	.buttonLight:hover {
+		background: #f3f4f6;
+	}
+}
+@media (max-width: 900px) {
+	.header {
+		grid-template-columns: minmax(0, 1fr) 12rem;
+		gap: 2rem;
+	}
+	.cardsProjects {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.profile {
+		grid-template-columns: 0.8fr 1.2fr;
+		gap: 2rem;
+	}
+	.journey {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+	.contactGrid {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 600px) {
+	.page {
+		padding-top: 3.5rem;
+		padding-bottom: 2rem;
+	}
+	.header {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+		padding-bottom: 2rem;
+	}
+	.headerArt {
+		width: 13rem;
+		justify-self: center;
+	}
+	.title {
+		font-size: clamp(2.3rem, 10vw, 3.2rem);
+	}
+	.intro {
+		font-size: 0.9375rem;
+	}
+	.cards {
+		grid-template-columns: 1fr;
+	}
+	.cardBody {
+		padding: 1.25rem;
+	}
+	.toolbar {
+		grid-template-columns: 1fr;
+	}
+	.profile {
+		grid-template-columns: 1fr;
+		padding-top: 1rem;
+	}
+	.portrait {
+		max-width: 18rem;
+		justify-self: center;
+		aspect-ratio: 1;
+	}
+	.expertiseGrid {
+		grid-template-columns: 1fr;
+	}
+	.timelineCard {
+		padding: 1.25rem;
+	}
+}

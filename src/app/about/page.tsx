@@ -3,17 +3,17 @@ import Image from 'next/image';
 import { Bot, Brain, Download, Globe, GraduationCap, MapPin, Server, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
+	aboutPageCopy,
 	education,
 	experiences,
 	expertiseAreas,
-	profileData,
 	shortDescription,
-	aboutPageCopy,
 	type ResumeTimelineItem
-} from '@/lib/content/resume/page';
-import { DescriptionBlock } from '@/components/description-block';
-import { DuckNote } from '@/components/duck-note';
-import styles from '@/components/interior.module.css';
+} from '@/content/about';
+import { profile } from '@/content/site';
+import { DescriptionBlock } from '@/components/sections/description-block';
+import { DuckNote } from '@/components/ui/duck-note';
+import styles from '@/components/styles/interior.module.css';
 
 export const metadata: Metadata = { title: 'About', description: aboutPageCopy.seoDescription };
 const icons: Record<string, LucideIcon> = {
@@ -54,29 +54,29 @@ function Journey({ title, items }: { title: string; items: readonly ResumeTimeli
 
 export default function AboutPage() {
 	const facts = [
-		{ Icon: MapPin, text: profileData.basedIn },
-		{ Icon: GraduationCap, text: profileData.currently },
-		{ Icon: Globe, text: profileData.languages }
+		{ Icon: MapPin, text: profile.basedIn },
+		{ Icon: GraduationCap, text: profile.currently },
+		{ Icon: Globe, text: profile.languages }
 	];
 	return (
 		<div className={styles.page}>
 			<header className={styles.profile}>
 				<div className={styles.portrait}>
 					<Image
-						src={profileData.photo}
-						alt={profileData.name}
+						src={profile.photo}
+						alt={profile.name}
 						fill
 						sizes="(max-width:600px) 288px, 400px"
 						loading="eager"
 					/>
-					<span className={styles.portraitLabel}>A human. Still learning.</span>
+					<span className={styles.portraitLabel}>{aboutPageCopy.portraitLabel}</span>
 				</div>
 				<div>
-					<p className={styles.label}>A little more about me</p>
+					<p className={styles.label}>{aboutPageCopy.label}</p>
 					<h1 className={styles.title}>
-						I&apos;m Anwar.
+						{aboutPageCopy.titleLead}
 						<br />
-						<em>Curiosity comes first.</em>
+						<em>{aboutPageCopy.titleEmphasis}</em>
 					</h1>
 					<p className={styles.intro}>{shortDescription}</p>
 					<div className={styles.facts}>
@@ -93,13 +93,13 @@ export default function AboutPage() {
 						className={styles.button}
 					>
 						<Download size={17} aria-hidden="true" />
-						Download resume
+						{aboutPageCopy.resumeButtonLabel}
 					</a>
 				</div>
 			</header>
 			<section className={styles.expertise}>
 				<div className={styles.sectionHead}>
-					<h2>Where I put my curiosity to work.</h2>
+					<h2>{aboutPageCopy.expertiseHeading}</h2>
 				</div>
 				<div className={styles.expertiseGrid}>
 					{expertiseAreas.map((area) => {
@@ -116,10 +116,10 @@ export default function AboutPage() {
 					})}
 				</div>
 			</section>
-			<Journey title="Experience" items={experiences} />
-			<Journey title="Education" items={education} />
+			<Journey title={aboutPageCopy.journeyTitles.experience} items={experiences} />
+			<Journey title={aboutPageCopy.journeyTitles.education} items={education} />
 			<div className={styles.note}>
-				<DuckNote>My rubber duck knows my entire career plan. It has notes.</DuckNote>
+				<DuckNote>{aboutPageCopy.duckNote}</DuckNote>
 			</div>
 		</div>
 	);
