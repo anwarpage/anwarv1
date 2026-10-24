@@ -63,6 +63,7 @@ export default function AboutPage() {
 
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
+			<div className={styles.gridBackground} aria-hidden="true" />
 			<header className={styles.profile}>
 				<ProfileCardDeck cards={profileCards} />
 

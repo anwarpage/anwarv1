@@ -11,8 +11,24 @@
 	padding: 5rem clamp(1.25rem, 5vw, 5rem) 4rem;
 }
 .pageWide {
+	position: relative;
 	max-width: 86rem;
 	padding-inline: max(clamp(1.75rem, 7vw, 7.5rem), calc((100% - 82rem) / 2));
+}
+.gridBackground {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 52rem;
+	pointer-events: none;
+	z-index: 0;
+	background-size: 36px 36px;
+	background-image:
+		linear-gradient(to right, rgba(18, 24, 35, 0.035) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(18, 24, 35, 0.035) 1px, transparent 1px);
+	mask-image: radial-gradient(ellipse 75% 55% at 50% 22%, #000 25%, transparent 75%);
+	-webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 22%, #000 25%, transparent 75%);
 }
 .header {
 	display: grid;
@@ -240,9 +256,11 @@
 	color: var(--page-muted);
 }
 .profile {
+	position: relative;
+	z-index: 1;
 	display: grid;
-	grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-	gap: clamp(2rem, 5vw, 5rem);
+	grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr);
+	gap: clamp(2.5rem, 5vw, 5rem);
 	align-items: center;
 	padding: 2rem 0 4rem;
 }

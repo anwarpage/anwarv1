@@ -1,7 +1,7 @@
 .deckStage {
 	position: relative;
 	width: 100%;
-	max-width: 26.5rem;
+	max-width: 24.5rem;
 	margin-inline: auto;
 	display: flex;
 	flex-direction: column;
@@ -12,7 +12,7 @@
 .deckContainer {
 	position: relative;
 	width: 100%;
-	max-width: 21.5rem;
+	max-width: 19.85rem;
 	aspect-ratio: 3.2 / 4.2;
 	perspective: 1200px;
 	perspective-origin: center center;
@@ -26,8 +26,8 @@
 	height: 100%;
 	border: 1px solid rgba(213, 219, 228, 0.85);
 	background: #ffffff;
-	border-radius: 1.4rem;
-	padding: 0.65rem 0.65rem 0.9rem;
+	border-radius: 1.3rem;
+	padding: 0.6rem 0.6rem 0.85rem;
 	display: flex;
 	flex-direction: column;
 	cursor: pointer;

@@ -71,9 +71,9 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 					const isTop = pos === 2;
 
 					// Visible fanned deck by default (Awwwards / Framer resting geometry)
-					let rot = pos === 0 ? -7.5 : pos === 1 ? 6.5 : -0.5;
-					let x = pos === 0 ? -26 : pos === 1 ? 26 : 0;
-					let y = pos === 0 ? 8 : pos === 1 ? -2 : 0;
+					let rot = pos === 0 ? -7 : pos === 1 ? 6 : -0.5;
+					let x = pos === 0 ? -23 : pos === 1 ? 23 : 0;
+					let y = pos === 0 ? 7 : pos === 1 ? -2 : 0;
 					let scale = pos === 0 ? 0.95 : pos === 1 ? 0.975 : 1.0;
 					const z = pos === 0 ? 1 : pos === 1 ? 2 : 3;
 					const opacity = pos === 0 ? 0.94 : pos === 1 ? 0.97 : 1.0;
@@ -81,19 +81,19 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 					// Subtle, graceful stage hover — fans slightly wider
 					if (isStageHovered) {
 						if (pos === 0) {
-							rot = -10.5;
-							x = -38;
-							y = 12;
+							rot = -9.5;
+							x = -34;
+							y = 10;
 							scale = 0.96;
 						} else if (pos === 1) {
-							rot = 9.5;
-							x = 38;
-							y = -4;
+							rot = 8.5;
+							x = 34;
+							y = -3;
 							scale = 0.985;
 						} else {
 							rot = 0;
 							x = 0;
-							y = -6;
+							y = -5;
 							scale = 1.01;
 						}
 					}
