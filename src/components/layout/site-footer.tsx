@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight, Coffee, Mail, Plus } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
-import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { DuckSticker } from '@/components/ui/duck-sticker';
 import { SocialIcon } from '@/components/ui/social-icon';
 import { navItems, profile, socialLinks } from '@/content/site';
 import { footerCopy } from '@/content/footer';
@@ -18,8 +18,8 @@ export function SiteFooter() {
 					</div>
 					<Plus size={18} aria-hidden="true" />
 					<div className={styles.duckPartner}>
-						<div className={styles.duck} aria-hidden="true">
-							<DuckAvatar />
+						<div className={styles.duck}>
+							<DuckSticker mood="wink" motion="quack" />
 						</div>
 						<span className={styles.duckSpeech}>{footerCopy.duckSpeech}</span>
 					</div>

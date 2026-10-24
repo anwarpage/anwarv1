@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { DuckSticker } from '@/components/ui/duck-sticker';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFoundCopy } from '@/content/not-found';
 import styles from './not-found.module.css';
@@ -19,7 +19,7 @@ export default function NotFound() {
 					<span>4</span>
 					<div className={styles.zero}>
 						<div className={styles.duck}>
-							<DuckAvatar />
+							<DuckSticker mood="confused" motion="idle" />
 						</div>
 						<span className={styles.ripple} />
 					</div>

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { DuckSticker, type DuckMood } from '@/components/ui/duck-sticker';
 import styles from './duck-note.module.css';
 
-export function DuckNote({ children }: { children: ReactNode }) {
+export function DuckNote({ children, mood }: { children: ReactNode; mood?: DuckMood }) {
 	return (
 		<div className={styles.note}>
-			<span className={styles.avatar} aria-hidden="true">
-				<DuckAvatar />
+			<span className={styles.avatar}>
+				<DuckSticker mood={mood} motion="idle" />
 			</span>
 			<p>{children}</p>
 		</div>

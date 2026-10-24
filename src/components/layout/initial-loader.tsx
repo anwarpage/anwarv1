@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { DuckSticker } from '@/components/ui/duck-sticker';
 import { useEffect, useRef } from 'react';
 import { initialLoadingLabel, loadingMessages } from '@/content/loader';
 import { profile } from '@/content/site';
@@ -178,7 +178,7 @@ export function InitialLoader() {
 					<div className="app-loader-race-lane">
 						<span ref={duckRacerRef} className="app-loader-racer app-loader-racer-duck">
 							<span className="app-loader-racer-face">
-								<DuckAvatar beakClassName="app-loader-duck-beak" />
+								<DuckSticker motion="quack" />
 							</span>
 						</span>
 					</div>

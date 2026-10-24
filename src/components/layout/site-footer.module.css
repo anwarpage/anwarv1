@@ -85,11 +85,8 @@
 	object-fit: cover;
 }
 .duck {
+	padding: 0.4rem;
 	transform: rotate(9deg);
-}
-.duck svg {
-	width: 80%;
-	height: auto;
 }
 .status {
 	display: inline-flex;

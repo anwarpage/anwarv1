@@ -1,8 +1,16 @@
-import { DuckAvatar } from '@/components/ui/duck-avatar';
+import { DuckSticker, type DuckMood } from '@/components/ui/duck-sticker';
 import { homeArtworkSpeech } from '@/content/home';
 import styles from './home-artwork.module.css';
 
-export function HomeArtwork({ kind }: { kind: 'project' | 'writing' | 'contact' }) {
+type ArtworkKind = keyof typeof homeArtworkSpeech;
+
+const DUCK_MOOD: Record<ArtworkKind, DuckMood> = {
+	project: 'focused',
+	writing: 'happy',
+	contact: 'love'
+};
+
+export function HomeArtwork({ kind }: { kind: ArtworkKind }) {
 	const writing = kind === 'writing';
 	const contact = kind === 'contact';
 	const shell = contact ? styles.contact : writing ? styles.writing : styles.project;
@@ -12,7 +20,7 @@ export function HomeArtwork({ kind }: { kind: 'project' | 'writing' | 'contact' 
 			<div className={styles.scene} aria-hidden="true">
 				<span className={styles.orbit} />
 				<div className={styles.duck}>
-					<DuckAvatar />
+					<DuckSticker mood={DUCK_MOOD[kind]} motion="idle" />
 				</div>
 				{contact ? (
 					<div className={styles.envelope}>

@@ -211,26 +211,13 @@ html.app-is-loading body {
 	object-fit: cover;
 }
 
+/* The duck is a die-cut sticker, so it races frameless instead of in a badge. */
 .app-loader-racer-duck .app-loader-racer-face {
-	background: #edf5ff;
+	overflow: visible;
+	border-color: transparent;
+	background: none;
+	box-shadow: none;
 	animation-delay: -310ms;
-}
-
-.app-loader-racer-duck svg {
-	width: 72%;
-	height: auto;
-	fill: #397fe5;
-}
-
-.app-loader-racer-duck circle {
-	fill: #10233e;
-}
-
-.app-loader-racer-duck .app-loader-duck-beak {
-	fill: #ffb65e;
-	transform-box: fill-box;
-	transform-origin: left center;
-	animation: app-loader-duck-quack 700ms ease-in-out infinite alternate;
 }
 
 .app-loader-finish-line {
@@ -283,15 +270,6 @@ html.app-is-loading body {
 	color: rgb(18 32 58 / 0.7);
 	font-size: clamp(0.8rem, 2.5vw, 0.9rem);
 	letter-spacing: 0.01em;
-}
-
-@keyframes app-loader-duck-quack {
-	from {
-		transform: scaleY(0.72);
-	}
-	to {
-		transform: scaleY(1.12);
-	}
 }
 
 @keyframes app-loader-racer-stride {
@@ -1213,8 +1191,7 @@ html.app-is-loading body {
 	.app-loader-leaving .app-loader-content {
 		transform: none;
 	}
-	.app-loader-racer-face,
-	.app-loader-duck-beak {
+	.app-loader-racer-face {
 		animation: none;
 	}
 	.app-loader-racer {

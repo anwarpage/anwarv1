@@ -109,7 +109,7 @@ export function NeuralNetwork() {
 			<figcaption className={styles.networkCaption}>
 				How a neural network connects the dots.
 				<div className={styles.networkNote}>
-					<DuckNote>{homeDuckNotes.network}</DuckNote>
+					<DuckNote mood="focused">{homeDuckNotes.network}</DuckNote>
 				</div>
 			</figcaption>
 		</figure>

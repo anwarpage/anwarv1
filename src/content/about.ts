@@ -15,6 +15,33 @@ export type ResumeTimelineItem = {
 
 export const shortDescription = `Passionate about Machine Learning, Data, and Artificial Intelligence, with a focus on building intelligent systems and data-driven applications. I enjoy developing machine learning models, analyzing data, and creating practical software solutions that solve real-world problems. Continuously learning, building, and exploring new technologies to transform data into meaningful impact.`;
 
+export const profileCards = [
+	{
+		src: '/documents/profile.avif',
+		alt: 'M. Kaspul Anwar - Portrait',
+		tag: '01',
+		title: 'The Builder',
+		subtitle: 'Machine Learning & AI',
+		cardBadge: 'Indonesia'
+	},
+	{
+		src: '/documents/profile-2.avif',
+		alt: 'M. Kaspul Anwar - In Focus',
+		tag: '02',
+		title: 'The Researcher',
+		subtitle: 'Data & Systems Thinking',
+		cardBadge: 'Code & Research'
+	},
+	{
+		src: '/documents/profile-3.avif',
+		alt: 'M. Kaspul Anwar - Candid',
+		tag: '03',
+		title: 'Curious Mind',
+		subtitle: 'Lifelong Learner',
+		cardBadge: 'Still Exploring'
+	}
+] as const;
+
 export const expertiseAreas = [
 	{
 		icon: 'brain',
@@ -99,8 +126,9 @@ export const aboutPageCopy = {
 	downloadResumeFileName: 'resume-m-kaspul-anwar.pdf',
 	portraitLabel: 'A human. Still learning.',
 	label: 'A little more about me',
-	titleLead: "I'm Anwar.",
+	titleLead: "I'm M. Kaspul Anwar",
 	titleEmphasis: 'Curiosity comes first.',
+	deckHint: 'Hover to fan out · Click card to shuffle',
 	expertiseHeading: 'Where I put my curiosity to work.',
 	journeyTitles: { experience: 'Experience', education: 'Education' },
 	resumeButtonLabel: 'Download resume',

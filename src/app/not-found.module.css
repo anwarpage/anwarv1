@@ -53,17 +53,13 @@
 	background: var(--surface);
 	transform: rotate(9deg);
 }
+/* The sticker overflows the "0" so it reads as a duck floating in a ring. */
 .duck {
 	position: absolute;
-	width: 112%;
-	left: -6%;
-	top: 12%;
+	width: 120%;
+	left: -10%;
+	top: -6%;
 	transform: rotate(-9deg);
-}
-.duck svg {
-	display: block;
-	width: 100%;
-	height: auto;
 }
 .ripple {
 	position: absolute;

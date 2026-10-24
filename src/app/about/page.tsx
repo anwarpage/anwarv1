@@ -7,11 +7,13 @@ import {
 	education,
 	experiences,
 	expertiseAreas,
+	profileCards,
 	shortDescription,
 	type ResumeTimelineItem
 } from '@/content/about';
 import { profile } from '@/content/site';
 import { DescriptionBlock } from '@/components/sections/description-block';
+import { ProfileCardDeck } from '@/components/sections/profile-card-deck';
 import { DuckNote } from '@/components/ui/duck-note';
 import styles from '@/components/styles/interior.module.css';
 
@@ -58,19 +60,12 @@ export default function AboutPage() {
 		{ Icon: GraduationCap, text: profile.currently },
 		{ Icon: Globe, text: profile.languages }
 	];
+
 	return (
-		<div className={styles.page}>
+		<div className={`${styles.page} ${styles.pageWide}`}>
 			<header className={styles.profile}>
-				<div className={styles.portrait}>
-					<Image
-						src={profile.photo}
-						alt={profile.name}
-						fill
-						sizes="(max-width:600px) 288px, 400px"
-						loading="eager"
-					/>
-					<span className={styles.portraitLabel}>{aboutPageCopy.portraitLabel}</span>
-				</div>
+				<ProfileCardDeck cards={profileCards} />
+
 				<div>
 					<p className={styles.label}>{aboutPageCopy.label}</p>
 					<h1 className={styles.title}>
@@ -97,6 +92,7 @@ export default function AboutPage() {
 					</a>
 				</div>
 			</header>
+
 			<section className={styles.expertise}>
 				<div className={styles.sectionHead}>
 					<h2>{aboutPageCopy.expertiseHeading}</h2>
@@ -116,10 +112,12 @@ export default function AboutPage() {
 					})}
 				</div>
 			</section>
+
 			<Journey title={aboutPageCopy.journeyTitles.experience} items={experiences} />
 			<Journey title={aboutPageCopy.journeyTitles.education} items={education} />
+
 			<div className={styles.note}>
-				<DuckNote>{aboutPageCopy.duckNote}</DuckNote>
+				<DuckNote mood="wink">{aboutPageCopy.duckNote}</DuckNote>
 			</div>
 		</div>
 	);

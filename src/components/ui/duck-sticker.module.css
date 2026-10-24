@@ -1,0 +1,56 @@
+.sticker {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	filter: drop-shadow(0 2px 3px rgb(16 35 62 / 0.22));
+}
+.eyes,
+.beakLower,
+.extra {
+	transform-box: fill-box;
+}
+.eyes,
+.extra {
+	transform-origin: center;
+}
+.beakLower {
+	transform-origin: left top;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.sticker[data-motion] .eyes {
+		animation: blink 5s ease-in-out infinite;
+	}
+	.sticker[data-motion] .extra {
+		animation: float 2.8s ease-in-out infinite alternate;
+	}
+	.sticker[data-motion='quack'] .beakLower {
+		animation: quack 700ms ease-in-out infinite alternate;
+	}
+	@keyframes blink {
+		0%,
+		93%,
+		100% {
+			transform: scaleY(1);
+		}
+		96.5% {
+			transform: scaleY(0.1);
+		}
+	}
+	@keyframes float {
+		from {
+			transform: translateY(1.5px) rotate(-6deg);
+		}
+		to {
+			transform: translateY(-2.5px) rotate(6deg);
+		}
+	}
+	@keyframes quack {
+		from {
+			transform: rotate(0);
+		}
+		to {
+			transform: rotate(14deg);
+		}
+	}
+}

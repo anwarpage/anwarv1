@@ -111,7 +111,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 				</div>
 			) : (
 				<div className={styles.empty}>
-					<DuckNote>{projectsBrowserCopy.emptyDuckNote}</DuckNote>
+					<DuckNote mood="confused">{projectsBrowserCopy.emptyDuckNote}</DuckNote>
 					<p>{projectsBrowserCopy.emptyHint}</p>
 					<button type="button" className={styles.button} onClick={reset}>
 						{projectsBrowserCopy.resetLabel}
