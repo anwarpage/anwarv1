@@ -211,12 +211,7 @@ html.app-is-loading body {
 	object-fit: cover;
 }
 
-/* The duck is a die-cut sticker, so it races frameless instead of in a badge. */
 .app-loader-racer-duck .app-loader-racer-face {
-	overflow: visible;
-	border-color: transparent;
-	background: none;
-	box-shadow: none;
 	animation-delay: -310ms;
 }
 
@@ -1171,7 +1166,9 @@ html.app-is-loading body {
 	height: 0.625rem;
 	border-radius: 999px;
 	opacity: 0.85;
-	transition: opacity 0.2s ease, transform 0.2s ease;
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
 }
 .markdown-content .video-window-frame:hover .video-window-dot {
 	opacity: 1;

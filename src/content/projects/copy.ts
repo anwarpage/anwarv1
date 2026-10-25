@@ -4,7 +4,8 @@ export const projectsPageCopy = {
 	label: 'Projects',
 	headingLead: 'Built with curiosity.',
 	headingEmphasis: 'Made to be useful.',
-	intro: "A collection of applications, experiments, and lessons learned along the way. From working with data to putting ideas into people's hands."
+	intro:
+		"A collection of applications, experiments, and lessons learned along the way. From working with data to putting ideas into people's hands."
 } as const;
 
 export const projectsBrowserCopy = {
@@ -16,7 +17,7 @@ export const projectsBrowserCopy = {
 	categoryAria: 'Filter by category',
 	exploreCta: 'Explore project',
 	resultsNoun: 'projects',
-	emptyDuckNote: 'No matches. Even the duck checked.',
+	emptyDuckNote: '404 results. Even the dino checked.',
 	emptyHint: 'Try a different keyword or clear your filters.',
 	resetLabel: 'Reset filters'
 } as const;

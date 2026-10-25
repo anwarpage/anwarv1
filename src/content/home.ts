@@ -179,7 +179,7 @@ export const homeStackCopy = {
 	titleLead: 'My everyday',
 	titleEmphasis: 'toolkit.',
 	intro: 'The languages, frameworks, and tools I use to move between data, models, and the web.',
-	duckNote: 'My debugging partner has zero dependencies. And a beak.'
+	duckNote: 'My debugging partner has zero dependencies. Just tiny arms.'
 } as const;
 
 export const homeProjectsCopy = {
@@ -202,7 +202,7 @@ export const homeWritingCopy = {
 export const homeArtworkSpeech = {
 	writing: 'I read the docs. Eventually.',
 	project: 'Just one more commit.',
-	contact: 'No chatbot here. Every hello gets a quack back.'
+	contact: 'I check my email every hour.'
 } as const;
 
 export const homeDuckNotes = {

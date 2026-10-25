@@ -46,14 +46,12 @@ export const expertiseAreas = [
 	{
 		icon: 'brain',
 		title: 'Machine Learning',
-		description:
-			'Training and deploying predictive and deep learning models on real-world data.'
+		description: 'Training and deploying predictive and deep learning models on real-world data.'
 	},
 	{
 		icon: 'bot',
 		title: 'AI Agents',
-		description:
-			'Designing tool-using agent workflows for complex, multi-step reasoning tasks.'
+		description: 'Designing tool-using agent workflows for complex, multi-step reasoning tasks.'
 	},
 	{
 		icon: 'sparkles',
@@ -132,5 +130,5 @@ export const aboutPageCopy = {
 	expertiseHeading: 'Where I put my curiosity to work.',
 	journeyTitles: { experience: 'Experience', education: 'Education' },
 	resumeButtonLabel: 'Download resume',
-	duckNote: 'My rubber duck knows my entire career plan. It has notes.'
+	duckNote: 'My debugging dino knows my entire career plan. It keeps logs.'
 } as const;

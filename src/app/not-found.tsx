@@ -21,7 +21,6 @@ export default function NotFound() {
 						<div className={styles.duck}>
 							<DuckSticker mood="confused" motion="idle" />
 						</div>
-						<span className={styles.ripple} />
 					</div>
 					<span>4</span>
 				</div>

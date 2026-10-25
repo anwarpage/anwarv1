@@ -3,165 +3,227 @@ import styles from './duck-sticker.module.css';
 
 export type DuckMood = 'happy' | 'wink' | 'focused' | 'confused' | 'love';
 type DuckMotion = 'idle' | 'quack';
+type StickerVariant = 'sticker' | 'minimal';
 
 const INK = '#10233e';
 const BODY = '#3d8af7';
-const BODY_SHADE = '#2c6bd1';
-const BODY_LIGHT = '#6aa6ff';
-const BEAK = '#ffb23f';
-const BEAK_SHADE = '#f08a24';
-const BLUSH = '#ffa3b8';
-const HEART = '#ff4d6d';
+const FLAME_OUTER = '#ff5733';
+const FLAME_INNER = '#ffb703';
+const ACCENT_GOLD = '#ffb703';
 const OUTLINE = '#fff';
 
-const BODY_SHAPE = { cx: 58, cy: 86, rx: 36, ry: 22 } as const;
-const HEAD_SHAPE = { cx: 64, cy: 48, r: 28 } as const;
-
-const TAIL = 'M30 82C20 80 13 70 14 58c7 5 15 8 24 9Z';
-const TUFT_BACK = 'M66 21c1-6 6-9 11-8-3 2-4 5-4 9Z';
-const TUFT_FRONT = 'M58 22c-3-8 1-16 9-17-2 4-1 9 3 13Z';
-const BEAK_UPPER = 'M86 45c8-5 19-4 23 2-4 5-14 7-23 5Z';
-const BEAK_LOWER = 'M87 52c7 1 15 1 19 3-3 6-12 8-19 4Z';
-const WING = 'M74 82c-5-10-24-12-36-3 6 0 9 3 12 6 8 6 20 4 24-3Z';
-const QUESTION = 'M96 16c0-6 10-7 10-1 0 4-5 4-5 8';
-
-/** Builds a heart path centred on (x, y); `s` scales it (1 ≈ 9 units wide). */
-function heart(x: number, y: number, s: number) {
-	const at = (offset: number) => Number((offset * s).toFixed(2));
-	const tip = y + at(3.2);
-	return `M${x} ${tip}C${x - at(6)} ${y - at(0.5)} ${x - at(3.6)} ${y - at(4.5)} ${x} ${y - at(1.8)}C${x + at(3.6)} ${y - at(4.5)} ${x + at(6)} ${y - at(0.5)} ${x} ${tip}Z`;
-}
-
-const openEyes = (
-	<>
-		<ellipse cx="60" cy="44" rx="4.2" ry="5.6" />
-		<ellipse cx="78" cy="44" rx="4.2" ry="5.6" />
-		<circle cx="61.6" cy="41.6" r="1.6" fill={OUTLINE} />
-		<circle cx="79.6" cy="41.6" r="1.6" fill={OUTLINE} />
-	</>
-);
-
-const strokeProps = {
-	fill: 'none',
-	stroke: INK,
-	strokeWidth: 2.6,
-	strokeLinecap: 'round'
-} as const;
-
-const EYES: Record<DuckMood, ReactNode> = {
-	happy: openEyes,
-	wink: (
-		<>
-			<ellipse cx="60" cy="44" rx="4.2" ry="5.6" />
-			<circle cx="61.6" cy="41.6" r="1.6" fill={OUTLINE} />
-			<path d="M73 46q5-6 10 0" {...strokeProps} />
-		</>
-	),
-	focused: (
-		<>
-			<path d="M55.5 42a4.5 4.5 0 0 0 9 0Z" />
-			<path d="M73.5 42a4.5 4.5 0 0 0 9 0Z" />
-			<path d="M55 35.5l9 3M83 35.5l-9 3" {...strokeProps} />
-		</>
-	),
-	confused: (
-		<>
-			<ellipse cx="60" cy="45" rx="3" ry="3.6" />
-			<ellipse cx="78" cy="44" rx="5" ry="6.4" />
-			<circle cx="80" cy="41.2" r="1.8" fill={OUTLINE} />
-			<path d="M55 38.5l9 1M72 34q6-4 12 0" {...strokeProps} />
-		</>
-	),
-	love: (
-		<g fill={HEART}>
-			<path d={heart(60, 44, 1.35)} />
-			<path d={heart(78, 44, 1.6)} />
-		</g>
-	)
-};
-
-/** Floating props drawn outside the silhouette, each with its own die-cut outline. */
-const EXTRAS: Partial<Record<DuckMood, ReactNode>> = {
-	confused: (
-		<g className={styles.extra} strokeLinecap="round" fill="none">
-			<path d={QUESTION} stroke={OUTLINE} strokeWidth="9" />
-			<path d={QUESTION} stroke={INK} strokeWidth="3.4" />
-			<circle
-				cx="101"
-				cy="29"
-				r="2.2"
-				fill={INK}
-				stroke={OUTLINE}
-				strokeWidth="3"
-				paintOrder="stroke"
-			/>
-		</g>
-	),
-	love: (
-		<path
-			className={styles.extra}
-			d={heart(102, 20, 1.6)}
-			fill={HEART}
-			stroke={OUTLINE}
-			strokeWidth="5"
-			strokeLinejoin="round"
-			paintOrder="stroke"
-		/>
-	)
-};
-
-const BLINKING_MOODS: ReadonlySet<DuckMood> = new Set(['happy', 'focused', 'confused']);
+/**
+ * 1. Standing T-Rex silhouette with classic downward-hooked forelimb (`┐`).
+ * Single unified smooth-vector path: bold snout, sloped back, upturned tail,
+ * tapered thighs, and forward-facing feet with zero segmented joints.
+ */
+const SILHOUETTE_STAND_CLASSIC =
+	'M56 14H90A6 6 0 0 1 96 20V33A4 4 0 0 1 92 37H73V41H86A2.5 2.5 0 0 1 88.5 43.5V44A2.5 2.5 0 0 1 86 46.5H70V55H79A2.5 2.5 0 0 1 81.5 57.5V62.5A2.2 2.2 0 0 1 77 62.5V59.5H70V70C70 77.5 65.5 83.5 59.5 87C58.5 91 58.5 95 58.5 100H63.5A2.5 2.5 0 0 1 66 102.5V103.5A2.5 2.5 0 0 1 63.5 106H54.5A2.5 2.5 0 0 1 52 103.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91.5C43.5 94.5 43.5 97 43.5 100H48.5A2.5 2.5 0 0 1 51 102.5V103.5A2.5 2.5 0 0 1 48.5 106H39.5A2.5 2.5 0 0 1 37 103.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
 
 /**
- * Decorative rubber-duck mascot drawn as a die-cut sticker: a white outline pass
- * sits beneath the coloured artwork so it reads on any background.
+ * 2. Stepping & waving T-Rex silhouette (`┘` upward-hooked waving forelimb + raised front foot).
  */
-export function DuckSticker({ mood = 'happy', motion }: { mood?: DuckMood; motion?: DuckMotion }) {
+const SILHOUETTE_STEP_WAVE =
+	'M56 14H90A6 6 0 0 1 96 20V33A4 4 0 0 1 92 37H73V41H86A2.5 2.5 0 0 1 88.5 43.5V44A2.5 2.5 0 0 1 86 46.5H70V56H77.5V52.5A2.2 2.2 0 0 1 82 52.5V58A2.5 2.5 0 0 1 79.5 60.5H70V70C70 77.5 65.5 83.5 59.5 87C58.8 90 58.5 92.5 58.5 95H63.5A2.5 2.5 0 0 1 66 97.5V98.5A2.5 2.5 0 0 1 63.5 101H54.5A2.5 2.5 0 0 1 52 98.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91.5C43.5 94.5 43.5 97 43.5 100H48.5A2.5 2.5 0 0 1 51 102.5V103.5A2.5 2.5 0 0 1 48.5 106H39.5A2.5 2.5 0 0 1 37 103.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
+
+/**
+ * 3. Roaring & running T-Rex silhouette (open roaring jaw + lifted rear foot for `focused`).
+ */
+const SILHOUETTE_ROAR_RUN =
+	'M56 14H90A6 6 0 0 1 96 20V31A4 4 0 0 1 92 35H73V42L86.5 44A2.5 2.5 0 0 1 88.5 46.8V47.3A2.5 2.5 0 0 1 85.8 49.5L70 47.5V55.5H79A2.5 2.5 0 0 1 81.5 58V63A2.2 2.2 0 0 1 77 63V60H70V70C70 77.5 65.5 83.5 59.5 87C58.5 91 58.5 95 58.5 100H63.5A2.5 2.5 0 0 1 66 102.5V103.5A2.5 2.5 0 0 1 63.5 106H54.5A2.5 2.5 0 0 1 52 103.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91C43.8 92.5 43.5 93.8 43.5 95H48.5A2.5 2.5 0 0 1 51 97.5V98.5A2.5 2.5 0 0 1 48.5 101H39.5A2.5 2.5 0 0 1 37 98.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
+
+const FLAME_OUTER_PATH =
+	'M95 36C102 30 113 29 121 35C118 37.5 116 39.5 118.5 41.5C124 44 125 49.5 119.5 53C113 57.5 102.5 56.5 95 50.5C97.5 48 97.5 46 95 44C92.5 42 92.5 39 95 36Z';
+const FLAME_INNER_PATH =
+	'M96 39C101 35.5 108 35.5 112.5 39C110 40.8 110 42.5 112.5 44.2C116 46 115 49.4 110.7 51.2C106.2 53 100.2 52 96 47.7C97.8 45.2 97.8 41.7 96 39Z';
+
+const PAPER_PLANE = 'M98 22L122 13L116 35L108 29L104 34V27L115 18L102 24Z';
+const QUESTION = 'M102 15C102 9 112 8 112 14C112 18 107 18 107 22';
+
+type MoodPose = {
+	body: string;
+	eye: ReactNode;
+	extra?: ReactNode;
+};
+
+const POSES: Record<DuckMood, MoodPose> = {
+	/**
+	 * FOCUSED (Projects / Neural Network):
+	 * Running stride + open roaring jaw breathing fire.
+	 */
+	focused: {
+		body: SILHOUETTE_ROAR_RUN,
+		eye: <path d="M60 19.5L68 21.5V26.5H60Z" fill={OUTLINE} />,
+		extra: (
+			<g className={styles.flame}>
+				<path
+					d={FLAME_OUTER_PATH}
+					fill={FLAME_OUTER}
+					stroke={OUTLINE}
+					strokeWidth="6"
+					strokeLinejoin="round"
+					paintOrder="stroke"
+				/>
+				<path d={FLAME_INNER_PATH} fill={FLAME_INNER} />
+			</g>
+		)
+	},
+
+	/**
+	 * HAPPY (Writing / Blog / Tech Stack):
+	 * Stepping walk + upward waving forelimb (`┘`) + golden sparkle.
+	 */
+	happy: {
+		body: SILHOUETTE_STEP_WAVE,
+		eye: <rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill={OUTLINE} />,
+		extra: (
+			<path
+				className={styles.extra}
+				d="M106 13L108.2 18.8L114 21L108.2 23.2L106 29L103.8 23.2L98 21L103.8 18.8Z"
+				fill={ACCENT_GOLD}
+				stroke={OUTLINE}
+				strokeWidth="5"
+				strokeLinejoin="round"
+				paintOrder="stroke"
+			/>
+		)
+	},
+
+	/**
+	 * CONTACT (`love` key kept for prop compatibility):
+	 * Welcoming wave (`┘`) + stepping pose + crisp paper airplane icon.
+	 */
+	love: {
+		body: SILHOUETTE_STEP_WAVE,
+		eye: <rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill={OUTLINE} />,
+		extra: (
+			<g className={styles.extra}>
+				<path
+					d={PAPER_PLANE}
+					fill={ACCENT_GOLD}
+					stroke={OUTLINE}
+					strokeWidth="5.5"
+					strokeLinejoin="round"
+					paintOrder="stroke"
+				/>
+				<path
+					d={PAPER_PLANE}
+					fill={ACCENT_GOLD}
+					stroke={INK}
+					strokeWidth="1.8"
+					strokeLinejoin="round"
+				/>
+			</g>
+		)
+	},
+
+	/**
+	 * WINK (Footer avatar & About):
+	 * Classic standing pose + friendly wink (`>`) + online signal ping.
+	 */
+	wink: {
+		body: SILHOUETTE_STAND_CLASSIC,
+		eye: (
+			<path
+				d="M61 20.5L67.5 23.5L61 26.5"
+				fill="none"
+				stroke={OUTLINE}
+				strokeWidth="2.8"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+			/>
+		),
+		extra: (
+			<g className={styles.extra} fill="none" strokeLinecap="round">
+				<path d="M103 16A9 9 0 0 1 110 23" stroke={OUTLINE} strokeWidth="6" />
+				<path d="M103 16A9 9 0 0 1 110 23" stroke={ACCENT_GOLD} strokeWidth="2.8" />
+				<circle
+					cx="103"
+					cy="23"
+					r="2"
+					fill={ACCENT_GOLD}
+					stroke={OUTLINE}
+					strokeWidth="3"
+					paintOrder="stroke"
+				/>
+			</g>
+		)
+	},
+
+	/**
+	 * CONFUSED (404 & Empty search):
+	 * Wide puzzled eye + floating question mark.
+	 */
+	confused: {
+		body: SILHOUETTE_STAND_CLASSIC,
+		eye: (
+			<>
+				<circle cx="64.5" cy="23.5" r="3.5" fill={OUTLINE} />
+				<circle cx="64.5" cy="23.5" r="1.5" fill={INK} />
+			</>
+		),
+		extra: (
+			<g className={styles.extra} strokeLinecap="round" fill="none">
+				<path d={QUESTION} stroke={OUTLINE} strokeWidth="8" />
+				<path d={QUESTION} stroke={INK} strokeWidth="3" />
+				<circle
+					cx="107"
+					cy="28"
+					r="2"
+					fill={INK}
+					stroke={OUTLINE}
+					strokeWidth="3"
+					paintOrder="stroke"
+				/>
+			</g>
+		)
+	}
+};
+
+/**
+ * Clean, unified smooth-vector T-Rex mascot.
+ */
+export function DuckSticker({
+	mood = 'happy',
+	motion,
+	variant = 'sticker'
+}: {
+	mood?: DuckMood;
+	motion?: DuckMotion;
+	variant?: StickerVariant;
+}) {
+	if (variant === 'minimal') {
+		return (
+			<svg className={styles.minimal} viewBox="0 0 112 120" aria-hidden="true" focusable="false">
+				<path d={SILHOUETTE_STAND_CLASSIC} fill={BODY} />
+				<rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill={OUTLINE} />
+			</svg>
+		);
+	}
+
+	const pose = POSES[mood];
+
 	return (
 		<svg
 			className={styles.sticker}
-			viewBox="0 0 120 120"
+			viewBox="0 0 128 120"
 			data-motion={motion}
 			aria-hidden="true"
 			focusable="false"
 		>
-			<g fill={OUTLINE} stroke={OUTLINE} strokeWidth="8" strokeLinejoin="round">
-				<path d={TAIL} />
-				<ellipse {...BODY_SHAPE} />
-				<circle {...HEAD_SHAPE} />
-				<path d={TUFT_BACK} />
-				<path d={TUFT_FRONT} />
-				<path d={BEAK_UPPER} />
-				<path className={styles.beakLower} d={BEAK_LOWER} />
+			<g className={styles.character}>
+				<path
+					d={pose.body}
+					fill={OUTLINE}
+					stroke={OUTLINE}
+					strokeWidth="8.5"
+					strokeLinejoin="round"
+					strokeLinecap="round"
+				/>
+				<path d={pose.body} fill={BODY} />
+				{pose.eye}
 			</g>
-
-			<path d={TAIL} fill={BODY} />
-			<ellipse {...BODY_SHAPE} fill={BODY} />
-			<ellipse cx="62" cy="95" rx="20" ry="9" fill={BODY_LIGHT} />
-			<path d={WING} fill={BODY_SHADE} />
-			<path d={TUFT_BACK} fill={BODY_SHADE} />
-			<path d={TUFT_FRONT} fill={BODY} />
-			<circle {...HEAD_SHAPE} fill={BODY} />
-			<ellipse
-				cx="49"
-				cy="33"
-				rx="7"
-				ry="3.6"
-				transform="rotate(-38 49 33)"
-				fill={OUTLINE}
-				fillOpacity="0.4"
-			/>
-			<g fill={BLUSH} fillOpacity="0.9">
-				<ellipse cx="54" cy="60" rx="4" ry="2.6" />
-				<ellipse cx="80" cy="60" rx="5" ry="3" />
-			</g>
-			<path className={styles.beakLower} d={BEAK_LOWER} fill={BEAK_SHADE} />
-			<path d={BEAK_UPPER} fill={BEAK} />
-
-			<g className={BLINKING_MOODS.has(mood) ? styles.eyes : undefined} fill={INK}>
-				{EYES[mood]}
-			</g>
-			{EXTRAS[mood]}
+			{pose.extra}
 		</svg>
 	);
 }

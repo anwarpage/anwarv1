@@ -67,4 +67,3 @@ export function MarkdownContent({ html }: { html: string }) {
 		/>
 	);
 }
-

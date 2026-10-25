@@ -36,10 +36,10 @@ Delivered an end-to-end system from data preparation to deployment with accurate
 - [x] Tugas yang sudah selesai
 - [ ] Tugas yang belum selesai
 
-| Nama Fitur | Simbol Utama | Kegunaan |
-| :--- | :---: | :--- |
-| Tebal | `**` | Penekanan teks |
-| Tautan | `[]()` | Navigasi halaman |
+| Nama Fitur | Simbol Utama | Kegunaan         |
+| :--------- | :----------: | :--------------- |
+| Tebal      |     `**`     | Penekanan teks   |
+| Tautan     |    `[]()`    | Navigasi halaman |
 
 ```python
 print("Halo Dunia!")

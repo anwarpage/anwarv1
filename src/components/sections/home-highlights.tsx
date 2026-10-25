@@ -52,9 +52,7 @@ export function HomeProjects({ projects }: { projects: ProjectListItem[] }) {
 					<h2 id="home-projects-title" className={ui.title}>
 						{homeProjectsCopy.titleLead} <em>{homeProjectsCopy.titleEmphasis}</em>
 					</h2>
-					<p className={ui.intro}>
-						{homeProjectsCopy.intro}
-					</p>
+					<p className={ui.intro}>{homeProjectsCopy.intro}</p>
 				</div>
 				<div className={styles.projectAccent}>
 					<HomeArtwork kind="project" />
@@ -85,7 +83,7 @@ export function HomeWriting({ posts }: { posts: BlogListItem[] }) {
 		<section className={styles.writing} aria-labelledby="home-writing-title">
 			<div className={styles.writingIntro} data-reveal="fade-up">
 				<div className={styles.writingAccent}>
-					<HomeArtwork kind="writing" />
+					<HomeArtwork kind="writing" inverted />
 				</div>
 				<h2 id="home-writing-title" className={ui.title}>
 					{homeWritingCopy.titleLine}

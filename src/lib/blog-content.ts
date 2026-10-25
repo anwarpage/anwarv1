@@ -1,7 +1,12 @@
 import 'server-only';
 
 import { coerceFrontmatter, type CoercedFrontmatter } from '@/lib/frontmatter';
-import { extractDescription, formatDateLabel, readContentFiles, titleFromFileStem } from '@/lib/md-content';
+import {
+	extractDescription,
+	formatDateLabel,
+	readContentFiles,
+	titleFromFileStem
+} from '@/lib/md-content';
 
 // Canonical frontmatter schema. Blog posts are metadata cards that link out
 // to Medium — there is no local detail page, so only list data is loaded.

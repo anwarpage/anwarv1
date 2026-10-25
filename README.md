@@ -15,15 +15,15 @@ Personal website for M. Kaspul Anwar, built with Next.js App Router and React.
 
 ## Technology
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 16 App Router |
-| UI | React 19 + TypeScript |
-| Styling | Tailwind CSS 4 + CSS Modules + global design system |
-| Icons | Lucide React + local brand icons |
-| Content | Markdown rendered and sanitized at build time |
-| Testing | Node built-in test runner (`node --test`) |
-| Deployment | Vercel |
+| Layer      | Technology                                          |
+| ---------- | --------------------------------------------------- |
+| Framework  | Next.js 16 App Router                               |
+| UI         | React 19 + TypeScript                               |
+| Styling    | Tailwind CSS 4 + CSS Modules + global design system |
+| Icons      | Lucide React + local brand icons                    |
+| Content    | Markdown rendered and sanitized at build time       |
+| Testing    | Node built-in test runner (`node --test`)           |
+| Deployment | Vercel                                              |
 
 ## Project structure
 
@@ -69,17 +69,17 @@ npm audit
 
 All copy lives in `src/content/`:
 
-| What | Where |
-| --- | --- |
-| Navigation, profile, social links | `src/content/site.ts` |
-| SEO defaults + JSON-LD structured data | `src/content/seo.ts` |
-| Home copy, tech stack, hero avatars | `src/content/home.ts` |
-| About/resume (expertise, education, experience) | `src/content/about.ts` |
-| Contact copy and channels | `src/content/contact.ts` |
-| Footer copy | `src/content/footer.ts` |
-| 404, error, and loading-screen copy | `src/content/not-found.ts`, `error.ts`, `loader.ts` |
-| Projects page copy + UI labels | `src/content/projects/copy.ts` |
-| Blog page copy + UI labels | `src/content/blog/copy.ts` |
+| What                                            | Where                                               |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Navigation, profile, social links               | `src/content/site.ts`                               |
+| SEO defaults + JSON-LD structured data          | `src/content/seo.ts`                                |
+| Home copy, tech stack, hero avatars             | `src/content/home.ts`                               |
+| About/resume (expertise, education, experience) | `src/content/about.ts`                              |
+| Contact copy and channels                       | `src/content/contact.ts`                            |
+| Footer copy                                     | `src/content/footer.ts`                             |
+| 404, error, and loading-screen copy             | `src/content/not-found.ts`, `error.ts`, `loader.ts` |
+| Projects page copy + UI labels                  | `src/content/projects/copy.ts`                      |
+| Blog page copy + UI labels                      | `src/content/blog/copy.ts`                          |
 
 The footer version string is read from `package.json` at build time.
 
@@ -106,20 +106,20 @@ featured: true
 # body markdown
 ```
 
-| Key | Type | Notes |
-| --- | --- | --- |
-| `title` | string | Falls back to the filename |
-| `description` | string | Falls back to the first body paragraph |
-| `date` | string | `YYYY-MM-DD` |
-| `category` | string | |
-| `tags` | list | Comma-separated |
-| `projectType` | string | |
-| `team` | list | Comma-separated |
-| `image` | string | Path inside `public/` |
-| `liveUrl` | string | Optional external demo URL |
-| `githubUrl` | string | Optional |
-| `techStack` | list | Comma-separated |
-| `featured` | boolean | Featured first on the projects page |
+| Key           | Type    | Notes                                  |
+| ------------- | ------- | -------------------------------------- |
+| `title`       | string  | Falls back to the filename             |
+| `description` | string  | Falls back to the first body paragraph |
+| `date`        | string  | `YYYY-MM-DD`                           |
+| `category`    | string  |                                        |
+| `tags`        | list    | Comma-separated                        |
+| `projectType` | string  |                                        |
+| `team`        | list    | Comma-separated                        |
+| `image`       | string  | Path inside `public/`                  |
+| `liveUrl`     | string  | Optional external demo URL             |
+| `githubUrl`   | string  | Optional                               |
+| `techStack`   | list    | Comma-separated                        |
+| `featured`    | boolean | Featured first on the projects page    |
 
 ### Adding a blog post
 
@@ -135,13 +135,13 @@ mediumUrl: https://medium.com/@mkaspulanwar/my-post-xxxx
 ---
 ```
 
-| Key | Type | Notes |
-| --- | --- | --- |
-| `title` | string | Falls back to the filename |
-| `description` | string | Falls back to the first body paragraph |
-| `date` | string | `YYYY-MM-DD`; optional — the post simply shows no date until set |
-| `category` | string | |
-| `mediumUrl` | string | Target of the card link |
+| Key           | Type   | Notes                                                            |
+| ------------- | ------ | ---------------------------------------------------------------- |
+| `title`       | string | Falls back to the filename                                       |
+| `description` | string | Falls back to the first body paragraph                           |
+| `date`        | string | `YYYY-MM-DD`; optional — the post simply shows no date until set |
+| `category`    | string |                                                                  |
+| `mediumUrl`   | string | Target of the card link                                          |
 
 Project detail routes are generated from their Markdown filenames/frontmatter during the production build.
 

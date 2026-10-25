@@ -53,15 +53,16 @@ test('parseTeamList merges post-nominal academic titles separated by commas incl
 });
 
 test('parseTeamList supports semicolons and quotes cleanly', () => {
-	assert.deepEqual(
-		parseTeamList('Adhi Maulana, SP, MT; M. Kaspul Anwar; Akhmad Hafidz Ardianto'),
-		['Adhi Maulana, SP, MT', 'M. Kaspul Anwar', 'Akhmad Hafidz Ardianto']
-	);
+	assert.deepEqual(parseTeamList('Adhi Maulana, SP, MT; M. Kaspul Anwar; Akhmad Hafidz Ardianto'), [
+		'Adhi Maulana, SP, MT',
+		'M. Kaspul Anwar',
+		'Akhmad Hafidz Ardianto'
+	]);
 
-	assert.deepEqual(
-		parseTeamList('["Adhi Maulana, SP, MT", "M. Kaspul Anwar"]'),
-		['Adhi Maulana, SP, MT', 'M. Kaspul Anwar']
-	);
+	assert.deepEqual(parseTeamList('["Adhi Maulana, SP, MT", "M. Kaspul Anwar"]'), [
+		'Adhi Maulana, SP, MT',
+		'M. Kaspul Anwar'
+	]);
 });
 
 test('parseCommaSeparatedList supports brackets, quotes, and case-insensitive deduplication', () => {

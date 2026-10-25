@@ -52,15 +52,27 @@
 }
 .duckSpeech {
 	position: absolute;
-	top: calc(100% + 0.25rem);
+	top: calc(100% + 0.55rem);
 	left: 50%;
-	transform: translateX(-50%) rotate(-4deg);
+	transform: translateX(-50%);
 	width: max-content;
-	padding: 0.35rem 0.6rem;
-	border-radius: 0.1rem 0.6rem 0.6rem 0.6rem;
+	padding: 0.4rem 0.75rem;
+	border-radius: 999px;
 	background: var(--text);
 	color: #fff;
-	font: 400 0.7rem/1.5 var(--font-mono);
+	font: 500 0.72rem/1.4 var(--font-mono);
+	box-shadow: 0 6px 16px -4px rgb(16 35 62 / 0.32);
+}
+.duckSpeech::before {
+	content: '';
+	position: absolute;
+	top: -5px;
+	left: 50%;
+	width: 10px;
+	height: 10px;
+	background: var(--text);
+	transform: translateX(-50%) rotate(45deg);
+	border-radius: 2px 0 0 0;
 }
 .avatars > svg {
 	opacity: 0.7;
@@ -85,7 +97,7 @@
 	object-fit: cover;
 }
 .duck {
-	padding: 0.4rem;
+	padding: 0.35rem;
 	transform: rotate(9deg);
 }
 .status {

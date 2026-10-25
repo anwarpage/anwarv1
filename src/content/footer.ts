@@ -1,6 +1,6 @@
 export const footerCopy = {
 	status: 'Open For Opportunity',
-	duckSpeech: 'You talk. I quack.',
+	duckSpeech: '200 OK. Say hello.',
 	invitationTitleLead: "Let's build something",
 	invitationTitleEmphasis: 'that matters.',
 	invitationBodyFirst: 'Have an idea, a challenge, or a place on your team?',

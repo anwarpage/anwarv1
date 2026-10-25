@@ -1,6 +1,10 @@
 import 'server-only';
 
-import { coerceFrontmatter, type CoercedFrontmatter, type FrontmatterFieldType } from '@/lib/frontmatter';
+import {
+	coerceFrontmatter,
+	type CoercedFrontmatter,
+	type FrontmatterFieldType
+} from '@/lib/frontmatter';
 import {
 	extractDescription,
 	formatDateLabel,

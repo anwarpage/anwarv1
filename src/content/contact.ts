@@ -6,7 +6,8 @@ export const contactPageCopy = {
 	label: 'Contact',
 	headingLead: 'Good things start',
 	headingEmphasis: 'with a hello.',
-	intro: "Have a project in mind, a question about my work, or an opportunity to share? I'd love to hear what you're thinking.",
+	intro:
+		"Have a project in mind, a question about my work, or an opportunity to share? I'd love to hear what you're thinking.",
 	emailCardTitle: 'Straight to my inbox.',
 	emailCardBody:
 		"A little context goes a long way. Tell me about your idea, your team, or the problem you're working on.",

@@ -30,7 +30,11 @@ export function HomeAbout({
 }) {
 	return (
 		<section className={styles.about} aria-labelledby="home-about-title">
-			<h2 id="home-about-title" className={`${ui.title} ${styles.aboutTitle}`} data-reveal="fade-up">
+			<h2
+				id="home-about-title"
+				className={`${ui.title} ${styles.aboutTitle}`}
+				data-reveal="fade-up"
+			>
 				{homeAboutCopy.titleLead} <em>{homeAboutCopy.titleEmphasis}</em>
 			</h2>
 			<div className={styles.aboutCopy} data-reveal="fade-up">

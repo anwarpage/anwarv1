@@ -1,12 +1,12 @@
 export const notFoundCopy = {
-	speech: 'Works on my pond.',
-	caption: 'rubber duck debugging · no luck yet',
+	speech: 'Works on my machine.',
+	caption: 'ERR_PAGE_NOT_FOUND · no cactuses jumped',
 	statusCode: '404',
 	statusLabel: 'Page not found',
-	titleLead: 'Even my duck',
-	titleEmphasis: 'is stumped.',
+	titleLead: 'Even the dino',
+	titleEmphasis: 'is offline.',
 	description:
-		'This page doesn’t exist, or it may have moved. I asked my debugging duck for help. Its only suggestion was “quack.”',
+		'This page doesn’t exist, or it may have moved. Try heading back home before the connection times out.',
 	backHomeLabel: 'Back to home',
 	exploreLabel: 'Explore projects',
 	footnote: 'The rest of the site is just one click away.'

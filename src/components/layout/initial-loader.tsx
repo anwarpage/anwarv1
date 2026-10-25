@@ -178,7 +178,7 @@ export function InitialLoader() {
 					<div className="app-loader-race-lane">
 						<span ref={duckRacerRef} className="app-loader-racer app-loader-racer-duck">
 							<span className="app-loader-racer-face">
-								<DuckSticker motion="quack" />
+								<DuckSticker variant="minimal" />
 							</span>
 						</span>
 					</div>
