@@ -126,9 +126,13 @@ export function resolveFeaturedProject(projects: ProjectListItem[]): ProjectList
 	return featuredProjects[0];
 }
 
+const projectsBySlug = new Map<string, InternalProject>(
+	allProjects.map((project) => [project.slug, project])
+);
+
 export function getPublishedProjectBySlug(slug: string): ProjectDetail | null {
 	const normalized = normalizeSlug(slug);
-	return allProjects.find((project) => project.slug === normalized) ?? null;
+	return projectsBySlug.get(normalized) ?? null;
 }
 
 export function getPublishedProjectEntries() {

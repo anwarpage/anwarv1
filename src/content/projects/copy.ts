@@ -23,10 +23,11 @@ export const projectsBrowserCopy = {
 
 export const projectDetailCopy = {
 	backLabel: 'Back to projects',
+	descriptionHeading: 'Description',
 	linksHeading: 'Links',
 	viewProjectLabel: 'View Project',
 	viewGithubLabel: 'View GitHub',
-	teamHeading: 'Team',
-	tagsHeading: 'Tags',
-	techStackHeading: 'Tech Stack'
+	teamHeading: 'Contributors',
+	techStackHeading: 'Tech Stack',
+	tagsHeading: 'Indexed Topics'
 } as const;

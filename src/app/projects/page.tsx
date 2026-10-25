@@ -17,7 +17,7 @@ export default function ProjectsPage() {
 		? [featured, ...projects.filter((p) => p.slug !== featured.slug)]
 		: projects;
 	return (
-		<div className={styles.page}>
+		<div className={`${styles.page} ${styles.pageWide}`}>
 			<header className={styles.header}>
 				<div className={styles.headerCopy}>
 					<p className={styles.label}>{projectsPageCopy.label}</p>

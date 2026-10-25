@@ -30,3 +30,21 @@ The work covered the complete product pipeline:
 ## Impact
 
 Delivered an end-to-end system from data preparation to deployment with accurate and responsive segmentation output, reducing the gap between deep learning research and clinically usable tooling.
+
+> Ini adalah sebuah kutipan blok di Markdown.
+
+- [x] Tugas yang sudah selesai
+- [ ] Tugas yang belum selesai
+
+| Nama Fitur | Simbol Utama | Kegunaan |
+| :--- | :---: | :--- |
+| Tebal | `**` | Penekanan teks |
+| Tautan | `[]()` | Navigasi halaman |
+
+```python
+print("Halo Dunia!")
+```
+
+## Demo
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/jNQXAC9IVRw?si=GLCsF4ftO8e4vga5" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

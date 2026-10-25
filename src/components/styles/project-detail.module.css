@@ -1,0 +1,718 @@
+.page {
+	--page-blue: #286bd5;
+	max-width: 94rem;
+	margin-inline: auto;
+	padding-block: 4.5rem 6.5rem;
+	padding-inline: max(clamp(1.5rem, 5.5vw, 5.5rem), calc((100% - 88rem) / 2));
+}
+
+.pageWide {
+	position: relative;
+	width: 100%;
+}
+
+.contentWrapper {
+	position: relative;
+	z-index: 1;
+}
+
+/* ── 2-Grid Asymmetric Layout (Balanced Left & Right) ── */
+.projectLayout {
+	display: grid;
+	grid-template-columns: minmax(19.5rem, 23rem) minmax(0, 1fr);
+	gap: clamp(2.5rem, 4.5vw, 4.75rem);
+	align-items: start;
+}
+
+/* ── Left Column: Sticky Architectural Inspector Rail ── */
+.sidebar {
+	position: sticky;
+	top: 5.75rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.inspectorCard {
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	border: 1px solid rgba(15, 23, 42, 0.085);
+	border-radius: 1.25rem;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.02),
+		0 8px 24px -6px rgba(15, 23, 42, 0.045),
+		inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	overflow: hidden;
+}
+
+.inspectorSection {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	padding: 1.35rem 1.45rem;
+}
+
+.inspectorSection + .inspectorSection {
+	border-top: 1px solid rgba(15, 23, 42, 0.065);
+}
+
+.inspectorSectionHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.metaLabel {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font: 600 0.6875rem/1 var(--font-mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+.metaCountBadge {
+	font: 600 0.65rem/1 var(--font-mono);
+	padding: 0.18rem 0.48rem;
+	border-radius: 999px;
+	background: #f1f5f9;
+	border: 1px solid rgba(15, 23, 42, 0.06);
+	color: #475569;
+}
+
+.sidebarDescription {
+	font: 450 0.925rem/1.68 var(--font-body);
+	color: #1e293b;
+	margin: 0;
+	letter-spacing: -0.006em;
+}
+
+/* ── High-Craft SaaS Action Links ── */
+.actionGroup {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	width: 100%;
+	min-height: 2.65rem;
+	padding: 0.35rem 0.4rem 0.35rem 0.95rem;
+	border-radius: 0.75rem;
+	font: 600 0.825rem/1 var(--font-heading);
+	letter-spacing: -0.01em;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.18s ease,
+		background-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease;
+}
+
+.btnPrimary {
+	background: #0f172a;
+	color: #ffffff;
+	border: 1px solid #0f172a;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.1),
+		0 6px 16px -4px rgba(15, 23, 42, 0.2),
+		inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btnPrimary:hover {
+	background: #1e293b;
+	border-color: #1e293b;
+	transform: translateY(-1px);
+	box-shadow:
+		0 2px 4px rgba(15, 23, 42, 0.12),
+		0 10px 22px -4px rgba(15, 23, 42, 0.26),
+		inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btnPrimary:active {
+	transform: translateY(0);
+}
+
+.btnText {
+	padding-block: 0.2rem;
+}
+
+.btnIconBox {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 0.5rem;
+	background: rgba(255, 255, 255, 0.12);
+	color: #ffffff;
+	transition:
+		transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.2s ease;
+}
+
+.btnPrimary:hover .btnIconBox {
+	background: rgba(255, 255, 255, 0.2);
+	transform: translate(1px, -1px);
+}
+
+.btnSecondary {
+	background: #f8fafc;
+	color: #0f172a;
+	border: 1px solid rgba(15, 23, 42, 0.09);
+	box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.btnSecondary:hover {
+	background: #ffffff;
+	border-color: rgba(15, 23, 42, 0.2);
+	color: #0f172a;
+	transform: translateY(-1px);
+	box-shadow:
+		0 4px 12px -2px rgba(15, 23, 42, 0.06),
+		inset 0 1px 0 #ffffff;
+}
+
+.btnSecondary:active {
+	transform: translateY(0);
+}
+
+.btnLead {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.btnIconBoxSecondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 0.5rem;
+	background: #ffffff;
+	border: 1px solid rgba(15, 23, 42, 0.07);
+	color: #64748b;
+	transition:
+		transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.btnSecondary:hover .btnIconBoxSecondary {
+	color: var(--page-blue);
+	border-color: rgba(40, 107, 213, 0.25);
+	transform: translate(1px, -1px);
+}
+
+/* ── Modern SaaS Tech Stack Chips ── */
+.techTagList {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.techTag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.32rem 0.65rem;
+	border-radius: 0.5rem;
+	background: #f8fafc;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	box-shadow: 0 1px 1px rgba(15, 23, 42, 0.02);
+	color: #1e293b;
+	font: 500 0.74rem/1.2 var(--font-mono);
+	letter-spacing: -0.01em;
+	transition:
+		border-color 0.16s ease,
+		background-color 0.16s ease,
+		color 0.16s ease,
+		transform 0.16s ease,
+		box-shadow 0.16s ease;
+}
+
+.techTagDot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: #94a3b8;
+	transition:
+		background-color 0.16s ease,
+		transform 0.16s ease;
+}
+
+.techTag:hover {
+	background: #ffffff;
+	border-color: rgba(40, 107, 213, 0.35);
+	color: #0f172a;
+	transform: translateY(-1px);
+	box-shadow: 0 3px 8px -2px rgba(40, 107, 213, 0.12);
+}
+
+.techTag:hover .techTagDot {
+	background: var(--page-blue);
+	transform: scale(1.2);
+}
+
+/* ── GitHub-Style Contributors in Rail (Preserved Concept) ── */
+.githubContributors {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.githubContributorsHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.githubContributorList {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.githubContributorRow {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding: 0.35rem 0.45rem;
+	margin-inline: -0.45rem;
+	border-radius: 0.55rem;
+	transition: background-color 0.16s ease;
+}
+
+.githubContributorRow:hover {
+	background-color: #f8fafc;
+}
+
+.githubAvatarWrapper {
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow:
+		0 0 0 1.5px #ffffff,
+		0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.githubAvatarImg {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.githubAvatarInitials {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 1px solid transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font: 650 0.68rem/1 var(--font-heading);
+}
+
+.githubContributorName {
+	font: 550 0.84rem/1.25 var(--font-heading);
+	color: #1e293b;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	transition: color 0.15s ease;
+}
+
+.githubContributorRow:hover .githubContributorName {
+	color: var(--page-blue);
+}
+
+/* ── Right Column: Main Grid Canvas ── */
+.canvas {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2.25rem;
+}
+
+/* Header, Top Nav & Metadata Row inside Main Grid */
+.canvasHeader {
+	display: flex;
+	flex-direction: column;
+	gap: 1.15rem;
+}
+
+.canvasTopNav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+	margin-bottom: 0.1rem;
+}
+
+.backLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.28rem 0.75rem 0.28rem 0.32rem;
+	border-radius: 999px;
+	border: 1px solid rgba(15, 23, 42, 0.09);
+	background: #ffffff;
+	color: #334155;
+	font: 550 0.75rem/1 var(--font-heading);
+	letter-spacing: -0.01em;
+	text-decoration: none;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+	transition:
+		color 0.18s ease,
+		border-color 0.18s ease,
+		background-color 0.18s ease,
+		box-shadow 0.18s ease,
+		transform 0.18s ease;
+	width: fit-content;
+	flex-shrink: 0;
+}
+
+.backIconWrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.35rem;
+	height: 1.35rem;
+	border-radius: 50%;
+	background: #f1f5f9;
+	color: #0f172a;
+	transition:
+		background-color 0.18s ease,
+		color 0.18s ease,
+		transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.backLink:hover {
+	color: #0f172a;
+	border-color: rgba(15, 23, 42, 0.2);
+	box-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.07);
+}
+
+.backLink:hover .backIconWrap {
+	background: var(--page-blue);
+	color: #ffffff;
+	transform: translateX(-1.5px);
+}
+
+.breadcrumbDivider {
+	color: #cbd5e1;
+	font: 400 0.8rem/1 var(--font-mono);
+	user-select: none;
+}
+
+.breadcrumbCurrent {
+	font: 500 0.75rem/1 var(--font-mono);
+	color: #64748b;
+	letter-spacing: 0.02em;
+}
+
+.projectTitle {
+	font: 800 clamp(2.25rem, 4.2vw, 3.45rem)/1.08 var(--font-heading);
+	letter-spacing: -0.038em;
+	color: #0f172a;
+	margin: 0;
+}
+
+/* ── Unboxed Metadata Row (Left: Plain Publish Date, Right: Category & Type Badges) ── */
+.metaRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.85rem 1.5rem;
+	padding-top: 0.25rem;
+}
+
+.publishMeta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.84rem;
+	line-height: 1.3;
+}
+
+.publishKey {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+.publishVal {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	color: #0f172a;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+
+.badgeGroup {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.metaBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.32rem 0.72rem;
+	border-radius: 0.55rem;
+	background: #f8fafc;
+	border: 1px solid rgba(15, 23, 42, 0.09);
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.02),
+		inset 0 1px 0 #ffffff;
+	font-size: 0.78rem;
+	line-height: 1.2;
+}
+
+.badgeKey {
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #64748b;
+}
+
+.badgeVal {
+	font-family: var(--font-heading);
+	font-weight: 650;
+	color: #0f172a;
+	letter-spacing: -0.01em;
+}
+
+.metaBadgeAccent {
+	background: rgba(40, 107, 213, 0.05);
+	border-color: rgba(40, 107, 213, 0.2);
+}
+
+.metaBadgeAccent .badgeKey {
+	color: #3b82f6;
+}
+
+.metaBadgeAccent .badgeVal {
+	color: var(--page-blue);
+}
+
+/* Cinematic Showcase Figure with Framer-Quality Elevation */
+.showcaseFigure {
+	margin: 0;
+	border-radius: 1.25rem;
+	overflow: hidden;
+	background: #f8fafc;
+	border: 1px solid rgba(15, 23, 42, 0.085);
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.02),
+		0 10px 28px -6px rgba(15, 23, 42, 0.06),
+		0 24px 48px -16px rgba(15, 23, 42, 0.06);
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+.showcaseFigure:hover {
+	border-color: rgba(15, 23, 42, 0.14);
+	box-shadow:
+		0 2px 4px rgba(15, 23, 42, 0.03),
+		0 14px 34px -6px rgba(15, 23, 42, 0.08),
+		0 30px 60px -16px rgba(15, 23, 42, 0.08);
+}
+
+.showcaseImage {
+	width: 100%;
+	height: auto;
+	max-height: 42rem;
+	object-fit: cover;
+	display: block;
+}
+
+/* ── Editorial Case Study Content (Full Width of Right Column for Balance) ── */
+.caseStudySection {
+	width: 100%;
+	padding-top: 0.25rem;
+}
+
+/* ── Modern SaaS Indexed Footer Tags ── */
+.articleFooterTags {
+	width: 100%;
+	padding-top: 2rem;
+	margin-top: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.95rem;
+}
+
+.tagsHeader {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+}
+
+.tagsHeadingLabel {
+	font: 600 0.6875rem/1 var(--font-mono);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: #64748b;
+	white-space: nowrap;
+}
+
+.tagsHeadingLine {
+	flex: 1;
+	height: 1px;
+	background: rgba(15, 23, 42, 0.08);
+}
+
+.modernTagList {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.modernTagPill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.4rem 0.85rem;
+	border-radius: 0.55rem;
+	background: #ffffff;
+	border: 1px solid rgba(15, 23, 42, 0.09);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+	color: #334155;
+	font: 500 0.8rem/1.2 var(--font-heading);
+	letter-spacing: -0.01em;
+	transition:
+		background-color 0.16s ease,
+		border-color 0.16s ease,
+		color 0.16s ease,
+		transform 0.16s ease,
+		box-shadow 0.16s ease;
+	user-select: none;
+}
+
+.modernTagHash {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: #94a3b8;
+	transition: color 0.16s ease;
+}
+
+.modernTagPill:hover {
+	background: #f8fafc;
+	border-color: rgba(40, 107, 213, 0.32);
+	color: #0f172a;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+}
+
+.modernTagPill:hover .modernTagHash {
+	color: var(--page-blue);
+}
+
+/* ── Responsive Breakpoints (Tablet & Mobile Optimization) ── */
+@media (max-width: 1024px) {
+	.projectLayout {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+	}
+	.canvas {
+		order: 1;
+	}
+	.sidebar {
+		order: 2;
+		position: static;
+		width: 100%;
+	}
+}
+
+@media (max-width: 768px) {
+	.page {
+		padding-top: 3.5rem;
+		padding-bottom: 4.5rem;
+		padding-inline: 1.25rem;
+	}
+	.canvas {
+		gap: 1.75rem;
+	}
+	.projectTitle {
+		font-size: clamp(1.95rem, 7.8vw, 2.65rem);
+	}
+	.metaRow {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+	}
+	.badgeGroup {
+		width: 100%;
+	}
+	.inspectorSection {
+		padding: 1.15rem 1.2rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.page {
+		padding-top: 3rem;
+		padding-inline: 1rem;
+	}
+	.canvasTopNav {
+		gap: 0.5rem;
+	}
+	.breadcrumbCurrent {
+		font-size: 0.72rem;
+	}
+	.metaBadge {
+		padding: 0.28rem 0.6rem;
+		font-size: 0.74rem;
+	}
+	.showcaseFigure {
+		border-radius: 1rem;
+	}
+	.inspectorCard {
+		border-radius: 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btnPrimary,
+	.btnSecondary,
+	.btnIconBox,
+	.btnIconBoxSecondary,
+	.techTag,
+	.techTagDot,
+	.backLink,
+	.backIconWrap,
+	.showcaseFigure,
+	.modernTagPill {
+		transition: none;
+		transform: none !important;
+	}
+}
