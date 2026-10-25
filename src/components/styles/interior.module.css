@@ -212,6 +212,7 @@
 .contactArt {
 	padding: 0;
 }
+.projectsSection,
 .blogSection {
 	position: relative;
 	z-index: 1;

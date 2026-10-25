@@ -18,6 +18,7 @@ export default function ProjectsPage() {
 		: projects;
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
+			<div className={styles.gridBackground} aria-hidden="true" />
 			<header className={`${styles.header} ${styles.projectsHeader}`}>
 				<div className={styles.headerCopy}>
 					<p className={styles.label}>{projectsPageCopy.label}</p>

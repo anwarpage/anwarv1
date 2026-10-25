@@ -69,7 +69,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 	}
 
 	return (
-		<section aria-label="Project collection">
+		<section className={styles.projectsSection} aria-label="Project collection">
 			<div className={styles.collectionIntro}>
 				<div className={styles.filters} role="group" aria-label={projectsBrowserCopy.categoryAria}>
 					{['all', ...categories].map((value) => (
