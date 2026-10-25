@@ -1053,7 +1053,8 @@
 	.blogArt,
 	.contactArt {
 		width: 100%;
-		max-width: 16.5rem;
+		max-width: clamp(10rem, 50vw, 13rem);
+		margin-inline: auto;
 	}
 	.title {
 		font-size: clamp(2.3rem, 10vw, 3.2rem);

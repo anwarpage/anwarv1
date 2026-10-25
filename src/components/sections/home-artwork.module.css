@@ -1,66 +1,16 @@
 .artwork {
 	width: 100%;
-	max-width: 19rem;
+	max-width: 17.5rem;
 	margin-inline: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	text-align: center;
-	container-type: inline-size;
-}
-.project,
-.writing,
-.contact {
-	padding: 0.25rem 0;
-}
-.speech {
-	position: relative;
-	display: inline-block;
-	max-width: 100%;
-	margin: 0 0 0.5rem;
-	padding: 0.55rem 1rem;
-	border-radius: 1rem;
-	background: var(--home-ink);
-	color: #fff;
-	font: 500 0.76rem/1.45 var(--font-mono);
-	text-wrap: balance;
-	box-shadow: 0 8px 20px -6px rgb(16 35 62 / 0.24);
-}
-.speech::after {
-	content: '';
-	position: absolute;
-	bottom: -5px;
-	left: 50%;
-	width: 11px;
-	height: 11px;
-	background: var(--home-ink);
-	transform: translateX(-50%) rotate(45deg);
-	border-radius: 0 0 2px 0;
-}
-.inverted .speech {
-	background: #fff;
-	color: var(--home-ink);
-	box-shadow: 0 10px 24px -8px rgb(10 25 50 / 0.28);
-}
-.inverted .speech::after {
-	background: #fff;
-}
-.scene {
-	position: relative;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: 100%;
-	padding-top: 0.2rem;
-}
-.dino {
-	width: clamp(9.5rem, 72cqw, 11.75rem);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.dino {
+	.artwork svg {
 		transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 	}
-	.artwork:hover .dino {
-		transform: translateY(-5%) scale(1.04);
+	.artwork:hover svg {
+		transform: translateY(-4%) scale(1.03);
 	}
 }

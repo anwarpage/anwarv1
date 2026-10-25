@@ -12,23 +12,13 @@ const FLAME_INNER = '#ffb703';
 const ACCENT_GOLD = '#ffb703';
 const OUTLINE = '#fff';
 
-/**
- * 1. Standing T-Rex silhouette with classic downward-hooked forelimb (`┐`).
- * Single unified smooth-vector path: bold snout, sloped back, upturned tail,
- * tapered thighs, and forward-facing feet with zero segmented joints.
- */
+// Base coordinates for dino inside 128x120 viewBox
 const SILHOUETTE_STAND_CLASSIC =
 	'M56 14H90A6 6 0 0 1 96 20V33A4 4 0 0 1 92 37H73V41H86A2.5 2.5 0 0 1 88.5 43.5V44A2.5 2.5 0 0 1 86 46.5H70V55H79A2.5 2.5 0 0 1 81.5 57.5V62.5A2.2 2.2 0 0 1 77 62.5V59.5H70V70C70 77.5 65.5 83.5 59.5 87C58.5 91 58.5 95 58.5 100H63.5A2.5 2.5 0 0 1 66 102.5V103.5A2.5 2.5 0 0 1 63.5 106H54.5A2.5 2.5 0 0 1 52 103.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91.5C43.5 94.5 43.5 97 43.5 100H48.5A2.5 2.5 0 0 1 51 102.5V103.5A2.5 2.5 0 0 1 48.5 106H39.5A2.5 2.5 0 0 1 37 103.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
 
-/**
- * 2. Stepping & waving T-Rex silhouette (`┘` upward-hooked waving forelimb + raised front foot).
- */
 const SILHOUETTE_STEP_WAVE =
 	'M56 14H90A6 6 0 0 1 96 20V33A4 4 0 0 1 92 37H73V41H86A2.5 2.5 0 0 1 88.5 43.5V44A2.5 2.5 0 0 1 86 46.5H70V56H77.5V52.5A2.2 2.2 0 0 1 82 52.5V58A2.5 2.5 0 0 1 79.5 60.5H70V70C70 77.5 65.5 83.5 59.5 87C58.8 90 58.5 92.5 58.5 95H63.5A2.5 2.5 0 0 1 66 97.5V98.5A2.5 2.5 0 0 1 63.5 101H54.5A2.5 2.5 0 0 1 52 98.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91.5C43.5 94.5 43.5 97 43.5 100H48.5A2.5 2.5 0 0 1 51 102.5V103.5A2.5 2.5 0 0 1 48.5 106H39.5A2.5 2.5 0 0 1 37 103.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
 
-/**
- * 3. Roaring & running T-Rex silhouette (open roaring jaw + lifted rear foot for `focused`).
- */
 const SILHOUETTE_ROAR_RUN =
 	'M56 14H90A6 6 0 0 1 96 20V31A4 4 0 0 1 92 35H73V42L86.5 44A2.5 2.5 0 0 1 88.5 46.8V47.3A2.5 2.5 0 0 1 85.8 49.5L70 47.5V55.5H79A2.5 2.5 0 0 1 81.5 58V63A2.2 2.2 0 0 1 77 63V60H70V70C70 77.5 65.5 83.5 59.5 87C58.5 91 58.5 95 58.5 100H63.5A2.5 2.5 0 0 1 66 102.5V103.5A2.5 2.5 0 0 1 63.5 106H54.5A2.5 2.5 0 0 1 52 103.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91C43.8 92.5 43.5 93.8 43.5 95H48.5A2.5 2.5 0 0 1 51 97.5V98.5A2.5 2.5 0 0 1 48.5 101H39.5A2.5 2.5 0 0 1 37 98.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
 
@@ -47,10 +37,6 @@ type MoodPose = {
 };
 
 const POSES: Record<DuckMood, MoodPose> = {
-	/**
-	 * FOCUSED (Projects / Neural Network):
-	 * Running stride + open roaring jaw breathing fire.
-	 */
 	focused: {
 		body: SILHOUETTE_ROAR_RUN,
 		eye: <path d="M60 19.5L68 21.5V26.5H60Z" fill={OUTLINE} />,
@@ -68,11 +54,6 @@ const POSES: Record<DuckMood, MoodPose> = {
 			</g>
 		)
 	},
-
-	/**
-	 * HAPPY (Writing / Blog / Tech Stack):
-	 * Stepping walk + upward waving forelimb (`┘`) + golden sparkle.
-	 */
 	happy: {
 		body: SILHOUETTE_STEP_WAVE,
 		eye: <rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill={OUTLINE} />,
@@ -88,11 +69,6 @@ const POSES: Record<DuckMood, MoodPose> = {
 			/>
 		)
 	},
-
-	/**
-	 * CONTACT (`love` key kept for prop compatibility):
-	 * Welcoming wave (`┘`) + stepping pose + crisp paper airplane icon.
-	 */
 	love: {
 		body: SILHOUETTE_STEP_WAVE,
 		eye: <rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill={OUTLINE} />,
@@ -116,11 +92,6 @@ const POSES: Record<DuckMood, MoodPose> = {
 			</g>
 		)
 	},
-
-	/**
-	 * WINK (Footer avatar & About):
-	 * Classic standing pose + friendly wink (`>`) + online signal ping.
-	 */
 	wink: {
 		body: SILHOUETTE_STAND_CLASSIC,
 		eye: (
@@ -149,11 +120,6 @@ const POSES: Record<DuckMood, MoodPose> = {
 			</g>
 		)
 	},
-
-	/**
-	 * CONFUSED (404 & Empty search):
-	 * Wide puzzled eye + floating question mark.
-	 */
 	confused: {
 		body: SILHOUETTE_STAND_CLASSIC,
 		eye: (
@@ -181,16 +147,33 @@ const POSES: Record<DuckMood, MoodPose> = {
 };
 
 /**
+ * Integrated Speech Bubble path for the sticker.
+ * Positioned cleanly above the Dino at y: 5..36 with an organic tail pointing to the Dino snout.
+ */
+function getIntegratedBubblePath(x: number, y: number, w: number, h: number, r: number) {
+	return `M ${x + r} ${y} H ${x + w - r} A ${r} ${r} 0 0 1 ${x + w} ${y + r} V ${y + h - r} A ${r} ${r} 0 0 1 ${x + w - r} ${y + h} H 118 L 112 ${y + h + 9} L 105 ${y + h} H ${x + r} A ${r} ${r} 0 0 1 ${x} ${y + h - r} V ${y + r} A ${r} ${r} 0 0 1 ${x + r} ${y} Z`;
+}
+
+/**
  * Clean, unified smooth-vector T-Rex mascot.
+ * Supports:
+ * - `speech`: Renders a designer speech bubble directly integrated into the sticker SVG
+ *   with a unified die-cut white outline for hero/page sections.
+ * - `speechInverted`: Inverts speech bubble colors for dark/blue surfaces.
+ * - `variant="minimal"`: Rendered as a flat, streamlined icon for the loading screen circular badge.
  */
 export function DuckSticker({
 	mood = 'happy',
 	motion,
-	variant = 'sticker'
+	variant = 'sticker',
+	speech,
+	speechInverted = false
 }: {
 	mood?: DuckMood;
 	motion?: DuckMotion;
 	variant?: StickerVariant;
+	speech?: string;
+	speechInverted?: boolean;
 }) {
 	if (variant === 'minimal') {
 		return (
@@ -203,6 +186,66 @@ export function DuckSticker({
 
 	const pose = POSES[mood];
 
+	// Integrated mode: both speech bubble and dino inside a single die-cut SVG
+	if (speech) {
+		const bubbleX = 6;
+		const bubbleY = 5;
+		const bubbleW = 188;
+		const bubbleH = 31;
+		const bubbleR = 9;
+		const bubblePath = getIntegratedBubblePath(bubbleX, bubbleY, bubbleW, bubbleH, bubbleR);
+		const bubbleBg = speechInverted ? '#ffffff' : INK;
+		const bubbleTextColor = speechInverted ? INK : '#ffffff';
+		const bubbleBorder = speechInverted ? 'rgba(16, 35, 62, 0.12)' : 'rgba(255, 255, 255, 0.16)';
+
+		return (
+			<svg
+				className={styles.stickerIntegrated}
+				viewBox="0 0 200 156"
+				data-motion={motion}
+				aria-hidden="true"
+				focusable="false"
+			>
+				{/* Unified die-cut outline enclosing bubble and dino together */}
+				<g
+					fill={OUTLINE}
+					stroke={OUTLINE}
+					strokeWidth="9"
+					strokeLinejoin="round"
+					strokeLinecap="round"
+				>
+					<path d={bubblePath} />
+					<g transform="translate(36, 36)">
+						<path d={pose.body} />
+					</g>
+				</g>
+
+				{/* Dino Character */}
+				<g transform="translate(36, 36)">
+					<path d={pose.body} fill={BODY} />
+					{pose.eye}
+					{pose.extra}
+				</g>
+
+				{/* Integrated Designer Speech Bubble */}
+				<path d={bubblePath} fill={bubbleBg} stroke={bubbleBorder} strokeWidth="1" />
+				<text
+					x="100"
+					y={bubbleY + 20}
+					fill={bubbleTextColor}
+					fontFamily="var(--font-mono), monospace"
+					fontSize="10.8"
+					fontWeight="600"
+					textAnchor="middle"
+					letterSpacing="0.25px"
+				>
+					{speech}
+				</text>
+			</svg>
+		);
+	}
+
+	// Standalone mode: for DuckNote, SiteFooter, NotFound (404), etc.
 	return (
 		<svg
 			className={styles.sticker}

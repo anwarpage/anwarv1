@@ -5,7 +5,7 @@
 }
 .projectHeading {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) clamp(11rem, 23vw, 18rem);
+	grid-template-columns: minmax(0, 1fr) clamp(11rem, 18vw, 15.5rem);
 	align-items: center;
 	gap: 2rem;
 	margin-bottom: 2rem;
@@ -209,11 +209,12 @@
 	}
 	.projectHeading {
 		grid-template-columns: 1fr;
-		gap: 1.5rem;
-		margin-bottom: 1.75rem;
+		gap: 1.25rem;
+		margin-bottom: 1.5rem;
 	}
 	.projectAccent {
-		max-width: 15rem;
+		max-width: clamp(9.5rem, 44vw, 12rem);
+		margin: 0.25rem auto 0;
 		justify-self: center;
 	}
 	.projectHeading h2 {
@@ -234,8 +235,8 @@
 		padding: 0.25rem 1.5rem 2rem;
 	}
 	.writingAccent {
-		max-width: 16rem;
-		margin: 0 auto;
+		max-width: clamp(9.5rem, 44vw, 12rem);
+		margin: 0 auto 0.5rem;
 	}
 	.writingIntro > p {
 		margin: 1.2rem auto 1.5rem;
