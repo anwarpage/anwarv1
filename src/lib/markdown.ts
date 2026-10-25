@@ -115,27 +115,24 @@ function wrapCodeBlocksInWindow(html: string): string {
 	);
 }
 
-function classifyIndexedTables(html: string) {
-	return html.replace(/<table>([\s\S]*?)<\/table>/gi, (table, body: string) => {
-		const firstCell = body.match(/<tr[^>]*>\s*<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/i);
-		if (!firstCell) return table;
-
-		const label = sanitizeHtml(firstCell[1], { allowedTags: [], allowedAttributes: {} })
-			.trim()
-			.toLowerCase();
-
-		return indexColumnLabels.has(label)
-			? table.replace('<table>', '<table class="markdown-table-has-index">')
-			: table;
-	});
-}
-
-function wrapTables(html: string): string {
+function formatAndWrapTables(html: string): string {
 	return html.replace(
-		/(?:<div class="markdown-table-wrapper">[\s\S]*?<\/div>)|(<table\b[\s\S]*?<\/table>)/gi,
-		(match, existingWrapper) => {
-			if (existingWrapper) return existingWrapper;
-			return `<div class="markdown-table-wrapper">${match}</div>`;
+		/<div class="markdown-table-wrapper">[\s\S]*?<\/div>|<table>([\s\S]*?)<\/table>/gi,
+		(match, tableBody: string | undefined) => {
+			if (tableBody === undefined) return match;
+
+			const firstCell = tableBody.match(/<tr[^>]*>\s*<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/i);
+			const label = firstCell
+				? sanitizeHtml(firstCell[1], { allowedTags: [], allowedAttributes: {} })
+						.trim()
+						.toLowerCase()
+				: '';
+
+			const tableTag = indexColumnLabels.has(label)
+				? '<table class="markdown-table-has-index">'
+				: '<table>';
+
+			return `<div class="markdown-table-wrapper">${tableTag}${tableBody}</table></div>`;
 		}
 	);
 }
@@ -198,7 +195,6 @@ export function renderMarkdownToHtml(content: string) {
 	});
 
 	const codeFramedHtml = wrapCodeBlocksInWindow(sanitizedHtml);
-	const indexedTablesHtml = classifyIndexedTables(codeFramedHtml);
-	const wrappedTablesHtml = wrapTables(indexedTablesHtml);
+	const wrappedTablesHtml = formatAndWrapTables(codeFramedHtml);
 	return wrapVideoIframes(wrappedTablesHtml);
 }

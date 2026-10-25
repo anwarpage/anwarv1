@@ -556,6 +556,8 @@
 /* ── Editorial Case Study Content (Full Width of Right Column for Balance) ── */
 .caseStudySection {
 	width: 100%;
+	min-width: 0;
+	max-width: 100%;
 	padding-top: 0.25rem;
 }
 
@@ -640,7 +642,7 @@
 /* ── Responsive Breakpoints (Tablet & Mobile Optimization) ── */
 @media (max-width: 1024px) {
 	.projectLayout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2.5rem;
 	}
 	.canvas {

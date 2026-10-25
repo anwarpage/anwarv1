@@ -947,6 +947,8 @@ html.app-is-loading body {
 }
 
 .markdown-content {
+	min-width: 0;
+	max-width: 100%;
 	color: #334155;
 	font-size: 1.0625rem;
 	line-height: 1.82;
@@ -1001,10 +1003,7 @@ html.app-is-loading body {
 }
 .markdown-content p,
 .markdown-content ul,
-.markdown-content ol,
-.markdown-content pre,
-.markdown-content table,
-.markdown-content blockquote {
+.markdown-content ol {
 	margin: 1.35rem 0;
 }
 .markdown-content strong,
@@ -1399,10 +1398,14 @@ html.app-is-loading body {
 
 /* ── Rounded Modern SaaS Data Table ── */
 .markdown-content .markdown-table-wrapper {
+	display: block;
 	width: 100%;
 	max-width: 100%;
 	overflow-x: auto;
+	overflow-y: hidden;
 	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	touch-action: pan-x pan-y;
 	margin: 2.15rem 0;
 	border: 1px solid rgba(15, 23, 42, 0.09);
 	border-radius: 1rem;
@@ -1411,9 +1414,22 @@ html.app-is-loading body {
 		0 1px 2px rgba(15, 23, 42, 0.02),
 		0 8px 20px -6px rgba(15, 23, 42, 0.04);
 }
+.markdown-content .markdown-table-wrapper::-webkit-scrollbar {
+	height: 5px;
+}
+.markdown-content .markdown-table-wrapper::-webkit-scrollbar-track {
+	background: #f8fafc;
+}
+.markdown-content .markdown-table-wrapper::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+	background: #cbd5e1;
+}
+.markdown-content .markdown-table-wrapper::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}
 .markdown-content table {
 	display: table;
-	width: 100%;
+	width: max-content;
 	min-width: 100%;
 	table-layout: auto;
 	border-collapse: separate;
@@ -1453,6 +1469,7 @@ html.app-is-loading body {
 	color: #1e293b;
 	text-align: left;
 	vertical-align: middle;
+	white-space: nowrap;
 	transition: background-color 0.14s ease;
 }
 .markdown-content tr:last-child td {
