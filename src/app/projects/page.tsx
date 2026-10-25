@@ -18,7 +18,7 @@ export default function ProjectsPage() {
 		: projects;
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
-			<header className={styles.header}>
+			<header className={`${styles.header} ${styles.projectsHeader}`}>
 				<div className={styles.headerCopy}>
 					<p className={styles.label}>{projectsPageCopy.label}</p>
 					<h1 className={styles.title}>
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
 					</h1>
 					<p className={styles.intro}>{projectsPageCopy.intro}</p>
 				</div>
-				<div className={styles.headerArt}>
+				<div className={`${styles.headerArt} ${styles.projectsArt}`}>
 					<HomeArtwork kind="project" />
 				</div>
 			</header>

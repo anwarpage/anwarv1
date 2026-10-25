@@ -188,6 +188,7 @@
 	border-top: 1px solid var(--page-line);
 	padding: 1.5rem 0;
 }
+.projectsHeader,
 .blogHeader,
 .contactHeader {
 	position: relative;
@@ -196,14 +197,17 @@
 	gap: clamp(2.5rem, 5vw, 5rem);
 	padding: 2rem 0 3.75rem;
 }
+.projectsHeader .headerCopy,
 .blogHeader .headerCopy,
 .contactHeader .headerCopy {
 	max-width: 48rem;
 }
+.projectsHeader .intro,
 .blogHeader .intro,
 .contactHeader .intro {
 	max-width: 41rem;
 }
+.projectsArt,
 .blogArt,
 .contactArt {
 	padding: 0;
@@ -1007,6 +1011,7 @@
 		grid-template-columns: minmax(0, 1fr) 12rem;
 		gap: 2rem;
 	}
+	.projectsHeader,
 	.blogHeader,
 	.contactHeader {
 		grid-template-columns: minmax(0, 1fr) 14.5rem;
@@ -1040,20 +1045,20 @@
 		padding-bottom: 2rem;
 	}
 	.header,
+	.projectsHeader,
 	.blogHeader,
 	.contactHeader {
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
 		padding-bottom: 2rem;
 	}
-	.headerArt {
-		width: 13rem;
-		justify-self: center;
-	}
+	.headerArt,
+	.projectsArt,
 	.blogArt,
 	.contactArt {
 		width: 100%;
 		max-width: 16.5rem;
+		justify-self: center;
 	}
 	.title {
 		font-size: clamp(2.3rem, 10vw, 3.2rem);

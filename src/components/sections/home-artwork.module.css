@@ -54,7 +54,8 @@
 	padding-top: 0.2rem;
 }
 .dino {
-	width: clamp(9.5rem, 72cqw, 11.75rem);
+	width: 11rem;
+	max-width: 100%;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	.dino {
