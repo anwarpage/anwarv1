@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
 	coerceFrontmatter,
+	isAcademicTitle,
 	parseCommaSeparatedList,
 	parseFrontmatter,
+	parseTeamList,
+	splitRespectingQuotes,
 	stripQuotes
 } from './frontmatter.ts';
 
@@ -11,6 +14,54 @@ test('stripQuotes removes matching wrapper quotes only', () => {
 	assert.equal(stripQuotes('"Next.js"'), 'Next.js');
 	assert.equal(stripQuotes("'SvelteKit'"), 'SvelteKit');
 	assert.equal(stripQuotes('"unmatched'), '"unmatched');
+});
+
+test('splitRespectingQuotes handles commas within quotes and semicolons', () => {
+	assert.deepEqual(splitRespectingQuotes('"Adhi Maulana, SP, MT", M. Kaspul Anwar'), [
+		'Adhi Maulana, SP, MT',
+		'M. Kaspul Anwar'
+	]);
+
+	assert.deepEqual(
+		splitRespectingQuotes('Adhi Maulana, SP, MT; M. Kaspul Anwar; Akhmad Hafidz Ardianto'),
+		['Adhi Maulana, SP, MT', 'M. Kaspul Anwar', 'Akhmad Hafidz Ardianto']
+	);
+});
+
+test('isAcademicTitle identifies Indonesian and international degree patterns', () => {
+	assert.equal(isAcademicTitle('SP'), true);
+	assert.equal(isAcademicTitle('MT'), true);
+	assert.equal(isAcademicTitle('S.P.'), true);
+	assert.equal(isAcademicTitle('M.T.'), true);
+	assert.equal(isAcademicTitle('S.Kom'), true);
+	assert.equal(isAcademicTitle('M.Tr.Kom'), true);
+	assert.equal(isAcademicTitle('Ph.D'), true);
+	assert.equal(isAcademicTitle('SP MT'), true);
+
+	assert.equal(isAcademicTitle('Adhi Maulana'), false);
+	assert.equal(isAcademicTitle('M. Kaspul Anwar'), false);
+	assert.equal(isAcademicTitle('Dan'), false);
+});
+
+test('parseTeamList merges post-nominal academic titles separated by commas', () => {
+	const teamRaw = 'Adhi Maulana, SP, MT, M. Kaspul Anwar, Akhmad Hafidz Ardianto';
+	assert.deepEqual(parseTeamList(teamRaw), [
+		'Adhi Maulana, SP, MT',
+		'M. Kaspul Anwar',
+		'Akhmad Hafidz Ardianto'
+	]);
+});
+
+test('parseTeamList supports semicolons and quotes cleanly', () => {
+	assert.deepEqual(
+		parseTeamList('Adhi Maulana, SP, MT; M. Kaspul Anwar; Akhmad Hafidz Ardianto'),
+		['Adhi Maulana, SP, MT', 'M. Kaspul Anwar', 'Akhmad Hafidz Ardianto']
+	);
+
+	assert.deepEqual(
+		parseTeamList('["Adhi Maulana, SP, MT", "M. Kaspul Anwar"]'),
+		['Adhi Maulana, SP, MT', 'M. Kaspul Anwar']
+	);
 });
 
 test('parseCommaSeparatedList supports brackets, quotes, and case-insensitive deduplication', () => {
@@ -30,22 +81,30 @@ test('parseFrontmatter handles BOM, comments, colons in values, and body content
 	assert.equal(result.content, 'Body');
 });
 
-test('coerceFrontmatter applies a schema, parsing lists and booleans', () => {
+test('coerceFrontmatter applies a schema, parsing lists, team lists, and booleans', () => {
 	const result = coerceFrontmatter(
 		{
 			title: 'Hello',
 			tags: 'A, B, a',
 			featured: 'true',
-			techStack: 'Kotlin, Jetpack Compose'
+			techStack: 'Kotlin, Jetpack Compose',
+			team: 'Adhi Maulana, SP, MT, M. Kaspul Anwar'
 		},
-		{ title: 'string', tags: 'list', featured: 'boolean', techStack: 'list' }
+		{
+			title: 'string',
+			tags: 'list',
+			featured: 'boolean',
+			techStack: 'list',
+			team: 'team'
+		}
 	);
 
 	assert.deepEqual(result, {
 		title: 'Hello',
 		tags: ['A', 'B'],
 		featured: true,
-		techStack: ['Kotlin', 'Jetpack Compose']
+		techStack: ['Kotlin', 'Jetpack Compose'],
+		team: ['Adhi Maulana, SP, MT', 'M. Kaspul Anwar']
 	});
 });
 

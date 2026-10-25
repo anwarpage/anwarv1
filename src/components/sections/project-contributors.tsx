@@ -27,7 +27,9 @@ function getPalette(name: string) {
 }
 
 function getInitials(name: string): string {
-	const parts = name.trim().split(/\s+/).filter(Boolean);
+	// Discard any academic titles or post-nominals after comma for initials calculation
+	const baseName = name.split(',')[0].trim();
+	const parts = baseName.split(/\s+/).filter(Boolean);
 	if (parts.length === 0) return 'U';
 	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 

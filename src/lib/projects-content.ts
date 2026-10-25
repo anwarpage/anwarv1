@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { coerceFrontmatter, type CoercedFrontmatter } from '@/lib/frontmatter';
+import { coerceFrontmatter, type CoercedFrontmatter, type FrontmatterFieldType } from '@/lib/frontmatter';
 import {
 	extractDescription,
 	formatDateLabel,
@@ -19,13 +19,13 @@ const PROJECT_SCHEMA = {
 	category: 'string',
 	tags: 'list',
 	projectType: 'string',
-	team: 'list',
+	team: 'team',
 	image: 'string',
 	liveUrl: 'string',
 	githubUrl: 'string',
 	techStack: 'list',
 	featured: 'boolean'
-} as const satisfies Record<string, 'string' | 'list' | 'boolean'>;
+} as const satisfies Record<string, FrontmatterFieldType>;
 
 export type ProjectListItem = {
 	slug: string;

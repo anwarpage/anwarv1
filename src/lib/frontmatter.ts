@@ -14,15 +14,163 @@ export function stripQuotes(value: string) {
 	return value;
 }
 
+const KNOWN_TITLE_ACRONYMS = new Set([
+	'sp',
+	'mt',
+	'st',
+	'se',
+	'mm',
+	'mp',
+	'sh',
+	'mh',
+	'ssi',
+	'msi',
+	'spd',
+	'mpd',
+	'sked',
+	'skom',
+	'mkom',
+	'phd',
+	'bsc',
+	'msc',
+	'ba',
+	'ma',
+	'beng',
+	'meng',
+	'mba',
+	'md',
+	'dds',
+	'llm',
+	'llb',
+	'cfa',
+	'cpa',
+	'pmp',
+	'ipm',
+	'ipu',
+	'aer',
+	'dr',
+	'ir',
+	'prof',
+	'strkom',
+	'strt',
+	'mtrkom',
+	'mtrt',
+	'sfarm',
+	'mfarm',
+	'apt'
+]);
+
+function isSingleAcademicTitle(rawToken: string): boolean {
+	const token = rawToken.trim();
+	if (!token) return false;
+
+	const normalized = token.replace(/[\s.]/g, '').toLowerCase();
+	if (KNOWN_TITLE_ACRONYMS.has(normalized)) {
+		return true;
+	}
+
+	if (/^(s|m|d|b|dr|prof|ir|sp|str|mtr)[a-z]{1,6}$/i.test(normalized)) {
+		if (token.includes('.')) return true;
+		if (/^[A-Z]{2,6}$/.test(token)) return true;
+	}
+
+	return false;
+}
+
+export function isAcademicTitle(rawToken: string): boolean {
+	const token = rawToken.trim();
+	if (!token) return false;
+
+	if (token.includes(' ')) {
+		const subTokens = token.split(/\s+/).filter(Boolean);
+		if (subTokens.length > 1 && subTokens.every(isSingleAcademicTitle)) {
+			return true;
+		}
+	}
+
+	return isSingleAcademicTitle(token);
+}
+
+export function splitRespectingQuotes(input: string): string[] {
+	const trimmed = input.trim().replace(/^\[(.*)]$/, '$1');
+
+	// If semicolons are present outside quotes, semicolons take precedence as delimiter
+	let inQuotes = false;
+	let quoteChar = '';
+	let hasSemicolonOutsideQuotes = false;
+
+	for (let i = 0; i < trimmed.length; i++) {
+		const ch = trimmed[i];
+		if ((ch === '"' || ch === "'") && (i === 0 || trimmed[i - 1] !== '\\')) {
+			if (!inQuotes) {
+				inQuotes = true;
+				quoteChar = ch;
+			} else if (quoteChar === ch) {
+				inQuotes = false;
+			}
+		} else if (ch === ';' && !inQuotes) {
+			hasSemicolonOutsideQuotes = true;
+			break;
+		}
+	}
+
+	const delimiter = hasSemicolonOutsideQuotes ? ';' : ',';
+	const tokens: string[] = [];
+	let current = '';
+	inQuotes = false;
+	quoteChar = '';
+
+	for (let i = 0; i < trimmed.length; i++) {
+		const ch = trimmed[i];
+		if ((ch === '"' || ch === "'") && (i === 0 || trimmed[i - 1] !== '\\')) {
+			if (!inQuotes) {
+				inQuotes = true;
+				quoteChar = ch;
+			} else if (quoteChar === ch) {
+				inQuotes = false;
+			}
+			current += ch;
+		} else if (ch === delimiter && !inQuotes) {
+			const item = stripQuotes(current.trim());
+			if (item) tokens.push(item);
+			current = '';
+		} else {
+			current += ch;
+		}
+	}
+
+	const lastItem = stripQuotes(current.trim());
+	if (lastItem) tokens.push(lastItem);
+
+	return tokens;
+}
+
 export function parseCommaSeparatedList(value: string) {
-	const items = value
-		.replace(/^\[(.*)]$/, '$1')
-		.split(',')
-		.map((item) => stripQuotes(item.trim()))
-		.filter(Boolean);
+	const items = splitRespectingQuotes(value);
 
 	const seen = new Set<string>();
 	return items.filter((item) => {
+		const key = item.toLowerCase();
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+}
+
+export function parseTeamList(value: string): string[] {
+	const rawTokens = splitRespectingQuotes(value);
+	const merged: string[] = [];
+
+	for (const token of rawTokens) {
+		if (merged.length > 0 && isAcademicTitle(token)) {
+			merged[merged.length - 1] += `, ${token}`;
+		} else {
+			merged.push(token);
+		}
+	}
+
+	const seen = new Set<string>();
+	return merged.filter((item) => {
 		const key = item.toLowerCase();
 		if (seen.has(key)) return false;
 		seen.add(key);
@@ -52,15 +200,16 @@ export function parseFrontmatter(rawMarkdown: string): ParsedFrontmatter {
 	return { attributes, content: markdown.slice(match[0].length) };
 }
 
-export type FrontmatterFieldType = 'string' | 'list' | 'boolean';
+export type FrontmatterFieldType = 'string' | 'list' | 'team' | 'boolean';
 
 export type CoercedFrontmatter = Record<string, string | string[] | boolean | undefined>;
 
 /**
  * Coerces raw frontmatter attributes against a declared schema, producing
  * one canonical key per field. `list` values pass through the comma-list
- * parser (deduped), `boolean` values accept anything that isn't an explicit
- * false marker, and `string` values keep the raw text.
+ * parser (deduped), `team` values support academic titles and quoted or semicolon lists,
+ * `boolean` values accept anything that isn't an explicit false marker, and `string`
+ * values keep the raw text.
  */
 export function coerceFrontmatter(
 	attributes: Record<string, string>,
@@ -74,6 +223,8 @@ export function coerceFrontmatter(
 
 		if (type === 'list') {
 			result[key] = parseCommaSeparatedList(value);
+		} else if (type === 'team') {
+			result[key] = parseTeamList(value);
 		} else if (type === 'boolean') {
 			result[key] = !['false', '0', 'no'].includes(value.toLowerCase());
 		} else {
