@@ -43,10 +43,10 @@ test('isAcademicTitle identifies Indonesian and international degree patterns', 
 	assert.equal(isAcademicTitle('Dan'), false);
 });
 
-test('parseTeamList merges post-nominal academic titles separated by commas', () => {
-	const teamRaw = 'Adhi Maulana, SP, MT, M. Kaspul Anwar, Akhmad Hafidz Ardianto';
+test('parseTeamList merges post-nominal academic titles separated by commas including trailing periods', () => {
+	const teamRaw = 'Adhi Maulana, SP, MT., M. Kaspul Anwar, Akhmad Hafidz Ardianto';
 	assert.deepEqual(parseTeamList(teamRaw), [
-		'Adhi Maulana, SP, MT',
+		'Adhi Maulana, SP, MT.',
 		'M. Kaspul Anwar',
 		'Akhmad Hafidz Ardianto'
 	]);

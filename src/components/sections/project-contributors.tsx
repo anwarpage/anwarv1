@@ -72,7 +72,7 @@ export function ProjectContributors({ team }: { team: string[] }) {
 
 			<ul className={styles.githubContributorList} aria-label="Project contributors">
 				{contributors.map((member) => (
-					<li key={member.name} className={styles.githubContributorRow}>
+					<li key={member.name} className={styles.githubContributorRow} title={member.name}>
 						<div className={styles.githubAvatarWrapper}>
 							{member.isLead ? (
 								<Image
@@ -91,6 +91,7 @@ export function ProjectContributors({ team }: { team: string[] }) {
 										color: member.palette.text,
 										borderColor: member.palette.border
 									}}
+									aria-hidden="true"
 								>
 									{member.initials}
 								</div>

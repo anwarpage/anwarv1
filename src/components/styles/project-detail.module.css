@@ -291,8 +291,8 @@
 	display: flex;
 	align-items: center;
 	gap: 0.7rem;
-	padding: 0.35rem 0.45rem;
-	margin-inline: -0.45rem;
+	padding: 0.4rem 0.5rem;
+	margin-inline: -0.5rem;
 	border-radius: 0.55rem;
 	transition: background-color 0.16s ease;
 }
@@ -331,11 +331,11 @@
 }
 
 .githubContributorName {
-	font: 550 0.84rem/1.25 var(--font-heading);
+	font: 550 0.84rem/1.35 var(--font-heading);
 	color: #1e293b;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	overflow-wrap: break-word;
+	word-break: normal;
+	line-height: 1.35;
 	transition: color 0.15s ease;
 }
 

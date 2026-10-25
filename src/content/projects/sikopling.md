@@ -8,7 +8,7 @@ tags: Civic Tech, Public Service, Environmental Approval
 image: /projects/sikopling.avif
 liveUrl: https://sikopling.vercel.app/
 githubUrl: https://github.com/mkaspulanwar/sikopling
-team: Adhi Maulana, SP, MT, M. Kaspul Anwar, Akhmad Hafidz Ardianto
+team: Adhi Maulana, SP, MT., M. Kaspul Anwar, Akhmad Hafidz Ardianto
 techStack: Svelte, JavaScript, HTML, CSS, Web Application Architecture
 ---
 

@@ -7,7 +7,7 @@ tags: Quran, Education, Memorization
 projectType: Freelance
 image: /projects/hafalq.avif
 githubUrl: https://github.com/mkaspulanwar/HafalQ
-team: Wifda Muna Fatihia M. Tr. Kom, M. Kaspul Anwar, Muhammad Fahrul Bahri, Akhmad Hafidz Ardianto, Muhammad Lutfan
+team: Wifda Muna Fatihia, M.Tr.Kom., M. Kaspul Anwar, Muhammad Fahrul Bahri, Akhmad Hafidz Ardianto, Muhammad Lutfan
 techStack: Flutter, Dart, eQuran API, Aladhan API
 ---
 
