@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Shuffle } from 'lucide-react';
 import styles from './profile-card-deck.module.css';
 
@@ -21,14 +21,36 @@ interface ProfileCardDeckProps {
 export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 	const [topIndex, setTopIndex] = useState(0);
 	const [isStageHovered, setIsStageHovered] = useState(false);
+	const stageRef = useRef<HTMLDivElement>(null);
 
 	const total = cards.length;
 
+	useEffect(() => {
+		if (!isStageHovered) return;
+
+		const handleScroll = () => setIsStageHovered(false);
+		const handlePointerDownOutside = (event: PointerEvent) => {
+			if (stageRef.current && !stageRef.current.contains(event.target as Node)) {
+				setIsStageHovered(false);
+			}
+		};
+
+		window.addEventListener('scroll', handleScroll, { passive: true, once: true });
+		document.addEventListener('pointerdown', handlePointerDownOutside, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+			document.removeEventListener('pointerdown', handlePointerDownOutside);
+		};
+	}, [isStageHovered]);
+
 	const cycleNext = useCallback(() => {
+		setIsStageHovered(true);
 		setTopIndex((prev) => (prev + 1) % total);
 	}, [total]);
 
 	const handleCardClick = (index: number) => {
+		setIsStageHovered(true);
 		if (index === topIndex) {
 			cycleNext();
 		} else {
@@ -51,6 +73,7 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 
 	return (
 		<div
+			ref={stageRef}
 			className={styles.deckStage}
 			onMouseEnter={() => setIsStageHovered(true)}
 			onMouseLeave={() => setIsStageHovered(false)}

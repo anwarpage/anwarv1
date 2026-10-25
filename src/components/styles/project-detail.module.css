@@ -548,8 +548,9 @@
 .showcaseImage {
 	width: 100%;
 	height: auto;
-	max-height: 42rem;
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
+	object-position: center;
 	display: block;
 }
 

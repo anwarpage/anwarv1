@@ -142,12 +142,15 @@
 }
 .cover {
 	position: relative;
-	aspect-ratio: 16/9;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
 	border-bottom: 1px solid var(--page-line);
 	background: #f3f4f6;
 }
 .cover img {
-	object-fit: contain;
+	object-fit: cover;
+	object-position: center;
 }
 .cardBody {
 	display: flex;

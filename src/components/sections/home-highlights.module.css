@@ -30,13 +30,15 @@
 }
 .cover {
 	position: relative;
-	aspect-ratio: 16/9;
+	width: 100%;
+	aspect-ratio: 16 / 9;
 	overflow: hidden;
 	background: #f3f4f6;
 	border-bottom: 1px solid var(--home-line);
 }
 .cover img {
-	object-fit: contain;
+	object-fit: cover;
+	object-position: center;
 }
 .projectBody {
 	padding: 1.25rem;
