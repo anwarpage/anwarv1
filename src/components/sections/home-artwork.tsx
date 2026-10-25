@@ -11,14 +11,16 @@ const DINO_MOOD: Record<ArtworkKind, DuckMood> = {
 };
 
 export function HomeArtwork({ kind, inverted = false }: { kind: ArtworkKind; inverted?: boolean }) {
+	const shell =
+		kind === 'contact' ? styles.contact : kind === 'writing' ? styles.writing : styles.project;
 	return (
-		<div className={`${styles.artwork} ${styles[kind]} ${inverted ? styles.inverted : ''}`}>
-			<DuckSticker
-				mood={DINO_MOOD[kind]}
-				speech={homeArtworkSpeech[kind]}
-				speechInverted={inverted}
-				motion="idle"
-			/>
+		<div className={`${styles.artwork} ${shell} ${inverted ? styles.inverted : ''}`}>
+			<p className={styles.speech}>{homeArtworkSpeech[kind]}</p>
+			<div className={styles.scene} aria-hidden="true">
+				<div className={styles.dino}>
+					<DuckSticker mood={DINO_MOOD[kind]} motion="idle" />
+				</div>
+			</div>
 		</div>
 	);
 }
