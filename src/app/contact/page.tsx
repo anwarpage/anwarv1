@@ -13,8 +13,9 @@ export default function ContactPage() {
 		.replace('{basedIn}', profile.basedIn)
 		.replace('{timezone}', profile.timezone);
 	return (
-		<div className={styles.page}>
-			<header className={styles.header}>
+		<div className={`${styles.page} ${styles.pageWide}`}>
+			<div className={styles.gridBackground} aria-hidden="true" />
+			<header className={`${styles.header} ${styles.contactHeader}`}>
 				<div className={styles.headerCopy}>
 					<p className={styles.label}>{contactPageCopy.label}</p>
 					<h1 className={styles.title}>
@@ -24,18 +25,26 @@ export default function ContactPage() {
 					</h1>
 					<p className={styles.intro}>{contactPageCopy.intro}</p>
 				</div>
-				<div className={styles.headerArt}>
+				<div className={`${styles.headerArt} ${styles.contactArt}`}>
 					<HomeArtwork kind="contact" />
 				</div>
 			</header>
 			<div className={styles.contactGrid}>
 				<section className={styles.emailCard} aria-labelledby="contact-email-title">
-					<h2 id="contact-email-title">{contactPageCopy.emailCardTitle}</h2>
-					<p>{contactPageCopy.emailCardBody}</p>
-					<a className={`${styles.button} ${styles.buttonLight}`} href={`mailto:${profile.email}`}>
-						{contactPageCopy.writeEmailLabel} <ArrowUpRight size={17} aria-hidden="true" />
-					</a>
-					<p className={styles.meta}>{metaLine}</p>
+					<div className={styles.emailCardBody}>
+						<h2 id="contact-email-title">{contactPageCopy.emailCardTitle}</h2>
+						<p>{contactPageCopy.emailCardBody}</p>
+						<a
+							className={`${styles.button} ${styles.buttonLight}`}
+							href={`mailto:${profile.email}`}
+						>
+							{contactPageCopy.writeEmailLabel} <ArrowUpRight size={17} aria-hidden="true" />
+						</a>
+					</div>
+					<div className={styles.emailCardFooter}>
+						<p className={styles.meta}>{metaLine}</p>
+						<span className={styles.emailAddress}>{profile.email}</span>
+					</div>
 				</section>
 				<div className={styles.contactAside}>
 					<nav className={styles.socialList} aria-label={contactPageCopy.socialNavLabel}>
@@ -48,21 +57,23 @@ export default function ContactPage() {
 								className={styles.socialLink}
 							>
 								<span className={styles.socialMark} data-brand={channel.icon}>
-									<SocialIcon icon={channel.icon} size={24} branded />
+									<SocialIcon icon={channel.icon} size={22} branded />
 								</span>
-								<div>
+								<div className={styles.socialCopy}>
 									<strong>{channel.label}</strong>
 									<p>{channel.description}</p>
 								</div>
-								<ArrowUpRight size={17} aria-hidden="true" />
+								<span className={styles.socialArrow} aria-hidden="true">
+									<ArrowUpRight size={16} />
+								</span>
 								<span className="sr-only"> (opens in a new tab)</span>
 							</a>
 						))}
 					</nav>
 				</div>
 			</div>
-			<section className={styles.prompt}>
-				<h2>{contactPageCopy.promptTitle}</h2>
+			<section className={styles.prompt} aria-labelledby="contact-prompt-title">
+				<h2 id="contact-prompt-title">{contactPageCopy.promptTitle}</h2>
 				<p>{contactPageCopy.promptBody}</p>
 			</section>
 		</div>
