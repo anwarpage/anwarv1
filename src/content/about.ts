@@ -47,25 +47,25 @@ export const expertiseAreas = [
 		icon: 'brain',
 		title: 'Machine Learning',
 		description:
-			'Building and deploying predictive models — from classical algorithms to deep learning — with a focus on real-world data, experimentation, and production systems.'
+			'Training and deploying predictive and deep learning models on real-world data.'
 	},
 	{
 		icon: 'bot',
 		title: 'AI Agents',
 		description:
-			'Designing autonomous agent workflows using tool-calling, memory, and reasoning patterns to solve complex, multi-step tasks reliably.'
+			'Designing tool-using agent workflows for complex, multi-step reasoning tasks.'
 	},
 	{
 		icon: 'sparkles',
 		title: 'LLM & Generative AI',
 		description:
-			'Working with large language models for text generation, retrieval-augmented generation, and fine-tuning domain-specific applications.'
+			'Building RAG pipelines and domain-specific applications with large language models.'
 	},
 	{
 		icon: 'server',
 		title: 'Backend Development',
 		description:
-			'Building scalable APIs and data pipelines with FastAPI, PostgreSQL, and cloud infrastructure to serve ML models in production.'
+			'Developing FastAPI services, PostgreSQL pipelines, and cloud infrastructure for ML.'
 	}
 ] as const;
 

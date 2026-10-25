@@ -121,7 +121,9 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 									alt={card.alt}
 									fill
 									sizes="(max-width: 600px) 290px, 350px"
-									priority={index === 0}
+									preload={index === 0}
+									loading={index === 0 ? undefined : 'eager'}
+									unoptimized
 								/>
 
 								<div className={styles.bottomOverlay}>

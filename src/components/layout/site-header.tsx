@@ -26,7 +26,7 @@ function ScrollProgressAvatar({ progress, alt }: { progress: number; alt: string
 				<circle className="navbar-avatar-progress-track" cx="22" cy="22" r="20" pathLength="100" />
 				<circle className="navbar-avatar-progress-value" cx="22" cy="22" r="20" pathLength="100" />
 			</svg>
-			<Image src={profile.photoSecondary} alt={alt} width={40} height={40} />
+			<Image src={profile.photoSecondary} alt={alt} width={40} height={40} unoptimized />
 		</span>
 	);
 }

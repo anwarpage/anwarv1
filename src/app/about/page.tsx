@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Bot, Brain, Download, Globe, GraduationCap, MapPin, Server, Sparkles } from 'lucide-react';
+import { Bot, Brain, Download, Globe, MapPin, Server, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
 	aboutPageCopy,
@@ -31,24 +31,33 @@ function Journey({ title, items }: { title: string; items: readonly ResumeTimeli
 		<section className={styles.journey}>
 			<h2>{title}</h2>
 			<div className={styles.timeline}>
-				{items.map((item) => (
-					<article className={styles.timelineCard} key={item.title + item.period}>
-						<p className={styles.meta}>{item.period}</p>
-						<div className={styles.timelineTop}>
-							{item.logo && <Image src={item.logo} alt="" width={44} height={44} />}
-							<div>
-								<h3>{item.title}</h3>
-								<p>{item.organization}</p>
+				{items.map((item) => {
+					const secondaryMeta = [item.location, item.gpa, item.activityType].filter(
+						(value): value is string => Boolean(value)
+					);
+					return (
+						<article className={styles.timelineCard} key={item.title + item.period}>
+							<div className={styles.timelineHeader}>
+								<p className={styles.timelinePeriod}>{item.period}</p>
+								<div className={styles.timelineTop}>
+									{item.logo && <Image src={item.logo} alt="" width={44} height={44} />}
+									<div>
+										<h3>{item.title}</h3>
+										<p>{item.organization}</p>
+									</div>
+								</div>
 							</div>
-						</div>
-						<div className={styles.meta}>
-							{[item.location, item.gpa, item.activityType].filter(Boolean).map((value) => (
-								<span key={value}>{value}</span>
-							))}
-						</div>
-						<DescriptionBlock description={item.description} />
-					</article>
-				))}
+							{secondaryMeta.length > 0 && (
+								<ul className={styles.timelineMetaList}>
+									{secondaryMeta.map((value) => (
+										<li key={value}>{value}</li>
+									))}
+								</ul>
+							)}
+							<DescriptionBlock description={item.description} />
+						</article>
+					);
+				})}
 			</div>
 		</section>
 	);
@@ -57,7 +66,6 @@ function Journey({ title, items }: { title: string; items: readonly ResumeTimeli
 export default function AboutPage() {
 	const facts = [
 		{ Icon: MapPin, text: profile.basedIn },
-		{ Icon: GraduationCap, text: profile.currently },
 		{ Icon: Globe, text: profile.languages }
 	];
 
@@ -67,7 +75,7 @@ export default function AboutPage() {
 			<header className={styles.profile}>
 				<ProfileCardDeck cards={profileCards} />
 
-				<div>
+				<div className={styles.profileCopy}>
 					<p className={styles.label}>{aboutPageCopy.label}</p>
 					<h1 className={styles.title}>
 						{aboutPageCopy.titleLead}
@@ -79,7 +87,7 @@ export default function AboutPage() {
 						{facts.map(({ Icon, text }) => (
 							<p className={styles.fact} key={text}>
 								<Icon size={17} aria-hidden="true" />
-								{text}
+								<span>{text}</span>
 							</p>
 						))}
 					</div>
@@ -114,8 +122,8 @@ export default function AboutPage() {
 				</div>
 			</section>
 
-			<Journey title={aboutPageCopy.journeyTitles.experience} items={experiences} />
 			<Journey title={aboutPageCopy.journeyTitles.education} items={education} />
+			<Journey title={aboutPageCopy.journeyTitles.experience} items={experiences} />
 
 			<div className={styles.note}>
 				<DuckNote mood="wink">{aboutPageCopy.duckNote}</DuckNote>
