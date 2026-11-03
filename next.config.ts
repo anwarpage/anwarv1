@@ -14,7 +14,7 @@ const scriptSources = [
 const nextConfig: NextConfig = {
 	async headers() {
 		// Matching rules merge; same-key entries are last-wins, so the
-		// /hero/:path* Cache-Control below is preserved by the security rule.
+		// static asset Cache-Control rules below are preserved by the security rule.
 		return [
 			{
 				source: '/hero/:path*',
@@ -26,7 +26,25 @@ const nextConfig: NextConfig = {
 				]
 			},
 			{
-				source: '/documents/:path*.avif',
+				source: '/profile/:path*',
+				headers: [
+					{
+						key: 'Cache-Control',
+						value: 'public, max-age=31536000, immutable'
+					}
+				]
+			},
+			{
+				source: '/projects/:path*',
+				headers: [
+					{
+						key: 'Cache-Control',
+						value: 'public, max-age=31536000, immutable'
+					}
+				]
+			},
+			{
+				source: '/logos/:path*',
 				headers: [
 					{
 						key: 'Cache-Control',
@@ -39,7 +57,7 @@ const nextConfig: NextConfig = {
 				headers: [
 					{
 						key: 'Content-Security-Policy',
-						value: `default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src ${scriptSources}; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'`
+						value: `default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src ${scriptSources}; connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests`
 					},
 					{ key: 'X-Content-Type-Options', value: 'nosniff' },
 					{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

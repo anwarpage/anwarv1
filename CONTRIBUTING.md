@@ -78,7 +78,8 @@ Gunakan branch deskriptif:
 - Gunakan nama variabel/fungsi yang jelas.
 - Hindari hardcoded secrets, token, dan credentials.
 - Seluruh teks/copy UI ada di `src/content/` — jangan menulis string copy langsung di JSX.
-- Komponen dikelompokkan: primitif di `src/components/ui/`, app shell di `layout/`, section halaman di `sections/`.
+- Komponen dikelompokkan berdasarkan domain: primitif di `src/components/ui/`, app shell di `layout/`, dan komponen fitur di `home/`, `about/`, serta `projects/`.
+- Shared CSS Modules berada di `src/styles/` bersama `base.css`, sementara CSS spesifik komponen diletakkan berdampingan (co-located) dengan komponennya.
 - Loader konten yang menyentuh filesystem wajib `import 'server-only'`.
 - Untuk styling, gunakan CSS Modules atau utility Tailwind yang konsisten dengan style project.
 

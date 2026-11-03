@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { getPublishedProjects, resolveFeaturedProject } from '@/lib/projects-content';
-import { projectsPageCopy } from '@/content/projects/copy';
-import { ProjectsBrowser } from '@/components/sections/projects-browser';
-import { HomeArtwork } from '@/components/sections/home-artwork';
-import styles from '@/components/styles/interior.module.css';
+import { projectsPageCopy } from '@/content/projects';
+import { ProjectsBrowser } from '@/components/projects/projects-browser';
+import { HomeArtwork } from '@/components/home/home-artwork';
+import styles from '@/styles/interior.module.css';
 
 export const metadata: Metadata = {
 	title: 'Projects',
-	description: projectsPageCopy.seoDescription
+	description: projectsPageCopy.seoDescription,
+	alternates: { canonical: '/projects' }
 };
 
 export default function ProjectsPage() {

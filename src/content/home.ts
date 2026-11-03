@@ -34,13 +34,13 @@ export const homeHeroAvatars: readonly HomeHeroAvatar[] = [
 	},
 	{
 		name: 'M. Kaspul Anwar alternate portrait',
-		icon: '/documents/profile-2.avif',
+		icon: '/profile/profile-2.avif',
 		type: 'profile',
 		variant: 'profile-secondary'
 	},
 	{
 		name: 'M. Kaspul Anwar',
-		icon: '/documents/profile.avif',
+		icon: '/profile/profile.avif',
 		type: 'profile',
 		variant: 'profile-primary'
 	}

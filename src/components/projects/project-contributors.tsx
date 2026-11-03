@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { projectDetailCopy } from '@/content/projects/copy';
-import styles from '@/components/styles/project-detail.module.css';
+import { projectDetailCopy } from '@/content/projects';
+import { profile } from '@/content/site';
+import styles from '@/styles/project-detail.module.css';
 
 type Contributor = {
 	name: string;
@@ -76,7 +77,7 @@ export function ProjectContributors({ team }: { team: string[] }) {
 						<div className={styles.githubAvatarWrapper}>
 							{member.isLead ? (
 								<Image
-									src="/documents/profile.avif"
+									src={profile.photo}
 									alt=""
 									width={30}
 									height={30}

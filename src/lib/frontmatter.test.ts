@@ -6,6 +6,7 @@ import {
 	parseCommaSeparatedList,
 	parseFrontmatter,
 	parseTeamList,
+	sanitizeSafeUrl,
 	splitRespectingQuotes,
 	stripQuotes
 } from './frontmatter.ts';
@@ -112,4 +113,16 @@ test('coerceFrontmatter applies a schema, parsing lists, team lists, and boolean
 test('coerceFrontmatter drops unknown keys and treats false markers as false', () => {
 	const result = coerceFrontmatter({ featured: 'no', other: 'x' }, { featured: 'boolean' });
 	assert.deepEqual(result, { featured: false });
+});
+
+test('sanitizeSafeUrl allows http/https and root-relative paths while rejecting unsafe schemes', () => {
+	assert.equal(
+		sanitizeSafeUrl('https://github.com/mkaspulanwar'),
+		'https://github.com/mkaspulanwar'
+	);
+	assert.equal(sanitizeSafeUrl('/projects/neurascan.avif'), '/projects/neurascan.avif');
+	assert.equal(sanitizeSafeUrl('javascript:alert(1)'), null);
+	assert.equal(sanitizeSafeUrl('data:text/html,<script>alert(1)</script>'), null);
+	assert.equal(sanitizeSafeUrl('//evil.example.com/payload'), null);
+	assert.equal(sanitizeSafeUrl(''), null);
 });

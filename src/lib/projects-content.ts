@@ -2,6 +2,7 @@ import 'server-only';
 
 import {
 	coerceFrontmatter,
+	sanitizeSafeUrl,
 	type CoercedFrontmatter,
 	type FrontmatterFieldType
 } from '@/lib/frontmatter';
@@ -77,9 +78,9 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			tags: asStringList(frontmatter.tags),
 			projectType: asTrimmedString(frontmatter.projectType) || 'General Software',
 			team: asStringList(frontmatter.team),
-			imageUrl: asTrimmedString(frontmatter.image) || null,
-			liveUrl: asTrimmedString(frontmatter.liveUrl) || null,
-			githubUrl: asTrimmedString(frontmatter.githubUrl) || null,
+			imageUrl: sanitizeSafeUrl(frontmatter.image),
+			liveUrl: sanitizeSafeUrl(frontmatter.liveUrl),
+			githubUrl: sanitizeSafeUrl(frontmatter.githubUrl),
 			techStack: asStringList(frontmatter.techStack),
 			// Keep older entries readable when no explicit summary has been authored.
 			description:

@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { getPublishedBlogPosts } from '@/lib/blog-content';
-import { blogPageCopy } from '@/content/blog/copy';
+import { blogPageCopy } from '@/content/blog';
 import { socialLinks } from '@/content/site';
-import { HomeArtwork } from '@/components/sections/home-artwork';
-import styles from '@/components/styles/interior.module.css';
+import { HomeArtwork } from '@/components/home/home-artwork';
+import styles from '@/styles/interior.module.css';
 
 export const metadata: Metadata = {
 	title: 'Blog',
-	description: blogPageCopy.seoDescription
+	description: blogPageCopy.seoDescription,
+	alternates: { canonical: '/blog' }
 };
 
 export default function BlogPage() {

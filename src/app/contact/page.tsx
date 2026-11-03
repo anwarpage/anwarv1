@@ -3,10 +3,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { contactChannels, contactPageCopy } from '@/content/contact';
 import { profile } from '@/content/site';
 import { SocialIcon } from '@/components/ui/social-icon';
-import { HomeArtwork } from '@/components/sections/home-artwork';
-import styles from '@/components/styles/interior.module.css';
+import { HomeArtwork } from '@/components/home/home-artwork';
+import styles from '@/styles/interior.module.css';
 
-export const metadata: Metadata = { title: 'Contact', description: contactPageCopy.seoDescription };
+export const metadata: Metadata = {
+	title: 'Contact',
+	description: contactPageCopy.seoDescription,
+	alternates: { canonical: '/contact' }
+};
 
 export default function ContactPage() {
 	const metaLine = contactPageCopy.metaLine

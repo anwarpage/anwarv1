@@ -17,7 +17,7 @@ export const shortDescription = `Passionate about Machine Learning, Data, and Ar
 
 export const profileCards = [
 	{
-		src: '/documents/profile.avif',
+		src: '/profile/profile.avif',
 		alt: 'M. Kaspul Anwar - Portrait',
 		tag: '01',
 		title: 'The Builder',
@@ -25,7 +25,7 @@ export const profileCards = [
 		cardBadge: 'Indonesia'
 	},
 	{
-		src: '/documents/profile-2.avif',
+		src: '/profile/profile-2.avif',
 		alt: 'M. Kaspul Anwar - In Focus',
 		tag: '02',
 		title: 'The Researcher',
@@ -33,7 +33,7 @@ export const profileCards = [
 		cardBadge: 'Code & Research'
 	},
 	{
-		src: '/documents/profile-3.avif',
+		src: '/profile/profile-3.avif',
 		alt: 'M. Kaspul Anwar - Candid',
 		tag: '03',
 		title: 'Curious Mind',

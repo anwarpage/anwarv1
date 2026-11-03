@@ -7,8 +7,8 @@ import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { DuckNote } from '@/components/ui/duck-note';
 import type { ProjectListItem } from '@/lib/projects-content';
 import { useUrlSearchQuery } from '@/hooks/use-url-search-query';
-import { projectsBrowserCopy } from '@/content/projects/copy';
-import styles from '@/components/styles/interior.module.css';
+import { projectsBrowserCopy } from '@/content/projects';
+import styles from '@/styles/interior.module.css';
 
 export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 	const routeQuery = useUrlSearchQuery();

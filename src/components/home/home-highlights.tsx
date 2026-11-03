@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
-import { HomeArtwork } from '@/components/sections/home-artwork';
-import { ProjectCarousel } from '@/components/sections/project-carousel';
+import { HomeArtwork } from '@/components/home/home-artwork';
+import { ProjectCarousel } from '@/components/projects/project-carousel';
 import { socialLinks } from '@/content/site';
 import { resolveFeaturedProject, type ProjectListItem } from '@/lib/projects-content';
 import type { BlogListItem } from '@/lib/blog-content';
 import { homeProjectsCopy, homeWritingCopy } from '@/content/home';
 import styles from './home-highlights.module.css';
-import ui from '@/components/styles/home-ui.module.css';
+import ui from '@/styles/home-ui.module.css';
 
 function ProjectPreview({ project }: { project: ProjectListItem }) {
 	return (

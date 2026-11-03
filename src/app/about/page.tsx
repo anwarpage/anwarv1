@@ -12,12 +12,16 @@ import {
 	type ResumeTimelineItem
 } from '@/content/about';
 import { profile } from '@/content/site';
-import { DescriptionBlock } from '@/components/sections/description-block';
-import { ProfileCardDeck } from '@/components/sections/profile-card-deck';
+import { DescriptionBlock } from '@/components/about/description-block';
+import { ProfileCardDeck } from '@/components/about/profile-card-deck';
 import { DuckNote } from '@/components/ui/duck-note';
-import styles from '@/components/styles/interior.module.css';
+import styles from '@/styles/interior.module.css';
 
-export const metadata: Metadata = { title: 'About', description: aboutPageCopy.seoDescription };
+export const metadata: Metadata = {
+	title: 'About',
+	description: aboutPageCopy.seoDescription,
+	alternates: { canonical: '/about' }
+};
 const icons: Record<string, LucideIcon> = {
 	brain: Brain,
 	bot: Bot,

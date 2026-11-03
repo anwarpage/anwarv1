@@ -1,9 +1,73 @@
 import 'server-only';
 
-import hljs from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
+import bash from 'highlight.js/lib/languages/bash';
+import cpp from 'highlight.js/lib/languages/cpp';
+import css from 'highlight.js/lib/languages/css';
+import dart from 'highlight.js/lib/languages/dart';
+import dockerfile from 'highlight.js/lib/languages/dockerfile';
+import go from 'highlight.js/lib/languages/go';
+import java from 'highlight.js/lib/languages/java';
+import javascript from 'highlight.js/lib/languages/javascript';
+import json from 'highlight.js/lib/languages/json';
+import kotlin from 'highlight.js/lib/languages/kotlin';
+import markdownLang from 'highlight.js/lib/languages/markdown';
+import plaintext from 'highlight.js/lib/languages/plaintext';
+import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
+import sql from 'highlight.js/lib/languages/sql';
+import typescript from 'highlight.js/lib/languages/typescript';
+import xml from 'highlight.js/lib/languages/xml';
+import yaml from 'highlight.js/lib/languages/yaml';
 import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import sanitizeHtml from 'sanitize-html';
+
+// Register only the languages used in technical case studies to avoid loading
+// all 190+ highlight.js grammars into server memory during builds.
+const LANGUAGES = {
+	bash,
+	sh: bash,
+	shell: bash,
+	cpp,
+	c: cpp,
+	css,
+	dart,
+	dockerfile,
+	docker: dockerfile,
+	go,
+	java,
+	javascript,
+	js: javascript,
+	jsx: javascript,
+	json,
+	kotlin,
+	kt: kotlin,
+	markdown: markdownLang,
+	md: markdownLang,
+	plaintext,
+	text: plaintext,
+	txt: plaintext,
+	python,
+	py: python,
+	rust,
+	rs: rust,
+	sql,
+	typescript,
+	ts: typescript,
+	tsx: typescript,
+	xml,
+	html: xml,
+	svelte: xml,
+	yaml,
+	yml: yaml
+} as const;
+
+for (const [name, grammar] of Object.entries(LANGUAGES)) {
+	hljs.registerLanguage(name, grammar);
+}
+
+const COPY_BUTTON_HTML = `<button type="button" class="code-copy-btn" data-copy-code="true" aria-label="Copy code snippet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button>`;
 
 const markdown = new Marked(
 	{
@@ -14,7 +78,8 @@ const markdown = new Marked(
 	markedHighlight({
 		langPrefix: 'hljs language-',
 		highlight(code, lang) {
-			const validLanguage = lang && hljs.getLanguage(lang) ? lang : 'plaintext';
+			const normalized = lang?.toLowerCase().trim() ?? '';
+			const validLanguage = normalized && hljs.getLanguage(normalized) ? normalized : 'plaintext';
 			return hljs.highlight(code, { language: validLanguage }).value;
 		}
 	})
@@ -66,36 +131,24 @@ const allowedAttributes: sanitizeHtml.IOptions['allowedAttributes'] = {
 };
 
 const allowedClasses: sanitizeHtml.IOptions['allowedClasses'] = {
-	div: [
-		'markdown-table-wrapper',
-		'code-window-frame',
-		'code-window-header',
-		'code-window-meta',
-		'code-window-actions',
-		'video-window-frame',
-		'video-window-bar',
-		'video-window-dots',
-		'video-window-title',
-		'video-window-spacer',
-		'video-window-viewport'
-	],
+	div: ['markdown-table-wrapper'],
 	table: ['markdown-table-has-index'],
 	code: [/^language-/, 'hljs'],
-	span: [
-		/^hljs-/,
-		'code-window-lang',
-		'code-window-glyph',
-		'video-window-dot',
-		'video-window-dot-close',
-		'video-window-dot-minimize',
-		'video-window-dot-expand',
-		'video-window-title-text'
-	],
+	span: [/^hljs-/],
 	ul: ['contains-task-list'],
 	li: ['task-list-item']
 };
 
 const indexColumnLabels = new Set(['no', 'nomor', 'num', '#']);
+
+function escapeHtmlText(value: string): string {
+	return value
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&#39;');
+}
 
 function autoEmbedYouTube(content: string): string {
 	return content.replace(
@@ -107,10 +160,11 @@ function autoEmbedYouTube(content: string): string {
 function wrapCodeBlocksInWindow(html: string): string {
 	return html.replace(
 		/<pre><code(?:\s+class="([^"]*)")?>([\s\S]*?)<\/code><\/pre>/gi,
-		(match, classAttr, codeContent) => {
+		(_match, classAttr: string | undefined, codeContent: string) => {
 			const langMatch = classAttr ? classAttr.match(/language-([a-zA-Z0-9_-]+)/) : null;
-			const displayLang = langMatch ? langMatch[1].toUpperCase() : 'SNIPPET';
-			return `<div class="code-window-frame"><div class="code-window-header"><div class="code-window-meta"><span class="code-window-glyph" aria-hidden="true">&gt;_</span><span class="code-window-lang">${displayLang}</span></div><div class="code-window-actions"></div></div><pre><code class="${classAttr || 'hljs'}">${codeContent}</code></pre></div>`;
+			const displayLang = langMatch ? escapeHtmlText(langMatch[1].toUpperCase()) : 'SNIPPET';
+			const safeClass = classAttr && /^[\w\s-]+$/.test(classAttr) ? classAttr : 'hljs';
+			return `<div class="code-window-frame"><div class="code-window-header"><div class="code-window-meta"><span class="code-window-glyph" aria-hidden="true">&gt;_</span><span class="code-window-lang">${displayLang}</span></div><div class="code-window-actions">${COPY_BUTTON_HTML}</div></div><pre><code class="${safeClass}">${codeContent}</code></pre></div>`;
 		}
 	);
 }
@@ -140,14 +194,17 @@ function formatAndWrapTables(html: string): string {
 function wrapVideoIframes(html: string): string {
 	return html.replace(
 		/(?:<div class="video-window-frame">[\s\S]*?<\/div>)|(?:<p>\s*(<iframe\b[\s\S]*?<\/iframe>)\s*<\/p>)|(<iframe\b[\s\S]*?<\/iframe>)/gi,
-		(match, pWrappedIframe, standaloneIframe) => {
+		(match, pWrappedIframe: string | undefined, standaloneIframe: string | undefined) => {
 			const iframeHtml = pWrappedIframe || standaloneIframe;
 			if (!iframeHtml) return match;
 
 			const titleMatch = iframeHtml.match(/\btitle="([^"]*)"/i);
-			const rawTitle = titleMatch ? titleMatch[1].trim() : '';
-			const windowLabel =
-				rawTitle && rawTitle.toLowerCase() !== 'youtube video player' ? rawTitle : 'demo video';
+			const rawTitle = titleMatch
+				? sanitizeHtml(titleMatch[1], { allowedTags: [], allowedAttributes: {} }).trim()
+				: '';
+			const windowLabel = escapeHtmlText(
+				rawTitle && rawTitle.toLowerCase() !== 'youtube video player' ? rawTitle : 'demo video'
+			);
 
 			return `<div class="video-window-frame"><div class="video-window-bar" aria-hidden="true"><div class="video-window-dots"><span class="video-window-dot video-window-dot-close"></span><span class="video-window-dot video-window-dot-minimize"></span><span class="video-window-dot video-window-dot-expand"></span></div><div class="video-window-title"><span class="video-window-title-text">${windowLabel}</span></div><div class="video-window-spacer"></div></div><div class="video-window-viewport">${iframeHtml}</div></div>`;
 		}
@@ -178,9 +235,22 @@ export function renderMarkdownToHtml(content: string) {
 				loading: 'lazy',
 				decoding: 'async'
 			}),
-			iframe: sanitizeHtml.simpleTransform('iframe', {
-				loading: 'lazy'
-			}),
+			iframe: (_tagName, attribs) => {
+				const rawSrc = attribs.src ?? '';
+				const normalizedSrc = rawSrc.replace(
+					/^https?:\/\/(?:www\.)?youtube\.com\/embed\//i,
+					'https://www.youtube-nocookie.com/embed/'
+				);
+				return {
+					tagName: 'iframe',
+					attribs: {
+						...attribs,
+						src: normalizedSrc,
+						loading: 'lazy',
+						referrerpolicy: 'strict-origin-when-cross-origin'
+					}
+				};
+			},
 			input: (_tagName, attribs) => ({
 				tagName: 'input',
 				attribs: {

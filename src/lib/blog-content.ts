@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { coerceFrontmatter, type CoercedFrontmatter } from '@/lib/frontmatter';
+import { coerceFrontmatter, sanitizeSafeUrl, type CoercedFrontmatter } from '@/lib/frontmatter';
 import {
 	extractDescription,
 	formatDateLabel,
@@ -49,7 +49,7 @@ const allPosts: BlogListItem[] = readContentFiles('blog')
 			description:
 				asTrimmedString(frontmatter.description) ||
 				extractDescription(file.body, 'Read the full article.'),
-			mediumUrl: asTrimmedString(frontmatter.mediumUrl) || null
+			mediumUrl: sanitizeSafeUrl(frontmatter.mediumUrl)
 		};
 	})
 	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));

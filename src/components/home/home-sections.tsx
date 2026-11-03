@@ -1,12 +1,12 @@
 import Image from 'next/image';
-import { NeuralNetwork } from '@/components/sections/neural-network';
+import { NeuralNetwork } from '@/components/home/neural-network';
 import { DuckNote } from '@/components/ui/duck-note';
 import { ArrowUpRight, Code2, Layers3, Wrench } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { profile } from '@/content/site';
 import { homeAboutCopy, homeStackCopy, homeTechGroups, homeTechStackItems } from '@/content/home';
 import styles from './home-sections.module.css';
-import ui from '@/components/styles/home-ui.module.css';
+import ui from '@/styles/home-ui.module.css';
 
 // Renders content strings inline: `{name}` resolves to profile.name,
 // `*text*` segments render as <em>. Keeps all copy in src/content.

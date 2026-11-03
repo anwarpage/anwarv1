@@ -16,17 +16,14 @@ function getAriaCurrent(pathname: string, href: string) {
 	return undefined;
 }
 
-function ScrollProgressAvatar({ progress, alt }: { progress: number; alt: string }) {
+function ScrollProgressAvatar({ alt }: { alt: string }) {
 	return (
-		<span
-			className="navbar-avatar-progress"
-			style={{ '--scroll-progress': progress } as React.CSSProperties}
-		>
+		<span className="navbar-avatar-progress">
 			<svg className="navbar-avatar-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
 				<circle className="navbar-avatar-progress-track" cx="22" cy="22" r="20" pathLength="100" />
 				<circle className="navbar-avatar-progress-value" cx="22" cy="22" r="20" pathLength="100" />
 			</svg>
-			<Image src={profile.photoSecondary} alt={alt} width={40} height={40} unoptimized />
+			<Image src={profile.photoSecondary} alt={alt} width={40} height={40} sizes="40px" />
 		</span>
 	);
 }
@@ -35,7 +32,6 @@ export function SiteHeader() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
 	const [instantClose, setInstantClose] = useState(false);
-	const [scrollProgress, setScrollProgress] = useState(0);
 	const shellRef = useRef<HTMLDivElement>(null);
 	const menuButtonRef = useRef<HTMLButtonElement>(null);
 	const resetTransitionFrameRef = useRef<number | undefined>(undefined);
@@ -97,34 +93,44 @@ export function SiteHeader() {
 
 	useEffect(() => {
 		let frame: number | undefined;
+		let scrollableHeight = 0;
+
+		const measureHeight = () => {
+			const root = document.documentElement;
+			scrollableHeight = Math.max(0, root.scrollHeight - root.clientHeight);
+		};
 
 		const updateProgress = () => {
 			frame = undefined;
-			const root = document.documentElement;
-			const scrollableHeight = root.scrollHeight - root.clientHeight;
 			const nextProgress =
 				scrollableHeight > 0
-					? Math.max(0, Math.min(100, (root.scrollTop / scrollableHeight) * 100))
+					? Math.max(0, Math.min(100, (window.scrollY / scrollableHeight) * 100))
 					: 0;
 
-			setScrollProgress(nextProgress);
+			shellRef.current?.style.setProperty('--scroll-progress', nextProgress.toFixed(2));
 		};
 
 		const scheduleUpdate = () => {
 			if (frame === undefined) frame = requestAnimationFrame(updateProgress);
 		};
 
-		scheduleUpdate();
-		window.addEventListener('scroll', scheduleUpdate, { passive: true });
-		window.addEventListener('resize', scheduleUpdate);
+		const handleResize = () => {
+			measureHeight();
+			scheduleUpdate();
+		};
 
-		const resizeObserver = new ResizeObserver(scheduleUpdate);
+		measureHeight();
+		updateProgress();
+		window.addEventListener('scroll', scheduleUpdate, { passive: true });
+		window.addEventListener('resize', handleResize, { passive: true });
+
+		const resizeObserver = new ResizeObserver(handleResize);
 		resizeObserver.observe(document.body);
 
 		return () => {
 			if (frame !== undefined) cancelAnimationFrame(frame);
 			window.removeEventListener('scroll', scheduleUpdate);
-			window.removeEventListener('resize', scheduleUpdate);
+			window.removeEventListener('resize', handleResize);
 			resizeObserver.disconnect();
 		};
 	}, [pathname]);
@@ -134,6 +140,7 @@ export function SiteHeader() {
 			<div
 				ref={shellRef}
 				className="navbar-shell"
+				style={{ '--scroll-progress': 0 } as React.CSSProperties}
 				role={open ? 'dialog' : undefined}
 				aria-modal={open || undefined}
 				aria-label={open ? 'Site navigation' : undefined}
@@ -148,14 +155,14 @@ export function SiteHeader() {
 						}}
 						onTransitionCovered={closeBehindCurtain}
 					>
-						<ScrollProgressAvatar progress={scrollProgress} alt="" />
+						<ScrollProgressAvatar alt="" />
 					</Link>
 					<Link
 						href="/"
 						className="navbar-avatar-link hidden items-center min-[481px]:flex"
 						aria-label="Home"
 					>
-						<ScrollProgressAvatar progress={scrollProgress} alt="M. Kaspul Anwar" />
+						<ScrollProgressAvatar alt="M. Kaspul Anwar" />
 					</Link>
 					<nav
 						aria-label="Primary navigation"

@@ -57,7 +57,3 @@ Produced a practical e-government prototype that demonstrates how digital transf
 | 01  | Document Submission     | Manual Paper    | Cloud Verification | High Priority |
 | 02  | Agency Review Iteration | In-person Desk  | Realtime Pipeline  | Streamlined   |
 | 03  | Citizen Consultation    | 14 Days SLA     | 2 - 3 Days SLA     | 80% Faster    |
-
-## Video Demonstration
-
-https://www.youtube.com/watch?v=jNQXAC9IVRw

@@ -1,5 +1,5 @@
 import type { DescriptionBlock as Description } from '@/content/about';
-import styles from '@/components/styles/interior.module.css';
+import styles from '@/styles/interior.module.css';
 
 export function DescriptionBlock({
 	description

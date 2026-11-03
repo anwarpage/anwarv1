@@ -6,7 +6,7 @@ export const siteSeo = {
 	description:
 		'Personal website of M. Kaspul Anwar featuring machine learning projects, AI applications, technical writing, and professional experience.',
 	locale: 'en_US',
-	image: '/documents/profile.avif',
+	image: '/profile/profile.avif',
 	imageWidth: 671,
 	imageHeight: 671,
 	aliases: [

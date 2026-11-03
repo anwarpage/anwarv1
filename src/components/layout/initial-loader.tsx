@@ -6,11 +6,12 @@ import { useEffect, useRef } from 'react';
 import { initialLoadingLabel, loadingMessages } from '@/content/loader';
 import { profile } from '@/content/site';
 
-const EXIT_DURATION_MS = 320;
-const MINIMUM_DURATION_MS = 1550;
-const MAXIMUM_DURATION_MS = 2800;
-const MESSAGE_REVEAL_DELAY_MS = 350;
-const MESSAGE_FADE_MS = 160;
+const EXIT_DURATION_MS = 240;
+const MINIMUM_DURATION_MS = 450;
+const MAXIMUM_DURATION_MS = 950;
+const MESSAGE_REVEAL_DELAY_MS = 180;
+const MESSAGE_FADE_MS = 120;
+const SESSION_KEY = 'anwar_loader_seen';
 
 function waitForPageLoad(signal: AbortSignal) {
 	if (document.readyState === 'complete') return Promise.resolve();
@@ -30,14 +31,30 @@ export function InitialLoader() {
 	useEffect(() => {
 		const loader = loaderRef.current;
 		if (!loader) return;
+
+		const siteContent = document.getElementById('site-content');
+		let alreadySeen = false;
+		try {
+			alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === '1';
+		} catch {
+			// Ignore sessionStorage restrictions
+		}
+
+		if (alreadySeen) {
+			loader.hidden = true;
+			document.documentElement.classList.remove('app-is-loading');
+			document.body.removeAttribute('aria-busy');
+			siteContent?.removeAttribute('inert');
+			return;
+		}
+
 		loader.hidden = false;
 		loader.classList.remove('app-loader-leaving');
 		const startedAt = performance.now();
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const siteContent = document.getElementById('site-content');
 		const abortController = new AbortController();
 		const minimumDuration = reducedMotion ? 0 : MINIMUM_DURATION_MS;
-		const maximumDuration = reducedMotion ? 400 : MAXIMUM_DURATION_MS;
+		const maximumDuration = reducedMotion ? 200 : MAXIMUM_DURATION_MS;
 		let assetsReady = false;
 		let hasStartedLeaving = false;
 		let progress = 0;
@@ -71,6 +88,11 @@ export function InitialLoader() {
 		const startLeaving = () => {
 			if (hasStartedLeaving || cancelled) return;
 			hasStartedLeaving = true;
+			try {
+				window.sessionStorage.setItem(SESSION_KEY, '1');
+			} catch {
+				// Ignore sessionStorage restrictions
+			}
 			cancelAnimationFrame(animationFrame);
 			window.clearTimeout(completeTimer);
 			window.clearTimeout(deadlineTimer);
@@ -78,32 +100,30 @@ export function InitialLoader() {
 			removeTimer = window.setTimeout(
 				() => {
 					if (cancelled) return;
-					// Keep the server-rendered tree in place while other boundaries hydrate.
 					loader.hidden = true;
 					document.documentElement.classList.remove('app-is-loading');
 					document.body.removeAttribute('aria-busy');
 					siteContent?.removeAttribute('inert');
 				},
-				reducedMotion ? 100 : EXIT_DURATION_MS
+				reducedMotion ? 80 : EXIT_DURATION_MS
 			);
 		};
 
 		const updateRace = (value: number) => {
 			const normalizedValue = Math.min(100, Math.max(0, value));
-			const userPosition = 4 + normalizedValue * 0.88;
-			const duckPosition = Math.min(
-				89,
+			const userProgress = normalizedValue * 0.95;
+			const duckProgress = Math.min(
+				92,
 				Math.max(
-					4,
-					4 +
-						normalizedValue * 0.86 +
+					0,
+					normalizedValue * 0.93 +
 						Math.sin(normalizedValue * 0.13) * 3 -
-						Math.max(0, normalizedValue - 78) * 0.32
+						Math.max(0, normalizedValue - 78) * 0.34
 				)
 			);
 
-			if (userRacerRef.current) userRacerRef.current.style.left = `${userPosition}%`;
-			if (duckRacerRef.current) duckRacerRef.current.style.left = `${duckPosition}%`;
+			userRacerRef.current?.style.setProperty('--racer-progress', userProgress.toFixed(2));
+			duckRacerRef.current?.style.setProperty('--racer-progress', duckProgress.toFixed(2));
 			if (normalizedValue >= 99 && !raceFinished) {
 				raceFinished = true;
 				raceRef.current?.classList.add('app-loader-race-finished');
@@ -118,7 +138,7 @@ export function InitialLoader() {
 			previousFrame = now;
 
 			if (canComplete) {
-				progress = Math.min(100, progress + frameDuration * 0.018);
+				progress = Math.min(100, progress + frameDuration * 0.045);
 			} else {
 				const waitingProgress = minimumDuration
 					? Math.min(92, (elapsed / minimumDuration) * 92)
@@ -128,7 +148,7 @@ export function InitialLoader() {
 
 			updateRace(progress);
 			if (progress >= 100) {
-				completeTimer = window.setTimeout(startLeaving, reducedMotion ? 0 : 180);
+				completeTimer = window.setTimeout(startLeaving, reducedMotion ? 0 : 90);
 				return;
 			}
 			animationFrame = requestAnimationFrame(tick);
@@ -140,7 +160,7 @@ export function InitialLoader() {
 				updateRace(100);
 				startLeaving();
 			},
-			maximumDuration + (reducedMotion ? 0 : 500)
+			maximumDuration + (reducedMotion ? 0 : 250)
 		);
 		const fontsReady = document.fonts?.ready ?? Promise.resolve();
 		void Promise.all([waitForPageLoad(abortController.signal), fontsReady]).then(() => {
@@ -171,7 +191,14 @@ export function InitialLoader() {
 					<div className="app-loader-race-lane">
 						<span ref={userRacerRef} className="app-loader-racer app-loader-racer-user">
 							<span className="app-loader-racer-face">
-								<Image src={profile.photoSecondary} alt="" width={48} height={48} preload />
+								<Image
+									src={profile.photoSecondary}
+									alt=""
+									width={48}
+									height={48}
+									sizes="48px"
+									preload
+								/>
 							</span>
 						</span>
 					</div>

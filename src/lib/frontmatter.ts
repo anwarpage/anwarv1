@@ -234,3 +234,29 @@ export function coerceFrontmatter(
 
 	return result;
 }
+
+/**
+ * Validates URLs from frontmatter to prevent unsafe schemes (`javascript:`, `data:`, `vbscript:`)
+ * or protocol-relative redirects (`//evil.com`). Allows safe root-relative paths (`/path`)
+ * and `http:` / `https:` URLs.
+ */
+export function sanitizeSafeUrl(value: unknown): string | null {
+	if (typeof value !== 'string') return null;
+	const trimmed = value.trim();
+	if (!trimmed) return null;
+
+	if (trimmed.startsWith('/')) {
+		if (trimmed.startsWith('//') || trimmed.startsWith('/\\')) return null;
+		return trimmed;
+	}
+
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+			return parsed.toString();
+		}
+		return null;
+	} catch {
+		return null;
+	}
+}

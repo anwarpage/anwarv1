@@ -4,11 +4,11 @@ import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getPublishedProjectBySlug, getPublishedProjectEntries } from '@/lib/projects-content';
-import { projectDetailCopy } from '@/content/projects/copy';
+import { projectDetailCopy } from '@/content/projects';
 import { MarkdownContent } from '@/components/ui/markdown-content';
 import { GitHubIcon } from '@/components/ui/brand-icons';
-import { ProjectContributors } from '@/components/sections/project-contributors';
-import styles from '@/components/styles/project-detail.module.css';
+import { ProjectContributors } from '@/components/projects/project-contributors';
+import styles from '@/styles/project-detail.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -19,7 +19,28 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const project = getPublishedProjectBySlug((await params).slug);
-	return project ? { title: `${project.title} - Projects`, description: project.description } : {};
+	if (!project) return {};
+	return {
+		title: project.title,
+		description: project.description,
+		alternates: { canonical: `/projects/${project.slug}` },
+		...(project.imageUrl
+			? {
+					openGraph: {
+						title: project.title,
+						description: project.description,
+						url: `/projects/${project.slug}`,
+						images: [{ url: project.imageUrl, width: 1600, height: 900, alt: project.title }]
+					},
+					twitter: {
+						card: 'summary_large_image',
+						title: project.title,
+						description: project.description,
+						images: [project.imageUrl]
+					}
+				}
+			: {})
+	};
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -112,7 +133,7 @@ export default async function ProjectPage({ params }: Props) {
 					</aside>
 
 					{/* Right Column: Main Grid (Navigation, Title, Metadata Row, Visual Showcase & Narrative Canvas) */}
-					<main className={styles.canvas}>
+					<div className={styles.canvas}>
 						{/* Project Header & Top Navigation in Main Grid */}
 						<header className={styles.canvasHeader}>
 							<div className={styles.canvasTopNav}>
@@ -160,7 +181,7 @@ export default async function ProjectPage({ params }: Props) {
 									alt={`${project.title} preview`}
 									width={1600}
 									height={900}
-									priority
+									preload
 									sizes="(min-width: 1200px) 62rem, 100vw"
 									className={styles.showcaseImage}
 								/>
@@ -191,7 +212,7 @@ export default async function ProjectPage({ params }: Props) {
 								</div>
 							</footer>
 						)}
-					</main>
+					</div>
 				</div>
 			</div>
 		</div>

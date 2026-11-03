@@ -33,15 +33,16 @@ src/
   components/
     ui/                 Reusable primitives (icons, duck avatar, markdown renderer)
     layout/             App shell: header, footer, loader, page transitions, scroll reveal
-    sections/           Page-level sections (home hero, projects browser, carousel, etc.)
-    styles/             CSS modules shared across components
+    home/               Home page sections & co-located CSS modules
+    about/              About page components & co-located CSS modules
+    projects/           Projects browser, carousel, contributors & co-located CSS modules
   content/              All site copy and Markdown content — the single content home
-    projects/           Project copy + one .md file per project
-    blog/               Blog copy + one .md file per post
+    projects/           Pure Markdown (.md) project case studies
+    blog/               Pure Markdown (.md) blog metadata entries
   hooks/                Client hooks
-  lib/                  Content loaders, markdown pipeline, and utilities
-  styles/               Global design system (base.css)
-public/                 Images, icons, documents, and favicon files
+  lib/                  Content loaders, local font config, markdown pipeline, and utilities
+  styles/               Global design system (base.css) & shared route CSS modules
+public/                 Static assets (hero, profile, projects, logos, documents, favicon)
 ```
 
 ## Local development
@@ -78,8 +79,8 @@ All copy lives in `src/content/`:
 | Contact copy and channels                       | `src/content/contact.ts`                            |
 | Footer copy                                     | `src/content/footer.ts`                             |
 | 404, error, and loading-screen copy             | `src/content/not-found.ts`, `error.ts`, `loader.ts` |
-| Projects page copy + UI labels                  | `src/content/projects/copy.ts`                      |
-| Blog page copy + UI labels                      | `src/content/blog/copy.ts`                          |
+| Projects page copy + UI labels                  | `src/content/projects.ts`                           |
+| Blog page copy + UI labels                      | `src/content/blog.ts`                               |
 
 The footer version string is read from `package.json` at build time.
 

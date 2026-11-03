@@ -9,6 +9,7 @@ import { InitialLoader } from '@/components/layout/initial-loader';
 import { RevealProvider } from '@/components/layout/reveal';
 import { PageTransitionProvider } from '@/components/layout/page-transition';
 import { escapeScriptJson } from '@/lib/jsonld';
+import { ibmPlexMono, ibmPlexSans, spaceGrotesk } from '@/lib/fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -54,7 +55,10 @@ export const viewport: Viewport = { themeColor: '#3e86ff', width: 'device-width'
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="en" className="app-is-loading">
+		<html
+			lang="en"
+			className={`app-is-loading ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+		>
 			<body>
 				<InitialLoader />
 				<RevealProvider />
