@@ -181,11 +181,12 @@ html.app-is-loading body {
 	position: absolute;
 	z-index: 2;
 	top: 50%;
-	left: calc(4% + (100% - 8%) * var(--racer-progress, 0) / 100);
+	left: 4%;
 	display: block;
 	width: 2.7rem;
 	height: 2.7rem;
-	transform: translate3d(-50%, -50%, 0);
+	transform: translate(-50%, -50%);
+	transition: left 90ms linear;
 	will-change: left;
 }
 
