@@ -5,10 +5,13 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { profile } from '@/content/site';
-import { homeHeroAvatars, homeHeroCopy } from '@/content/home';
+import { homeHeroAvatars, homeHeroCopyByLocale } from '@/content/home';
 import { SocialLinks } from '@/components/ui/social-links';
+import { useLocale } from '@/hooks/use-locale';
 
 export function HomeHero() {
+	const [locale] = useLocale();
+	const copy = homeHeroCopyByLocale[locale];
 	const stageRef = useRef<HTMLElement>(null);
 	const frameRef = useRef<HTMLDivElement>(null);
 
@@ -104,8 +107,8 @@ export function HomeHero() {
 						aria-label={profile.homeHeadline}
 						data-reveal="fade-up"
 					>
-						<span>{homeHeroCopy.titleLines[0]}</span>
-						<em>{homeHeroCopy.titleLines[1]}</em>
+						<span>{copy.titleLines[0]}</span>
+						<em>{copy.titleLines[1]}</em>
 					</h1>
 					<div className="hero-identity" data-reveal="fade-up" data-reveal-delay="100">
 						<div className="hero-avatar-stack" aria-hidden="true">
@@ -126,7 +129,7 @@ export function HomeHero() {
 				</div>
 				<div className="hero-cta-anchor">
 					<Link href="/projects" className="hero-cta">
-						<span>{homeHeroCopy.ctaLabel}</span>
+						<span>{copy.ctaLabel}</span>
 						<span className="hero-cta-icon" aria-hidden="true">
 							<ArrowUpRight size={17} />
 						</span>

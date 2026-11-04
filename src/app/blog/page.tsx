@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { getPublishedBlogPosts } from '@/lib/blog-content';
-import { blogPageCopy } from '@/content/blog';
+import { blogPageCopy, blogPageCopyByLocale } from '@/content/blog';
 import { socialLinks } from '@/content/site';
 import { HomeArtwork } from '@/components/home/home-artwork';
+import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
 
 export const metadata: Metadata = {
@@ -15,18 +16,26 @@ export const metadata: Metadata = {
 export default function BlogPage() {
 	const posts = getPublishedBlogPosts();
 	const medium = socialLinks.find((link) => link.icon === 'medium');
+	const en = blogPageCopyByLocale.en;
+	const id = blogPageCopyByLocale.id;
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
 			<div className={styles.gridBackground} aria-hidden="true" />
 			<header className={`${styles.header} ${styles.blogHeader}`}>
 				<div className={styles.headerCopy}>
-					<p className={styles.label}>{blogPageCopy.label}</p>
+					<p className={styles.label}>
+						<LocaleText en={en.label} id={id.label} />
+					</p>
 					<h1 className={styles.title}>
-						{blogPageCopy.headingLead}
+						<LocaleText en={en.headingLead} id={id.headingLead} />
 						<br />
-						<em>{blogPageCopy.headingEmphasis}</em>
+						<em>
+							<LocaleText en={en.headingEmphasis} id={id.headingEmphasis} />
+						</em>
 					</h1>
-					<p className={styles.intro}>{blogPageCopy.intro}</p>
+					<p className={styles.intro}>
+						<LocaleText en={en.intro} id={id.intro} />
+					</p>
 				</div>
 				<div className={`${styles.headerArt} ${styles.blogArt}`}>
 					<HomeArtwork kind="writing" />
@@ -37,7 +46,10 @@ export default function BlogPage() {
 					<div className={styles.blogCollectionMeta}>
 						<span className={styles.blogCountBadge}>{posts.length}</span>
 						<p className={styles.meta}>
-							{posts.length === 1 ? 'article' : 'articles'} · {blogPageCopy.readOnMediumLabel}
+							<LocaleText
+								en={`${posts.length === 1 ? en.articleSingular : en.articlePlural} · ${en.readOnMediumLabel}`}
+								id={`${posts.length === 1 ? id.articleSingular : id.articlePlural} · ${id.readOnMediumLabel}`}
+							/>
 						</p>
 					</div>
 					{medium && (
@@ -47,7 +59,9 @@ export default function BlogPage() {
 							rel="noopener noreferrer"
 							className={styles.blogFollowLink}
 						>
-							<span>{blogPageCopy.followMediumLabel}</span>
+							<span>
+								<LocaleText en={en.followMediumLabel} id={id.followMediumLabel} />
+							</span>
 							<ArrowUpRight size={15} aria-hidden="true" />
 							<span className="sr-only"> (opens in a new tab)</span>
 						</a>
@@ -74,7 +88,7 @@ export default function BlogPage() {
 									<p className={styles.blogCardDescription}>{post.description}</p>
 									<div className={styles.blogCardFooter}>
 										<span className={styles.blogCardCtaText}>
-											{blogPageCopy.readOnMediumLabel}
+											<LocaleText en={en.readOnMediumLabel} id={id.readOnMediumLabel} />
 											<span className="sr-only"> (opens in a new tab)</span>
 										</span>
 										<span className={styles.blogCardArrow} aria-hidden="true">

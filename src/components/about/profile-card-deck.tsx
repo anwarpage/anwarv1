@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Shuffle } from 'lucide-react';
+import { useLocale } from '@/hooks/use-locale';
 import styles from './profile-card-deck.module.css';
 
 export interface ProfileCardData {
@@ -19,6 +20,7 @@ interface ProfileCardDeckProps {
 }
 
 export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
+	const [locale] = useLocale();
 	const [topIndex, setTopIndex] = useState(0);
 	const [isStageHovered, setIsStageHovered] = useState(false);
 	const stageRef = useRef<HTMLDivElement>(null);
@@ -158,7 +160,15 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 								<span className={styles.cardFooterTag}>
 									{card.cardBadge ?? `Card 0${index + 1}`}
 								</span>
-								<span className={styles.cardFooterHint}>{isTop ? 'In focus' : 'Tap to view'}</span>
+								<span className={styles.cardFooterHint}>
+									{isTop
+										? locale === 'id'
+											? 'Aktif'
+											: 'In focus'
+										: locale === 'id'
+											? 'Ketuk kartu'
+											: 'Tap to view'}
+								</span>
 							</div>
 						</button>
 					);
@@ -170,10 +180,10 @@ export function ProfileCardDeck({ cards }: ProfileCardDeckProps) {
 					type="button"
 					className={styles.shuffleBtn}
 					onClick={cycleNext}
-					aria-label="Shuffle card deck"
+					aria-label={locale === 'id' ? 'Acak kartu profil' : 'Shuffle card deck'}
 				>
 					<Shuffle size={13} aria-hidden="true" />
-					<span>Shuffle cards</span>
+					<span>{locale === 'id' ? 'Acak kartu' : 'Shuffle cards'}</span>
 				</button>
 			</div>
 		</div>

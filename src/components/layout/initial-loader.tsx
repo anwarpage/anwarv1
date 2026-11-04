@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import { DuckSticker } from '@/components/ui/duck-sticker';
 import { useEffect, useRef } from 'react';
-import { initialLoadingLabel, loadingMessages } from '@/content/loader';
+import { initialLoadingLabel, loadingMessagesByLocale } from '@/content/loader';
 import { profile } from '@/content/site';
+import { readLocale } from '@/hooks/use-locale';
 
 const EXIT_DURATION_MS = 320;
 const MINIMUM_DURATION_MS = 1550;
@@ -58,8 +59,8 @@ export function InitialLoader() {
 			messageRef.current?.classList.add('app-loader-message-changing');
 			messageSwapTimer = window.setTimeout(() => {
 				if (!messageRef.current || cancelled) return;
-				messageRef.current.textContent =
-					loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+				const messages = loadingMessagesByLocale[readLocale()];
+				messageRef.current.textContent = messages[Math.floor(Math.random() * messages.length)];
 				messageRef.current.classList.add('app-loader-message-humor');
 				messageRef.current.classList.remove('app-loader-message-changing');
 			}, MESSAGE_FADE_MS);

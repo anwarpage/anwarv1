@@ -1,6 +1,7 @@
 'use client';
 
-import { errorCopy } from '@/content/error';
+import { errorCopyByLocale } from '@/content/error';
+import { useLocale } from '@/hooks/use-locale';
 
 export default function ErrorPage({
 	reset
@@ -8,13 +9,15 @@ export default function ErrorPage({
 	error: Error & { digest?: string };
 	reset: () => void;
 }) {
+	const [locale] = useLocale();
+	const copy = errorCopyByLocale[locale];
 	return (
 		<div className="error-page">
-			<p className="eyebrow">{errorCopy.eyebrow}</p>
-			<h1>{errorCopy.title}</h1>
-			<p>{errorCopy.description}</p>
+			<p className="eyebrow">{copy.eyebrow}</p>
+			<h1>{copy.title}</h1>
+			<p>{copy.description}</p>
 			<button type="button" className="primary-action" onClick={reset}>
-				{errorCopy.retryLabel}
+				{copy.retryLabel}
 			</button>
 		</div>
 	);

@@ -1,4 +1,4 @@
-import { socialLinks } from '@/content/site';
+import { socialLinks, type Locale } from '@/content/site';
 
 export const contactPageCopy = {
 	seoDescription:
@@ -19,17 +19,52 @@ export const contactPageCopy = {
 		'A simple hello is welcome. For collaborations, a few lines about your goal, timeline, and how I could help are a great starting point.'
 } as const;
 
-const descriptions = {
-	linkedin: 'Talk opportunities and connect professionally.',
-	github: 'Explore my code and ongoing experiments.',
-	instagram: 'Say hello beyond the code.'
+export const contactPageCopyByLocale = {
+	en: contactPageCopy,
+	id: {
+		...contactPageCopy,
+		label: 'Kontak',
+		headingLead: 'Kolaborasi yang baik',
+		headingEmphasis: 'dimulai dari sapaan.',
+		intro:
+			'Punya ide proyek, pertanyaan seputar karya saya, atau peluang kolaborasi? Saya sangat terbuka untuk berdiskusi.',
+		emailCardTitle: 'Langsung ke inbox saya.',
+		emailCardBody:
+			'Sedikit konteks akan sangat membantu. Ceritakan singkat tentang ide, tim, atau masalah teknis yang sedang Anda kerjakan.',
+		writeEmailLabel: 'Kirim email',
+		metaLine: 'Berdomisili di {basedIn} · {timezone}',
+		socialNavLabel: 'Kanal lainnya untuk terhubung',
+		promptTitle: 'Bingung mulai dari mana?',
+		promptBody:
+			'Sapaan singkat saja sudah cukup. Untuk kolaborasi proyek atau rekrutmen, Anda bisa menyertakan tujuan, estimasi waktu, dan peran yang dibutuhkan.'
+	}
 } as const;
 
-export const contactChannels = socialLinks
-	.filter((link) => link.icon === 'linkedin' || link.icon === 'github' || link.icon === 'instagram')
-	.map((link) => ({
-		label: link.label,
-		icon: link.icon,
-		href: link.url,
-		description: descriptions[link.icon as keyof typeof descriptions]
-	}));
+const descriptionsByLocale = {
+	en: {
+		linkedin: 'Talk opportunities and connect professionally.',
+		github: 'Explore my code and ongoing experiments.',
+		instagram: 'Say hello beyond the code.'
+	},
+	id: {
+		linkedin: 'Diskusi peluang karier dan koneksi profesional.',
+		github: 'Lihat repositori kode dan eksperimen saya.',
+		instagram: 'Sapa saya di luar aktivitas ngoding.'
+	}
+} as const;
+
+export function getContactChannels(locale: Locale = 'en') {
+	const descriptions = descriptionsByLocale[locale];
+	return socialLinks
+		.filter(
+			(link) => link.icon === 'linkedin' || link.icon === 'github' || link.icon === 'instagram'
+		)
+		.map((link) => ({
+			label: link.label,
+			icon: link.icon,
+			href: link.url,
+			description: descriptions[link.icon as keyof typeof descriptions]
+		}));
+}
+
+export const contactChannels = getContactChannels('en');

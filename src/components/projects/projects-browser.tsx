@@ -7,10 +7,13 @@ import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { DuckNote } from '@/components/ui/duck-note';
 import type { ProjectListItem } from '@/lib/projects-content';
 import { useUrlSearchQuery } from '@/hooks/use-url-search-query';
-import { projectsBrowserCopy } from '@/content/projects';
+import { useLocale } from '@/hooks/use-locale';
+import { projectsBrowserCopyByLocale } from '@/content/projects';
 import styles from '@/styles/interior.module.css';
 
 export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
+	const [locale] = useLocale();
+	const copy = projectsBrowserCopyByLocale[locale];
 	const routeQuery = useUrlSearchQuery();
 	const [editedQuery, setEditedQuery] = useState<string | null>(null);
 	const query = editedQuery ?? routeQuery;
@@ -54,6 +57,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 				[
 					item.title,
 					item.description,
+					item.descriptionId,
 					item.category,
 					item.projectType,
 					...item.tags,
@@ -71,7 +75,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 	return (
 		<section className={styles.projectsSection} aria-label="Project collection">
 			<div className={styles.collectionIntro}>
-				<div className={styles.filters} role="group" aria-label={projectsBrowserCopy.categoryAria}>
+				<div className={styles.filters} role="group" aria-label={copy.categoryAria}>
 					{['all', ...categories].map((value) => (
 						<button
 							key={value}
@@ -79,23 +83,23 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 							aria-pressed={category === value}
 							onClick={() => setCategory(value)}
 						>
-							{value === 'all' ? projectsBrowserCopy.allWorkLabel : value}
+							{value === 'all' ? copy.allWorkLabel : value}
 						</button>
 					))}
 				</div>
 				<p className={styles.meta} role="status">
-					{visible.length} of {projects.length} {projectsBrowserCopy.resultsNoun}
+					{visible.length} {copy.ofWord} {projects.length} {copy.resultsNoun}
 				</p>
 			</div>
 			<div className={styles.toolbar}>
 				<label className={styles.search}>
 					<Search size={18} aria-hidden="true" />
-					<span className="sr-only">{projectsBrowserCopy.searchAria}</span>
+					<span className="sr-only">{copy.searchAria}</span>
 					<input
 						type="search"
 						value={query}
 						onChange={(event) => setEditedQuery(event.target.value)}
-						placeholder={projectsBrowserCopy.searchPlaceholder}
+						placeholder={copy.searchPlaceholder}
 					/>
 				</label>
 				<div className={styles.dropdownWrapper} ref={dropdownRef} onKeyDown={handleKeyDown}>
@@ -105,7 +109,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 						onClick={() => setIsTypeOpen((prev) => !prev)}
 						aria-haspopup="listbox"
 						aria-expanded={isTypeOpen}
-						aria-label={projectsBrowserCopy.typeAria}
+						aria-label={copy.typeAria}
 						aria-controls="project-type-dropdown"
 					>
 						<span className={styles.dropdownTriggerLeading}>
@@ -115,7 +119,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 								aria-hidden="true"
 							/>
 							<span className={styles.dropdownTriggerText}>
-								{type === 'all' ? projectsBrowserCopy.allTypesLabel : type}
+								{type === 'all' ? copy.allTypesLabel : type}
 							</span>
 						</span>
 						<ChevronDown size={16} className={styles.dropdownChevron} aria-hidden="true" />
@@ -126,7 +130,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 						role="listbox"
 						className={styles.dropdownPanel}
 						data-open={isTypeOpen}
-						aria-label={projectsBrowserCopy.typeAria}
+						aria-label={copy.typeAria}
 					>
 						<button
 							type="button"
@@ -138,9 +142,7 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 								setIsTypeOpen(false);
 							}}
 						>
-							<span className={styles.dropdownOptionLabel}>
-								{projectsBrowserCopy.allTypesLabel}
-							</span>
+							<span className={styles.dropdownOptionLabel}>{copy.allTypesLabel}</span>
 							<span className={styles.dropdownOptionMeta}>
 								<span className={styles.dropdownOptionCount}>{projects.length}</span>
 								{type === 'all' && (
@@ -198,9 +200,9 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 										<time dateTime={item.date}>{item.date.slice(0, 4)}</time>
 									</div>
 									<h2>{item.title}</h2>
-									<p>{item.description}</p>
+									<p>{locale === 'id' ? item.descriptionId : item.description}</p>
 									<span className={styles.cardCta}>
-										{projectsBrowserCopy.exploreCta} <ArrowRight size={16} aria-hidden="true" />
+										{copy.exploreCta} <ArrowRight size={16} aria-hidden="true" />
 									</span>
 								</div>
 							</Link>
@@ -209,10 +211,10 @@ export function ProjectsBrowser({ projects }: { projects: ProjectListItem[] }) {
 				</div>
 			) : (
 				<div className={styles.empty}>
-					<DuckNote mood="confused">{projectsBrowserCopy.emptyDuckNote}</DuckNote>
-					<p>{projectsBrowserCopy.emptyHint}</p>
+					<DuckNote mood="confused">{copy.emptyDuckNote}</DuckNote>
+					<p>{copy.emptyHint}</p>
 					<button type="button" className={styles.button} onClick={reset}>
-						{projectsBrowserCopy.resetLabel}
+						{copy.resetLabel}
 					</button>
 				</div>
 			)}

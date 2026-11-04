@@ -1,3 +1,5 @@
+import type { Locale } from '@/content/site';
+
 export type HomeTechItem = {
 	name: string;
 	icon: string;
@@ -59,6 +61,23 @@ export const homeTechGroups = [
 		description: 'A workspace for discovery and delivery.'
 	}
 ] as const;
+
+export const homeTechGroupsByLocale = {
+	en: homeTechGroups,
+	id: [
+		{ id: 'languages', title: 'Languages', description: 'Fondasi utama dari setiap sistem yang saya bangun.' },
+		{
+			id: 'frameworks',
+			title: 'Frameworks & Backend',
+			description: 'Mengubah model eksperimen menjadi produk siap pakai.'
+		},
+		{
+			id: 'tools',
+			title: 'Tools & Platforms',
+			description: 'Ekosistem kerja untuk eksplorasi data dan deployment.'
+		}
+	]
+} as const;
 
 export const homeTechStackItems: readonly HomeTechItem[] = [
 	{
@@ -161,6 +180,15 @@ export const homeHeroCopy = {
 	ctaLabel: 'See My Work'
 } as const;
 
+export const homeHeroCopyByLocale = {
+	en: homeHeroCopy,
+	id: {
+		// Keep iconic hero headline in English so typography and punchline stay sharp.
+		titleLines: ['Where Data', 'Becomes Intelligence'] as const,
+		ctaLabel: 'Lihat Karya Saya'
+	}
+} as const;
+
 export const homeAboutCopy = {
 	titleLead: 'A little',
 	titleEmphasis: 'about me.',
@@ -175,11 +203,38 @@ export const homeAboutCopy = {
 	}
 } as const;
 
+export const homeAboutCopyByLocale = {
+	en: homeAboutCopy,
+	id: {
+		titleLead: 'Sekilas',
+		titleEmphasis: 'tentang saya.',
+		paragraphs: [
+			'Saya {name}, *mahasiswa Teknologi Informasi* di Universitas Islam Negeri Antasari Banjarmasin yang mendalami irisan antara machine learning, data, dan artificial intelligence.',
+			'Fokus saya adalah membangun sistem berbasis data, bereksperimen dengan model machine learning, dan mengolah data kompleks menjadi insight yang aplikatif. Saya tertarik membawa AI melampaui tahap eksperimen menjadi solusi nyata yang bermanfaat.'
+		] as const,
+		linkLabel: 'Selengkapnya tentang saya',
+		stats: {
+			projectsLabel: 'Proyek Pilihan',
+			articlesLabel: 'Artikel Blog'
+		}
+	}
+} as const;
+
 export const homeStackCopy = {
 	titleLead: 'My everyday',
 	titleEmphasis: 'toolkit.',
 	intro: 'The languages, frameworks, and tools I use to move between data, models, and the web.',
 	duckNote: 'My debugging partner has zero dependencies. Just tiny arms.'
+} as const;
+
+export const homeStackCopyByLocale = {
+	en: homeStackCopy,
+	id: {
+		titleLead: 'Toolkit',
+		titleEmphasis: 'sehari-hari.',
+		intro: 'Bahasa pemrograman, framework, dan tools yang saya gunakan untuk menghubungkan data, model, dan aplikasi web.',
+		duckNote: 'Partner debugging saya bebas dependency. Modal tangan mungil saja.'
+	}
 } as const;
 
 export const homeProjectsCopy = {
@@ -189,6 +244,16 @@ export const homeProjectsCopy = {
 	viewAllLabel: 'View all projects'
 } as const;
 
+export const homeProjectsCopyByLocale = {
+	en: homeProjectsCopy,
+	id: {
+		titleLead: 'Dari ide',
+		titleEmphasis: 'menjadi proyek.',
+		intro: 'Berbagai aplikasi, prototipe, dan eksperimen teknis yang telah saya bangun.',
+		viewAllLabel: 'Lihat semua proyek'
+	}
+} as const;
+
 export const homeWritingCopy = {
 	titleLine: 'Writing',
 	titleEmphasis: '& ideas.',
@@ -196,7 +261,24 @@ export const homeWritingCopy = {
 	mediumLinkLabel: 'Find me on Medium',
 	deskLabel: 'From the notebook',
 	readOnMediumLabel: 'Read on Medium',
-	browseAllLabel: 'Browse all writing'
+	browseAllLabel: 'Browse all writing',
+	articleSingular: 'article',
+	articlePlural: 'articles'
+} as const;
+
+export const homeWritingCopyByLocale = {
+	en: homeWritingCopy,
+	id: {
+		titleLine: 'Tulisan',
+		titleEmphasis: '& catatan.',
+		intro: 'Catatan dari proyek, riset, dan hal-hal teknis yang saya pelajari di sepanjang perjalanan.',
+		mediumLinkLabel: 'Temukan saya di Medium',
+		deskLabel: 'Dari buku catatan',
+		readOnMediumLabel: 'Baca di Medium',
+		browseAllLabel: 'Lihat semua tulisan',
+		articleSingular: 'artikel',
+		articlePlural: 'artikel'
+	}
 } as const;
 
 export const homeArtworkSpeech = {
@@ -205,6 +287,24 @@ export const homeArtworkSpeech = {
 	contact: 'I check my email every hour.'
 } as const;
 
+export const homeArtworkSpeechByLocale = {
+	en: homeArtworkSpeech,
+	id: {
+		writing: 'Baca dokumentasinya kok. Nanti.',
+		project: 'Satu commit lagi, janji.',
+		contact: 'Rutin cek inbox setiap jam.'
+	}
+} as const;
+
 export const homeDuckNotes = {
-	network: 'Still training. Me and the model.'
+	network: 'Still training. Me and the model.',
+	networkCaption: 'How a neural network connects the dots.'
+} as const;
+
+export const homeDuckNotesByLocale = {
+	en: homeDuckNotes,
+	id: {
+		network: 'Masih sama-sama belajar—saya dan modelnya.',
+		networkCaption: 'Bagaimana neural network menghubungkan pola.'
+	}
 } as const;

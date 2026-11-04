@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
-import { contactChannels, contactPageCopy } from '@/content/contact';
+import { contactPageCopy, contactPageCopyByLocale, getContactChannels } from '@/content/contact';
 import { profile } from '@/content/site';
 import { SocialIcon } from '@/components/ui/social-icon';
 import { HomeArtwork } from '@/components/home/home-artwork';
+import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
 
 export const metadata: Metadata = {
@@ -13,21 +14,35 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-	const metaLine = contactPageCopy.metaLine
+	const en = contactPageCopyByLocale.en;
+	const id = contactPageCopyByLocale.id;
+	const metaLineEn = en.metaLine
 		.replace('{basedIn}', profile.basedIn)
 		.replace('{timezone}', profile.timezone);
+	const metaLineId = id.metaLine
+		.replace('{basedIn}', profile.basedIn)
+		.replace('{timezone}', profile.timezone);
+	const channelsEn = getContactChannels('en');
+	const channelsId = getContactChannels('id');
+
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
 			<div className={styles.gridBackground} aria-hidden="true" />
 			<header className={`${styles.header} ${styles.contactHeader}`}>
 				<div className={styles.headerCopy}>
-					<p className={styles.label}>{contactPageCopy.label}</p>
+					<p className={styles.label}>
+						<LocaleText en={en.label} id={id.label} />
+					</p>
 					<h1 className={styles.title}>
-						{contactPageCopy.headingLead}
+						<LocaleText en={en.headingLead} id={id.headingLead} />
 						<br />
-						<em>{contactPageCopy.headingEmphasis}</em>
+						<em>
+							<LocaleText en={en.headingEmphasis} id={id.headingEmphasis} />
+						</em>
 					</h1>
-					<p className={styles.intro}>{contactPageCopy.intro}</p>
+					<p className={styles.intro}>
+						<LocaleText en={en.intro} id={id.intro} />
+					</p>
 				</div>
 				<div className={`${styles.headerArt} ${styles.contactArt}`}>
 					<HomeArtwork kind="contact" />
@@ -36,23 +51,30 @@ export default function ContactPage() {
 			<div className={styles.contactGrid}>
 				<section className={styles.emailCard} aria-labelledby="contact-email-title">
 					<div className={styles.emailCardBody}>
-						<h2 id="contact-email-title">{contactPageCopy.emailCardTitle}</h2>
-						<p>{contactPageCopy.emailCardBody}</p>
+						<h2 id="contact-email-title">
+							<LocaleText en={en.emailCardTitle} id={id.emailCardTitle} />
+						</h2>
+						<p>
+							<LocaleText en={en.emailCardBody} id={id.emailCardBody} />
+						</p>
 						<a
 							className={`${styles.button} ${styles.buttonLight}`}
 							href={`mailto:${profile.email}`}
 						>
-							{contactPageCopy.writeEmailLabel} <ArrowUpRight size={17} aria-hidden="true" />
+							<LocaleText en={en.writeEmailLabel} id={id.writeEmailLabel} />{' '}
+							<ArrowUpRight size={17} aria-hidden="true" />
 						</a>
 					</div>
 					<div className={styles.emailCardFooter}>
-						<p className={styles.meta}>{metaLine}</p>
+						<p className={styles.meta}>
+							<LocaleText en={metaLineEn} id={metaLineId} />
+						</p>
 						<span className={styles.emailAddress}>{profile.email}</span>
 					</div>
 				</section>
 				<div className={styles.contactAside}>
 					<nav className={styles.socialList} aria-label={contactPageCopy.socialNavLabel}>
-						{contactChannels.map((channel) => (
+						{channelsEn.map((channel, index) => (
 							<a
 								key={channel.icon}
 								href={channel.href}
@@ -65,7 +87,12 @@ export default function ContactPage() {
 								</span>
 								<div className={styles.socialCopy}>
 									<strong>{channel.label}</strong>
-									<p>{channel.description}</p>
+									<p>
+										<LocaleText
+											en={channel.description}
+											id={channelsId[index]?.description ?? channel.description}
+										/>
+									</p>
 								</div>
 								<span className={styles.socialArrow} aria-hidden="true">
 									<ArrowUpRight size={16} />
@@ -77,8 +104,12 @@ export default function ContactPage() {
 				</div>
 			</div>
 			<section className={styles.prompt} aria-labelledby="contact-prompt-title">
-				<h2 id="contact-prompt-title">{contactPageCopy.promptTitle}</h2>
-				<p>{contactPageCopy.promptBody}</p>
+				<h2 id="contact-prompt-title">
+					<LocaleText en={en.promptTitle} id={id.promptTitle} />
+				</h2>
+				<p>
+					<LocaleText en={en.promptBody} id={id.promptBody} />
+				</p>
 			</section>
 		</div>
 	);

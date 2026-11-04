@@ -1,9 +1,38 @@
+export type Locale = 'en' | 'id';
+
 export const navItems = [
-	{ label: 'About', href: '/about' },
-	{ label: 'Projects', href: '/projects' },
-	{ label: 'Blog', href: '/blog' },
-	{ label: 'Contact', href: '/contact' }
+	{ label: 'About', labelId: 'Tentang', href: '/about' },
+	{ label: 'Projects', labelId: 'Proyek', href: '/projects' },
+	{ label: 'Blog', labelId: 'Blog', href: '/blog' },
+	{ label: 'Contact', labelId: 'Kontak', href: '/contact' }
 ] as const;
+
+export const headerCopy = {
+	en: {
+		homeAria: 'Go to home',
+		primaryNavAria: 'Primary navigation',
+		mobileNavAria: 'Mobile navigation',
+		dialogAria: 'Site navigation',
+		openMenuAria: 'Open menu',
+		closeMenuAria: 'Close menu',
+		menuLabel: 'Menu',
+		closeLabel: 'Close',
+		locationAria: 'Location: Indonesia',
+		languageGroupAria: 'Language selector'
+	},
+	id: {
+		homeAria: 'Ke halaman utama',
+		primaryNavAria: 'Navigasi utama',
+		mobileNavAria: 'Navigasi seluler',
+		dialogAria: 'Navigasi situs',
+		openMenuAria: 'Buka menu',
+		closeMenuAria: 'Tutup menu',
+		menuLabel: 'Menu',
+		closeLabel: 'Tutup',
+		locationAria: 'Lokasi: Indonesia',
+		languageGroupAria: 'Pemilih bahasa'
+	}
+} as const;
 
 export const profile = {
 	name: 'M. Kaspul Anwar',

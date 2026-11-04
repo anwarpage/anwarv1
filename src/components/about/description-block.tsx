@@ -1,4 +1,10 @@
-import type { DescriptionBlock as Description } from '@/content/about';
+'use client';
+
+import {
+	aboutPageCopyByLocale,
+	type DescriptionBlock as Description
+} from '@/content/about';
+import { useLocale } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
 
 export function DescriptionBlock({
@@ -6,6 +12,7 @@ export function DescriptionBlock({
 }: {
 	description: string | string[] | Description[];
 }) {
+	const [locale] = useLocale();
 	if (!description.length) return null;
 	const blocks: Description[] =
 		typeof description === 'string'
@@ -15,7 +22,7 @@ export function DescriptionBlock({
 				: (description as Description[]);
 	return (
 		<details className={styles.details}>
-			<summary>More about this chapter</summary>
+			<summary>{aboutPageCopyByLocale[locale].chapterSummaryLabel}</summary>
 			{blocks.map((block, index) =>
 				typeof block === 'string' ? (
 					<p key={index}>{block}</p>

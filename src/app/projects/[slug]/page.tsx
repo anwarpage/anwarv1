@@ -4,10 +4,11 @@ import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getPublishedProjectBySlug, getPublishedProjectEntries } from '@/lib/projects-content';
-import { projectDetailCopy } from '@/content/projects';
+import { projectDetailCopyByLocale } from '@/content/projects';
 import { MarkdownContent } from '@/components/ui/markdown-content';
 import { GitHubIcon } from '@/components/ui/brand-icons';
 import { ProjectContributors } from '@/components/projects/project-contributors';
+import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/project-detail.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,6 +50,8 @@ export default async function ProjectPage({ params }: Props) {
 	if (!project) notFound();
 
 	const projectHref = project.liveUrl;
+	const en = projectDetailCopyByLocale.en;
+	const id = projectDetailCopyByLocale.id;
 
 	return (
 		<div className={`${styles.page} ${styles.pageWide}`}>
@@ -60,16 +63,22 @@ export default async function ProjectPage({ params }: Props) {
 							{/* 1. Description */}
 							<div className={styles.inspectorSection}>
 								<div className={styles.inspectorSectionHeader}>
-									<span className={styles.metaLabel}>{projectDetailCopy.descriptionHeading}</span>
+									<span className={styles.metaLabel}>
+										<LocaleText en={en.descriptionHeading} id={id.descriptionHeading} />
+									</span>
 								</div>
-								<p className={styles.sidebarDescription}>{project.description}</p>
+								<p className={styles.sidebarDescription}>
+									<LocaleText en={project.description} id={project.descriptionId} />
+								</p>
 							</div>
 
 							{/* 2. Links */}
 							{(projectHref || project.githubUrl) && (
 								<div className={styles.inspectorSection}>
 									<div className={styles.inspectorSectionHeader}>
-										<span className={styles.metaLabel}>{projectDetailCopy.linksHeading}</span>
+										<span className={styles.metaLabel}>
+											<LocaleText en={en.linksHeading} id={id.linksHeading} />
+										</span>
 									</div>
 									<div className={styles.actionGroup}>
 										{projectHref && (
@@ -79,7 +88,9 @@ export default async function ProjectPage({ params }: Props) {
 												rel={projectHref.startsWith('http') ? 'noopener noreferrer' : undefined}
 												className={styles.btnPrimary}
 											>
-												<span className={styles.btnText}>{projectDetailCopy.viewProjectLabel}</span>
+												<span className={styles.btnText}>
+													<LocaleText en={en.viewProjectLabel} id={id.viewProjectLabel} />
+												</span>
 												<span className={styles.btnIconBox} aria-hidden="true">
 													<ArrowUpRight size={14} />
 												</span>
@@ -94,7 +105,9 @@ export default async function ProjectPage({ params }: Props) {
 											>
 												<span className={styles.btnLead}>
 													<GitHubIcon size={15} aria-hidden="true" />
-													<span>{projectDetailCopy.viewGithubLabel}</span>
+													<span>
+														<LocaleText en={en.viewGithubLabel} id={id.viewGithubLabel} />
+													</span>
 												</span>
 												<span className={styles.btnIconBoxSecondary} aria-hidden="true">
 													<ArrowUpRight size={13} />
@@ -116,7 +129,9 @@ export default async function ProjectPage({ params }: Props) {
 							{project.techStack.length > 0 && (
 								<div className={styles.inspectorSection}>
 									<div className={styles.inspectorSectionHeader}>
-										<span className={styles.metaLabel}>{projectDetailCopy.techStackHeading}</span>
+										<span className={styles.metaLabel}>
+											<LocaleText en={en.techStackHeading} id={id.techStackHeading} />
+										</span>
 										<span className={styles.metaCountBadge}>{project.techStack.length}</span>
 									</div>
 									<div className={styles.techTagList}>
@@ -141,7 +156,9 @@ export default async function ProjectPage({ params }: Props) {
 									<span className={styles.backIconWrap} aria-hidden="true">
 										<ArrowLeft size={13} />
 									</span>
-									<span>{projectDetailCopy.backLabel}</span>
+									<span>
+										<LocaleText en={en.backLabel} id={id.backLabel} />
+									</span>
 								</Link>
 								<span className={styles.breadcrumbDivider} aria-hidden="true">
 									/
@@ -154,7 +171,9 @@ export default async function ProjectPage({ params }: Props) {
 							{/* Unboxed Metadata Row: Plain Publish Date on Left, Category & Type Badges on Right */}
 							<div className={styles.metaRow} aria-label="Project specifications">
 								<div className={styles.publishMeta}>
-									<span className={styles.publishKey}>Publish:</span>
+									<span className={styles.publishKey}>
+										<LocaleText en={en.publishKey} id={id.publishKey} />
+									</span>
 									<time dateTime={project.date} className={styles.publishVal}>
 										{project.dateLabel}
 									</time>
@@ -162,11 +181,15 @@ export default async function ProjectPage({ params }: Props) {
 
 								<div className={styles.badgeGroup}>
 									<span className={styles.metaBadge}>
-										<span className={styles.badgeKey}>Category:</span>
+										<span className={styles.badgeKey}>
+											<LocaleText en={en.categoryKey} id={id.categoryKey} />
+										</span>
 										<span className={styles.badgeVal}>{project.category}</span>
 									</span>
 									<span className={`${styles.metaBadge} ${styles.metaBadgeAccent}`}>
-										<span className={styles.badgeKey}>Type:</span>
+										<span className={styles.badgeKey}>
+											<LocaleText en={en.typeKey} id={id.typeKey} />
+										</span>
 										<span className={styles.badgeVal}>{project.projectType}</span>
 									</span>
 								</div>
@@ -197,7 +220,9 @@ export default async function ProjectPage({ params }: Props) {
 						{project.tags.length > 0 && (
 							<footer className={styles.articleFooterTags} aria-label="Project tags">
 								<div className={styles.tagsHeader}>
-									<span className={styles.tagsHeadingLabel}>{projectDetailCopy.tagsHeading}</span>
+									<span className={styles.tagsHeadingLabel}>
+										<LocaleText en={en.tagsHeading} id={id.tagsHeading} />
+									</span>
 									<span className={styles.tagsHeadingLine} aria-hidden="true" />
 								</div>
 								<div className={styles.modernTagList}>

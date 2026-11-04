@@ -10,6 +10,7 @@ import { RevealProvider } from '@/components/layout/reveal';
 import { PageTransitionProvider } from '@/components/layout/page-transition';
 import { escapeScriptJson } from '@/lib/jsonld';
 import { ibmPlexMono, ibmPlexSans, spaceGrotesk } from '@/lib/fonts';
+import { getSiteVersion } from '@/lib/site-version';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 					<div id="site-content" className="min-h-screen">
 						<SiteHeader />
 						<main tabIndex={-1}>{children}</main>
-						<SiteFooter />
+						<SiteFooter version={getSiteVersion()} />
 					</div>
 				</PageTransitionProvider>
 				<Analytics />

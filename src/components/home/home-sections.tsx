@@ -1,10 +1,18 @@
+'use client';
+
 import Image from 'next/image';
 import { NeuralNetwork } from '@/components/home/neural-network';
 import { DuckNote } from '@/components/ui/duck-note';
 import { ArrowUpRight, Code2, Layers3, Wrench } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { profile } from '@/content/site';
-import { homeAboutCopy, homeStackCopy, homeTechGroups, homeTechStackItems } from '@/content/home';
+import {
+	homeAboutCopyByLocale,
+	homeStackCopyByLocale,
+	homeTechGroupsByLocale,
+	homeTechStackItems
+} from '@/content/home';
+import { useLocale } from '@/hooks/use-locale';
 import styles from './home-sections.module.css';
 import ui from '@/styles/home-ui.module.css';
 
@@ -28,6 +36,8 @@ export function HomeAbout({
 	projectCount: number;
 	postCount: number;
 }) {
+	const [locale] = useLocale();
+	const copy = homeAboutCopyByLocale[locale];
 	return (
 		<section className={styles.about} aria-labelledby="home-about-title">
 			<h2
@@ -35,14 +45,14 @@ export function HomeAbout({
 				className={`${ui.title} ${styles.aboutTitle}`}
 				data-reveal="fade-up"
 			>
-				{homeAboutCopy.titleLead} <em>{homeAboutCopy.titleEmphasis}</em>
+				{copy.titleLead} <em>{copy.titleEmphasis}</em>
 			</h2>
 			<div className={styles.aboutCopy} data-reveal="fade-up">
-				{homeAboutCopy.paragraphs.map((paragraph) => (
+				{copy.paragraphs.map((paragraph) => (
 					<p key={paragraph.slice(0, 24)}>{renderInline(paragraph)}</p>
 				))}
 				<Link href={profile.about} className={ui.link}>
-					{homeAboutCopy.linkLabel} <ArrowUpRight size={17} aria-hidden="true" />
+					{copy.linkLabel} <ArrowUpRight size={17} aria-hidden="true" />
 				</Link>
 			</div>
 			<NeuralNetwork />
@@ -50,7 +60,7 @@ export function HomeAbout({
 				<div className={styles.stat}>
 					<dt>
 						<Link href="/projects">
-							{homeAboutCopy.stats.projectsLabel} <ArrowUpRight size={15} aria-hidden="true" />
+							{copy.stats.projectsLabel} <ArrowUpRight size={15} aria-hidden="true" />
 						</Link>
 					</dt>
 					<dd>{String(projectCount).padStart(2, '0')}</dd>
@@ -58,7 +68,7 @@ export function HomeAbout({
 				<div className={styles.stat}>
 					<dt>
 						<Link href="/blog">
-							{homeAboutCopy.stats.articlesLabel} <ArrowUpRight size={15} aria-hidden="true" />
+							{copy.stats.articlesLabel} <ArrowUpRight size={15} aria-hidden="true" />
 						</Link>
 					</dt>
 					<dd>{String(postCount).padStart(2, '0')}</dd>
@@ -71,16 +81,19 @@ export function HomeAbout({
 const groupIcons = { languages: Code2, frameworks: Layers3, tools: Wrench };
 
 export function HomeTechStack() {
+	const [locale] = useLocale();
+	const copy = homeStackCopyByLocale[locale];
+	const groups = homeTechGroupsByLocale[locale];
 	return (
 		<section className={styles.stack} aria-labelledby="home-stack-title">
 			<div className={styles.stackHeading} data-reveal="fade-up">
 				<h2 id="home-stack-title" className={ui.title}>
-					{homeStackCopy.titleLead} <em>{homeStackCopy.titleEmphasis}</em>
+					{copy.titleLead} <em>{copy.titleEmphasis}</em>
 				</h2>
-				<p className={ui.intro}>{homeStackCopy.intro}</p>
+				<p className={ui.intro}>{copy.intro}</p>
 			</div>
 			<div className={styles.groups}>
-				{homeTechGroups.map((group, index) => {
+				{groups.map((group, index) => {
 					const Icon = groupIcons[group.id];
 					return (
 						<article
@@ -120,7 +133,7 @@ export function HomeTechStack() {
 				})}
 			</div>
 			<div className={styles.stackNote} data-reveal="fade">
-				<DuckNote>{homeStackCopy.duckNote}</DuckNote>
+				<DuckNote>{copy.duckNote}</DuckNote>
 			</div>
 		</section>
 	);

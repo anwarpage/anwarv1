@@ -1,6 +1,7 @@
 ---
 title: SIKOPLING - Saluran Interaktif Persetujuan Lingkungan
 description: A public service platform for environmental document submissions, application tracking, and consultations with government agencies.
+description_id: Platform layanan publik digital untuk pengajuan dokumen lingkungan, pelacakan status permohonan, dan konsultasi dengan instansi pemerintah.
 date: 2026-04-01
 projectType: Freelance
 category: Website

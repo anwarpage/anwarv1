@@ -1,6 +1,9 @@
+'use client';
+
 import Image from 'next/image';
-import { projectDetailCopy } from '@/content/projects';
+import { projectDetailCopyByLocale } from '@/content/projects';
 import { profile } from '@/content/site';
+import { useLocale } from '@/hooks/use-locale';
 import styles from '@/styles/project-detail.module.css';
 
 type Contributor = {
@@ -50,6 +53,7 @@ function getInitials(name: string): string {
 }
 
 export function ProjectContributors({ team }: { team: string[] }) {
+	const [locale] = useLocale();
 	if (!team || team.length === 0) return null;
 
 	const contributors: Contributor[] = team.map((rawName) => {
@@ -67,7 +71,7 @@ export function ProjectContributors({ team }: { team: string[] }) {
 	return (
 		<div className={styles.githubContributors}>
 			<div className={styles.githubContributorsHeader}>
-				<span className={styles.metaLabel}>{projectDetailCopy.teamHeading}</span>
+				<span className={styles.metaLabel}>{projectDetailCopyByLocale[locale].teamHeading}</span>
 				<span className={styles.metaCountBadge}>{contributors.length}</span>
 			</div>
 

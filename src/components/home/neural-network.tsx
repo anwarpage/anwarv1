@@ -1,6 +1,9 @@
+'use client';
+
 import { useId } from 'react';
 import { DuckNote } from '@/components/ui/duck-note';
-import { homeDuckNotes } from '@/content/home';
+import { homeDuckNotesByLocale } from '@/content/home';
+import { useLocale } from '@/hooks/use-locale';
 import styles from './home-sections.module.css';
 
 const layers = [
@@ -25,6 +28,8 @@ const connections = layers.slice(0, -1).flatMap((layer, index) => {
 });
 
 export function NeuralNetwork() {
+	const [locale] = useLocale();
+	const notes = homeDuckNotesByLocale[locale];
 	const id = useId();
 	const connectionArrow = `${id}-connection`;
 	const flowArrow = `${id}-flow`;
@@ -107,9 +112,9 @@ export function NeuralNetwork() {
 				</span>
 			</div>
 			<figcaption className={styles.networkCaption}>
-				How a neural network connects the dots.
+				{notes.networkCaption}
 				<div className={styles.networkNote}>
-					<DuckNote mood="focused">{homeDuckNotes.network}</DuckNote>
+					<DuckNote mood="focused">{notes.network}</DuckNote>
 				</div>
 			</figcaption>
 		</figure>

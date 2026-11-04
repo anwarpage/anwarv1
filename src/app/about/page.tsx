@@ -4,17 +4,19 @@ import { Bot, Brain, Download, Globe, MapPin, Server, Sparkles } from 'lucide-re
 import type { LucideIcon } from 'lucide-react';
 import {
 	aboutPageCopy,
-	education,
-	experiences,
-	expertiseAreas,
+	aboutPageCopyByLocale,
+	expertiseAreasByLocale,
+	getEducation,
+	getExperiences,
 	profileCards,
-	shortDescription,
+	shortDescriptionByLocale,
 	type ResumeTimelineItem
 } from '@/content/about';
-import { profile } from '@/content/site';
+import { profile, type Locale } from '@/content/site';
 import { DescriptionBlock } from '@/components/about/description-block';
 import { ProfileCardDeck } from '@/components/about/profile-card-deck';
 import { DuckNote } from '@/components/ui/duck-note';
+import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
 
 export const metadata: Metadata = {
@@ -67,51 +69,52 @@ function Journey({ title, items }: { title: string; items: readonly ResumeTimeli
 	);
 }
 
-export default function AboutPage() {
-	const facts = [
-		{ Icon: MapPin, text: profile.basedIn },
-		{ Icon: Globe, text: profile.languages }
-	];
+function AboutBody({ locale }: { locale: Locale }) {
+	const copy = aboutPageCopyByLocale[locale];
+	const areas = expertiseAreasByLocale[locale];
+	const edu = getEducation(locale);
+	const exp = getExperiences(locale);
 
 	return (
-		<div className={`${styles.page} ${styles.pageWide}`}>
-			<div className={styles.gridBackground} aria-hidden="true" />
+		<>
 			<header className={styles.profile}>
 				<ProfileCardDeck cards={profileCards} />
 
 				<div className={styles.profileCopy}>
-					<p className={styles.label}>{aboutPageCopy.label}</p>
+					<p className={styles.label}>{copy.label}</p>
 					<h1 className={styles.title}>
-						{aboutPageCopy.titleLead}
+						{copy.titleLead}
 						<br />
-						<em>{aboutPageCopy.titleEmphasis}</em>
+						<em>{copy.titleEmphasis}</em>
 					</h1>
-					<p className={styles.intro}>{shortDescription}</p>
+					<p className={styles.intro}>{shortDescriptionByLocale[locale]}</p>
 					<div className={styles.facts}>
-						{facts.map(({ Icon, text }) => (
-							<p className={styles.fact} key={text}>
-								<Icon size={17} aria-hidden="true" />
-								<span>{text}</span>
-							</p>
-						))}
+						<p className={styles.fact}>
+							<MapPin size={17} aria-hidden="true" />
+							<span>{profile.basedIn}</span>
+						</p>
+						<p className={styles.fact}>
+							<Globe size={17} aria-hidden="true" />
+							<span>{copy.languagesValue}</span>
+						</p>
 					</div>
 					<a
 						href="/documents/resume.pdf"
-						download={aboutPageCopy.downloadResumeFileName}
+						download={copy.downloadResumeFileName}
 						className={styles.button}
 					>
 						<Download size={17} aria-hidden="true" />
-						{aboutPageCopy.resumeButtonLabel}
+						{copy.resumeButtonLabel}
 					</a>
 				</div>
 			</header>
 
 			<section className={styles.expertise}>
 				<div className={styles.sectionHead}>
-					<h2>{aboutPageCopy.expertiseHeading}</h2>
+					<h2>{copy.expertiseHeading}</h2>
 				</div>
 				<div className={styles.expertiseGrid}>
-					{expertiseAreas.map((area) => {
+					{areas.map((area) => {
 						const Icon = icons[area.icon] ?? Brain;
 						return (
 							<article key={area.title}>
@@ -126,12 +129,21 @@ export default function AboutPage() {
 				</div>
 			</section>
 
-			<Journey title={aboutPageCopy.journeyTitles.education} items={education} />
-			<Journey title={aboutPageCopy.journeyTitles.experience} items={experiences} />
+			<Journey title={copy.journeyTitles.education} items={edu} />
+			<Journey title={copy.journeyTitles.experience} items={exp} />
 
 			<div className={styles.note}>
-				<DuckNote mood="wink">{aboutPageCopy.duckNote}</DuckNote>
+				<DuckNote mood="wink">{copy.duckNote}</DuckNote>
 			</div>
+		</>
+	);
+}
+
+export default function AboutPage() {
+	return (
+		<div className={`${styles.page} ${styles.pageWide}`}>
+			<div className={styles.gridBackground} aria-hidden="true" />
+			<LocaleText en={<AboutBody locale="en" />} id={<AboutBody locale="id" />} />
 		</div>
 	);
 }

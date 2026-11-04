@@ -20,6 +20,7 @@ import { renderMarkdownToHtml } from '@/lib/markdown';
 const PROJECT_SCHEMA = {
 	title: 'string',
 	description: 'string',
+	description_id: 'string',
 	date: 'string',
 	category: 'string',
 	tags: 'list',
@@ -46,6 +47,7 @@ export type ProjectListItem = {
 	githubUrl: string | null;
 	techStack: string[];
 	description: string;
+	descriptionId: string;
 	featured: boolean;
 };
 
@@ -68,6 +70,9 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
 		const date = asTrimmedString(frontmatter.date) || '1970-01-01';
 		const title = asTrimmedString(frontmatter.title) || titleFromFileStem(file.slug);
+		const description =
+			asTrimmedString(frontmatter.description) ||
+			extractDescription(file.body, 'Project details are available on this page.');
 
 		return {
 			slug: file.slug,
@@ -82,10 +87,8 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			liveUrl: sanitizeSafeUrl(frontmatter.liveUrl),
 			githubUrl: sanitizeSafeUrl(frontmatter.githubUrl),
 			techStack: asStringList(frontmatter.techStack),
-			// Keep older entries readable when no explicit summary has been authored.
-			description:
-				asTrimmedString(frontmatter.description) ||
-				extractDescription(file.body, 'Project details are available on this page.'),
+			description,
+			descriptionId: asTrimmedString(frontmatter.description_id) || description,
 			contentHtml: renderMarkdownToHtml(file.body),
 			featured: frontmatter.featured === true
 		};
@@ -107,6 +110,7 @@ function toListItem(project: InternalProject): ProjectListItem {
 		githubUrl: project.githubUrl,
 		techStack: project.techStack,
 		description: project.description,
+		descriptionId: project.descriptionId,
 		featured: project.featured
 	};
 }
