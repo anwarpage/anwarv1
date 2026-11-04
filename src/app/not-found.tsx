@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { DuckSticker } from '@/components/ui/duck-sticker';
+import { HomeArtwork } from '@/components/home/home-artwork';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFoundCopyByLocale } from '@/content/not-found';
 import { LocaleText } from '@/hooks/use-locale';
@@ -16,18 +16,8 @@ function NotFoundView({ locale }: { locale: Locale }) {
 	const copy = notFoundCopyByLocale[locale];
 	return (
 		<section className={styles.page} aria-labelledby="not-found-title">
-			<div className={styles.illustration} aria-hidden="true">
-				<span className={styles.speech}>{copy.speech}</span>
-				<div className={styles.number}>
-					<span>4</span>
-					<div className={styles.zero}>
-						<div className={styles.duck}>
-							<DuckSticker mood="confused" motion="idle" />
-						</div>
-					</div>
-					<span>4</span>
-				</div>
-				<span className={styles.caption}>{copy.caption}</span>
+			<div className={styles.illustration}>
+				<HomeArtwork kind="error" />
 			</div>
 			<div className={styles.content}>
 				<p className={styles.status}>

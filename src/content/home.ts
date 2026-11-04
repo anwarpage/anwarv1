@@ -282,7 +282,8 @@ export const homeWritingCopyByLocale = {
 export const homeArtworkSpeech = {
 	writing: 'I read the docs. Eventually.',
 	project: 'Just one more commit.',
-	contact: 'I check my email every hour.'
+	contact: 'I check my email every hour.',
+	error: 'Works on my machine.'
 } as const;
 
 export const homeArtworkSpeechByLocale = {
@@ -290,7 +291,8 @@ export const homeArtworkSpeechByLocale = {
 	id: {
 		writing: 'Baca dokumentasinya kok. Nanti.',
 		project: 'Satu commit lagi, janji.',
-		contact: 'Rutin cek inbox setiap jam.'
+		contact: 'Rutin cek inbox setiap jam.',
+		error: 'Di laptop saya jalan kok.'
 	}
 } as const;
 

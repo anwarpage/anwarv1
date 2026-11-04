@@ -32,7 +32,7 @@
 }
 .header {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 15rem;
+	grid-template-columns: minmax(0, 1fr) 17.5rem;
 	align-items: center;
 	gap: 3rem;
 	padding: 2rem 0 3.5rem;
@@ -1058,8 +1058,7 @@
 	.blogArt,
 	.contactArt {
 		width: 100%;
-		max-width: 16.5rem;
-		justify-self: center;
+		max-width: 100%;
 	}
 	.title {
 		font-size: clamp(2.3rem, 10vw, 3.2rem);

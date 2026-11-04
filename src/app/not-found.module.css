@@ -10,68 +10,13 @@
 	padding: 9rem clamp(1.5rem, 5vw, 5rem) 5rem;
 }
 .illustration {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
 	min-width: 0;
-	aspect-ratio: 1.1;
-	border: 1px solid #dce1e8;
-	border-radius: 2rem;
-	background-color: var(--surface);
-	background-image: radial-gradient(#ccd3dd 0.8px, transparent 0.8px);
-	background-size: 20px 20px;
-}
-.speech {
-	position: relative;
-	margin-bottom: 1.75rem;
-	padding: 0.6rem 1.05rem;
-	border-radius: 1rem;
-	background: var(--text);
-	color: #fff;
-	font: 500 clamp(0.72rem, 1.1vw, 0.85rem)/1.45 var(--font-mono);
-	box-shadow: 0 8px 20px -6px rgb(16 35 62 / 0.24);
-}
-.speech::after {
-	content: '';
-	position: absolute;
-	bottom: -5px;
-	left: 50%;
-	width: 11px;
-	height: 11px;
-	background: var(--text);
-	transform: translateX(-50%) rotate(45deg);
-	border-radius: 0 0 2px 0;
-}
-.number {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.025em;
 	width: 100%;
-	color: var(--error-blue);
-	font: 600 clamp(7rem, 15vw, 13rem)/1 var(--font-heading);
-	letter-spacing: -0.09em;
-	padding-right: 0.09em;
+	max-width: 31rem;
+	margin-inline: auto;
 }
-.zero {
-	position: relative;
-	display: grid;
-	place-items: center;
-	flex: 0 0 0.78em;
-	height: 0.91em;
-}
-.duck {
-	width: 100%;
-	transform: rotate(-6deg);
-}
-.caption {
-	margin-top: 2rem;
-	padding-inline: 1rem;
-	color: #4b5563;
-	font: 400 clamp(0.6rem, 0.9vw, 0.75rem)/1.6 var(--font-mono);
-	text-align: center;
+.illustration > div {
+	max-width: 100%;
 }
 .content {
 	min-width: 0;
@@ -153,20 +98,6 @@
 		text-underline-offset: 0.3em;
 	}
 }
-@media (prefers-reduced-motion: no-preference) {
-	.duck {
-		animation: duckNod 2.4s ease-in-out 2;
-	}
-	@keyframes duckNod {
-		0%,
-		100% {
-			transform: translateY(0) rotate(-9deg);
-		}
-		50% {
-			transform: translateY(-5px) rotate(-4deg);
-		}
-	}
-}
 @media (max-width: 760px) {
 	.page {
 		grid-template-columns: 1fr;
@@ -176,17 +107,7 @@
 		padding-block: 7rem 3.5rem;
 	}
 	.illustration {
-		aspect-ratio: 1.55;
-		border-radius: 1.5rem;
-	}
-	.number {
-		font-size: clamp(7rem, 26vw, 10rem);
-	}
-	.speech {
-		margin-bottom: 0.75rem;
-	}
-	.caption {
-		margin-top: 0.85rem;
+		max-width: 100%;
 	}
 	.content {
 		text-align: center;
