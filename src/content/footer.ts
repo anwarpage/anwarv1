@@ -1,5 +1,3 @@
-import type { Locale } from '@/content/site';
-
 export const footerCopy = {
 	status: 'Open For Opportunity',
 	duckSpeech: '200 OK. Say hello.',

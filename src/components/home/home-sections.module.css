@@ -89,10 +89,28 @@
 	stroke: var(--accent);
 	stroke-opacity: 0.65;
 	stroke-width: 1.2;
+	transition: stroke-opacity 360ms ease;
+}
+.networkConnectionsDimmed {
+	stroke-opacity: 0.34;
+}
+.networkConnectionsActive {
+	stroke: #e09f10;
+	stroke-opacity: 0.95;
+	stroke-width: 1.65;
 }
 .networkFlow {
 	stroke: var(--home-network-flow);
 	stroke-width: 1.8;
+}
+.networkFlow path {
+	transition:
+		stroke 320ms ease,
+		stroke-width 320ms ease;
+}
+.networkFlowActive {
+	stroke: #d99000;
+	stroke-width: 2.2;
 }
 .neuronLabel {
 	fill: var(--home-ink);
@@ -103,9 +121,20 @@
 	stroke: var(--home-link);
 	stroke-width: 1.4;
 }
+.networkNodes circle {
+	transition:
+		fill 380ms cubic-bezier(0.22, 1, 0.36, 1),
+		stroke 380ms ease,
+		stroke-width 380ms ease;
+}
 .networkHighlight {
 	fill: #f5b624;
 	stroke: #9a6700;
+	stroke-width: 1.8;
+}
+.networkVisited {
+	fill: #f9d16b;
+	stroke: #b57b05;
 }
 .networkLayers {
 	display: grid;
@@ -114,6 +143,12 @@
 	text-align: center;
 	color: var(--home-ink);
 	font: 500 0.75rem/1.6 var(--font-body);
+}
+.networkLayers > span {
+	transition: color 280ms ease;
+}
+.networkLayerActive {
+	color: #9a6700;
 }
 .networkLayers small {
 	display: block;

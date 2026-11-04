@@ -1,5 +1,3 @@
-import type { Locale } from '@/content/site';
-
 export const blogPageCopy = {
 	seoDescription:
 		'Articles by M. Kaspul Anwar on machine learning, data, and cloud infrastructure. Read the full stories on Medium.',

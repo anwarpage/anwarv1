@@ -1,5 +1,3 @@
-import type { Locale } from '@/content/site';
-
 export const errorCopy = {
 	eyebrow: 'Something went wrong',
 	title: 'Unable to load this page',

@@ -1,5 +1,3 @@
-import type { Locale } from '@/content/site';
-
 export type HomeTechItem = {
 	name: string;
 	icon: string;

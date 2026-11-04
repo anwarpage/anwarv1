@@ -1,5 +1,3 @@
-import type { Locale } from '@/content/site';
-
 export const notFoundCopy = {
 	speech: 'Works on my machine.',
 	caption: 'ERR_PAGE_NOT_FOUND · no cactuses jumped',
