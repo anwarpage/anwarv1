@@ -10,7 +10,7 @@ team: M. Kaspul Anwar, Andri Rahmadani
 image: /projects/neurascan.avif
 githubUrl: https://github.com/AndriRahmadani12/brain-tumor-web-app
 techStack: Python, PyTorch, Mask R-CNN, FastAPI, SvelteKit, TypeScript, PostgreSQL, Docker
-featured: true
+# featured: true
 ---
 
 NeuraScan is an AI-driven web application that detects brain tumors from MRI scans using Mask R-CNN, designed to support early and accessible diagnosis through a practical clinical workflow.
