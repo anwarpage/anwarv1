@@ -30,6 +30,7 @@ export function titleFromFileStem(fileStem: string) {
 }
 
 const MD_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+	timeZone: 'UTC',
 	month: 'short',
 	day: 'numeric',
 	year: 'numeric'

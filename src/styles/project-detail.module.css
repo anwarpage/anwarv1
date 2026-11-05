@@ -24,10 +24,8 @@
 	align-items: start;
 }
 
-/* ── Left Column: Sticky Architectural Inspector Rail ── */
+/* ── Left Column: Architectural Inspector Rail (Synchronized Scroll) ── */
 .sidebar {
-	position: sticky;
-	top: 5.75rem;
 	display: flex;
 	flex-direction: column;
 }
@@ -262,6 +260,73 @@
 .techTag:hover .techTagDot {
 	background: var(--page-blue);
 	transform: scale(1.2);
+}
+
+/* ── Affiliated Institution in Rail (GitHub-Style Metadata List) ── */
+.institutionList {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.institutionItem {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	padding: 0.25rem 0.35rem;
+	margin-inline: -0.35rem;
+	border-radius: 0.45rem;
+	transition: background-color 0.15s ease;
+}
+
+.institutionItem:hover {
+	background-color: #f8fafc;
+}
+
+.institutionIconWrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.35rem;
+	height: 1.35rem;
+	flex-shrink: 0;
+	border-radius: 0.35rem;
+	background: #f1f5f9;
+	color: #64748b;
+	margin-top: 0.1rem;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.institutionItem:hover .institutionIconWrap {
+	background: rgba(40, 107, 213, 0.1);
+	color: var(--page-blue);
+}
+
+.institutionName {
+	font: 500 0.85rem/1.45 var(--font-body);
+	color: #1e293b;
+	letter-spacing: -0.01em;
+	overflow-wrap: break-word;
+	word-break: normal;
+	transition: color 0.15s ease;
+}
+
+.institutionItem:hover .institutionName {
+	color: #0f172a;
+}
+
+.institutionEmpty {
+	display: inline-block;
+	color: #94a3b8;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	font-weight: 500;
+	padding-left: 0.1rem;
 }
 
 /* ── GitHub-Style Contributors in Rail (Preserved Concept) ── */
@@ -651,7 +716,6 @@
 	}
 	.sidebar {
 		order: 2;
-		position: static;
 		width: 100%;
 	}
 }

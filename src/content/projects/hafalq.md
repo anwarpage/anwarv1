@@ -9,6 +9,7 @@ projectType: Freelance
 image: /projects/hafalq.avif
 githubUrl: https://github.com/mkaspulanwar/HafalQ
 team: Wifda Muna Fatihia, M.Tr.Kom., M. Kaspul Anwar, Muhammad Fahrul Bahri, Akhmad Hafidz Ardianto, Muhammad Lutfan
+institution: Fakultas Dakwah dan Ilmu Komunikasi UIN Antasari
 techStack: Flutter, Dart, eQuran API, Aladhan API
 ---
 

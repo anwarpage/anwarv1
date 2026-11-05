@@ -56,6 +56,7 @@ export const projectsBrowserCopyByLocale = {
 export const projectDetailCopy = {
 	backLabel: 'Back to projects',
 	descriptionHeading: 'Description',
+	institutionHeading: 'Affiliated Institution',
 	linksHeading: 'Links',
 	viewProjectLabel: 'View Project',
 	viewGithubLabel: 'View GitHub',
@@ -72,6 +73,7 @@ export const projectDetailCopyByLocale = {
 	id: {
 		backLabel: 'Kembali ke proyek',
 		descriptionHeading: 'Ringkasan',
+		institutionHeading: 'Instansi Terkait',
 		linksHeading: 'Tautan',
 		viewProjectLabel: 'Buka Proyek',
 		viewGithubLabel: 'Lihat GitHub',

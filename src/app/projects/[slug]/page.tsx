@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Building2 } from 'lucide-react';
 import { getPublishedProjectBySlug, getPublishedProjectEntries } from '@/lib/projects-content';
 import { projectDetailCopyByLocale } from '@/content/projects';
 import { MarkdownContent } from '@/components/ui/markdown-content';
@@ -125,7 +125,35 @@ export default async function ProjectPage({ params }: Props) {
 								</div>
 							)}
 
-							{/* 4. Tech Stack */}
+							{/* 4. Affiliated Institution */}
+							<div className={styles.inspectorSection}>
+								<div className={styles.inspectorSectionHeader}>
+									<span className={styles.metaLabel}>
+										<LocaleText en={en.institutionHeading} id={id.institutionHeading} />
+									</span>
+									{project.institution.length > 1 && (
+										<span className={styles.metaCountBadge}>{project.institution.length}</span>
+									)}
+								</div>
+								{project.institution.length > 0 ? (
+									<ul className={styles.institutionList} aria-label="Affiliated institutions">
+										{project.institution.map((inst, index) => (
+											<li key={inst} className={styles.institutionItem}>
+												<span className={styles.institutionIconWrap} aria-hidden="true">
+													<Building2 size={13} />
+												</span>
+												<span className={styles.institutionName}>
+													<LocaleText en={inst} id={project.institutionId[index] ?? inst} />
+												</span>
+											</li>
+										))}
+									</ul>
+								) : (
+									<span className={styles.institutionEmpty}>-</span>
+								)}
+							</div>
+
+							{/* 5. Tech Stack */}
 							{project.techStack.length > 0 && (
 								<div className={styles.inspectorSection}>
 									<div className={styles.inspectorSectionHeader}>

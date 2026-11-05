@@ -30,7 +30,9 @@ const PROJECT_SCHEMA = {
 	liveUrl: 'string',
 	githubUrl: 'string',
 	techStack: 'list',
-	featured: 'boolean'
+	featured: 'boolean',
+	institution: 'list',
+	institution_id: 'list'
 } as const satisfies Record<string, FrontmatterFieldType>;
 
 export type ProjectListItem = {
@@ -49,6 +51,8 @@ export type ProjectListItem = {
 	description: string;
 	descriptionId: string;
 	featured: boolean;
+	institution: string[];
+	institutionId: string[];
 };
 
 export type ProjectDetail = ProjectListItem & {
@@ -65,6 +69,10 @@ function asStringList(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
 	return Array.isArray(value) ? value : [];
 }
 
+function asFilteredList(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
+	return Array.isArray(value) ? value.filter((item) => item && item !== '-') : [];
+}
+
 const allProjects: InternalProject[] = readContentFiles('projects')
 	.map((file) => {
 		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
@@ -73,6 +81,9 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 		const description =
 			asTrimmedString(frontmatter.description) ||
 			extractDescription(file.body, 'Project details are available on this page.');
+		const institution = asFilteredList(frontmatter.institution);
+		const rawInstitutionId = asFilteredList(frontmatter.institution_id);
+		const institutionId = rawInstitutionId.length > 0 ? rawInstitutionId : institution;
 
 		return {
 			slug: file.slug,
@@ -89,6 +100,8 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			techStack: asStringList(frontmatter.techStack),
 			description,
 			descriptionId: asTrimmedString(frontmatter.description_id) || description,
+			institution,
+			institutionId,
 			contentHtml: renderMarkdownToHtml(file.body),
 			featured: frontmatter.featured === true
 		};
@@ -111,7 +124,9 @@ function toListItem(project: InternalProject): ProjectListItem {
 		techStack: project.techStack,
 		description: project.description,
 		descriptionId: project.descriptionId,
-		featured: project.featured
+		featured: project.featured,
+		institution: project.institution,
+		institutionId: project.institutionId
 	};
 }
 

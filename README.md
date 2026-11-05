@@ -120,6 +120,7 @@ featured: true
 | `liveUrl`     | string  | Optional external demo URL             |
 | `githubUrl`   | string  | Optional                               |
 | `techStack`   | list    | Comma-separated                        |
+| `institution` | list    | Comma-separated affiliated institution |
 | `featured`    | boolean | Featured first on the projects page    |
 
 ### Adding a blog post

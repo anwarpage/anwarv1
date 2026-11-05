@@ -1,15 +1,19 @@
 ---
 title: Sumify AI - Meeting Summarizer
-description: An Android app for exploring public policies, submitting aspirations, and voting on proposals through a single participation platform.
-description_id: Aplikasi Android untuk menelusuri kebijakan publik, menyampaikan aspirasi, dan memberikan suara pada usulan kebijakan dalam satu platform partisipatif.
+description: An AI-powered meeting transcription and summarization tool designed to extract key action points and insights from audio recordings.
+description_id: Aplikasi kecerdasan buatan untuk merangkum percakapan rapat dan menghasilkan poin keputusan serta tindak lanjut secara terstruktur.
 date: 2026-09-13
-category: Mobile
-tags: Civic Tech, E-Democracy, Public Policy
+category: Machine Learning
+tags: AI, NLP, Speech Recognition, Summarization
 projectType: Personal
-image: /projects/suara.avif
-githubUrl: https://github.com/mkaspulanwar/SUARA-230104040212-TUGASAKHIR
 team: M. Kaspul Anwar, Andri Rahmadani, Henny Kartika
-techStack: Kotlin, Jetpack Compose, AppWrite, Ktor, Exposed, PostgreSQL, MySQL, JWT
+techStack: Python, Whisper, LLM, FastAPI, Speech-to-Text
 ---
 
-SUMIFY masih dalam proses dokumentasi
+Sumify AI is an intelligent meeting assistant prototype designed to transcribe voice recordings and automatically extract structured discussion summaries, key decisions, and action items.
+
+## Overview
+
+Capture meeting audio, process spoken dialogue through automated speech recognition, and transform lengthy discussions into concise, actionable summaries.
+
+_Dokumentasi teknis lengkap dan arsitektur produk masih dalam proses penyusunan._
