@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
 							</div>
 
 							{/* 2. Links */}
-							{(projectHref || project.githubUrl) && (
+							{(projectHref || project.githubLinks.length > 0) && (
 								<div className={styles.inspectorSection}>
 									<div className={styles.inspectorSectionHeader}>
 										<span className={styles.metaLabel}>
@@ -96,9 +96,10 @@ export default async function ProjectPage({ params }: Props) {
 												</span>
 											</a>
 										)}
-										{project.githubUrl && (
+										{project.githubLinks.map((link, index) => (
 											<a
-												href={project.githubUrl}
+												key={link.url}
+												href={link.url}
 												target="_blank"
 												rel="noopener noreferrer"
 												className={styles.btnSecondary}
@@ -106,14 +107,23 @@ export default async function ProjectPage({ params }: Props) {
 												<span className={styles.btnLead}>
 													<GitHubIcon size={15} aria-hidden="true" />
 													<span>
-														<LocaleText en={en.viewGithubLabel} id={id.viewGithubLabel} />
+														{link.label ? (
+															link.label
+														) : project.githubLinks.length > 1 ? (
+															<LocaleText
+																en={`${en.viewGithubLabel} ${index + 1}`}
+																id={`${id.viewGithubLabel} ${index + 1}`}
+															/>
+														) : (
+															<LocaleText en={en.viewGithubLabel} id={id.viewGithubLabel} />
+														)}
 													</span>
 												</span>
 												<span className={styles.btnIconBoxSecondary} aria-hidden="true">
 													<ArrowUpRight size={13} />
 												</span>
 											</a>
-										)}
+										))}
 									</div>
 								</div>
 							)}

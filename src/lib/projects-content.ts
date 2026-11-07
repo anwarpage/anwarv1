@@ -28,12 +28,17 @@ const PROJECT_SCHEMA = {
 	team: 'team',
 	image: 'string',
 	liveUrl: 'string',
-	githubUrl: 'string',
+	githubUrl: 'list',
 	techStack: 'list',
 	featured: 'boolean',
 	institution: 'list',
 	institution_id: 'list'
 } as const satisfies Record<string, FrontmatterFieldType>;
+
+export type ProjectGithubLink = {
+	url: string;
+	label: string | null;
+};
 
 export type ProjectListItem = {
 	slug: string;
@@ -47,6 +52,7 @@ export type ProjectListItem = {
 	imageUrl: string | null;
 	liveUrl: string | null;
 	githubUrl: string | null;
+	githubLinks: ProjectGithubLink[];
 	techStack: string[];
 	description: string;
 	descriptionId: string;
@@ -73,6 +79,16 @@ function asFilteredList(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
 	return Array.isArray(value) ? value.filter((item) => item && item !== '-') : [];
 }
 
+function asGithubLinks(value: CoercedFrontmatter[keyof CoercedFrontmatter]): ProjectGithubLink[] {
+	return asStringList(value).flatMap((entry) => {
+		const pipeIndex = entry.indexOf('|');
+		const rawLabel = pipeIndex >= 0 ? entry.slice(0, pipeIndex).trim() : '';
+		const rawUrl = pipeIndex >= 0 ? entry.slice(pipeIndex + 1).trim() : entry;
+		const url = sanitizeSafeUrl(rawUrl);
+		return url ? [{ url, label: rawLabel || null }] : [];
+	});
+}
+
 const allProjects: InternalProject[] = readContentFiles('projects')
 	.map((file) => {
 		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
@@ -84,6 +100,7 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 		const institution = asFilteredList(frontmatter.institution);
 		const rawInstitutionId = asFilteredList(frontmatter.institution_id);
 		const institutionId = rawInstitutionId.length > 0 ? rawInstitutionId : institution;
+		const githubLinks = asGithubLinks(frontmatter.githubUrl);
 
 		return {
 			slug: file.slug,
@@ -96,7 +113,8 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			team: asStringList(frontmatter.team),
 			imageUrl: sanitizeSafeUrl(frontmatter.image),
 			liveUrl: sanitizeSafeUrl(frontmatter.liveUrl),
-			githubUrl: sanitizeSafeUrl(frontmatter.githubUrl),
+			githubUrl: githubLinks[0]?.url ?? null,
+			githubLinks,
 			techStack: asStringList(frontmatter.techStack),
 			description,
 			descriptionId: asTrimmedString(frontmatter.description_id) || description,
@@ -121,6 +139,7 @@ function toListItem(project: InternalProject): ProjectListItem {
 		imageUrl: project.imageUrl,
 		liveUrl: project.liveUrl,
 		githubUrl: project.githubUrl,
+		githubLinks: project.githubLinks,
 		techStack: project.techStack,
 		description: project.description,
 		descriptionId: project.descriptionId,

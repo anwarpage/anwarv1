@@ -152,7 +152,7 @@ function escapeHtmlText(value: string): string {
 
 function autoEmbedYouTube(content: string): string {
 	return content.replace(
-		/^\s*(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:\S*)?\s*$/gm,
+		/^[ \t]*(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})(?:\S*)?[ \t\r]*$/gm,
 		'<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/$1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
 	);
 }
