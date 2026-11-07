@@ -709,14 +709,26 @@
 @media (max-width: 1024px) {
 	.projectLayout {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
+		gap: 2.25rem;
 	}
 	.canvas {
+		display: contents;
+	}
+	.canvasHeader {
 		order: 1;
 	}
-	.sidebar {
+	.showcaseFigure {
 		order: 2;
+	}
+	.sidebar {
+		order: 3;
 		width: 100%;
+	}
+	.caseStudySection {
+		order: 4;
+	}
+	.articleFooterTags {
+		order: 5;
 	}
 }
 
@@ -726,7 +738,7 @@
 		padding-bottom: 4.5rem;
 		padding-inline: 1.25rem;
 	}
-	.canvas {
+	.projectLayout {
 		gap: 1.75rem;
 	}
 	.projectTitle {
