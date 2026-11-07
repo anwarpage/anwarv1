@@ -2,7 +2,7 @@
 title: Flappy Bird - C++ Console Edition
 description: A discrete 2D coordinate simulation and real-time state loop built in C++ using Win32 console buffer manipulation and non-blocking I/O.
 description_id: Simulasi koordinat 2D diskrit dan state loop real-time berbasis C++ menggunakan manipulasi buffer konsol Win32 serta pembacaan input non-blocking.
-date: 2024-11-16
+date: 2024-03-30
 category: Software Engineering
 tags: C++, Algorithm & Logic, Coordinate Simulation, Windows API, State Loop
 projectType: Personal
