@@ -61,7 +61,7 @@ export interface SocialLink {
 export const socialLinks = [
 	{
 		label: 'GitHub',
-		url: 'https://github.com/mkaspulanwar',
+		url: 'https://github.com/anwarpage',
 		icon: 'github',
 		external: true
 	},

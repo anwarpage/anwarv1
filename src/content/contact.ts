@@ -43,22 +43,18 @@ export const contactPageCopyByLocale = {
 const descriptionsByLocale = {
 	en: {
 		linkedin: 'Talk opportunities and connect professionally.',
-		github: 'Explore my code and ongoing experiments.',
-		instagram: 'Say hello beyond the code.'
+		github: 'Explore my code and ongoing experiments.'
 	},
 	id: {
 		linkedin: 'Diskusi peluang karier dan koneksi profesional.',
-		github: 'Lihat repositori kode dan eksperimen saya.',
-		instagram: 'Sapa saya di luar aktivitas ngoding.'
+		github: 'Lihat repositori kode dan eksperimen saya.'
 	}
 } as const;
 
 export function getContactChannels(locale: Locale = 'en') {
 	const descriptions = descriptionsByLocale[locale];
 	return socialLinks
-		.filter(
-			(link) => link.icon === 'linkedin' || link.icon === 'github' || link.icon === 'instagram'
-		)
+		.filter((link) => link.icon === 'linkedin' || link.icon === 'github')
 		.map((link) => ({
 			label: link.label,
 			icon: link.icon,
