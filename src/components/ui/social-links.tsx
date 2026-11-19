@@ -1,5 +1,6 @@
 import { socialLinks } from '@/content/site';
 import { SocialIcon } from '@/components/ui/social-icon';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 
 type SocialLinksProps = {
 	ariaLabel: string;
@@ -12,16 +13,16 @@ export function SocialLinks({ ariaLabel, className, linkClassName, iconSize }: S
 	return (
 		<nav className={className} aria-label={ariaLabel}>
 			{socialLinks.map((link) => (
-				<a
+				<ConfirmLink
 					key={link.label}
 					href={link.url}
-					target={link.external ? '_blank' : undefined}
-					rel={link.external ? 'noopener noreferrer' : undefined}
+					label={link.label}
+					icon={link.icon}
 					className={linkClassName}
 					aria-label={link.label}
 				>
 					<SocialIcon icon={link.icon} size={iconSize} />
-				</a>
+				</ConfirmLink>
 			))}
 		</nav>
 	);

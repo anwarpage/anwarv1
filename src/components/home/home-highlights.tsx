@@ -5,13 +5,14 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { HomeArtwork } from '@/components/home/home-artwork';
 import { ProjectCarousel } from '@/components/projects/project-carousel';
-import { socialLinks, type Locale } from '@/content/site';
+import { profile, socialLinks, type Locale } from '@/content/site';
 import type { ProjectListItem } from '@/lib/projects-content';
 import type { BlogListItem } from '@/lib/blog-content';
 import { homeProjectsCopyByLocale, homeWritingCopyByLocale } from '@/content/home';
 import { useLocale } from '@/hooks/use-locale';
 import styles from './home-highlights.module.css';
 import ui from '@/styles/home-ui.module.css';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 
 function ProjectPreview({ project, locale }: { project: ProjectListItem; locale: Locale }) {
 	const summary = locale === 'id' ? project.descriptionId : project.description;
@@ -100,10 +101,10 @@ export function HomeWriting({ posts }: { posts: BlogListItem[] }) {
 				</h2>
 				<p>{copy.intro}</p>
 				{medium && (
-					<a href={medium.url} target="_blank" rel="noopener noreferrer" className={ui.link}>
+					<ConfirmLink href={medium.url} label={profile.name} className={ui.link}>
 						{copy.mediumLinkLabel} <ArrowUpRight size={17} aria-hidden="true" />
 						<span className="sr-only"> (opens in a new tab)</span>
-					</a>
+					</ConfirmLink>
 				)}
 			</div>
 			<div className={styles.readingDesk}>
@@ -116,10 +117,9 @@ export function HomeWriting({ posts }: { posts: BlogListItem[] }) {
 				<div className={styles.articleList}>
 					{posts.slice(0, 5).map((post) => (
 						<article key={post.slug} className={styles.article} data-reveal="fade-up">
-							<a
+							<ConfirmLink
 								href={post.mediumUrl ?? medium?.url ?? '#'}
-								target="_blank"
-								rel="noopener noreferrer"
+								label={post.title}
 								className={styles.articleLink}
 							>
 								<div className={styles.articleBody}>
@@ -133,7 +133,7 @@ export function HomeWriting({ posts }: { posts: BlogListItem[] }) {
 										<span className="sr-only"> (opens in a new tab)</span>
 									</span>
 								</div>
-							</a>
+							</ConfirmLink>
 						</article>
 					))}
 				</div>

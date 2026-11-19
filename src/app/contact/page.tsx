@@ -6,6 +6,7 @@ import { SocialIcon } from '@/components/ui/social-icon';
 import { ContactArtwork } from '@/components/contact/contact-artwork';
 import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 
 export const metadata: Metadata = {
 	title: 'Contact',
@@ -75,11 +76,10 @@ export default function ContactPage() {
 				<div className={styles.contactAside}>
 					<nav className={styles.socialList} aria-label={contactPageCopy.socialNavLabel}>
 						{channelsEn.map((channel, index) => (
-							<a
+							<ConfirmLink
 								key={channel.icon}
 								href={channel.href}
-								target="_blank"
-								rel="noopener noreferrer"
+								label={channel.label}
 								className={styles.socialLink}
 							>
 								<span className={styles.socialMark} data-brand={channel.icon}>
@@ -98,7 +98,7 @@ export default function ContactPage() {
 									<ArrowUpRight size={16} />
 								</span>
 								<span className="sr-only"> (opens in a new tab)</span>
-							</a>
+							</ConfirmLink>
 						))}
 					</nav>
 				</div>

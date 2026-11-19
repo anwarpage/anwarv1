@@ -9,6 +9,7 @@ import { navItems, profile, socialLinks } from '@/content/site';
 import { footerCopyByLocale } from '@/content/footer';
 import { useLocale } from '@/hooks/use-locale';
 import styles from './site-footer.module.css';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 
 export function SiteFooter({ version }: { version: string }) {
 	const [locale] = useLocale();
@@ -56,17 +57,16 @@ export function SiteFooter({ version }: { version: string }) {
 					<h3>{copy.connectTitle}</h3>
 					<nav className={styles.socials} aria-label="Footer social links">
 						{socialLinks.map((link) => (
-							<a
+							<ConfirmLink
 								key={link.icon}
 								href={link.url}
-								target="_blank"
-								rel="noopener noreferrer"
+								label={link.label}
 								data-brand={link.icon}
 								aria-label={`${link.label} (opens in a new tab)`}
 								title={link.label}
 							>
 								<SocialIcon icon={link.icon} size={21} branded />
-							</a>
+							</ConfirmLink>
 						))}
 					</nav>
 				</div>

@@ -10,6 +10,7 @@ import { GitHubIcon } from '@/components/ui/brand-icons';
 import { ProjectContributors } from '@/components/projects/project-contributors';
 import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/project-detail.module.css';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -82,10 +83,9 @@ export default async function ProjectPage({ params }: Props) {
 									</div>
 									<div className={styles.actionGroup}>
 										{projectHref && (
-											<a
+											<ConfirmLink
 												href={projectHref}
-												target={projectHref.startsWith('http') ? '_blank' : undefined}
-												rel={projectHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+												label={project.title}
 												className={styles.btnPrimary}
 											>
 												<span className={styles.btnText}>
@@ -94,14 +94,13 @@ export default async function ProjectPage({ params }: Props) {
 												<span className={styles.btnIconBox} aria-hidden="true">
 													<ArrowUpRight size={14} />
 												</span>
-											</a>
+											</ConfirmLink>
 										)}
 										{project.githubLinks.map((link, index) => (
-											<a
+											<ConfirmLink
 												key={link.url}
 												href={link.url}
-												target="_blank"
-												rel="noopener noreferrer"
+												label={link.label ? `${project.title} (${link.label})` : project.title}
 												className={styles.btnSecondary}
 											>
 												<span className={styles.btnLead}>
@@ -122,7 +121,7 @@ export default async function ProjectPage({ params }: Props) {
 												<span className={styles.btnIconBoxSecondary} aria-hidden="true">
 													<ArrowUpRight size={13} />
 												</span>
-											</a>
+											</ConfirmLink>
 										))}
 									</div>
 								</div>

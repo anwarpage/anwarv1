@@ -90,3 +90,8 @@ export const socialLinks = [
 		external: true
 	}
 ] as const satisfies readonly SocialLink[];
+
+export const leaveSiteCopyByLocale = {
+	en: { titleLead: 'Continue to', note: 'Opens in a new tab', cancel: 'Cancel', confirm: 'Continue' },
+	id: { titleLead: 'Lanjut ke', note: 'Dibuka di tab baru', cancel: 'Batal', confirm: 'Lanjutkan' }
+} as const satisfies Record<Locale, Record<string, string>>;

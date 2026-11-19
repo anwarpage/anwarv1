@@ -1,0 +1,204 @@
+/* Leave-site confirmation used by ConfirmLink. Self-contained: no page tokens required. */
+.dialog {
+	width: min(calc(100% - 2rem), 25rem);
+	margin: auto; /* global reset zeroes margins, which breaks native dialog centering */
+	padding: 1.35rem 1.35rem 1.1rem;
+	border: 1px solid #e6e8ec;
+	border-radius: 1.1rem;
+	background: #ffffff;
+	color: #0f172a;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.06),
+		0 18px 48px -16px rgba(15, 23, 42, 0.28);
+}
+
+.dialog[open] {
+	animation: dialogIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dialog::backdrop {
+	background: rgba(15, 23, 42, 0.32);
+}
+
+.title {
+	margin: 0;
+	font: 600 1.05rem/1.35 var(--font-heading, system-ui, sans-serif);
+	letter-spacing: -0.01em;
+}
+
+.domain {
+	color: #3e86ff;
+}
+
+/* What is being opened: brand mark + name + path */
+.target {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding: 0.7rem 0.75rem;
+	border-radius: 0.8rem;
+	background: #f5f6f8;
+}
+
+.mark {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 0.6rem;
+	background: #ffffff;
+	color: #0f172a;
+	box-shadow: 0 0 0 1px #e6e8ec;
+}
+
+.targetText {
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+	min-width: 0;
+}
+
+.targetText strong {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	font: 600 0.88rem/1.35 var(--font-heading, system-ui, sans-serif);
+	color: #0f172a;
+}
+
+.targetText span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font: 400 0.75rem/1.4 var(--font-mono, ui-monospace, monospace);
+	color: #64748b;
+}
+
+.footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: 1.1rem;
+}
+
+.note {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font: 400 0.75rem/1.3 var(--font-body, system-ui, sans-serif);
+	color: #94a3b8;
+}
+
+.actions {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.cancel,
+.confirm {
+	height: 2.4rem;
+	padding: 0 1.05rem;
+	border-radius: 999px;
+	font: 600 0.84rem/1 var(--font-heading, system-ui, sans-serif);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		transform 0.15s ease;
+}
+
+.cancel {
+	border: 0;
+	background: transparent;
+	color: #475569;
+}
+
+.cancel:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+.confirm {
+	border: 0;
+	background: #3e86ff;
+	color: #ffffff;
+}
+
+.confirm:hover {
+	background: #2f76ef;
+}
+
+.confirm:active {
+	transform: scale(0.97);
+}
+
+.cancel:focus-visible,
+.confirm:focus-visible {
+	outline: 2px solid #3e86ff;
+	outline-offset: 2px;
+}
+
+/* Phones: bottom sheet with thumb-sized, full-width buttons */
+@media (max-width: 520px) {
+	.dialog {
+		width: 100%;
+		max-width: none;
+		margin: auto 0 0;
+		padding: 1.35rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));
+		border: 0;
+		border-radius: 1.25rem 1.25rem 0 0;
+	}
+
+	.dialog[open] {
+		animation-name: sheetIn;
+		animation-duration: 0.26s;
+	}
+
+	.footer {
+		flex-direction: column-reverse;
+		align-items: stretch;
+		gap: 0.85rem;
+	}
+
+	.note {
+		justify-content: center;
+	}
+
+	.actions {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.cancel,
+	.confirm {
+		height: 2.9rem;
+	}
+
+	.cancel {
+		background: #f1f5f9;
+		color: #0f172a;
+	}
+}
+
+@keyframes dialogIn {
+	from {
+		opacity: 0;
+		transform: translateY(4px) scale(0.98);
+	}
+}
+
+@keyframes sheetIn {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dialog[open] {
+		animation: none;
+	}
+}

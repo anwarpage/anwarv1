@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { getPublishedBlogPosts } from '@/lib/blog-content';
 import { blogPageCopy, blogPageCopyByLocale } from '@/content/blog';
-import { socialLinks } from '@/content/site';
+import { profile, socialLinks } from '@/content/site';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 import { HomeArtwork } from '@/components/home/home-artwork';
 import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
@@ -53,10 +54,9 @@ export default function BlogPage() {
 						</p>
 					</div>
 					{medium && (
-						<a
+						<ConfirmLink
 							href={medium.url}
-							target="_blank"
-							rel="noopener noreferrer"
+							label={profile.name}
 							className={styles.blogFollowLink}
 						>
 							<span>
@@ -64,16 +64,15 @@ export default function BlogPage() {
 							</span>
 							<ArrowUpRight size={15} aria-hidden="true" />
 							<span className="sr-only"> (opens in a new tab)</span>
-						</a>
+						</ConfirmLink>
 					)}
 				</div>
 				<div className={`${styles.cards} ${styles.blogCards}`}>
 					{posts.map((post, index) => (
 						<article className={`${styles.card} ${styles.blogCard}`} key={post.slug}>
-							<a
+							<ConfirmLink
 								href={post.mediumUrl ?? medium?.url ?? '#'}
-								target="_blank"
-								rel="noopener noreferrer"
+								label={post.title}
 								className={`${styles.cardLink} ${styles.blogCardLink}`}
 							>
 								<div className={styles.blogCardBody}>
@@ -96,7 +95,7 @@ export default function BlogPage() {
 										</span>
 									</div>
 								</div>
-							</a>
+							</ConfirmLink>
 						</article>
 					))}
 				</div>

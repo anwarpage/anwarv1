@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { ConfirmLink } from '@/components/ui/confirm-link';
 import { projectDetailCopyByLocale } from '@/content/projects';
 import { profile } from '@/content/site';
 import { useLocale } from '@/hooks/use-locale';
@@ -123,15 +124,14 @@ export function ProjectContributors({ team }: { team: ProjectMember[] }) {
 					return (
 						<li key={member.name} className={styles.githubContributorItem}>
 							{member.githubUrl ? (
-								<a
+								<ConfirmLink
 									href={member.githubUrl}
-									target="_blank"
-									rel="noopener noreferrer"
+									label={member.name}
 									className={styles.githubContributorRow}
 									title={member.githubUrl}
 								>
 									{content}
-								</a>
+								</ConfirmLink>
 							) : (
 								<button
 									type="button"
