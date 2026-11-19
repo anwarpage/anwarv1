@@ -92,7 +92,7 @@ export function HomeWriting({ posts }: { posts: BlogListItem[] }) {
 		<section className={styles.writing} aria-labelledby="home-writing-title">
 			<div className={styles.writingIntro} data-reveal="fade-up">
 				<div className={styles.writingAccent}>
-					<HomeArtwork kind="writing" inverted />
+					<HomeArtwork kind="writing" />
 				</div>
 				<h2 id="home-writing-title" className={ui.title}>
 					{copy.titleLine}

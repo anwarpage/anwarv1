@@ -279,23 +279,6 @@ export const homeWritingCopyByLocale = {
 	}
 } as const;
 
-export const homeArtworkSpeech = {
-	writing: 'I read the docs. Eventually.',
-	project: 'Just one more commit.',
-	contact: 'I check my email every hour.',
-	error: 'Works on my machine.'
-} as const;
-
-export const homeArtworkSpeechByLocale = {
-	en: homeArtworkSpeech,
-	id: {
-		writing: 'Baca dokumentasinya kok. Nanti.',
-		project: 'Satu commit lagi, janji.',
-		contact: 'Rutin cek inbox setiap jam.',
-		error: 'Di laptop saya jalan kok.'
-	}
-} as const;
-
 export const homeDuckNotes = {
 	network: 'Still training. Me and the model.',
 	networkCaption: 'How a neural network connects the dots.'

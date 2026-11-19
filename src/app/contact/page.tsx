@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { contactPageCopy, contactPageCopyByLocale, getContactChannels } from '@/content/contact';
 import { profile } from '@/content/site';
 import { SocialIcon } from '@/components/ui/social-icon';
-import { ContactArtwork } from '@/components/contact/contact-artwork';
+import { HomeArtwork } from '@/components/home/home-artwork';
 import { LocaleText } from '@/hooks/use-locale';
 import styles from '@/styles/interior.module.css';
 import { ConfirmLink } from '@/components/ui/confirm-link';
@@ -46,7 +46,7 @@ export default function ContactPage() {
 					</p>
 				</div>
 				<div className={`${styles.headerArt} ${styles.contactArt}`}>
-					<ContactArtwork />
+					<HomeArtwork kind="contact" />
 				</div>
 			</header>
 			<div className={styles.contactGrid}>
