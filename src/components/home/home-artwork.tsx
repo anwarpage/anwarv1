@@ -23,13 +23,6 @@ const FRAME = { x: 44, y: 36, w: 288, h: 172, r: 28 };
 const INNER = { x: 52, y: 44, w: 272, h: 156, r: 21 };
 const FRAME_TILT = 'rotate(-3 188 122)';
 
-/* Rounded "pill" cloud */
-function Cloud({ x, y, w, h = 15 }: { x: number; y: number; w: number; h?: number }) {
-	return (
-		<rect x={x} y={y} width={w} height={h} rx={h / 2} fill={PAPER} stroke={INK} strokeWidth="3" />
-	);
-}
-
 /* ── Stickers around the frame ───────────────────────────────
    White die-cut halo + solid ink shadow, slightly rotated. */
 function Sticker({
@@ -188,680 +181,182 @@ function Stickers({ kind }: { kind: ArtworkKind }) {
 }
 
 /* ── Scenes (drawn inside INNER) ───────────────────────────────
-   Each scene tells what its page is about; the dino holds the one prop
-   that carries the idea. Prop coordinates are in the dino's own space
-   (raised hand of DINO_WAVE_BODY sits around x 80, y 52). */
+   One large object per scene carries the idea; the dino holds or uses it.
+   Props sit in the dino's own space (raised hand of DINO_WAVE_BODY ≈ x 80, y 52)
+   and are drawn in front of the body. */
 
-const STEEL = '#c9d3e3';
 const NAVY = '#1d4ed8';
+const STEEL = '#c9d3e3';
 
-function DinoShadow({ cx, cy, rx }: { cx: number; cy: number; rx: number }) {
-	return <ellipse cx={cx} cy={cy} rx={rx} ry="4.5" fill="rgb(16 35 62 / 0.22)" />;
+/* Places the mascot on the scene floor (feet at y ≈ 186). */
+function SceneDino({ eye, children }: { eye: ReactNode; children?: ReactNode }) {
+	return (
+		<g transform="translate(66 86) scale(0.95)">
+			<ellipse cx="51" cy="105" rx="26" ry="4.5" fill="rgb(16 35 62 / 0.22)" />
+			<g className={styles.dinoIdle}>
+				<path d={DINO_WAVE_BODY} fill={DINO_BLUE} stroke={INK} strokeWidth="4.6" strokeLinejoin="round" strokeLinecap="round" paintOrder="stroke" />
+				{eye}
+				{children}
+			</g>
+		</g>
+	);
 }
 
-function gridPath(step: number) {
-	let d = '';
-	for (let x = INNER.x + 8; x < INNER.x + INNER.w; x += step)
-		d += `M ${x} ${INNER.y} V ${INNER.y + INNER.h} `;
-	for (let y = INNER.y + 8; y < INNER.y + INNER.h; y += step)
-		d += `M ${INNER.x} ${y} H ${INNER.x + INNER.w} `;
-	return d;
+function Floor({ fill }: { fill: string }) {
+	return <rect x={46} y={186} width={290} height={22} fill={fill} stroke={INK} strokeWidth="3" />;
 }
 
-/* PROJECTS — a product workshop: web, data and mobile blocks being assembled. */
+/* PROJECTS — an app being assembled; the dino brings the missing feature block. */
 function ProjectScene() {
 	return (
 		<>
 			<rect x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="#dbe8ff" />
-			<path d={gridPath(16)} stroke="#c3d6fb" strokeWidth="1.2" />
-			<rect x={46} y={177} width={290} height={30} fill="#ffcf5c" stroke={INK} strokeWidth="3" />
-			<path
-				d="M 112 186 H 134 M 300 186 H 318 M 236 194 H 258"
-				stroke={INK}
-				strokeWidth="2.4"
-				strokeLinecap="round"
-				opacity="0.3"
-			/>
+			<Floor fill="#ffcf5c" />
 
-			<g className={styles.tower}>
-				{/* Web: browser window */}
-				<rect
-					x={178}
-					y={124}
-					width={112}
-					height={53}
-					rx={7}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="3"
-				/>
-				<path
-					d="M 185 124 H 283 A 7 7 0 0 1 290 131 V 137 H 178 V 131 A 7 7 0 0 1 185 124 Z"
-					fill={CORAL}
-					stroke={INK}
-					strokeWidth="3"
-					strokeLinejoin="round"
-				/>
-				<circle cx={187} cy={130.5} r={2.2} fill={PAPER} />
-				<circle cx={195} cy={130.5} r={2.2} fill={PAPER} />
-				<circle cx={203} cy={130.5} r={2.2} fill={PAPER} />
-				<rect
-					x={188}
-					y={145}
-					width={28}
-					height={23}
-					rx={4}
-					fill={DINO_BLUE}
-					stroke={INK}
-					strokeWidth="2.6"
-				/>
-				<circle cx={197} cy={152} r={2.8} fill={PAPER} />
-				<path d="M 191 166 L 200 157.5 L 205.5 162.5 L 209 159.5 L 214 166 Z" fill={PAPER} />
-				<path
-					d="M 224 149 H 278 M 224 157 H 270 M 224 165 H 252"
-					stroke={INK}
-					strokeWidth="2.6"
-					strokeLinecap="round"
-				/>
+			<rect x={196} y={62} width={122} height={114} rx={10} fill={PAPER} stroke={INK} strokeWidth="3" />
+			<path d="M 206 62 H 308 A 10 10 0 0 1 318 72 V 78 H 196 V 72 A 10 10 0 0 1 206 62 Z" fill={CORAL} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+			<circle cx={206} cy={70} r={2.4} fill={PAPER} />
+			<circle cx={214} cy={70} r={2.4} fill={PAPER} />
+			<circle cx={222} cy={70} r={2.4} fill={PAPER} />
 
-				{/* Data: chart card */}
-				<rect
-					x={196}
-					y={86}
-					width={72}
-					height={38}
-					rx={7}
-					fill={GOLD}
-					stroke={INK}
-					strokeWidth="3"
-				/>
-				<rect
-					x={206}
-					y={104}
-					width={10}
-					height={12}
-					rx={2}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.4"
-				/>
-				<rect
-					x={222}
-					y={98}
-					width={10}
-					height={18}
-					rx={2}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.4"
-				/>
-				<rect
-					x={238}
-					y={92}
-					width={10}
-					height={24}
-					rx={2}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.4"
-				/>
-				<path
-					d="M 254 108 L 260 98 M 256 97 H 260.5 V 101.5"
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					fill="none"
-				/>
-			</g>
+			<rect x={204} y={86} width={49} height={33} rx={6} fill={NAVY} stroke={INK} strokeWidth="2.6" />
+			<circle cx={216} cy={96} r={3.4} fill={PAPER} />
+			<path d="M 208 115 L 222 101 L 231 110 L 237 104 L 249 115 Z" fill={PAPER} />
+			<rect x={261} y={86} width={49} height={33} rx={6} fill={GOLD} stroke={INK} strokeWidth="2.6" />
+			<rect x={270} y={102} width={8} height={11} rx={2} fill={PAPER} stroke={INK} strokeWidth="2" />
+			<rect x={282} y={96} width={8} height={17} rx={2} fill={PAPER} stroke={INK} strokeWidth="2" />
+			<rect x={294} y={91} width={8} height={22} rx={2} fill={PAPER} stroke={INK} strokeWidth="2" />
+			<rect x={261} y={127} width={49} height={33} rx={6} fill="#f2f6ff" stroke={INK} strokeWidth="2.6" />
+			<circle cx={272} cy={138} r={4.5} fill={CORAL} stroke={INK} strokeWidth="2" />
+			<path d="M 281 137 H 302 M 268 150 H 302" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
+			<rect className={styles.slot} x={204} y={127} width={49} height={33} rx={6} fill="#eef3ff" stroke={INK} strokeWidth="2.2" strokeDasharray="5 4" />
 
-			{/* Mobile: phone being set on top */}
-			<g className={styles.phoneDrop}>
-				<path
-					d="M 216 62 H 224 M 213 72 H 222 M 266 58 H 274"
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinecap="round"
-				/>
-				<g transform="translate(244 66) rotate(9)">
-					<rect
-						x={-11.5}
-						y={-19}
-						width={23}
-						height={38}
-						rx={5.5}
-						fill={NAVY}
-						stroke={INK}
-						strokeWidth="3"
-					/>
-					<rect
-						x={-8}
-						y={-13.5}
-						width={16}
-						height={26}
-						rx={2.5}
-						fill={PAPER}
-						stroke={INK}
-						strokeWidth="2"
-					/>
-					<rect x={-3.5} y={-17} width={7} height={2} rx={1} fill={PAPER} />
-					<rect x={-5} y={-9.5} width={10} height={6} rx={2} fill={CORAL} />
-					<path
-						d="M -5 0 H 5 M -5 4.5 H 1.5"
-						stroke={INK}
-						strokeWidth="1.8"
-						strokeLinecap="round"
-					/>
+			<SceneDino eye={<path d="M60 20L68 22V26.5H60Z" fill="#ffffff" stroke={INK} strokeWidth="1.4" />}>
+				<g className={styles.carry}>
+					<rect x={80} y={45} width={52} height={35} rx={7} fill={GREEN} stroke={INK} strokeWidth="3" />
+					<rect x={93} y={56} width={27} height={13} rx={6.5} fill={PAPER} stroke={INK} strokeWidth="2.6" />
+					<circle cx={113.5} cy={62.5} r={4.4} fill={GREEN} stroke={INK} strokeWidth="2.6" />
 				</g>
-			</g>
-
-			<g transform="translate(66, 76) scale(0.95)">
-				<DinoShadow cx={52} cy={105} rx={26} />
-				<g className={styles.projectDino}>
-					<path
-						d={DINO_WAVE_BODY}
-						fill={DINO_BLUE}
-						stroke={INK}
-						strokeWidth="4.6"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-						paintOrder="stroke"
-					/>
-					<path d="M60 20L68 22V26.5H60Z" fill="#ffffff" stroke={INK} strokeWidth="1.4" />
-					{/* Hammer, gripped in the raised hand */}
-					<g className={styles.hammer}>
-						<g transform="translate(80 56) rotate(58)">
-							<rect
-								x={-2.6}
-								y={-28}
-								width={5.2}
-								height={31}
-								rx={2.6}
-								fill="#e3a868"
-								stroke={INK}
-								strokeWidth="2.2"
-							/>
-							<path
-								d="M -9 -36 H 8 A 3 3 0 0 1 11 -33 V -27 A 3 3 0 0 1 8 -24 H -9 C -12 -24 -14 -27 -14 -30 C -14 -33 -12 -36 -9 -36 Z"
-								fill={STEEL}
-								stroke={INK}
-								strokeWidth="2.4"
-								strokeLinejoin="round"
-							/>
-							<path
-								d="M -9 -32 H 6"
-								stroke={PAPER}
-								strokeWidth="1.8"
-								strokeLinecap="round"
-								opacity="0.8"
-							/>
-						</g>
-					</g>
-					{/* Hard hat */}
-					<g className={styles.hat}>
-						<path
-							d="M 55 14 C 56 3 66 -1 75 -1 C 85 -1 93 4 94 13 Z"
-							fill={GOLD}
-							stroke={INK}
-							strokeWidth="2.6"
-							strokeLinejoin="round"
-						/>
-						<path d="M 75 -1 V 11" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-						<rect
-							x={50}
-							y={11.5}
-							width={49}
-							height={4.5}
-							rx={2}
-							fill={GOLD}
-							stroke={INK}
-							strokeWidth="2.4"
-						/>
-					</g>
-				</g>
-			</g>
+			</SceneDino>
 		</>
 	);
 }
 
-/* WRITING — an open notebook: notes on the left page, a network sketch on the right. */
+/* WRITING — an open notebook; the dino writes notes beside a network sketch. */
 function WritingScene() {
-	const nodes = {
-		a: [
-			[242, 112],
-			[242, 138]
-		],
-		b: [
-			[260, 103],
-			[260, 125],
-			[260, 147]
-		],
-		c: [[278, 125]]
-	};
-	let links = '';
-	for (const [x1, y1] of nodes.a)
-		for (const [x2, y2] of nodes.b) links += `M ${x1} ${y1} L ${x2} ${y2} `;
-	for (const [x1, y1] of nodes.b)
-		for (const [x2, y2] of nodes.c) links += `M ${x1} ${y1} L ${x2} ${y2} `;
 	const pen = '#2f6fe0';
+	const nodes = [
+		[[264, 104], [264, 136]],
+		[[284, 94], [284, 120], [284, 146]],
+		[[304, 120]]
+	];
+	let links = '';
+	for (let l = 0; l < nodes.length - 1; l++)
+		for (const [x1, y1] of nodes[l]) for (const [x2, y2] of nodes[l + 1]) links += `M ${x1} ${y1} L ${x2} ${y2} `;
 
 	return (
 		<>
 			<rect x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="#fff0d4" />
-			<rect x={46} y={168} width={290} height={40} fill="#e46f4c" stroke={INK} strokeWidth="3" />
-			<path d="M 46 176 H 336" stroke={INK} strokeWidth="2.4" opacity="0.3" />
+			<Floor fill="#e46f4c" />
 
-			{/* Plant on the desk */}
-			<g className={styles.plant}>
-				<path
-					d="M 307 148 C 300 134 302 124 306 116 C 312 126 312 138 307 148 Z"
-					fill={GREEN}
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinejoin="round"
-				/>
-				<path
-					d="M 306 148 C 296 142 290 134 288 126 C 298 128 304 136 306 148 Z"
-					fill={GREEN}
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinejoin="round"
-				/>
-				<path
-					d="M 308 148 C 316 142 322 136 324 128 C 314 130 309 138 308 148 Z"
-					fill={GREEN}
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinejoin="round"
-				/>
-				<path
-					d="M 296 146 H 318 L 314.5 168 H 299.5 Z"
-					fill={GOLD}
-					stroke={INK}
-					strokeWidth="2.6"
-					strokeLinejoin="round"
-				/>
-			</g>
+			<path d="M 250 76 C 222 68 196 68 172 76 V 182 C 196 174 222 174 250 182 C 278 174 304 174 326 182 V 76 C 304 68 278 68 250 76 Z" fill={NAVY} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+			<path d="M 250 72 C 224 64 200 64 178 72 V 176 C 200 168 224 168 250 176 Z" fill={PAPER} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+			<path d="M 250 72 C 276 64 300 64 322 72 V 176 C 300 168 276 168 250 176 Z" fill={PAPER} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
+			<path d="M 190 88 H 226" stroke={CORAL} strokeWidth="3.6" strokeLinecap="round" />
+			<path d="M 190 102 H 236 M 190 116 H 222 M 190 130 H 232 M 190 144 H 214" stroke="#475a7c" strokeWidth="2.6" strokeLinecap="round" />
+			<path d={links} stroke={pen} strokeWidth="2" opacity="0.85" />
+			{nodes.flat().map(([x, y]) => (
+				<circle key={`${x}-${y}`} cx={x} cy={y} r={5} fill={PAPER} stroke={pen} strokeWidth="2.6" />
+			))}
+			{[84, 100, 116, 132, 148, 164].map((y) => (
+				<circle key={y} cx={250} cy={y} r={2.8} fill={PAPER} stroke={INK} strokeWidth="2" />
+			))}
 
-			{/* Notebook */}
-			<g className={styles.notebook}>
-				<path
-					d="M 228 96 C 204 90 180 90 160 96 V 172 C 180 166 204 166 228 172 C 252 166 276 166 296 172 V 96 C 276 90 252 90 228 96 Z"
-					fill={NAVY}
-					stroke={INK}
-					strokeWidth="3"
-					strokeLinejoin="round"
-				/>
-				<path
-					d="M 228 92 C 206 86 184 86 166 92 V 166 C 184 160 206 160 228 166 Z"
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.8"
-					strokeLinejoin="round"
-				/>
-				<path
-					d="M 228 92 C 250 86 272 86 290 92 V 166 C 272 160 250 160 228 166 Z"
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.8"
-					strokeLinejoin="round"
-				/>
-				<path d="M 176 104 H 206" stroke={CORAL} strokeWidth="3.2" strokeLinecap="round" />
-				<path
-					d="M 176 116 H 210 M 176 127 H 190 M 194 127 H 218 M 176 138 H 206 M 176 149 H 198"
-					stroke="#475a7c"
-					strokeWidth="2.2"
-					strokeLinecap="round"
-				/>
-				<path d={links} stroke={pen} strokeWidth="1.6" opacity="0.85" />
-				{[...nodes.a, ...nodes.b, ...nodes.c].map(([x, y]) => (
-					<circle
-						key={`${x}-${y}`}
-						cx={x}
-						cy={y}
-						r={4}
-						fill={PAPER}
-						stroke={pen}
-						strokeWidth="2.2"
-					/>
-				))}
-				{[100, 112, 124, 136, 148, 160].map((y) => (
-					<circle key={y} cx={228} cy={y} r={2.4} fill={PAPER} stroke={INK} strokeWidth="1.8" />
-				))}
-			</g>
-
-			<g transform="translate(66, 76) scale(0.95)">
-				<DinoShadow cx={51} cy={105} rx={25} />
-				<g className={styles.writingDino}>
-					<path
-						d={DINO_WAVE_BODY}
-						fill={DINO_BLUE}
-						stroke={INK}
-						strokeWidth="4.6"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-						paintOrder="stroke"
-					/>
-					<circle cx="65" cy="23" r="5.5" fill="#ffffff" stroke={INK} strokeWidth="2.4" />
-					<circle cx="66" cy="23" r="1.8" fill={INK} />
-					<path d="M 54 22 H 59.5" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
-					{/* Pencil, writing on the left page */}
-					<g className={styles.pencil}>
-						<g transform="translate(78 50) rotate(10)">
-							<rect
-								x={-11}
-								y={-3.5}
-								width={7}
-								height={7}
-								rx={2}
-								fill="#f6a5c0"
-								stroke={INK}
-								strokeWidth="2"
-							/>
-							<rect
-								x={-5}
-								y={-3.5}
-								width={5}
-								height={7}
-								fill={STEEL}
-								stroke={INK}
-								strokeWidth="2"
-							/>
-							<rect
-								x={0}
-								y={-3.5}
-								width={30}
-								height={7}
-								fill={GOLD}
-								stroke={INK}
-								strokeWidth="2.2"
-							/>
-							<path
-								d="M 30 -3.5 L 38 0 L 30 3.5 Z"
-								fill="#f5d7b0"
-								stroke={INK}
-								strokeWidth="2"
-								strokeLinejoin="round"
-							/>
-							<path d="M 35.4 -1.1 L 38 0 L 35.4 1.1 Z" fill={INK} />
-						</g>
+			<SceneDino
+				eye={
+					<>
+						<circle cx="65" cy="23" r="5.5" fill="#ffffff" stroke={INK} strokeWidth="2.4" />
+						<circle cx="66" cy="23" r="1.8" fill={INK} />
+						<path d="M 54 22 H 59.5" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+					</>
+				}
+			>
+				<g className={styles.pencil}>
+					<g transform="translate(82 53) rotate(-17)">
+						<rect x={-12} y={-4} width={8} height={8} rx={2.2} fill="#f6a5c0" stroke={INK} strokeWidth="2.2" />
+						<rect x={-4} y={-4} width={6} height={8} fill={STEEL} stroke={INK} strokeWidth="2.2" />
+						<rect x={2} y={-4} width={40} height={8} fill={GOLD} stroke={INK} strokeWidth="2.4" />
+						<path d="M 42 -4 L 53 0 L 42 4 Z" fill="#f5d7b0" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+						<path d="M 49.5 -1.3 L 53 0 L 49.5 1.3 Z" fill={INK} />
 					</g>
 				</g>
-			</g>
+			</SceneDino>
 		</>
 	);
 }
 
-/* CONTACT — a conversation: typing, read receipts and a reaction rise from the dino's phone. */
+/* CONTACT — a conversation: a reply is being typed, the message was read. */
 function ContactScene() {
 	return (
 		<>
 			<rect x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="#d8f3ea" />
-			<Cloud x={84} y={60} w={42} />
-			<path
-				d="M 46 178 C 120 168 210 170 336 176 V 206 H 46 Z"
-				fill="#9fe0c8"
-				stroke={INK}
-				strokeWidth="3"
-				strokeLinejoin="round"
-			/>
+			<Floor fill="#9fe0c8" />
 
-			<g className={styles.bubbles}>
-				{/* Typing */}
-				<path
-					d="M 170 142 L 160 154 L 182 146 Z"
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="3"
-					strokeLinejoin="round"
-				/>
-				<rect
-					x={160}
-					y={120}
-					width={58}
-					height={28}
-					rx={14}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="3"
-				/>
-				<circle cx={177} cy={134} r={3.2} fill={INK} />
-				<circle cx={189} cy={134} r={3.2} fill={INK} opacity="0.55" />
-				<circle cx={201} cy={134} r={3.2} fill={INK} opacity="0.3" />
-
-				{/* Sent and read */}
-				<path
-					d="M 268 106 L 282 116 L 260 110 Z"
-					fill="#3e86ff"
-					stroke={INK}
-					strokeWidth="3"
-					strokeLinejoin="round"
-				/>
-				<rect
-					x={204}
-					y={82}
-					width={78}
-					height={30}
-					rx={15}
-					fill="#3e86ff"
-					stroke={INK}
-					strokeWidth="3"
-				/>
-				<path d="M 216 97 H 244" stroke={PAPER} strokeWidth="3" strokeLinecap="round" />
-				<path
-					d="M 252 97.5 L 256 101.5 L 263 93.5 M 260 101.5 L 267 93.5"
-					stroke={PAPER}
-					strokeWidth="2.6"
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					fill="none"
-				/>
-
-				{/* Reaction */}
-				<circle cx={298} cy={140} r={15} fill={CORAL} stroke={INK} strokeWidth="3" />
-				<path
-					d="M 298 147 C 291 141.5 289.5 138.5 289.5 135.8 A 4.2 4.2 0 0 1 298 134.2 A 4.2 4.2 0 0 1 306.5 135.8 C 306.5 138.5 305 141.5 298 147 Z"
-					fill={PAPER}
-				/>
+			<path d="M 210 98 L 196 110 L 222 102 Z" fill={PAPER} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+			<rect x={198} y={64} width={86} height={38} rx={19} fill={PAPER} stroke={INK} strokeWidth="3" />
+			<g className={styles.typing}>
+				<circle cx={225} cy={83} r={4.6} fill={INK} />
+				<circle cx={241} cy={83} r={4.6} fill={INK} />
+				<circle cx={257} cy={83} r={4.6} fill={INK} />
 			</g>
 
-			<g className={styles.plane}>
-				<path
-					d="M 282 82 C 296 74 288 62 300 58"
-					fill="none"
-					stroke={INK}
-					strokeWidth="2.2"
-					strokeDasharray="4 4"
-					strokeLinecap="round"
-				/>
-				<path
-					d="M 300 56 L 322 47 L 316 68 L 310 62 L 307 67 V 60 L 317 52 L 305 58 Z"
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="2.4"
-					strokeLinejoin="round"
-				/>
-			</g>
+			<path d="M 304 156 L 320 168 L 294 162 Z" fill="#3e86ff" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+			<rect x={210} y={114} width={106} height={50} rx={22} fill="#3e86ff" stroke={INK} strokeWidth="3" />
+			<path d="M 226 132 H 294 M 226 146 H 262" stroke={PAPER} strokeWidth="3.6" strokeLinecap="round" />
+			<path d="M 272 146.5 L 277 151.5 L 286 141.5 M 283 151.5 L 292 141.5" stroke={PAPER} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
 
-			<g transform="translate(66, 76) scale(0.95)">
-				<DinoShadow cx={51} cy={105} rx={25} />
-				<g className={styles.contactDino}>
-					<path
-						d={DINO_WAVE_BODY}
-						fill={DINO_BLUE}
-						stroke={INK}
-						strokeWidth="4.6"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-						paintOrder="stroke"
-					/>
-					<rect
-						x="61"
-						y="20"
-						width="6.5"
-						height="6.5"
-						rx="1.6"
-						fill="#ffffff"
-						stroke={INK}
-						strokeWidth="1.4"
-					/>
-					{/* Phone, held up in the raised hand */}
-					<g transform="translate(86 46) rotate(-10)">
-						<rect
-							x={-8}
-							y={-14}
-							width={16}
-							height={27}
-							rx={4}
-							fill={INK}
-							stroke={INK}
-							strokeWidth="1.6"
-						/>
-						<rect x={-5.5} y={-10.5} width={11} height={18} rx={1.8} fill="#bfe0ff" />
-						<rect x={-3.5} y={-7} width={7} height={3} rx={1.5} fill="#3e86ff" />
-						<rect x={-3.5} y={-1.5} width={5} height={3} rx={1.5} fill={PAPER} />
-					</g>
+			<SceneDino eye={<rect x="61" y="20" width="6.5" height="6.5" rx="1.6" fill="#ffffff" stroke={INK} strokeWidth="1.4" />}>
+				<g transform="translate(95 64) rotate(-10)">
+					<rect x={-13} y={-22} width={26} height={44} rx={6} fill={INK} />
+					<rect x={-9.5} y={-17} width={19} height={32} rx={3} fill="#bfe0ff" />
+					<rect x={-6.5} y={-12} width={13} height={5.5} rx={2.75} fill="#3e86ff" />
+					<rect x={-6.5} y={-3} width={8.5} height={5.5} rx={2.75} fill={PAPER} />
 				</g>
-			</g>
+			</SceneDino>
 		</>
 	);
 }
 
-/* 404 — offline: the dino holds an unplugged cable, the power strip's light is off. */
+/* 404 — offline: the dino holds the unplugged cable next to an empty wall outlet. */
 function ErrorScene() {
 	return (
 		<>
 			<rect x={INNER.x} y={INNER.y} width={INNER.w} height={INNER.h} fill="#ebe3ff" />
-			<path
-				d="M 108 58 A 16 16 0 1 0 108 86 A 12 12 0 1 1 108 58 Z"
-				fill="#ffd98a"
-				stroke={INK}
-				strokeWidth="2.8"
-				strokeLinejoin="round"
-			/>
-			<path
-				d="M 150 58 C 151 62 152 63 156 64 C 152 65 151 66 150 70 C 149 66 148 65 144 64 C 148 63 149 62 150 58 Z"
-				fill={PAPER}
-				stroke={INK}
-				strokeWidth="1.8"
-				strokeLinejoin="round"
-			/>
-			<path
-				d="M 214 72 C 215 75 216 76 219 77 C 216 78 215 79 214 82 C 213 79 212 78 209 77 C 212 76 213 75 214 72 Z"
-				fill={PAPER}
-				stroke={INK}
-				strokeWidth="1.8"
-				strokeLinejoin="round"
-			/>
-			<path
-				d="M 46 176 C 110 164 170 166 230 174 S 300 168 336 172 V 206 H 46 Z"
-				fill="#f28c5b"
-				stroke={INK}
-				strokeWidth="3"
-				strokeLinejoin="round"
-			/>
+			<Floor fill="#f28c5b" />
 
-			{/* Cable from the strip to the dino's hand */}
-			<path
-				className={styles.cable}
-				d="M 244 168 C 220 180 196 188 172 184 C 156 181 150 150 144 128"
-				fill="none"
-				stroke={INK}
-				strokeWidth="5"
-				strokeLinecap="round"
-			/>
-			<path
-				d="M 244 168 C 220 180 196 188 172 184 C 156 181 150 150 144 128"
-				fill="none"
-				stroke="#4d5f80"
-				strokeWidth="2"
-				strokeLinecap="round"
-			/>
-
-			{/* Power strip with its light off */}
-			<g className={styles.strip}>
-				<rect
-					x={244}
-					y={150}
-					width={62}
-					height={26}
-					rx={8}
-					fill={PAPER}
-					stroke={INK}
-					strokeWidth="3"
-				/>
-				<rect
-					x={252}
-					y={156}
-					width={16}
-					height={14}
-					rx={4}
-					fill="#eef1f7"
-					stroke={INK}
-					strokeWidth="2.2"
-				/>
-				<rect
-					x={274}
-					y={156}
-					width={16}
-					height={14}
-					rx={4}
-					fill="#eef1f7"
-					stroke={INK}
-					strokeWidth="2.2"
-				/>
-				<path
-					d="M 257 160 V 165 M 263 160 V 165 M 279 160 V 165 M 285 160 V 165"
-					stroke={INK}
-					strokeWidth="2"
-					strokeLinecap="round"
-				/>
-				<circle cx={299} cy={163} r={2.6} fill="#b9c2d3" stroke={INK} strokeWidth="1.4" />
-			</g>
-
-			<g transform="translate(66, 76) scale(0.95)">
-				<DinoShadow cx={51} cy={105} rx={26} />
-				<g className={styles.errorDino}>
-					<path
-						d={DINO_WAVE_BODY}
-						fill={DINO_BLUE}
-						stroke={INK}
-						strokeWidth="4.6"
-						strokeLinejoin="round"
-						strokeLinecap="round"
-						paintOrder="stroke"
-					/>
-					<circle cx="64.5" cy="23.5" r="4.5" fill="#ffffff" stroke={INK} strokeWidth="1.5" />
-					<circle cx="65.5" cy="23.5" r="1.8" fill={INK} />
-					<path
-						d="M 52 22 C 52 22, 48 27, 48 29.5 A 2.5 2.5 0 0 0 53 29.5 C 53 27, 52 22, 52 22 Z"
-						fill="#ffffff"
-						stroke={INK}
-						strokeWidth="1.8"
-					/>
-					{/* Unplugged plug, prongs pointing away from the strip */}
-					<g transform="translate(86 47) rotate(-18)">
-						<path d="M 8 -4 H 14 M 8 4 H 14" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />
-						<rect
-							x={-7}
-							y={-8}
-							width={15}
-							height={16}
-							rx={3.5}
-							fill={PAPER}
-							stroke={INK}
-							strokeWidth="2.4"
-						/>
-						<path
-							d="M -2 -4 V 4"
-							stroke={INK}
-							strokeWidth="1.8"
-							strokeLinecap="round"
-							opacity="0.4"
-						/>
-					</g>
+			<rect x={238} y={70} width={70} height={98} rx={14} fill={PAPER} stroke={INK} strokeWidth="3" />
+			{[84, 126].map((y) => (
+				<g key={y}>
+					<rect x={254} y={y} width={38} height={30} rx={10} fill="#eef1f7" stroke={INK} strokeWidth="2.6" />
+					<path d={`M 265 ${y + 9} V ${y + 21} M 281 ${y + 9} V ${y + 21}`} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
 				</g>
-			</g>
+			))}
+
+			<SceneDino
+				eye={
+					<>
+						<circle cx="64.5" cy="23.5" r="4.5" fill="#ffffff" stroke={INK} strokeWidth="1.5" />
+						<circle cx="65.5" cy="23.5" r="1.8" fill={INK} />
+						<path d="M 52 22 C 52 22, 48 27, 48 29.5 A 2.5 2.5 0 0 0 53 29.5 C 53 27, 52 22, 52 22 Z" fill="#ffffff" stroke={INK} strokeWidth="1.8" />
+					</>
+				}
+			>
+				<path d="M 90 78 C 92 96 96 104 112 106 C 150 110 200 106 300 104" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
+				<g className={styles.plug}>
+					<path d="M 103 55 H 115 M 103 67 H 115" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
+					<rect x={78} y={47} width={26} height={30} rx={6} fill={PAPER} stroke={INK} strokeWidth="3" />
+				</g>
+			</SceneDino>
 		</>
 	);
 }

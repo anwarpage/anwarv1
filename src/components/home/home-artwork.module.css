@@ -15,32 +15,60 @@
 .frame,
 .frameShadow,
 .sticker,
-.projectDino,
-.hat,
-.hammer,
-.tower,
-.phoneDrop,
-.writingDino,
+.dinoIdle,
+.carry,
 .pencil,
-.notebook,
-.plant,
-.contactDino,
-.bubbles,
-.plane,
-.errorDino,
-.strip {
-	transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+.plug,
+.typing circle {
 	transform-box: fill-box;
 	transform-origin: center;
 }
+.frame,
+.frameShadow,
+.sticker {
+	transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dinoIdle {
+	transform-origin: 50% 100%;
+}
+.pencil {
+	transform-origin: 0% 100%;
+}
+.plug {
+	transform-origin: 0% 50%;
+}
 
+/* Idle motion: identical on phones and desktops, so nothing depends on hover. */
 @media (prefers-reduced-motion: no-preference) {
-	/* Stickers breathe gently so the art feels alive without competing with the page. */
 	.stickerA {
 		animation: stickerFloat 4.8s ease-in-out infinite;
 	}
 	.stickerB {
 		animation: stickerFloat 5.6s ease-in-out -1.8s infinite;
+	}
+	.dinoIdle {
+		animation: dinoBob 3.2s ease-in-out infinite;
+	}
+	.slot {
+		animation: marching 1.2s linear infinite;
+	}
+	.carry {
+		animation: carry 2.4s ease-in-out infinite;
+	}
+	.pencil {
+		animation: scribble 0.9s ease-in-out infinite alternate;
+	}
+	.typing circle {
+		animation: typing 1.2s ease-in-out infinite;
+	}
+	.typing circle:nth-child(2) {
+		animation-delay: 0.15s;
+	}
+	.typing circle:nth-child(3) {
+		animation-delay: 0.3s;
+	}
+	.plug {
+		animation: jiggle 2.2s ease-in-out infinite;
 	}
 }
 
@@ -55,7 +83,67 @@
 		rotate: 4deg;
 	}
 }
+@keyframes dinoBob {
+	0%,
+	100% {
+		transform: translateY(0) scaleY(1);
+	}
+	50% {
+		transform: translateY(-1.5px) scaleY(1.02);
+	}
+}
+@keyframes marching {
+	to {
+		stroke-dashoffset: -18;
+	}
+}
+@keyframes carry {
+	0%,
+	100% {
+		transform: translate(0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate(3px, -3px) rotate(-3deg);
+	}
+}
+@keyframes scribble {
+	from {
+		transform: rotate(-3deg) translateX(-1px);
+	}
+	to {
+		transform: rotate(3deg) translateX(1.5px);
+	}
+}
+@keyframes typing {
+	0%,
+	60%,
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	30% {
+		transform: translateY(-4px);
+		opacity: 0.55;
+	}
+}
+@keyframes jiggle {
+	0%,
+	70%,
+	100% {
+		transform: rotate(0deg);
+	}
+	76% {
+		transform: rotate(-6deg);
+	}
+	82% {
+		transform: rotate(5deg);
+	}
+	88% {
+		transform: rotate(-3deg);
+	}
+}
 
+/* Desktop extra: the sticker frame lifts and the corner stickers spin. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	.artwork:hover .frame {
 		transform: translate(-2px, -3px);
@@ -65,46 +153,6 @@
 	}
 	.artwork:hover .sticker {
 		transform: scale(1.1) rotate(-8deg);
-	}
-
-	.artwork:hover .projectDino {
-		transform: translateY(-4px) rotate(-2deg);
-	}
-	.artwork:hover .hammer {
-		transform: rotate(-14deg);
-	}
-	.artwork:hover .hat {
-		transform: translateY(-2px) rotate(-6deg);
-	}
-	.artwork:hover .phoneDrop {
-		transform: translateY(6px);
-	}
-
-	.artwork:hover .writingDino {
-		transform: translateY(-2px) rotate(1.5deg);
-	}
-	.artwork:hover .pencil {
-		transform: translate(3px, 2px) rotate(6deg);
-	}
-	.artwork:hover .plant {
-		transform: rotate(-4deg);
-	}
-
-	.artwork:hover .contactDino {
-		transform: translateY(-4px);
-	}
-	.artwork:hover .bubbles {
-		transform: translateY(-5px);
-	}
-	.artwork:hover .plane {
-		transform: translate(8px, -6px) rotate(-6deg);
-	}
-
-	.artwork:hover .errorDino {
-		transform: translateY(-4px) rotate(-3deg);
-	}
-	.artwork:hover .strip {
-		transform: translateX(3px);
 	}
 }
 
