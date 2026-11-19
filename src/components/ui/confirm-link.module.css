@@ -3,6 +3,7 @@
 	width: min(calc(100% - 2rem), 25rem);
 	margin: auto; /* global reset zeroes margins, which breaks native dialog centering */
 	padding: 1.35rem 1.35rem 1.1rem;
+	overscroll-behavior: contain;
 	border: 1px solid #e6e8ec;
 	border-radius: 1.1rem;
 	background: #ffffff;

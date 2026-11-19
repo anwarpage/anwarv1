@@ -103,6 +103,16 @@ html.app-is-loading body {
 	overflow: hidden;
 }
 
+/* Lock page scroll while a modal <dialog> (e.g. the leave-site confirmation) is open,
+   so the mobile bottom sheet stays pinned to the screen edge. */
+html:has(dialog[open]) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+html:has(dialog[open]) body {
+	overflow: hidden;
+}
+
 .app-loader {
 	position: fixed;
 	z-index: 1000;
