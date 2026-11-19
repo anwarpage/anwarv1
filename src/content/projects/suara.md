@@ -8,7 +8,7 @@ tags: Civic Tech, E-Democracy, Public Policy
 projectType: Personal
 image: /projects/suara.avif
 githubUrl: https://github.com/mkaspulanwar/SUARA-230104040212-TUGASAKHIR
-team: M. Kaspul Anwar
+team: M. Kaspul Anwar | https://github.com/anwarpage
 techStack: Kotlin, Jetpack Compose, AppWrite, Ktor, Exposed, PostgreSQL, MySQL, JWT
 ---
 

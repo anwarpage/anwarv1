@@ -8,7 +8,7 @@ tags: C++, Sequential Search, Data Structures, Algorithm & Logic, CLI Simulation
 projectType: Personal
 image: /projects/mobile_banking.avif
 githubUrl: https://github.com/mkaspulanwar/Mobile-Banking-Algoritm-With-Cpp
-team: M. Kaspul Anwar
+team: M. Kaspul Anwar | https://github.com/anwarpage
 techStack: C++, C++ Standard Library (iostream & string), Struct & 2D Array, Flowgorithm
 ---
 

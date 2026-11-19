@@ -352,14 +352,74 @@
 	gap: 0.3rem;
 }
 
+.githubContributorItem {
+	position: relative;
+}
+
 .githubContributorRow {
 	display: flex;
 	align-items: center;
 	gap: 0.7rem;
+	width: calc(100% + 1rem);
 	padding: 0.4rem 0.5rem;
 	margin-inline: -0.5rem;
+	border: 0;
 	border-radius: 0.55rem;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
 	transition: background-color 0.16s ease;
+}
+
+.githubContributorRow:focus-visible {
+	outline: 2px solid var(--page-blue);
+	outline-offset: 1px;
+}
+
+.githubContributorNoLink {
+	cursor: help;
+}
+
+.githubNotice {
+	position: absolute;
+	left: 2.35rem;
+	top: calc(100% + 0.15rem);
+	z-index: 5;
+	padding: 0.4rem 0.65rem;
+	border-radius: 0.45rem;
+	background: #0f172a;
+	color: #f8fafc;
+	font: 500 0.75rem/1.3 var(--font-body);
+	white-space: nowrap;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+	animation: githubNoticeIn 0.16s ease-out;
+}
+
+.githubNotice::before {
+	content: '';
+	position: absolute;
+	left: 0.8rem;
+	top: -4px;
+	width: 8px;
+	height: 8px;
+	background: inherit;
+	transform: rotate(45deg);
+}
+
+@keyframes githubNoticeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.githubNotice {
+		animation: none;
+	}
 }
 
 .githubContributorRow:hover {
@@ -367,6 +427,7 @@
 }
 
 .githubAvatarWrapper {
+	display: block;
 	width: 30px;
 	height: 30px;
 	flex-shrink: 0;

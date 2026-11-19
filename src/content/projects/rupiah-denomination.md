@@ -8,7 +8,7 @@ tags: Computer Vision, Object Detection, YOLOv8, Custom Dataset, Accessibility
 projectType: Competition
 image: /projects/rupiah_denomination.avif
 githubUrl: GitHub (Model) | https://github.com/AndriRahmadani12/penghitung-uang-indonesia-deeplearning, GitHub (Dataset) | https://github.com/mkaspulanwar/rupiah-banknotes-dataset
-team: M. Kaspul Anwar, Andri Rahmadani, Muhammad Lutfan
+team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Muhammad Lutfan | https://github.com/MLutfan
 techStack: Python, PyTorch, YOLOv8 (Ultralytics), OpenCV, Roboflow
 ---
 

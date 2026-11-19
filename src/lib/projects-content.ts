@@ -40,6 +40,11 @@ export type ProjectGithubLink = {
 	label: string | null;
 };
 
+export type ProjectMember = {
+	name: string;
+	githubUrl: string | null;
+};
+
 export type ProjectListItem = {
 	slug: string;
 	title: string;
@@ -48,7 +53,7 @@ export type ProjectListItem = {
 	category: string;
 	tags: string[];
 	projectType: string;
-	team: string[];
+	team: ProjectMember[];
 	imageUrl: string | null;
 	liveUrl: string | null;
 	githubUrl: string | null;
@@ -89,6 +94,18 @@ function asGithubLinks(value: CoercedFrontmatter[keyof CoercedFrontmatter]): Pro
 	});
 }
 
+// Team entries use the same "Name | url" convention as githubUrl; the url is optional.
+function asTeam(value: CoercedFrontmatter[keyof CoercedFrontmatter]): ProjectMember[] {
+	return asStringList(value).map((entry) => {
+		const pipeIndex = entry.indexOf('|');
+		if (pipeIndex < 0) return { name: entry.trim(), githubUrl: null };
+		return {
+			name: entry.slice(0, pipeIndex).trim(),
+			githubUrl: sanitizeSafeUrl(entry.slice(pipeIndex + 1))
+		};
+	});
+}
+
 const allProjects: InternalProject[] = readContentFiles('projects')
 	.map((file) => {
 		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
@@ -110,7 +127,7 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			category: asTrimmedString(frontmatter.category) || 'General',
 			tags: asStringList(frontmatter.tags),
 			projectType: asTrimmedString(frontmatter.projectType) || 'General Software',
-			team: asStringList(frontmatter.team),
+			team: asTeam(frontmatter.team),
 			imageUrl: sanitizeSafeUrl(frontmatter.image),
 			liveUrl: sanitizeSafeUrl(frontmatter.liveUrl),
 			githubUrl: githubLinks[0]?.url ?? null,

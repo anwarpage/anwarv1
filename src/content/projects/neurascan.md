@@ -6,7 +6,7 @@ date: 2025-02-01
 category: Machine Learning
 tags: Medical Imaging, Computer Vision, Instance Segmentation, Deep Learning, FastAPI
 projectType: Personal
-team: M. Kaspul Anwar, Andri Rahmadani, Henny Kartika
+team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika
 image: /projects/neurascan.avif
 githubUrl: https://github.com/AndriRahmadani12/brain-tumor-web-app
 techStack: Python, PyTorch, Mask R-CNN, Ultralytics YOLO, OpenCV, NumPy, FastAPI, HTML/CSS/JavaScript

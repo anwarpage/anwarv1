@@ -162,7 +162,8 @@ export function parseTeamList(value: string): string[] {
 	const merged: string[] = [];
 
 	for (const token of rawTokens) {
-		if (merged.length > 0 && isAcademicTitle(token)) {
+		// Check only the part before an optional `| url`, so "Name, M.Kom. | url" still merges.
+		if (merged.length > 0 && isAcademicTitle(token.split('|')[0])) {
 			merged[merged.length - 1] += `, ${token}`;
 		} else {
 			merged.push(token);

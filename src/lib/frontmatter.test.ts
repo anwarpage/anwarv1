@@ -53,6 +53,13 @@ test('parseTeamList merges post-nominal academic titles separated by commas incl
 	]);
 });
 
+test('parseTeamList keeps "Name | url" entries and merges titles placed before the url', () => {
+	assert.deepEqual(
+		parseTeamList('Wifda Muna, M.Tr.Kom. | https://github.com/a, M. Kaspul Anwar | https://github.com/b, Lutfan'),
+		['Wifda Muna, M.Tr.Kom. | https://github.com/a', 'M. Kaspul Anwar | https://github.com/b', 'Lutfan']
+	);
+});
+
 test('parseTeamList supports semicolons and quotes cleanly', () => {
 	assert.deepEqual(parseTeamList('Adhi Maulana, SP, MT; M. Kaspul Anwar; Akhmad Hafidz Ardianto'), [
 		'Adhi Maulana, SP, MT',

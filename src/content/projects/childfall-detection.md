@@ -8,7 +8,7 @@ tags: Computer Vision, Pose Estimation, Fall Detection, IoT, ESP32-CAM
 projectType: Personal
 image: /projects/childfall_detection.avif
 # githubUrl: https://github.com/AndriRahmadani12/child-fall-detection-system-iot-deeplearning
-team: M. Kaspul Anwar, Andri Rahmadani, Henny Kartika, Muhammad Lutfan
+team: M. Kaspul Anwar | https://github.com/anwarpage, Andri Rahmadani | https://github.com/AndriRahmadani12, Henny Kartika | https://github.com/hennykartika, Muhammad Lutfan | https://github.com/MLutfan
 techStack: Python, MediaPipe Pose, OpenCV, NumPy, ESP32-CAM (C/C++), AsyncIO & aiohttp, Telegram Bot API
 ---
 

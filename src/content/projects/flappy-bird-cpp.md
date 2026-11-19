@@ -8,7 +8,7 @@ tags: C++, Algorithm & Logic, Coordinate Simulation, Windows API, State Loop
 projectType: Personal
 image: /projects/flappy_bird.avif
 githubUrl: https://github.com/mkaspulanwar/Flappy-Bird-Basic-Version-Built-with-Cpp
-team: M. Kaspul Anwar
+team: M. Kaspul Anwar | https://github.com/anwarpage
 techStack: C++, Windows API (windows.h), conio.h, C Standard Library (stdlib.h)
 ---
 
