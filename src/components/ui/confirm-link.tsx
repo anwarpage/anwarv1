@@ -73,8 +73,8 @@ export function LeaveSiteDialog({ target, onClose }: { target: LeaveSiteTarget; 
 			</h2>
 
 			<div className={styles.target}>
-				<span className={styles.mark} aria-hidden="true">
-					{icon ? <SocialIcon icon={icon} size={18} /> : <Globe size={18} strokeWidth={1.8} />}
+				<span className={styles.mark} data-brand={icon} aria-hidden="true">
+					{icon ? <SocialIcon icon={icon} size={18} branded /> : <Globe size={18} strokeWidth={1.8} />}
 				</span>
 				<span className={styles.targetText}>
 					<strong>{target.label}</strong>

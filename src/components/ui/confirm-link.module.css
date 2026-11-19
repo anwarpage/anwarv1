@@ -53,6 +53,19 @@
 	box-shadow: 0 0 0 1px #e6e8ec;
 }
 
+/* Same brand colours as the footer and contact page; GitHub/Medium are black by brand. */
+.mark[data-brand='linkedin'] {
+	color: #0a66c2;
+}
+
+.mark[data-brand='youtube'] {
+	color: #ff0000;
+}
+
+.mark[data-brand='instagram'] {
+	color: #d62976;
+}
+
 .targetText {
 	display: flex;
 	flex-direction: column;
