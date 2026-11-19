@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, Building2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Building2, Globe } from 'lucide-react';
 import { getPublishedProjectBySlug, getPublishedProjectEntries } from '@/lib/projects-content';
+import { parseExternalUrl } from '@/lib/external-url';
 import { projectDetailCopyByLocale } from '@/content/projects';
 import { MarkdownContent } from '@/components/ui/markdown-content';
 import { GitHubIcon } from '@/components/ui/brand-icons';
@@ -51,6 +52,7 @@ export default async function ProjectPage({ params }: Props) {
 	if (!project) notFound();
 
 	const projectHref = project.liveUrl;
+	const projectDomain = projectHref ? parseExternalUrl(projectHref)?.domain : undefined;
 	const en = projectDetailCopyByLocale.en;
 	const id = projectDetailCopyByLocale.id;
 
@@ -88,8 +90,14 @@ export default async function ProjectPage({ params }: Props) {
 												label={project.title}
 												className={styles.btnPrimary}
 											>
-												<span className={styles.btnText}>
-													<LocaleText en={en.viewProjectLabel} id={id.viewProjectLabel} />
+												<span className={styles.btnLead}>
+													<Globe size={15} aria-hidden="true" />
+													<span className={styles.btnLabelStack}>
+														<span>
+															<LocaleText en={en.viewProjectLabel} id={id.viewProjectLabel} />
+														</span>
+														{projectDomain && <span className={styles.btnDomain}>{projectDomain}</span>}
+													</span>
 												</span>
 												<span className={styles.btnIconBox} aria-hidden="true">
 													<ArrowUpRight size={14} />

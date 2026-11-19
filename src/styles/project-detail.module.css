@@ -140,10 +140,6 @@
 	transform: translateY(0);
 }
 
-.btnText {
-	padding-block: 0.2rem;
-}
-
 .btnIconBox {
 	display: inline-flex;
 	align-items: center;
@@ -188,6 +184,22 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.55rem;
+}
+
+.btnLabelStack {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	min-width: 0;
+}
+
+.btnDomain {
+	font: 400 0.7rem/1.2 var(--font-mono);
+	letter-spacing: 0;
+	color: rgba(255, 255, 255, 0.6);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .btnIconBoxSecondary {
