@@ -10,6 +10,7 @@ import {
 	extractDescription,
 	formatDateLabel,
 	normalizeSlug,
+	loadContent,
 	readContentFiles,
 	titleFromFileStem
 } from '@/lib/md-content';
@@ -106,7 +107,7 @@ function asTeam(value: CoercedFrontmatter[keyof CoercedFrontmatter]): ProjectMem
 	});
 }
 
-const allProjects: InternalProject[] = readContentFiles('projects')
+const getAllProjects = loadContent((): InternalProject[] => readContentFiles('projects')
 	.map((file) => {
 		const frontmatter = coerceFrontmatter(file.attributes, PROJECT_SCHEMA);
 		const date = asTrimmedString(frontmatter.date) || '1970-01-01';
@@ -141,7 +142,8 @@ const allProjects: InternalProject[] = readContentFiles('projects')
 			featured: frontmatter.featured === true
 		};
 	})
-	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+);
 
 function toListItem(project: InternalProject): ProjectListItem {
 	return {
@@ -167,7 +169,7 @@ function toListItem(project: InternalProject): ProjectListItem {
 }
 
 export function getPublishedProjects(): ProjectListItem[] {
-	return allProjects.map(toListItem);
+	return getAllProjects().map(toListItem);
 }
 
 /**
@@ -186,15 +188,11 @@ export function resolveFeaturedProject(projects: ProjectListItem[]): ProjectList
 	return featuredProjects[0];
 }
 
-const projectsBySlug = new Map<string, InternalProject>(
-	allProjects.map((project) => [project.slug, project])
-);
-
 export function getPublishedProjectBySlug(slug: string): ProjectDetail | null {
 	const normalized = normalizeSlug(slug);
-	return projectsBySlug.get(normalized) ?? null;
+	return getAllProjects().find((project) => project.slug === normalized) ?? null;
 }
 
 export function getPublishedProjectEntries() {
-	return allProjects.map((project) => ({ slug: project.slug }));
+	return getAllProjects().map((project) => ({ slug: project.slug }));
 }

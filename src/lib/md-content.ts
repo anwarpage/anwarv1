@@ -73,6 +73,20 @@ function fileStemFromFilename(filePath: string) {
 }
 
 /**
+ * Memoizes a content loader in production, but re-runs it on every call in dev.
+ * Markdown is read with fs (not imported), so the dev server never hot-reloads it;
+ * re-reading per call makes .md edits show up on a plain page refresh.
+ */
+export function loadContent<T>(load: () => T): () => T {
+	let cached: { value: T } | null = null;
+	return () => {
+		if (process.env.NODE_ENV === 'development') return load();
+		cached ??= { value: load() };
+		return cached.value;
+	};
+}
+
+/**
  * Reads every markdown file in a subdirectory of src/content at build time.
  * Each file is parsed into slug, raw frontmatter attributes, and body content.
  * Used by the project and blog loaders. The path is statically scoped to

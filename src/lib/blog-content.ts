@@ -4,6 +4,7 @@ import { coerceFrontmatter, sanitizeSafeUrl, type CoercedFrontmatter } from '@/l
 import {
 	extractDescription,
 	formatDateLabel,
+	loadContent,
 	readContentFiles,
 	titleFromFileStem
 } from '@/lib/md-content';
@@ -34,7 +35,7 @@ function asTrimmedString(value: CoercedFrontmatter[keyof CoercedFrontmatter]) {
 	return typeof value === 'string' ? value.trim() : '';
 }
 
-const allPosts: BlogListItem[] = readContentFiles('blog')
+const getAllPosts = loadContent((): BlogListItem[] => readContentFiles('blog')
 	.map((file) => {
 		const frontmatter = coerceFrontmatter(file.attributes, BLOG_SCHEMA);
 		const date = asTrimmedString(frontmatter.date);
@@ -52,8 +53,9 @@ const allPosts: BlogListItem[] = readContentFiles('blog')
 			mediumUrl: sanitizeSafeUrl(frontmatter.mediumUrl)
 		};
 	})
-	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+	.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+);
 
 export function getPublishedBlogPosts(): BlogListItem[] {
-	return allPosts.map((post) => ({ ...post }));
+	return getAllPosts().map((post) => ({ ...post }));
 }
