@@ -32,7 +32,7 @@
 }
 .header {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 17.5rem;
+	grid-template-columns: minmax(0, 1fr) 19.5rem;
 	align-items: center;
 	gap: 3rem;
 	padding: 2rem 0 3.5rem;
@@ -192,14 +192,14 @@
 .blogHeader {
 	position: relative;
 	z-index: 1;
-	grid-template-columns: minmax(0, 1fr) clamp(17.5rem, 23vw, 20.5rem);
+	grid-template-columns: minmax(0, 1fr) clamp(20rem, 27vw, 24rem);
 	gap: clamp(2.5rem, 5vw, 5rem);
 	padding: 2rem 0 3.75rem;
 }
 .contactHeader {
 	position: relative;
 	z-index: 1;
-	grid-template-columns: minmax(0, 1fr) clamp(18.5rem, 27vw, 24.5rem);
+	grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 26rem);
 	gap: clamp(2.5rem, 5vw, 5rem);
 	padding: 2rem 0 3.75rem;
 }
@@ -1020,11 +1020,11 @@
 	}
 	.projectsHeader,
 	.blogHeader {
-		grid-template-columns: minmax(0, 1fr) 14.5rem;
+		grid-template-columns: minmax(0, 1fr) 16.5rem;
 		gap: 2rem;
 	}
 	.contactHeader {
-		grid-template-columns: minmax(0, 1fr) 17.5rem;
+		grid-template-columns: minmax(0, 1fr) 19.5rem;
 		gap: 2rem;
 	}
 	.blogCards {

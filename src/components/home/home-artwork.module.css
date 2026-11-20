@@ -1,7 +1,7 @@
 .artwork {
 	position: relative;
 	width: 100%;
-	max-width: 22.5rem;
+	max-width: 26rem;
 	aspect-ratio: 380 / 240;
 	margin-inline: auto;
 }
