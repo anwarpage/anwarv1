@@ -9,7 +9,7 @@
 		"start": "next start",
 		"check": "tsc --noEmit",
 		"lint": "eslint .",
-		"test": "node --test src/lib/frontmatter.test.ts src/lib/external-url.test.ts",
+		"test": "node --test src/lib/frontmatter.test.ts src/lib/external-url.test.ts src/lib/fruit-forest.test.ts",
 		"format": "prettier --write ."
 	},
 	"dependencies": {

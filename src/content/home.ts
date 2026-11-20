@@ -280,14 +280,12 @@ export const homeWritingCopyByLocale = {
 } as const;
 
 export const homeDuckNotes = {
-	network: 'Still training. Me and the model.',
-	networkCaption: 'How a neural network connects the dots.'
+	networkCaption: 'How a random forest learns to tell fruit apart.'
 } as const;
 
 export const homeDuckNotesByLocale = {
 	en: homeDuckNotes,
 	id: {
-		network: 'Masih sama-sama belajar—saya dan modelnya.',
-		networkCaption: 'Bagaimana neural network menghubungkan pola.'
+		networkCaption: 'Bagaimana random forest belajar membedakan buah.'
 	}
 } as const;

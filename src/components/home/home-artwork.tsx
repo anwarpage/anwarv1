@@ -5,15 +5,15 @@ import styles from './home-artwork.module.css';
 
 export type ArtworkKind = 'project' | 'writing' | 'contact' | 'error';
 
-const INK = '#10233e';
+export const INK = '#10233e';
 const PAPER = '#ffffff';
-const DINO_BLUE = '#3d8af7';
+export const DINO_BLUE = '#3d8af7';
 const CORAL = '#ef5a46';
 const GOLD = '#ffbf1f';
 const GREEN = '#4fb05e';
 
 /* The mascot itself is unchanged: same body paths, eyes and props as before. */
-const DINO_WAVE_BODY =
+export const DINO_WAVE_BODY =
 	'M56 14H90A6 6 0 0 1 96 20V33A4 4 0 0 1 92 37H73V41H86A2.5 2.5 0 0 1 88.5 43.5V44A2.5 2.5 0 0 1 86 46.5H70V56H77.5V52.5A2.2 2.2 0 0 1 82 52.5V58A2.5 2.5 0 0 1 79.5 60.5H70V70C70 77.5 65.5 83.5 59.5 87C58.8 90 58.5 92.5 58.5 95H63.5A2.5 2.5 0 0 1 66 97.5V98.5A2.5 2.5 0 0 1 63.5 101H54.5A2.5 2.5 0 0 1 52 98.5V90C52 88 50.5 87 48.5 87C46.5 87 45.5 88.5 44.5 91.5C43.5 94.5 43.5 97 43.5 100H48.5A2.5 2.5 0 0 1 51 102.5V103.5A2.5 2.5 0 0 1 48.5 106H39.5A2.5 2.5 0 0 1 37 103.5V88C37 85 35 83 31.5 81C21.5 75.5 15 66 15 54V45A2.5 2.5 0 0 1 20 44.5C21.5 53 26 58 31.5 58C38 58 45.5 49.5 51 40.5V19A5 5 0 0 1 56 14Z';
 
 /* ── Scene frame ─────────────────────────────────────────────

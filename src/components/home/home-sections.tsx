@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { NeuralNetwork } from '@/components/home/neural-network';
+import { RandomForest } from '@/components/home/random-forest';
 import { DuckNote } from '@/components/ui/duck-note';
 import { ArrowUpRight, Code2, Layers3, Wrench } from 'lucide-react';
 import { TransitionLink as Link } from '@/components/layout/page-transition';
@@ -55,7 +55,7 @@ export function HomeAbout({
 					{copy.linkLabel} <ArrowUpRight size={17} aria-hidden="true" />
 				</Link>
 			</div>
-			<NeuralNetwork />
+			<RandomForest />
 			<dl className={styles.stats} data-reveal="fade-up">
 				<div className={styles.stat}>
 					<dt>
