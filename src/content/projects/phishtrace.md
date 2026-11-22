@@ -14,6 +14,8 @@ techStack: Python, scikit-learn, LightGBM, TF-IDF, FastAPI, Pydantic, Pytest, Re
 
 PhishTrace is a local web app that classifies URLs (`safe` vs `phishing`) from the link string alone, without opening the target site or relying on a static blocklist. The model is trained in `notebooks/phishtrace_pipeline.ipynb`, exported as `artifacts/model.pkl` (`1.79 MB`), and served via FastAPI to a React interface.
 
+https://youtube.com/shorts/HKKd70m7-n4
+
 ## Problem to Solve
 
 - **Prefix Leakage in Public Datasets**: `malicious_phish.csv` omits `http(s)://` on 91.7% of benign rows, while `PhiUSIIL` (2024) includes `https://www.` on 100% of legitimate rows. Without stripping prefixes, models memorize the scheme instead of URL structure.
