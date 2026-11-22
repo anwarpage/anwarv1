@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Bot, Brain, Download, Globe, MapPin, Server, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Bot, Brain, Download, Globe, MapPin, Server, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { TransitionLink as Link } from '@/components/layout/page-transition';
 import {
 	aboutPageCopy,
 	aboutPageCopyByLocale,
@@ -98,14 +99,20 @@ function AboutBody({ locale }: { locale: Locale }) {
 							<span>{copy.languagesValue}</span>
 						</p>
 					</div>
-					<a
-						href="/documents/resume.pdf"
-						download={copy.downloadResumeFileName}
-						className={styles.button}
-					>
-						<Download size={17} aria-hidden="true" />
-						{copy.resumeButtonLabel}
-					</a>
+					<div className={styles.profileActions}>
+						<a
+							href="/documents/resume.pdf"
+							download={copy.downloadResumeFileName}
+							className={styles.button}
+						>
+							<Download size={17} aria-hidden="true" />
+							{copy.resumeButtonLabel}
+						</a>
+						<Link href={profile.beliefs} className={`${styles.button} ${styles.buttonOutline}`}>
+							{copy.beliefsButtonLabel}
+							<ArrowUpRight size={16} aria-hidden="true" />
+						</Link>
+					</div>
 				</div>
 			</header>
 

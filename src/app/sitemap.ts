@@ -4,7 +4,7 @@ import { siteSeo } from '@/content/seo';
 import { getPublishedProjectEntries } from '@/lib/projects-content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const staticRoutes = ['', ...navItems.map((item) => item.href)];
+	const staticRoutes = ['', ...navItems.map((item) => item.href), '/beliefs'];
 	return [
 		...staticRoutes.map((route) => ({
 			url: `${siteSeo.siteUrl}${route}`,

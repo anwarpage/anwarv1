@@ -45,6 +45,7 @@ export const profile = {
 	currently: 'Final-Year Information Technology Student',
 	languages: 'Indonesian (Native), English (Professional)',
 	about: '/about',
+	beliefs: '/beliefs',
 	contact: '/contact',
 	homeHeadline: 'Where Data Becomes Intelligence',
 	homeDescription:
@@ -92,6 +93,11 @@ export const socialLinks = [
 ] as const satisfies readonly SocialLink[];
 
 export const leaveSiteCopyByLocale = {
-	en: { titleLead: 'Continue to', note: 'Opens in a new tab', cancel: 'Cancel', confirm: 'Continue' },
+	en: {
+		titleLead: 'Continue to',
+		note: 'Opens in a new tab',
+		cancel: 'Cancel',
+		confirm: 'Continue'
+	},
 	id: { titleLead: 'Lanjut ke', note: 'Dibuka di tab baru', cancel: 'Batal', confirm: 'Lanjutkan' }
 } as const satisfies Record<Locale, Record<string, string>>;

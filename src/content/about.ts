@@ -79,12 +79,14 @@ export const expertiseAreasByLocale = {
 		{
 			icon: 'brain',
 			title: 'Machine Learning',
-			description: 'Melatih dan men-deploy model prediktif serta deep learning untuk data dunia nyata.'
+			description:
+				'Melatih dan men-deploy model prediktif serta deep learning untuk data dunia nyata.'
 		},
 		{
 			icon: 'bot',
 			title: 'AI Agents',
-			description: 'Merancang workflow agent berbasis tool untuk tugas penalaran multi-tahap yang kompleks.'
+			description:
+				'Merancang workflow agent berbasis tool untuk tugas penalaran multi-tahap yang kompleks.'
 		},
 		{
 			icon: 'sparkles',
@@ -227,6 +229,7 @@ export const aboutPageCopy = {
 	expertiseHeading: 'Where I put my curiosity to work.',
 	journeyTitles: { experience: 'Experience', education: 'Education' },
 	resumeButtonLabel: 'Download resume',
+	beliefsButtonLabel: 'Things I believe',
 	chapterSummaryLabel: 'More about this chapter',
 	languagesValue: 'Indonesian (Native), English (Professional)',
 	duckNote: 'My debugging dino knows my entire career plan. It keeps logs.'
@@ -242,6 +245,7 @@ export const aboutPageCopyByLocale = {
 		expertiseHeading: 'Bidang yang saya tekuni.',
 		journeyTitles: { experience: 'Pengalaman', education: 'Pendidikan' },
 		resumeButtonLabel: 'Unduh CV / Resume',
+		beliefsButtonLabel: 'Hal yang saya yakini',
 		chapterSummaryLabel: 'Detail pengalaman ini',
 		languagesValue: 'Bahasa Indonesia (Native), Inggris (Professional)',
 		duckNote: 'Dino debugging saya hafal seluruh rencana karier saya. Semua tercatat di log.'

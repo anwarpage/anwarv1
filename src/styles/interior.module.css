@@ -85,6 +85,21 @@
 	color: var(--text);
 	border-color: #fff;
 }
+.buttonOutline {
+	background: var(--surface);
+	color: var(--text);
+	border-color: var(--page-line);
+	transition:
+		border-color 180ms ease,
+		background-color 180ms ease,
+		color 180ms ease;
+}
+.profileActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
 .page :is(a, button, input, select, summary):focus-visible {
 	outline: 2px solid var(--page-blue);
 	outline-offset: 5px;
@@ -1000,6 +1015,11 @@
 	}
 	.buttonLight:hover {
 		background: #f3f4f6;
+	}
+	.buttonOutline:hover {
+		border-color: rgba(40, 107, 213, 0.45);
+		background: #f8fafd;
+		color: var(--page-blue);
 	}
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

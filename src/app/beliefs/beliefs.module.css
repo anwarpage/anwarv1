@@ -1,0 +1,90 @@
+.topBar {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	padding: 1.25rem 0;
+	border-top: 1px solid var(--page-line);
+}
+
+.backLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	color: var(--page-muted);
+	font: 500 0.85rem/1.4 var(--font-heading);
+	transition: color 160ms ease;
+}
+
+.backLink svg {
+	transition: transform 160ms ease;
+}
+
+.article {
+	position: relative;
+	z-index: 1;
+	max-width: 44rem;
+	padding: 1.25rem 0 2rem;
+}
+
+.group + .group {
+	margin-top: 2.65rem;
+}
+
+.group h2 {
+	margin: 0;
+	font: 600 clamp(1.2rem, 1.8vw, 1.4rem)/1.35 var(--font-heading);
+	letter-spacing: -0.025em;
+	color: var(--text);
+}
+
+.group ul {
+	margin: 0.85rem 0 0;
+	padding-left: 1.3rem;
+	list-style: disc;
+}
+
+.group li {
+	color: var(--page-muted);
+	font-size: 0.985rem;
+	line-height: 1.8;
+}
+
+.group li + li {
+	margin-top: 0.45rem;
+}
+
+.group li::marker {
+	color: #94a3b8;
+}
+
+.footerNote {
+	margin-top: 1.5rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--page-line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.backLink:hover {
+		color: var(--page-blue);
+	}
+
+	.backLink:hover svg {
+		transform: translateX(-2px);
+	}
+}
+
+@media (max-width: 600px) {
+	.article {
+		padding: 0.75rem 0 1.5rem;
+	}
+
+	.group + .group {
+		margin-top: 2.15rem;
+	}
+
+	.group li {
+		font-size: 0.9375rem;
+		line-height: 1.75;
+	}
+}
