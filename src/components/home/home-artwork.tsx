@@ -232,6 +232,36 @@ function ProjectScene() {
 			<rect className={styles.slot} x={204} y={127} width={49} height={33} rx={6} fill="#eef3ff" stroke={INK} strokeWidth="2.2" strokeDasharray="5 4" />
 
 			<SceneDino eye={<path d="M60 20L68 22V26.5H60Z" fill="#ffffff" stroke={INK} strokeWidth="1.4" />}>
+				<g>
+					<path
+						d="M 59 1.5 C 63 -6, 79 -6, 83 1.5 Z"
+						fill={GOLD}
+						stroke={INK}
+						strokeWidth="2.8"
+						strokeLinejoin="round"
+					/>
+					<path
+						d="M 50 13.5 C 50 1, 59 -3, 71 -3 C 83 -3, 92 1, 92 13.5 Z"
+						fill={GOLD}
+						stroke={INK}
+						strokeWidth="2.8"
+						strokeLinejoin="round"
+					/>
+					<path
+						d="M 58 7.5 C 60 3, 64.5 1, 70 1"
+						fill="none"
+						stroke={PAPER}
+						strokeWidth="2.4"
+						strokeLinecap="round"
+					/>
+					<path
+						d="M 47 12.5 H 93 C 98 12.5, 102.5 14, 102.5 15.8 C 102.5 16.8, 100.5 17.2, 97.5 17.2 H 47 A 2.35 2.35 0 0 1 47 12.5 Z"
+						fill={GOLD}
+						stroke={INK}
+						strokeWidth="2.8"
+						strokeLinejoin="round"
+					/>
+				</g>
 				<g className={styles.carry}>
 					<rect x={80} y={45} width={52} height={35} rx={7} fill={GREEN} stroke={INK} strokeWidth="3" />
 					<rect x={93} y={56} width={27} height={13} rx={6.5} fill={PAPER} stroke={INK} strokeWidth="2.6" />
